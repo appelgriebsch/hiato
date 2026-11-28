@@ -44,9 +44,9 @@ describe('pack-select CEFR split', () => {
 
   test('grow windows are contiguous and non-overlapping across all six bands', () => {
     expect(LOW_BAND_WINDOWS).toEqual({
-      a1: [0, 1500],
-      a2: [1500, 3000],
-      b1: [3000, 4000],
+      a1: [0, 2500],
+      a2: [2500, 3600],
+      b1: [3600, 4000],
     })
     for (const prev of ['a1', 'a2', 'b1', 'b2', 'c1'] as const) {
       const next = PACK_CEFR_LEVELS[PACK_CEFR_LEVELS.indexOf(prev) + 1]!

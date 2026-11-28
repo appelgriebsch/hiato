@@ -36,17 +36,18 @@ export const PACK_TARGET_CAP = 1000
 
 /**
  * Committed per-band growth targets (ADR 0058): min(--grow --dry-run source
- * capacity, PACK_TARGET_CAP) per pack, seeded by the #328 capacity report and
- * grown into by the per-language PRs (#329–#334). Every value stays ≥ the
- * shipped 400 so the pin range guard passes before any growth.
+ * capacity, PACK_TARGET_CAP) per pack, seeded by the #328 capacity report,
+ * grown into by the per-language PRs (#329–#334), and refreshed by the #410
+ * window re-partition. Every value stays ≥ the shipped 400 so the pin range
+ * guard passes before any growth.
  */
 export const BAND_TARGETS: Record<SelectLang, Record<PackCefr, number>> = {
   en: { a1: 740, a2: 955, b1: 1000, b2: 1000, c1: 675, c2: 593 },
   pt: { a1: 1000, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
-  de: { a1: 840, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
-  es: { a1: 858, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
-  fr: { a1: 810, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
-  it: { a1: 671, a2: 935, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
+  de: { a1: 1000, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
+  es: { a1: 1000, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
+  fr: { a1: 881, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
+  it: { a1: 703, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
 }
 
 export function bandTarget(lang: SelectLang, cefr: PackCefr): number {
@@ -76,14 +77,15 @@ export const DE_ES_BANDS: Record<NewCefr, readonly [number, number]> = {
 
 /**
  * Widened A1–B1 index windows on the same filtered DE/ES/PT frequency lists
- * for the one-time `--grow` unfreeze (ADR 0040 addendum, ADR 0058). PT's list
- * is already skip-200. Windows stay contiguous and non-overlapping with
- * B2–C2 (ADR 0028).
+ * for the one-time `--grow` unfreeze (ADR 0040 addendum, ADR 0058; boundaries
+ * re-partitioned by #410 so the window-limited low bands can grow toward the
+ * 1000 cap). PT's list is already skip-200. Windows stay contiguous and
+ * non-overlapping with B2–C2 (ADR 0028): b1 still ends where b2 begins.
  */
 export const LOW_BAND_WINDOWS: Record<ExistingCefr, readonly [number, number]> = {
-  a1: [0, 1500],
-  a2: [1500, 3000],
-  b1: [3000, 4000],
+  a1: [0, 2500],
+  a2: [2500, 3600],
+  b1: [3600, 4000],
 }
 
 /** Frequency-list window for any band: widened low bands or B2–C2 bands. */

@@ -23,10 +23,12 @@ export const FR_RANK_CEILING = { a1: 750, a2: 1500, b1: 3000 } as const
 
 /**
  * Raised A1–B1 cefr_estimate rank cuts for the one-time `--grow` unfreeze
- * (ADR 0040 addendum, ADR 0058). Boundaries stay the legacy ones, so each
- * band only widens upwards and bands never overlap (ADR 0028).
+ * (ADR 0040 addendum, ADR 0058; ceilings re-raised by #410 so the
+ * window-limited FR/IT low bands can grow toward the 1000 cap). Boundaries
+ * stay the legacy ones, so each band only widens upwards and bands never
+ * overlap (ADR 0028).
  */
-export const FR_RANK_CEILING_GROW = { a1: 1500, a2: 3000, b1: 6000 } as const
+export const FR_RANK_CEILING_GROW = { a1: 2500, a2: 5000, b1: 10000 } as const
 
 /**
  * In-band `--grow` candidates on the hangman-filtered list (ADR 0058): fixed
