@@ -648,7 +648,8 @@ describe('ADR 0065 violence stem patterns (#381)', () => {
       ['TERRORISME', 'fr'],
       ['MORDERE', 'it'],
       ['TORTURARE', 'it'],
-      ['TERRORE', 'it'],
+      ['TERRORE', 'it'], // exact violence entry, not the it TERROR(…) pattern
+      ['TERRORI', 'it'],
       ['BOMBARD', 'en'],
       ['BOMBARDS', 'en'],
       ['BOMBING', 'en'],
@@ -740,6 +741,9 @@ describe('ADR 0065 violence stem patterns (#381)', () => {
     expect(isDeniedGlossToken('bombs', 'en', 'HOUSE')).toBe(false) // exact violence word: allowed in glosses
     expect(isDeniedGlossToken('BOMBARD', 'fr', 'MAISON')).toBe(false) // scoped
     expect(isDeniedGlossToken('GEWALTSUCHT', 'de', 'HAUS')).toBe(true) // stage-2 prefix hit in a gloss
+    expect(isDeniedGlossToken('terrore', 'it', 'ORRORE')).toBe(false) // bare IT concept word: exact list, allowed in glosses
+    expect(isDeniedGlossToken('terrori', 'it', 'ORRORE')).toBe(false)
+    expect(isDeniedGlossToken('terrorismo', 'it', 'ORRORE')).toBe(true) // ISMO compound stays pattern-denied in glosses
   })
 
   test('stage 2 prefix rules (#388) deny stem + word-like tail, never substring', () => {

@@ -197,7 +197,9 @@ fr TERROR(ISME|ISTE|ISTES|ISER|ISERAI)
 # IT slice (#386):
 it MORD(ERE|ENDO|ERÒ|ERAI)
 it TORTUR(ARE|ATO|ANDO|ATA|ATI)
-it TERROR(E|I|ISMO)
+# bare "terrore"/"terrori" are exact-list entries (lemma-denylist.txt), not a
+# pattern: ADR 0066 allows the single concept word in glosses.
+it TERROR(ISMO)
 # EN slice (#387):
 en TORTUR(OUS|E|ES|ING|ED|ER)
 en MURD(ER|ERS|EROUS)
