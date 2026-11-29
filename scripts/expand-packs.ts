@@ -61,6 +61,7 @@ import {
 import { loadEnEasiestCefr, loadHintStemCache } from './hint-ceiling-data'
 import { checkPackBudget, type PackByteSnapshot } from './packs-check-lib'
 import { loadPackPin, packPinEntry } from './pack-pin'
+import { nextPackVersion } from './pack-version'
 import { PACK_CEFR_LEVELS, type PackCefr, type PackPos } from '../src/packs/schema'
 
 const ROOT = path.join(import.meta.dir, '..')
@@ -731,7 +732,7 @@ async function repairGlossLanguage(langs: Lang[]): Promise<void> {
       }
       if (!changed) continue
       if (!isExistingCefr(cefr)) assertPackWriteAllowed(file, cefr)
-      pack.version = pack.version + 1
+      pack.version = nextPackVersion(`${lang}/${cefr}.json`, pack.version)
       writeFileSync(file, JSON.stringify(pack, null, 2) + '\n')
       console.log(`${lang}/${cefr}: repaired ${changed} glosses`)
     }
@@ -1130,7 +1131,7 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
       const before = packs[cefr]!
       const after: ShippedPack = {
         ...before,
-        version: before.version + 1,
+        version: nextPackVersion(`${lang}/${cefr}.json`, before.version),
         lemmas: [...before.lemmas, ...lemmas],
       }
       assertGrowAppendOnly(`${lang}/${cefr}.json`, before.lemmas, after.lemmas)

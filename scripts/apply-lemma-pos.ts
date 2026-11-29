@@ -22,6 +22,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { nfcUpper } from './lemma-denylist'
 import { packPinEntry, type PackPinFile } from './pack-pin'
+import { nextPackVersion } from './pack-version'
 import {
   EXTRAS_GATE_LOG_PATH,
   POS_GATE_VERSION,
@@ -240,7 +241,7 @@ async function fillExemptPos(): Promise<void> {
             }
           }
           if (changed) {
-            pack.version += 1
+            pack.version = nextPackVersion(rel, pack.version)
             writeFileSync(file, JSON.stringify(pack, null, 2) + '\n')
             pin[rel] = packPinEntry(pack)
           }
@@ -340,14 +341,15 @@ async function main() {
         pin[rel] = packPinEntry(pack)
         continue
       }
-      pack.version += 1
+      const prevVersion = pack.version
+      pack.version = nextPackVersion(rel, pack.version)
       const after = JSON.stringify(pack, null, 2) + '\n'
       totalBefore += Buffer.byteLength(before, 'utf8')
       totalAfter += Buffer.byteLength(after, 'utf8')
       pin[rel] = packPinEntry(pack)
       if (!dryRun) writeFileSync(file, after)
       console.log(
-        `${rel}: pos on ${changed}/${pack.lemmas.length} lemmas, version ${pack.version - 1}→${pack.version}, ${(Buffer.byteLength(before, 'utf8') / 1024).toFixed(1)}→${(Buffer.byteLength(after, 'utf8') / 1024).toFixed(1)} KB`,
+        `${rel}: pos on ${changed}/${pack.lemmas.length} lemmas, version ${prevVersion}→${pack.version}, ${(Buffer.byteLength(before, 'utf8') / 1024).toFixed(1)}→${(Buffer.byteLength(after, 'utf8') / 1024).toFixed(1)} KB`,
       )
     }
   }

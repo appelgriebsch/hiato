@@ -58,6 +58,7 @@ import { EXTRAS_GATE_VERSION, extrasGateKey, type ExtrasGateLog } from './extras
 import { ensureDicts, isWordOfLang } from './lang-membership'
 import { mistralChat, readMistralKey } from './mistral-chat'
 import { packPinEntry, type PackPinFile } from './pack-pin'
+import { nextPackVersion } from './pack-version'
 
 const ROOT = path.join(import.meta.dir, '..')
 const PACKS = path.join(ROOT, 'public', 'packs')
@@ -507,7 +508,7 @@ async function main() {
           }
         }
         if (changed) {
-          pack.version += 1
+          pack.version = nextPackVersion(rel, pack.version)
           writeFileSync(file, JSON.stringify(pack, null, 2) + '\n')
           pin[rel] = packPinEntry(pack)
         }

@@ -23,6 +23,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { nextPackVersion } from './pack-version'
 import {
   EXAMPLE_SENTENCE_MAX,
   isPackCefr,
@@ -670,7 +671,7 @@ async function main() {
       if (out === original) {
         console.log(`${rel}: pack already up to date, no changes (${skipped} skipped)`)
       } else {
-        pack.version += 1
+        pack.version = nextPackVersion(rel, pack.version)
         out = JSON.stringify(pack, null, 2) + '\n'
         writeFileSync(file, out)
         pin[rel] = packPinEntry(pack)
