@@ -16,7 +16,13 @@ import { gunzipSync } from 'node:zlib'
 import { loadDenylist, nfcUpper } from './lemma-denylist'
 import { listedNameRejected, loadNameList, onNameList } from './lemma-names'
 import { isPersonNameGloss } from './name-gloss'
-import { isTemplateGloss, isWrongLanguageGloss } from './gloss-quality'
+import {
+  familyLeakTokens,
+  isTemplateGloss,
+  isWrongLanguageGloss,
+  stemSpoilerTokens,
+} from './gloss-quality'
+import { gateGrownLemma } from './grow-gate'
 import { dictsReady, ensureDicts, isWordOfLang } from './lang-membership'
 import { filterSynonymChips } from './synonym-chips'
 import { generateSynonyms } from './synonym-generate'
@@ -47,8 +53,12 @@ import {
   planGrowBand,
   PT_EXPAND_EXCLUDE,
 } from './pack-select'
-import { appendBreakIndex, appendBreaksCeiling } from './hint-ceiling'
-import { loadHintStemCache } from './hint-ceiling-data'
+import {
+  appendBreakIndex,
+  appendBreaksCeiling,
+  buildLemmaEasiestBand,
+} from './hint-ceiling'
+import { loadEnEasiestCefr, loadHintStemCache } from './hint-ceiling-data'
 import { checkPackBudget, type PackByteSnapshot } from './packs-check-lib'
 import { loadPackPin, packPinEntry } from './pack-pin'
 import { PACK_CEFR_LEVELS, type PackCefr, type PackPos } from '../src/packs/schema'
@@ -383,6 +393,10 @@ const GLOSS_STYLE: Record<Lang, string> = {
 
 function glossRejected(lang: Lang, word: string, gloss: string | undefined): boolean {
   if (!gloss || isTemplateGloss(gloss) || spoiler(gloss, word)) return true
+  // #179/#193: packs:check fails stem/family spoilers on every pack (empty
+  // baseline), so generation rejects a leaking gloss instead of caching it.
+  if (stemSpoilerTokens(gloss, word).length > 0) return true
+  if (familyLeakTokens(gloss, word, lang).length > 0) return true
   // #366: the gloss cannot rescue a listed name. Allowlisted homographs stay.
   if (listedNameRejected(lang, word, NAMES)) return true
   if (onNameList(word, NAMES) && isPersonNameGloss(gloss, lang)) return true
@@ -962,13 +976,16 @@ function projectPackBudget(grown: readonly GrownPack[]): string[] {
  * `--grow [--lang=X] [--levels=…] [--dry-run]` (ADR 0058): load the shipped
  * pack, keep existing lemma slots, treat all six packs' fold-keys as taken,
  * append in-band candidates from the widened windows through the existing
- * gates, generate Mistral glosses/synonyms for appended lemmas only, and
- * write with version+1. Hard-refuses any rewrite of an existing slot and any
- * budget overrun. The only mode allowed to write a1–b1 for en/pt/de/es.
+ * gates, generate Mistral glosses/synonyms for appended lemmas only, gate
+ * every appended lemma with the same checks packs:check runs later (#179/#193
+ * stem/family spoiler, hint ceiling), and write with version+1. Hard-refuses
+ * any rewrite of an existing slot and any budget overrun. The only mode
+ * allowed to write a1–b1 for en/pt/de/es.
  */
 async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[] }): Promise<void> {
   const override = loadGrowCandidatesOverride()
   if (!override) await ensureSources()
+  const stemCacheByLang = loadHintStemCache()
 
   const plans: {
     lang: Lang
@@ -986,7 +1003,7 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
     const breakIndex = appendBreakIndex(
       lang,
       PACK_CEFR_LEVELS.map((c) => ({ cefr: c, lemmas: packs[c]!.lemmas })),
-      loadHintStemCache()[lang] ?? new Map<string, string[]>(),
+      stemCacheByLang[lang] ?? new Map<string, string[]>(),
     )
     const bands: Record<string, GrowBandPlan> = {}
     for (const cefr of opts.levels) {
@@ -1047,10 +1064,69 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
       saveSynonymCache(lang, cache), dictsReady() ? isWordOfLang : undefined,
     )
     saveSynonymCache(lang, synCache)
+
+    // #410: gate every appended lemma with the checks packs:check runs after
+    // the write (stem/family spoiler #179/#193, hint ceiling) against the
+    // projected post-grow easiest-band map, so a grow can never ship a pack
+    // that fails the checker. Dropping a low-band append can raise another
+    // append's hint tokens, so iterate until the kept set is stable.
+    const enTags = lang === 'en' ? loadEnEasiestCefr() : null
+    const keptByBand: Record<string, string[]> = {}
+    for (const cefr of opts.levels) keptByBand[cefr] = [...bands[cefr]!.appended]
+    let synDirty = false
+    for (let pass = 0; pass < 8; pass++) {
+      const projected = PACK_CEFR_LEVELS.map((c) => ({
+        cefr: c,
+        lemmas: [
+          ...packs[c]!.lemmas.map((l) => ({ word: l.word })),
+          ...(keptByBand[c] ?? []).map((w) => ({ word: w })),
+        ],
+      }))
+      const gateCtx = {
+        lemmaEasiestBand: buildLemmaEasiestBand(lang, projected),
+        stemCache: stemCacheByLang[lang] ?? new Map<string, string[]>(),
+        enEasiestTag: enTags,
+      }
+      let dropped = 0
+      for (const cefr of opts.levels) {
+        const kept: string[] = []
+        for (const w of keptByBand[cefr]!) {
+          if (glossRejected(lang, w, glossCache[w])) {
+            console.warn(`${lang}/${cefr}: grow gate dropped ${w} — no clean gloss`)
+            dropped++
+            continue
+          }
+          const chips = cleanSynonyms(lang, w, synCache[w])
+          const gate = gateGrownLemma(
+            lang,
+            cefr,
+            { word: w, gloss: glossCache[w], synonyms: chips },
+            gateCtx,
+          )
+          if (gate.synonyms.length !== chips.length) {
+            synCache[w] = gate.synonyms
+            synDirty = true
+          }
+          if (!gate.ok) {
+            console.warn(`${lang}/${cefr}: grow gate dropped ${w} — ${gate.reasons.join('; ')}`)
+            dropped++
+            continue
+          }
+          if (gate.reasons.length) {
+            console.warn(`${lang}/${cefr}: grow gate trimmed ${w} — ${gate.reasons.join('; ')}`)
+          }
+          kept.push(w)
+        }
+        keptByBand[cefr] = kept
+      }
+      if (!dropped) break
+    }
+    if (synDirty) saveSynonymCache(lang, synCache)
+
     for (const cefr of opts.levels) {
-      const band = bands[cefr]!
-      if (band.appended.length === 0) continue
-      const lemmas = buildLemmas(lang, cefr, band.appended, glossCache, synCache)
+      const appended = keptByBand[cefr]!
+      if (appended.length === 0) continue
+      const lemmas = buildLemmas(lang, cefr, appended, glossCache, synCache)
       const before = packs[cefr]!
       const after: ShippedPack = {
         ...before,
