@@ -52093,9 +52093,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-28",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"importer\" in the sense of \"to import data,\" not \"to matter/be important\" as given in the gloss, and \"profiles d'exécution\" is too advanced for A1."
+    "reason": "The sentence uses \"importer\" in the sense of \"to import data,\" not \"to matter/be important to someone,\" and \"profiles d'exécution\" is too advanced for A1."
   },
   "fr/a1.json|SEMAINE": {
     "sentence": "Bonne fin de semaine.",
@@ -53558,9 +53558,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-28",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence contains \"les femmes,\" which may introduce gender-related themes that could be sensitive or complex for A1 learners, making it unsuitable for a general-audience app."
+    "reason": "The sentence contains \"les femmes,\" which is not a basic A1 vocabulary word and could be seen as inappropriate for a general-audience app due to potential sensitivity."
   },
   "fr/a1.json|ARME": {
     "sentence": "C'est une arme.",
@@ -53887,9 +53887,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-28",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence contains complex structures and vocabulary (e.g., \"cadre législatif adéquat,\" \"pousser les investisseurs étrangers\") that exceed CEFR A1 and includes political/economic concepts unsuitable for beginners."
+    "reason": "The sentence is too complex for CEFR A1 learners, containing advanced vocabulary (\"cadre législatif\", \"pousser les investisseurs étrangers\") and structures."
   },
   "fr/a1.json|APPEL": {
     "sentence": "J'ai un appel.",
@@ -202761,13 +202761,13 @@
     "gate": 2
   },
   "fr/a1.json|ALLAI": {
-    "sentence": "Hier, j'allai au parc pour jouer avec mon chien.",
+    "sentence": "Je **allai** à l'école hier matin.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The verb \"allai\" (passé simple) is not typically taught at CEFR A1 level in French; the passé composé (\"je suis allé\") is the standard past tense introduced at this level."
+    "reason": "\"Allai\" is not a CEFR A1 word; it is passé simple, which is A2/B1."
   },
   "fr/a1.json|EFFET": {
     "sentence": "Ça n'aura pas d'effet.",
@@ -203530,13 +203530,13 @@
     "gate": 2
   },
   "fr/a1.json|TUEUR": {
-    "sentence": "Le détective cherche un tueur dans cette petite ville.",
+    "sentence": "Le tueur court dans la forêt sombre.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-28",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes \"tueur\" (murderer/killer) and \"détective\" (detective), which imply crime and violence, making it unsuitable for a general-audience learning app."
+    "reason": "The word \"tueur\" and the concept of a killer are too advanced and violent for an A1-level sentence in a general-audience app."
   },
   "fr/a1.json|HÔTEL": {
     "sentence": "C'est l'hôtel.",
@@ -204275,13 +204275,13 @@
     "gate": 2
   },
   "fr/a1.json|IMBÉCILE": {
-    "sentence": "Tu es un peu imbécile de ne pas avoir compris ce problème simple.",
+    "sentence": "Ne ris pas de lui, il n'est pas imbécile.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-28",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"imbécile\" is too strong for A1 learners and the sentence could be seen as insulting."
+    "reason": "The word \"imbécile\" is too advanced for CEFR A1 learners."
   },
   "fr/a1.json|SAINT": {
     "sentence": "C'est un saint.",
@@ -204292,13 +204292,13 @@
     "gate": 2
   },
   "fr/a1.json|MILL": {
-    "sentence": "Je paie un petit mill chaque mois pour mon abonnement.",
+    "sentence": "J’ai payé un petit mill pour ce livre.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-28",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"Mill\" is not a standard French word at CEFR A1 level; \"petite partie d'une somme\" is typically expressed as \"petite somme\" or \"fraction\"."
+    "reason": "\"Mill\" is not a standard French word at CEFR A1 level; the correct term is \"mite\" or \"centime.\""
   },
   "fr/a1.json|DIRECTION": {
     "sentence": "En direction du sud.",
@@ -204920,13 +204920,13 @@
     "gate": 2
   },
   "fr/a1.json|FAILLI": {
-    "sentence": "Il a tout dépensé et maintenant il est failli.",
+    "sentence": "Il est failli après avoir dépensé tout son argent.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-28",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"failli\" is not A1 level; it's a past participle requiring advanced grammar (passé composé with \"être\")."
+    "reason": "\"Failli\" is not a standard A1 word; \"ruiné\" or \"sans argent\" would be more appropriate."
   },
   "fr/a1.json|RANGER": {
     "sentence": "Va ranger ta chambre.",
@@ -205013,9 +205013,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-28",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"Prétendre\" is not an A1-level word, and the sentence structure is too complex for A1 learners."
+    "reason": "\"Peux-tu prétendre ne pas avoir le moindre regret dans ta vie ?\" uses complex structures and vocabulary beyond A1 level."
   },
   "fr/a1.json|BILLY": {
     "sentence": "J'emmène ma billy pour boire un café en plein air.",
@@ -205203,13 +205203,13 @@
     "gate": 2
   },
   "fr/a1.json|ENFOIRER": {
-    "sentence": "Ce mauvais plan va t'enfoirer complètement !",
+    "sentence": "Ton manque de préparation va t'enfoirer à l'examen.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-28",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"Enfoirer\" is vulgar slang (A2+ at best) and violates the general-audience safety rule."
+    "reason": "\"Enfoirer\" is vulgar and unsuitable for a general-audience learning app."
   },
   "fr/a1.json|QUEL": {
     "sentence": "Sous quel nom ?",
@@ -205320,9 +205320,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-28",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"désirer\" in a different meaning (\"to be lacking\") and is too idiomatic for A1 learners."
+    "reason": "The sentence uses \"désirer\" in a figurative sense (\"to leave much to be desired\"), which is not the given meaning (\"to want something eagerly\"), and the structure is too advanced for A1."
   },
   "fr/a1.json|COU": {
     "sentence": "J'ai mal au cou.",
@@ -279825,5 +279825,14 @@
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2
+  },
+  "fr/a1.json|STREET": {
+    "sentence": "Il déverse des torrents de saletés calomniatrices sur les Noirs, les Chinois, les Indiens et sur d'autres peuples qui n'ont pas l'heur de plaire à Wall Street.",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The sentence contains complex vocabulary (\"déverse\", \"torrents\", \"saletés calomniatrices\"), structures, and sensitive themes, exceeding A1 level and violating general-audience suitability."
   }
 }
