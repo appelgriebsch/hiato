@@ -111,7 +111,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"Leid\" in the given sentence means \"sorrow\" or \"suffering,\" not \"a man has a problem,\" and the topic may be too abstract for A1 learners."
+    "reason": "\"Leid\" in the given sentence means \"sorrow\" or \"suffering,\" not \"a man has a problem,\" and the sentence structure is too advanced for A1."
   },
   "de/a1.json|KIND": {
     "sentence": "Kind, greife nicht nach den Sternen.",
@@ -120,7 +120,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses the imperative form \"greife\" and the prepositional phrase \"nach den Sternen,\" which are beyond CEFR A1 level."
+    "reason": "The sentence uses the imperative \"greife\" and the prepositional phrase \"nach den Sternen,\" which are beyond A1 level."
   },
   "de/a1.json|VATER": {
     "sentence": "Wo ist Vater?",
@@ -425,7 +425,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"Datei\" (file) and the concept of file extensions (.art) are beyond CEFR A1."
+    "reason": "The word \"Datei\" (file) and the technical term \".art\" (file extension) are not within CEFR A1 for German learners."
   },
   "de/a1.json|MAMA": {
     "sentence": "Mama weinte.",
@@ -514,7 +514,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"auslachen\" (to laugh at someone), which is not A1 level, and the context implies mocking, which may not suit a general-audience app."
+    "reason": "The sentence uses \"auslachen\" (to laugh at someone), which is not an A1-level word, and the context does not match the given meaning of \"JACK\" (a short outer garment)."
   },
   "de/a1.json|NUMMER": {
     "sentence": "Falsche Nummer!",
@@ -869,13 +869,13 @@
     "gate": 2
   },
   "de/a1.json|ZIEH": {
-    "sentence": "Zieh das blaue T-Shirt an!",
-    "source": "mistral",
+    "sentence": "Zieh dich um.",
+    "source": "tatoeba",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"Zieh\" in the imperative form for \"put on\" (clothes), which does not match the given gloss meaning \"takes with the hand.\""
+    "reason": "The sentence \"Zieh dich um.\" uses \"zieh\" in the context of changing clothes, which does not match the given meaning \"Der Mann nimmt das Buch mit der Hand.\""
   },
   "de/a1.json|GEIST": {
     "sentence": "Bist du ein Geist?",
@@ -1044,7 +1044,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence contains \"schwarzrotes\" (compound adjective) and \"Friedenstaube\" (noun compound), which are beyond A1 level, and \"Lady Gaga\" is a proper noun not typically used in beginner sentences."
+    "reason": "The sentence contains complex vocabulary (\"schwarzrotes\", \"goldenen Brosche\", \"Friedenstaube\") and structures beyond A1 level, and \"Lady\" is not used as a polite term for a woman."
   },
   "de/a1.json|VORSICHT": {
     "sentence": "Vorsicht, Stufe!",
@@ -1246,13 +1246,13 @@
     "gate": 2
   },
   "de/a1.json|SCHICKSAL": {
-    "sentence": "Das ist einfach mein Schicksal.",
+    "sentence": "Das Schicksal bringt oft schöne Überraschungen.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"Schicksal\" is too advanced for CEFR A1 learners, and the given meaning (\"es kommt so\") does not align with standard dictionary definitions."
+    "reason": "\"Schicksal\" (fate/destiny) is not typically introduced at A1, and \"es kommt so\" is not a standard gloss for it."
   },
   "de/a1.json|FLASCHE": {
     "sentence": "Öffne die Flasche.",
@@ -1607,7 +1607,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence contains complex vocabulary (\"Dissertation\", \"Computersimulation\", \"genetische Aspekte\", \"Entstehung des Lebens\") and structures beyond CEFR A1."
+    "reason": "The sentence contains complex vocabulary (\"Dissertation\", \"Computersimulation\", \"genetische Aspekte\", \"Entstehung des Lebens\") and structures beyond A1 level."
   },
   "de/a1.json|OMA": {
     "sentence": "Oma lässt grüßen.",
@@ -1800,7 +1800,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses complex structures (\"ein Vorwand, sein eigenes Leben ein paar Stunden lang zu verlassen\") beyond A1 level and expresses a metaphorical idea not directly tied to the given meaning of \"KINO.\""
+    "reason": "The sentence uses complex structures (\"ist ein Vorwand\", \"sein eigenes Leben ein paar Stunden lang zu verlassen\") and abstract concepts beyond A1 level."
   },
   "de/a1.json|GRÖßE": {
     "sentence": "Welche Größe hast du?",
@@ -2208,7 +2208,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"halten\" in the sense of \"last\" or \"endure,\" not in the given meaning of \"a person holding a book.\""
+    "reason": "The sentence uses \"halten\" in the sense of \"last\" or \"endure,\" not \"take in hand,\" violating condition 2."
   },
   "de/a1.json|ZURÜCK": {
     "sentence": "Gib es zurück!",
@@ -2721,7 +2721,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"legen\" in the idiomatic expression \"legen wir los\" (let's get started), not in the literal sense of \"placing a book on the table.\""
+    "reason": "The sentence uses \"legen\" in the idiomatic expression \"loslegen\" (to start), not in the literal sense of placing something."
   },
   "de/a1.json|DRAUßEN": {
     "sentence": "Warte draußen.",
@@ -2853,13 +2853,13 @@
     "gate": 2
   },
   "de/a1.json|UMBRINGEN": {
-    "sentence": "Ein böser Zauberer wollte die Prinzessin umbringen.",
-    "source": "mistral",
+    "sentence": "Sie will mich umbringen.",
+    "source": "tatoeba",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes themes of violence (killing) which are not suitable for a general-audience learning app."
+    "reason": "The sentence implies violence and threat, which is unsuitable for a general-audience learning app."
   },
   "de/a1.json|KURZ": {
     "sentence": "Warte kurz!",
@@ -3156,7 +3156,7 @@
     "level": "a2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"Angst\" in the sense of \"fear,\" not in the glossed meaning of \"something a person dislikes and does not want.\""
+    "reason": "The sentence uses \"Angst\" in the sense of \"fear,\" not in the glossed meaning of \"something a person dislikes and doesn't want.\""
   },
   "de/a2.json|IDEE": {
     "sentence": "Ich habe eine Idee.",
@@ -3173,7 +3173,7 @@
     "level": "a2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"Ding\" is too informal and vague for A2 learners, and the sentence structure is overly complex for this level."
+    "reason": "The word \"DING\" is not appropriate for A2 learners as it is too vague and informal; a clearer noun like \"Mann\" or \"Spieler\" would be better."
   },
   "de/a2.json|AHNUNG": {
     "sentence": "Er hat Null Ahnung.",
@@ -3598,7 +3598,7 @@
     "level": "a2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence does not use \"Luke\" in the meaning of \"eine kleine Tür nach oben oder unten\" and contains advanced structures (\"macht von sich reden\") beyond A2."
+    "reason": "The sentence does not use \"Luke\" in the meaning of \"eine kleine Tür nach oben oder unten\" and contains advanced vocabulary (\"macht von sich reden\", \"fließend Latein spricht\") beyond A2."
   },
   "de/a2.json|FEIND": {
     "sentence": "Er ist mein Feind.",
@@ -3680,7 +3680,7 @@
     "level": "a2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence is far too complex for A2 learners and uses specialized mathematical terminology."
+    "reason": "The sentence is far too advanced for A2 learners and does not use \"van\" in the given meaning."
   },
   "de/a2.json|WUNSCH": {
     "sentence": "Das ist ihr Wunsch.",
@@ -3881,7 +3881,7 @@
     "level": "a2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"Töpfern\" (pottery), which is beyond A2 level vocabulary."
+    "reason": "The sentence uses \"Töpfern\" (pottery), which is beyond A2 level."
   },
   "de/a2.json|OFFIZIER": {
     "sentence": "Ich bin ein Offizier.",
@@ -5274,7 +5274,7 @@
     "level": "a2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"grad\" in the sentence means \"just now\" (temporal adverb), not the unit of temperature or angle."
+    "reason": "The sentence does not use \"grad\" in the meaning of \"Maßeinheit für Temperatur oder Winkel\" (degree as a unit of measurement)."
   },
   "de/a2.json|WART": {
     "sentence": "Der kleine Junge rief: „Die WART kommt!“, als die Aufsichtsperson den Spielplatz betrat.",
@@ -5635,7 +5635,7 @@
     "level": "a2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"abstoßen\" (to repel) rather than \"stoßen\" (to push/hit), and the context is too complex for A2."
+    "reason": "The sentence uses \"abstoßen\" (to repel) rather than \"stoßen\" (to push/hit), and \"faul\" (lazy) is A2, but the overall phrasing is too complex for A2."
   },
   "de/a2.json|MINDESTENS": {
     "sentence": "Er ist mindestens vierzig.",
@@ -10643,7 +10643,7 @@
     "level": "b2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence contains abstract philosophical language (\"Befriedigung\", \"Bedürfnis\") and the word \"sterbend\" in a metaphorical sense, which may be too advanced for B2 learners and could be misinterpreted."
+    "reason": "The sentence contains abstract philosophical language (\"Befriedigung\", \"Bedürfnis\") and the word \"sterbend\" in a metaphorical sense, which may be too advanced for B2 learners and could be misinterpreted as literal death."
   },
   "de/b2.json|EINGEBEN": {
     "sentence": "Kann ich die Nummer direkt eingeben?",
@@ -12172,7 +12172,7 @@
     "level": "b2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes themes of arrest and coercion, which may not suit a general-audience learning app."
+    "reason": "The sentence includes \"Mandarin\" (historical term for Chinese official) and \"Büttel\" (archaic for \"henchman\"), which are not B2-level vocabulary, and the context implies violence."
   },
   "de/b2.json|BANGE": {
     "sentence": "Ihm ist angst und bange.",
@@ -26302,7 +26302,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence does not use \"cuánto\" in the interrogative sense (\"¿Cuánto dinero tienes?\") and is grammatically/structurally too complex for A1."
+    "reason": "The sentence does not use \"cuánto\" in the interrogative sense (\"¿Cuánto dinero tienes?\") as required."
   },
   "es/a1.json|RESTO": {
     "sentence": "¿Quieres el resto?",
@@ -26663,7 +26663,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence does not use \"SEA\" in the given meaning."
+    "reason": "The word \"sea\" is not used in the sentence, and the sentence structure (\"Quizá sea cierto\") is too advanced for A1 learners."
   },
   "es/a1.json|LEY": {
     "sentence": "Es la ley.",
@@ -27256,7 +27256,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"dejar\" in the sense of \"to leave something/someone,\" not \"no tener ya algo\" (to no longer have something)."
+    "reason": "The sentence uses \"dejar\" in the sense of \"to leave behind\" or \"to abandon,\" not in the given meaning of \"no tener ya algo\" (to no longer have something)."
   },
   "es/a1.json|PASAR": {
     "sentence": "¿Puedo pasar?",
@@ -27649,7 +27649,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses complex structures (\"puede valer más que\") and abstract concepts (\"buen susto\", \"buen consejo\") that exceed A1 level, and \"valer\" is not used in the context of \"used in the house\"."
+    "reason": "The sentence uses complex structures (\"puede valer más que\") and abstract concepts beyond A1, and \"valer\" is not used in the given domestic context."
   },
   "es/a1.json|DESPUÉS": {
     "sentence": "¿Y después?",
@@ -27708,13 +27708,13 @@
     "gate": 2
   },
   "es/a1.json|IMPORTAR": {
-    "sentence": "¿Puedes importar estos libros de la tienda?",
+    "sentence": "Yo quiero importar un libro de la tienda.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"importar\" in the sense of \"to import goods,\" not \"to buy something in a store,\" and \"de la tienda\" is not A1-level phrasing."
+    "reason": "The sentence uses \"importar\" incorrectly for the given meaning (it means \"to matter\" or \"to import goods,\" not \"to buy\")."
   },
   "es/a1.json|VISTO": {
     "sentence": "Le he visto.",
@@ -28363,7 +28363,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"DESEAR\" in a different meaning (\"to leave much to be desired\") and the structure \"dejar mucho que desear\" is not A1 level."
+    "reason": "The sentence uses \"dejar mucho que desear,\" which is an idiomatic expression beyond A1 level and does not use \"DESEAR\" in the given meaning."
   },
   "es/a1.json|SUFICIENTE": {
     "sentence": "Suficiente.",
@@ -63532,13 +63532,13 @@
     "gate": 2
   },
   "it/a1.json|POTERE": {
-    "sentence": "Puoi potere mangiare un gelato dopo pranzo.",
+    "sentence": "Posso potere mangiare una mela ora?",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence is unnatural and redundant (\"puoi potere\" is incorrect; \"puoi mangiare\" suffices)."
+    "reason": "The sentence is ungrammatical and redundant (\"Posso potere\" is incorrect; \"posso mangiare\" suffices)."
   },
   "it/a1.json|ESSERE": {
     "sentence": "Dev'essere fuori.",
@@ -65835,7 +65835,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence contains \"aziendi\" (should be \"aziende\"), \"tendono\" (B1), and \"modalità\" (B1), which exceed A1 level."
+    "reason": "The sentence contains \"aziendi\" (typo for \"aziende\"), \"tendono,\" and \"modalità,\" which are beyond A1 level."
   },
   "it/a1.json|DIVERTENTE": {
     "sentence": "È divertente?",
@@ -66686,13 +66686,13 @@
     "gate": 2
   },
   "it/a2.json|BISOGNARE": {
-    "sentence": "Non dovrebbe bisognare di molti soldi.",
-    "source": "tatoeba",
+    "sentence": "Domani bisognare studiare per l’esame.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "a2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"bisognare\" incorrectly (should be \"ci vuole\" or \"ci vogliono\") and \"dovrebbe\" is not the correct auxiliary for \"bisognare.\""
+    "reason": "The verb \"bisognare\" is incorrectly conjugated as \"bisognare\" instead of \"bisogna\" in the sentence."
   },
   "it/a2.json|SPESSO": {
     "sentence": "Leggo spesso.",
@@ -104925,7 +104925,7 @@
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"NACHTTISCH\" means \"dessert\" in German, not \"a small piece of furniture next to the bed.\""
+    "reason": "The word \"Nachttisch\" does not mean \"Kleines Möbelstück neben dem Bett\" (small piece of furniture next to the bed) but rather \"dessert\" or \"pudding\" in German."
   },
   "de/c1.json|KOLLEKTIV": {
     "sentence": "Das Kollektiv sichert mich ab.",
@@ -107912,7 +107912,7 @@
     "level": "c2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence is grammatically correct but obscure, and \"der Freiste\" is archaic/rare, making it unsuitable for a general-audience learning app."
+    "reason": "The sentence is grammatically incorrect and nonsensical, making it unsuitable for learners."
   },
   "de/c2.json|STOCKSAUER": {
     "sentence": "Ich bin stocksauer auf meinen Kollegen.",
@@ -123341,13 +123341,13 @@
     "gate": 2
   },
   "it/c1.json|SBALLATO": {
-    "sentence": "Quel ragazzo era completamente sballato dopo aver bevuto troppi energy drink.",
+    "sentence": "Quel ragazzo è completamente sballato dopo aver bevuto troppo caffè.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes \"energy drink,\" which implies a drug-related context, violating the third condition."
+    "reason": "The sentence uses \"sballato\" in a way that implies drug use, which violates the general-audience suitability guideline."
   },
   "it/c1.json|PIZZICARE": {
     "sentence": "Non si farà pizzicare.",
@@ -123892,7 +123892,7 @@
     "level": "c2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence does not use \"spalancato\" but its verb form \"spalancato\" (past participle of \"spalancare\")."
+    "reason": "The sentence does not use \"spalancato\" but its verb form \"spalancato\" (past participle of \"spalancare\"), which does not match the given word \"SPALANCATO\"."
   },
   "it/c2.json|ALPACA": {
     "sentence": "Ieri allo zoo ho visto uno struzzo che correva, due alpaca che giocavano e tre lama che pascolavano.",
@@ -147641,13 +147641,13 @@
     "gate": 2
   },
   "es/a1.json|AFUERO": {
-    "sentence": "Hoy trabajo **afuero** de la ciudad.",
+    "sentence": "Hoy trabajé afuero de la ciudad.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"afuero\" is not a standard Spanish word; the correct term is \"fuera.\""
+    "reason": "The word \"afuero\" is not a standard Spanish word and is not appropriate for A1 learners."
   },
   "es/a1.json|LOGRAR": {
     "sentence": "Lo pueden lograr.",
@@ -148698,13 +148698,13 @@
     "gate": 2
   },
   "es/a1.json|LARGAR": {
-    "sentence": "Me quiero largar de este lugar.",
-    "source": "tatoeba",
+    "sentence": "Por favor, largar la pelota para poder recogerla.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"Largar\" in this context is too colloquial and idiomatic for A1 learners; it implies \"to leave\" rather than \"to let go.\""
+    "reason": "The verb \"largar\" is too informal/colloquial for A1 learners and may carry unintended connotations."
   },
   "es/a1.json|ATREVER": {
     "sentence": "¿Os vais a atrever a saltar desde aquí?",
@@ -148763,13 +148763,13 @@
     "gate": 2
   },
   "es/a1.json|MATADO": {
-    "sentence": "El animal ha sido matado por el frío del invierno.",
+    "sentence": "El perro ha sido matado por un carro.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes \"matado\" (past participle of \"matar,\" meaning \"to kill\"), which implies violence and does not suit a general-audience learning app."
+    "reason": "The sentence includes a violent act (\"matado\" meaning \"killed\") which is inappropriate for a general-audience learning app."
   },
   "es/a1.json|OBSERVAR": {
     "sentence": "Déjala observar.",
@@ -149132,13 +149132,13 @@
     "gate": 2
   },
   "es/a1.json|ASESINADO": {
-    "sentence": "El perro fue asesinado por un león en la película.",
+    "sentence": "El perro fue asesinado por un accidente triste.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes violent content (death of an animal by a predator) which is unsuitable for a general-audience learning app."
+    "reason": "The sentence includes \"asesinado\" (murdered) and \"accidente triste\" (sad accident), which implies intentional killing, violating the safety guideline."
   },
   "es/a1.json|DISTINTO": {
     "sentence": "Yo pienso distinto.",
@@ -149683,7 +149683,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence contains complex vocabulary (\"exigir\", \"rendición incondicional\", \"solemne tontería\") and violent imagery (\"terrible somanta de palos\"), which are not suitable for A1 learners or a general-audience app."
+    "reason": "The sentence contains complex vocabulary (\"exigir\", \"rendición incondicional\", \"solemne tontería\") and themes (violence) that exceed A1 level and are unsuitable for a general-audience app."
   },
   "es/a1.json|INÚTIL": {
     "sentence": "Es inútil.",
@@ -161039,13 +161039,13 @@
     "gate": 2
   },
   "es/b2.json|PORRO": {
-    "sentence": "¿Quieres compartir ese porro conmigo?",
+    "sentence": "En el parque, alguien pasó un porro sin que los guardias se dieran cuenta.",
     "source": "mistral",
     "verdict": "reject",
     "level": "b2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes a reference to drugs, which violates the suitability criteria for a general-audience learning app."
+    "reason": "The sentence includes a reference to drugs (\"porro\"), which violates the general-audience suitability criteria."
   },
   "es/b2.json|EFICAZ": {
     "sentence": "Debemos buscar un método eficaz.",
@@ -163936,13 +163936,13 @@
     "gate": 2
   },
   "es/b2.json|GILIPOLLEZ": {
-    "sentence": "No vuelvas a soltar otra gilipollez de las tuyas, por favor.",
-    "source": "tatoeba",
+    "sentence": "¡No digas esa gilipollez delante de los niños!",
+    "source": "mistral",
     "verdict": "reject",
     "level": "b2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"Gilipollez\" is highly colloquial and offensive, exceeding B2 level and unsuitable for a general-audience app."
+    "reason": "The word \"gilipollez\" is highly colloquial and vulgar, far beyond B2 level, and inappropriate for a general-audience learning app."
   },
   "es/b2.json|PEPINILLO": {
     "sentence": "Comprá un pepinillo.",
@@ -228758,7 +228758,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence contains complex structures and vocabulary (e.g., \"omaggio spontaneo,\" \"descrivere,\" \"Mensch\") that exceed CEFR A1, and the topic of death is inappropriate for the level."
+    "reason": "The sentence contains complex structures and vocabulary (e.g., \"omaggio spontaneo,\" \"Mensch,\" \"yiddish\") that exceed A1 level and includes themes (death) unsuitable for a general-audience app."
   },
   "it/a1.json|PACERE": {
     "sentence": "Ho un grande pacere quando mangio una fetta di torta al cioccolato.",
@@ -229353,13 +229353,13 @@
     "gate": 2
   },
   "it/a1.json|PERO": {
-    "sentence": "Lo stupido sedeva sul ramo sottile di un pero.",
-    "source": "tatoeba",
+    "sentence": "Io sono alto, ma piccolo, pero ho una grande personalità.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence does not use \"PERO\" in the given meaning; \"pero\" here refers to the pear tree, not the conjunction."
+    "reason": "The word \"pero\" is not typically introduced at A1 level in Italian; \"ma\" is the standard conjunction taught at this stage."
   },
   "it/a1.json|FERMO": {
     "sentence": "Sono fermo.",
@@ -232202,13 +232202,13 @@
     "gate": 2
   },
   "it/a2.json|SPARE": {
-    "sentence": "Il gatto è riuscito a spare dalla finestra quando ho aperto la porta.",
+    "sentence": "Il gatto è riuscito a spare senza fare rumore.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"spare\" is not an Italian word; the correct Italian word would be \"fuggire\" or \"sgattaiolare\"."
+    "reason": "The word \"spare\" is not an Italian word; the Italian equivalent would be \"sgattaiolare\" or \"fuggire di nascosto,\" which are beyond A2 level."
   },
   "it/a2.json|PREGHIERA": {
     "sentence": "La mia preghiera fu esaudita.",
@@ -235685,13 +235685,13 @@
     "gate": 2
   },
   "it/b1.json|IMPICCARE": {
-    "sentence": "Il boia usava un cappio per impiccare il fantoccio durante le prove.",
+    "sentence": "I timori antichi portavano a impiccare i condannati.",
     "source": "mistral",
     "verdict": "reject",
     "level": "b1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes \"fantoccio\" (dummy), which is not a B1-level word, and the context of \"impiccare\" (to hang) is not violent but trivialized, making it unsuitable for a general-audience app."
+    "reason": "The sentence includes themes of execution and violence, which are unsuitable for a general-audience learning app."
   },
   "it/b1.json|AUTORE": {
     "sentence": "È un autore.",
@@ -235886,13 +235886,13 @@
     "gate": 2
   },
   "it/b1.json|COCA": {
-    "sentence": "La polizia ha distrutto un campo di coca clandestino.",
+    "sentence": "La polizia ha trovato piante di coca nel giardino abbandonato.",
     "source": "mistral",
     "verdict": "reject",
     "level": "b1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes \"droga\" (drugs), which violates the general-audience guideline."
+    "reason": "The sentence includes \"coca\" in the context of an illegal substance, which violates the general-audience suitability guideline."
   },
   "it/b1.json|GOCCIA": {
     "sentence": "È una goccia nel mare.",
@@ -236479,13 +236479,13 @@
     "gate": 2
   },
   "it/b1.json|MATTARE": {
-    "sentence": "Il detective deve scoprire chi ha voluto mattare il povero cane.",
+    "sentence": "La polizia ha arrestato l'uomo che aveva progettato di far mattare il suo socio in affari.",
     "source": "mistral",
     "verdict": "reject",
     "level": "b1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes \"mattare\" (to kill) and \"povero cane\" (poor dog), which involves violence against an animal, violating the general-audience suitability criteria."
+    "reason": "The sentence includes themes of crime, violence, and murder, which are unsuitable for a general-audience learning app."
   },
   "it/b1.json|STADIO": {
     "sentence": "Che stadio è?",
@@ -236560,13 +236560,13 @@
     "gate": 2
   },
   "it/b1.json|SPACCIARE": {
-    "sentence": "Lo hanno visto spacciare davanti alla scuola.",
+    "sentence": "Lui è stato licenziato per aver provato a spacciare farmaci falsi.",
     "source": "mistral",
     "verdict": "reject",
     "level": "b1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes the word \"spacciare\" which refers to selling drugs illegally, violating the third condition."
+    "reason": "The sentence includes the word \"farmaci falsi\" which implies illegal drug activity, violating the general-audience suitability condition."
   },
   "it/b1.json|VODKA": {
     "sentence": "Non ho vodka.",
@@ -237289,13 +237289,13 @@
     "gate": 2
   },
   "it/b1.json|SUICIDARE": {
-    "sentence": "Non eri lo stesso che si voleva suicidare?",
-    "source": "tatoeba",
+    "sentence": "Non si deve mai suicidare, la vita offre sempre una nuova opportunità.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "b1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes the verb \"suicidare,\" which is too advanced for CEFR B1 learners and is not a standard B1-level term."
+    "reason": "The word \"suicidare\" is not a standard Italian verb; the correct form is \"suicidarsi,\" which is beyond B1 level."
   },
   "it/b1.json|ACCIAIO": {
     "sentence": "È fatto di acciaio.",
@@ -241504,7 +241504,7 @@
     "level": "b2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"fregato\" in a slang sense meaning \"fooled\" or \"tricked,\" not in the anatomical meaning of \"organo interno che filtra il sangue.\""
+    "reason": "The sentence uses \"fregato\" in a slang sense (\"tricked\"), not in the given anatomical meaning, and may imply deception."
   },
   "it/b2.json|FRITTELLA": {
     "sentence": "Come si cucina una frittella?",
@@ -242097,7 +242097,7 @@
     "level": "b2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence implies a potentially dangerous or extreme action (self-restraint), which may not suit a general-audience learning app."
+    "reason": "The sentence implies a potentially dangerous or extreme action (self-harm/extreme behavior), which is unsuitable for a general-audience learning app."
   },
   "it/b2.json|MANGIATO": {
     "sentence": "Hai mangiato?",
@@ -243796,7 +243796,7 @@
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"manga\" in the sense of \"Japanese comic,\" not the given gloss \"tropical fruit.\""
+    "reason": "The sentence uses \"manga\" in the context of Japanese comics, not the given meaning of \"tropical fruit.\""
   },
   "it/c1.json|RILUTTANZA": {
     "sentence": "Accettò con riluttanza.",
@@ -245327,13 +245327,13 @@
     "gate": 2
   },
   "it/c1.json|CAGNACCIO": {
-    "sentence": "Quel ragazzo è proprio un cagnaccio, non si assume mai nessuna responsabilità.",
+    "sentence": "Quel tipo è proprio un cagnaccio, non ha mai il coraggio di prendere una decisione difficile.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"cagnaccio\" is a colloquial and slightly vulgar term, which may not be suitable for a general-audience learning app."
+    "reason": "The word \"cagnaccio\" is a colloquial/diminutive form not typically introduced at C1, and the sentence's tone leans informal beyond standard C1 expectations."
   },
   "it/c1.json|QUOZIENTE": {
     "sentence": "Avete mai fatto un test del quoziente intellettivo ?",
@@ -245350,7 +245350,7 @@
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence does not use \"canottiere\" in the given meaning of \"participant in rowing races.\""
+    "reason": "The sentence does not use \"canottiere\" in the meaning of \"chi partecipa a gare di voga con il remo\" (it means \"life jackets\" here)."
   },
   "it/c1.json|FLANELLA": {
     "sentence": "Indosso un pigiama di flanella.",
@@ -246503,7 +246503,7 @@
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence does not use \"libra\" in the given meaning (zodiac sign or ancient weight unit); \"libra\" here means \"hovers\" (from \"librare\"), unrelated to the provided gloss."
+    "reason": "The sentence does not use \"libra\" in the given meaning (zodiac sign or ancient weight unit), and the context is unclear."
   },
   "it/c1.json|PETO": {
     "sentence": "Un peto di un elefante può causare un terremoto?",
@@ -247009,7 +247009,7 @@
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"rovesciarli\" (to overthrow them), which implies violent regime change, violating the general-audience suitability condition."
+    "reason": "The sentence includes the concept of overthrowing dictators, which implies political violence, violating the suitability criterion for a general-audience app."
   },
   "it/c1.json|PIZZICOTTO": {
     "sentence": "Quando sono nervoso, mi do un pizzicotto per calmarmi.",
@@ -247082,7 +247082,7 @@
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"drogo\" in a context related to drug use, which is unsuitable for a general-audience learning app."
+    "reason": "The sentence uses \"drogo\" in a context related to drug use, which violates the general-audience safety guideline."
   },
   "it/c1.json|MALANDATO": {
     "sentence": "L'esterno della casa era molto malandato.",
@@ -252071,7 +252071,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"New\" in \"New Yorker\" is not used in the meaning \"noch nicht benutzt sein\" (unused/brand new)."
+    "reason": "The word \"New\" in \"New Yorker\" is not used in the meaning \"noch nicht benutzt sein\" (unused)."
   },
   "de/a1.json|FEHLEN": {
     "sentence": "Drei fehlen.",
@@ -253059,13 +253059,13 @@
     "gate": 2
   },
   "de/a1.json|PACK": {
-    "sentence": "Das ganze Pack geht heute ins Museum.",
+    "sentence": "Ein Pack von Kindern spielt im Garten Fußball.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"Pack\" in the meaning \"Gruppe von Menschen\" is not within CEFR A1 for learners of German."
+    "reason": "\"Pack\" is not a standard A1 word for \"Gruppe von Menschen\"; \"Gruppe\" or \"Schar\" would be more appropriate."
   },
   "de/a1.json|GRAS": {
     "sentence": "Gras ist grün.",
@@ -253340,13 +253340,13 @@
     "gate": 2
   },
   "de/a1.json|AFFÄRE": {
-    "sentence": "Die Affäre mit den privaten Fotos war unangemessen.",
+    "sentence": "Die Affäre mit dem fehlenden Geld war unangenehm.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes \"Affäre,\" which implies an inappropriate romantic or sexual relationship, making it unsuitable for a general-audience learning app."
+    "reason": "The sentence implies a dishonest act (missing money) which may be too sensitive for a general-audience app at A1 level."
   },
   "de/a1.json|STIL": {
     "sentence": "Er hat Stil.",
@@ -253381,7 +253381,7 @@
     "gate": 2
   },
   "de/a1.json|KOTZEN": {
-    "sentence": "Ich muss kotzen, weil ich zu viel Kuchen gegessen habe.",
+    "sentence": "Ich muss kotzen!",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
@@ -254297,7 +254297,7 @@
     "level": "a2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"betragen\" in the sense of \"behave\" (sich betragen), not in the given meaning of \"amount to a certain sum or quantity.\""
+    "reason": "The sentence uses \"betragen\" in the sense of \"behave\" (sich betragen), not in the given meaning of \"amount to a sum or quantity.\""
   },
   "de/a2.json|HEILEN": {
     "sentence": "Wird er heilen?",
@@ -256839,13 +256839,13 @@
     "gate": 2
   },
   "de/a2.json|PERVERS": {
-    "sentence": "Ihr Verhalten war einfach pervers, weil sie die Regeln ständig ignorierte.",
-    "source": "mistral",
+    "sentence": "Ihr seid doch pervers!",
+    "source": "tatoeba",
     "verdict": "reject",
     "level": "a2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"Pervers\" is too advanced for A2 learners and carries strong negative connotations unsuitable for a general-audience app."
+    "reason": "The sentence uses an insult (\"pervers\") that is inappropriate for a general-audience learning app."
   },
   "de/a2.json|ZUSCHAUER": {
     "sentence": "Die Zuschauer kommen.",
@@ -257593,13 +257593,13 @@
     "gate": 2
   },
   "de/b1.json|KILLEN": {
-    "sentence": "Männer sind überhaupt nur motiviert zu schreiben, wenn sie Frauen literarisch killen können.",
-    "source": "tatoeba",
+    "sentence": "Der Hund wollte die Katze killen, aber sie ist schnell weggelaufen.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "b1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence contains themes of violence (\"killen\") which are unsuitable for a general-audience learning app."
+    "reason": "The sentence includes violent content (killing) which is not suitable for a general-audience learning app."
   },
   "de/b1.json|DEPRESSION": {
     "sentence": "Kann sich ein Mensch im Zustand der Depression selbst helfen?",
@@ -257712,7 +257712,7 @@
     "level": "b1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"Anwesen\" in this context means \"estate\" or \"property,\" not \"being present,\" which is the given meaning."
+    "reason": "The word \"Anwesen\" is not a verb meaning \"gegenwärtig sein\" (present), but a noun meaning \"estate\" or \"property\"."
   },
   "de/b1.json|GASSE": {
     "sentence": "Diese Gasse ist nicht breit.",
@@ -258668,13 +258668,13 @@
     "gate": 2
   },
   "de/b1.json|HOLD": {
-    "sentence": "Von Zeit zu Zeit ist das Glück den Menschen hold.",
-    "source": "tatoeba",
+    "sentence": "Der Zug blieb für einige Minuten in der Station auf Position HOLD.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "b1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses the archaic/poetic meaning of \"hold\" (\"hold\" as in \"favorable\"), which is not within CEFR B1 for learners of German."
+    "reason": "The word \"HOLD\" in this context is not a standard German word; the correct term would be \"halten\" or \"stehenbleiben,\" and the sentence structure is not typical for B1 learners."
   },
   "de/b1.json|KAMPAGNE": {
     "sentence": "Die Kampagne endete um Mitternacht.",
@@ -258779,7 +258779,7 @@
     "level": "b1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence does not use \"POLICE\" in the given meaning; \"POLICE\" is not present in the sentence."
+    "reason": "The word \"POLICE\" is not used in the sentence, and the sentence does not match the given meaning."
   },
   "de/b1.json|PUMPE": {
     "sentence": "Pumpe die Reifen mit Luft auf.",
@@ -259148,7 +259148,7 @@
     "level": "b1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"Verwanzt\" (bugged) and \"Geheimdienste\" (secret services) exceed B1 vocabulary, and the sentence implies surveillance, which may be unsuitable for a general-audience app."
+    "reason": "\"Abhörgeräten\" (listening devices) and \"Geheimdienste\" (secret services) are beyond B1, and the sentence implies surveillance, which may be unsuitable for a general-audience app."
   },
   "de/b1.json|AUSWIRKUNG": {
     "sentence": "Bereitet euch auf die Auswirkung vor.",
@@ -259373,7 +259373,7 @@
     "level": "b1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence implies witnessing sexual activity, which is inappropriate for a general-audience learning app."
+    "reason": "The sentence implies witnessing sexual activity, which violates the general-audience suitability criteria."
   },
   "de/b1.json|SPIONIEREN": {
     "sentence": "In diesem Land spionieren alle einander aus.",
@@ -261041,7 +261041,7 @@
     "level": "b1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"verrecken\" is vulgar and violent, unsuitable for a general-audience app despite the sentence structure being B1."
+    "reason": "The sentence does not use \"VERRECKEN\" in the meaning \"auf brutale Weise ums Leben kommen\" (to die a violent death), but rather in the colloquial sense of \"um keinen Preis\" (by no means)."
   },
   "de/b1.json|KAPELLE": {
     "sentence": "Droben steht die Kapelle.",
@@ -261531,7 +261531,7 @@
     "level": "b2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"vorgesetzt\" is not used in the meaning \"jemand, der in einer Hierarchie über anderen steht\" (superior in a hierarchy), but rather as the past participle of \"vorsetzen\" (to serve something to someone)."
+    "reason": "The word \"vorgesetzt\" is not used in the meaning \"jemand, der in einer Hierarchie über anderen steht\" (superior in hierarchy), but rather as the past participle of \"vorsetzen\" (to serve)."
   },
   "de/b2.json|KODEX": {
     "sentence": "Was genau ist der japanische Bushido-Kodex eigentlich?",
@@ -263444,7 +263444,7 @@
     "level": "b2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes \"dir denkst\" (you think) and \"dir tust\" (you do), which are not standard B2 structures; \"ertappen\" is used correctly, but the phrasing is too informal and potentially confusing for learners."
+    "reason": "The sentence includes \"dir denkst\" (you think) and \"was du tust\" (what you do), which are grammatically correct but the structure is overly complex for B2 learners, and the phrasing is informal and could be seen as threatening."
   },
   "de/b2.json|WEITAUS": {
     "sentence": "Gold ist weitaus schwerer als Wasser.",
@@ -265214,7 +265214,7 @@
     "level": "b2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence is grammatically correct but too idiomatic (\"Vom Rathaus kommend ist man schlauer\") for a general-audience learning app and does not clearly convey the meaning of \"KOMMEND\" as \"in naher Zukunft eintreffend.\""
+    "reason": "The sentence is grammatically correct but too idiomatic (\"Vom Rathaus kommend ist man schlauer\" is not a standard or natural German phrase) and does not clearly convey the meaning of \"KOMMEND\" as \"in naher Zukunft eintreffend.\""
   },
   "de/b2.json|ZICKE": {
     "sentence": "Die neue Kollegin ist eine richtige Zicke – ständig meckert sie über alles.",
@@ -266530,13 +266530,13 @@
     "gate": 2
   },
   "de/c1.json|BESTEM": {
-    "sentence": "Das Hotel erhielt die BESTEM Bewertung für seinen außergewöhnlichen Service und die makellose Sauberkeit.",
+    "sentence": "Das beste Restaurant der Stadt erhielt die **bestem** Bewertungen für seine kreative Küche.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"BESTEM\" is not a valid German word; the correct superlative form is \"beste\" (neuter: \"bestes\")."
+    "reason": "The word \"bestem\" is incorrect; the correct superlative form is \"besten\" in this context."
   },
   "de/c1.json|MONETEN": {
     "sentence": "Der Traum vom Reisen zerbarst aus Mangel an Moneten.",
@@ -267730,7 +267730,7 @@
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes themes of slavery and violence, which are inappropriate for a general-audience learning app."
+    "reason": "The sentence includes themes of slavery and violence, which are unsuitable for a general-audience learning app."
   },
   "de/c1.json|WUNDERLAND": {
     "sentence": "Du bist nicht im Wunderland.",
@@ -268035,7 +268035,7 @@
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence does not use \"begaben\" in the given meaning; it uses \"begaben\" in the sense of \"sich begeben\" (to go somewhere), not \"jemandem besondere Anlagen oder Talente mitgeben.\""
+    "reason": "The sentence does not use \"BEGABEN\" in the given meaning; it uses \"begaben\" in the sense of \"sich begeben\" (to go somewhere)."
   },
   "de/c1.json|TORTUR": {
     "sentence": "Klavier zu spielen, war für mich eine Tortur.",
@@ -268591,13 +268591,13 @@
     "gate": 2
   },
   "de/c1.json|FORMSACH": {
-    "sentence": "Die Wolke nahm allmählich eine seltsame Form an und wurde zu einer perfekt geformten FORMSACH am Himmel.",
+    "sentence": "Die Wolke hatte eine seltsame Formsach, die an ein Fantasietier erinnerte.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"FORMSACH\" is not a standard German word and is not appropriate for a general-audience learning app."
+    "reason": "The word \"Formsach\" is not a standard German word; the correct term is \"Form\" (meaning \"shape\")."
   },
   "de/c1.json|NEBENHER": {
     "sentence": "Ich habe viel Geld nebenher verdient.",
@@ -269232,13 +269232,13 @@
     "gate": 2
   },
   "de/c1.json|KOKSEN": {
-    "sentence": "Er hat sich in der Vergangenheit mit Koksen befasst, aber seit Jahren lebt er clean.",
+    "sentence": "Er hat versucht, seine Probleme zu verdrängen, indem er koksen angefangen hat.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes the word \"Koksen,\" which refers to drug use, violating the general-audience suitability criteria."
+    "reason": "The sentence includes the word \"koksen,\" which refers to cocaine consumption, violating the general-audience suitability guideline."
   },
   "de/c1.json|ERMUTIGEND": {
     "sentence": "Er nickte ermutigend.",
@@ -270224,7 +270224,7 @@
     "level": "c2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence does not use \"STIEREN\" in the given meaning; \"Stieren\" here refers to cattle, not \"starr oder unbeweglich blicken.\""
+    "reason": "The sentence does not use \"STIEREN\" in the given meaning; \"Stieren\" here refers to cattle, not the verb \"starren.\""
   },
   "de/c2.json|ANSTEUER": {
     "sentence": "Die Großeltern überweisen eine monatliche Ansteuer für die Ausbildung ihres Enkels.",
@@ -270617,7 +270617,7 @@
     "level": "c2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence incorrectly uses \"funkelnd\" as an adverb (pendeln) rather than a present participle adjective, which is not idiomatic in German."
+    "reason": "The sentence uses \"pendeln\" in a way that is not idiomatic or natural at C2 level; \"funkelnd\" is correctly used but the overall sentence structure is awkward for learners."
   },
   "de/c2.json|HINHÄNGEN": {
     "sentence": "Das Projekt wird erstmal hinhängen, bis wir mehr Zeit und Ressourcen haben.",
@@ -271292,13 +271292,13 @@
     "gate": 2
   },
   "de/c2.json|TOTPRÜGELN": {
-    "sentence": "Der wütende Mob wollte den Dieb fast totprügeln, bevor die Polizei eingriff.",
+    "sentence": "Der Mob wollte ihn totprügeln, doch ein beherztes Eingreifen der Polizei verhinderte das Schlimmste.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes violence (beating someone to death) which violates the suitability criteria for a general-audience learning app."
+    "reason": "The sentence includes themes of violence and mob behavior, which are unsuitable for a general-audience learning app."
   },
   "de/c2.json|ALLSAFE": {
     "sentence": "Die neue ALLSAFE-Technologie soll Schutz in allen Lebensbereichen bieten.",
@@ -271389,13 +271389,12 @@
     "gate": 2
   },
   "de/c2.json|AUFHABEN": {
-    "sentence": "Der Buchladen sieht auch so aus, als würde er länger aufhaben.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Ich habe noch viel aufhaben, bevor der Urlaub beginnt.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c2",
     "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The sentence does not use \"aufhaben\" in the meaning \"etwas zu erledigen verpflichtet sein\" (to be obliged to do something), but rather in the sense of \"to be open\" (as in a store's opening hours)."
+    "gate": 2
   },
   "de/c2.json|POKERABEND": {
     "sentence": "Unser monatlicher Pokerabend ist längst zum Höhepunkt der Woche geworden.",
@@ -271558,13 +271557,13 @@
     "gate": 2
   },
   "de/c2.json|HINTERSEIT": {
-    "sentence": "Auf der Hinterseit des Schildes stand eine kleine Anleitung.",
+    "sentence": "Auf der Hinterseit des Schildes war noch ein alter Aufkleber zu sehen.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"Hinterseit\" is not a standard German word; the correct form is \"Rückseite\"."
+    "reason": "\"Hinterseit\" is not a standard German word; the correct term is \"Rückseite.\""
   },
   "de/c2.json|WETTRÜSTEN": {
     "sentence": "Die beiden Länder begannen ein gefährliches Wettrüsten, um ihre technologische Überlegenheit zu beweisen.",
@@ -271671,13 +271670,13 @@
     "gate": 2
   },
   "de/c2.json|SAUVAGE": {
-    "sentence": "Die Gegend galt lange als sauvage, doch langsam zieht die Zivilisation ein.",
+    "sentence": "Die Landschaft war so sauvage, dass wir uns fragten, ob Menschen je diesen Ort betreten hatten.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"sauvage\" is French, not German, and thus violates criteria 1 and 2."
+    "reason": "The word \"sauvage\" is a French borrowing and not appropriate for a C2 German learner sentence; the German equivalent \"wild\" should be used instead."
   },
   "de/c2.json|PÄDAGOGEN": {
     "sentence": "Wir brauchen einen Pädagogen mit fundierten Kenntnissen.",
@@ -272185,13 +272184,13 @@
     "gate": 2
   },
   "de/c2.json|WILDLED": {
-    "sentence": "Dieses Möbelstück aus WILDLED besticht durch seine raue, natürliche Schönheit.",
+    "sentence": "Die Künstlerin formte das ungebändigtes WILDLED zu einer beeindruckenden Skulptur.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"WILDLED\" is not a standard German word; it appears to be a neologism or brand name, which is not appropriate for a general-audience CEFR C2 learning app."
+    "reason": "The word \"WILDLED\" is not a valid German word, and the sentence does not use it in the given meaning."
   },
   "de/c2.json|WEHMUT": {
     "sentence": "Ich denke mit Wehmut an diese Zeit.",
@@ -273012,13 +273011,13 @@
     "gate": 2
   },
   "de/c2.json|NÄHERER": {
-    "sentence": "Der näherer Vorschlag wurde von allen befürwortet.",
+    "sentence": "Nach eingehender Prüfung fanden wir eine näherer Lösung für das Problem.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"NÄHERER\" is not the correct comparative form of \"nah\" in this context; \"passendere\" would be used."
+    "reason": "The sentence incorrectly uses \"näherer\" (comparative of \"nah\") instead of a word like \"passendere\" to mean \"more suitable.\""
   },
   "de/c2.json|SOZIOLOGE": {
     "sentence": "Sartre war ein bedeutender Soziologe.",
@@ -273639,13 +273638,12 @@
     "gate": 2
   },
   "de/a1.json|VERSAUEN": {
-    "sentence": "Du willst doch nicht unseren Plan versauen!",
+    "sentence": "Er wird den Kuchen versauen, wenn er den Zucker vergisst.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "a1",
     "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The word \"versauen\" is too informal and vulgar for a general-audience A1 learning app."
+    "gate": 2
   },
   "de/a2.json|NOCHMAL": {
     "sentence": "Schau nochmal!",
@@ -273809,13 +273807,12 @@
     "gate": 2
   },
   "de/c1.json|AUSFRESSEN": {
-    "sentence": "Ich muss den ganzen Kuchen ausfressen, sonst gibt es Ärger!",
+    "sentence": "Der kleine Junge wollte sein ganzes Eis ausfressen, bevor es schmilzt.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-25",
-    "gate": 2,
-    "reason": "The sentence contains a threat (\"sonst gibt es Ärger\"), which violates the suitability condition for a general-audience learning app."
+    "at": "2026-11-29",
+    "gate": 2
   },
   "de/c1.json|ARISCH": {
     "sentence": "Das Wort \"arisch\" bezieht sich ursprünglich auf die indogermanische Sprachfamilie.",
@@ -274035,7 +274032,7 @@
     "gate": 2
   },
   "de/c2.json|MADDIES": {
-    "sentence": "Er hat mir versprochen, mir ein paar MADDIES für die Kinokarten zu geben.",
+    "sentence": "Ich habe gestern zu viel für Essen ausgegeben und jetzt sind keine MADDIES mehr auf meinem Konto.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
@@ -280289,13 +280286,13 @@
     "gate": 2
   },
   "it/a2.json|PUGNALARE": {
-    "sentence": "Il cane ha cercato di pugnalare il ladro con un bastone.",
-    "source": "mistral",
+    "sentence": "Pugnalare: può risolvere TUTTO.",
+    "source": "tatoeba",
     "verdict": "reject",
     "level": "a2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence violates point 3 by depicting a violent act (attacking with a weapon) and crime."
+    "reason": "The sentence implies violence and is unsuitable for a general-audience learning app."
   },
   "it/a2.json|FICCARE": {
     "sentence": "Non ficcare il naso nella mia vita privata.",
@@ -281115,13 +281112,13 @@
     "gate": 2
   },
   "de/a1.json|VERDAMMTEN": {
-    "sentence": "Das hier ist alles deinetwegen und wegen deines verdammten Stolzes passiert!",
-    "source": "tatoeba",
+    "sentence": "Das Wetter ist heute verdammten schlecht!",
+    "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"verdammten\" is too strong for A1 learners and may imply religious profanity, which is unsuitable for a general-audience app."
+    "reason": "The word \"verdammten\" is not A1 level vocabulary."
   },
   "de/a1.json|GRÜNDE": {
     "sentence": "Sie hat ihre Gründe.",
@@ -282452,7 +282449,7 @@
     "level": "b2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"erschoss\" in the sense of \"shot\" (to kill with a gun), not in the given meaning \"floor of a building\" (\"Stockwerk\")."
+    "reason": "The sentence uses \"erschoss\" in the sense of \"shot\" (to kill with a gun), not in the meaning \"storey/floor of a building\" as given in the gloss."
   },
   "de/b2.json|MIESEN": {
     "sentence": "Sie hat einen miesen Charakter.",
@@ -282519,13 +282516,13 @@
     "gate": 2
   },
   "de/c1.json|LUDEN": {
-    "sentence": "Die Luden des Projekts trafen sich jeden Montagmorgen.",
+    "sentence": "Die Luden in diesem Team arbeiten besonders motiviert an dem Projekt.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"Luden\" is colloquial/slang (meaning \"pimps\" or \"criminal associates\") and does not match the given meaning \"Personen, die etwas tun.\""
+    "reason": "\"Luden\" is slang for pimps and carries strong negative connotations, violating the suitability criteria for a general-audience app."
   },
   "de/c1.json|FLEIß": {
     "sentence": "Fleiß zahlt sich aus.",
@@ -283174,7 +283171,7 @@
     "level": "c2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"Pioneer\" is used in the sentence in the context of space exploration, not in the meaning \"Person, die Neues entdeckt oder entwickelt\" as given in the gloss."
+    "reason": "The word \"Pioneer\" in the sentence refers to a space probe, not a person who discovers or develops something new."
   },
   "de/c2.json|SCHIERLING": {
     "sentence": "Socrate starb angeblich an einem Trank aus Schierling, der in der Antike als Heilpflanze galt.",
@@ -283199,7 +283196,7 @@
     "level": "c2",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence contains a threat (\"du wirst schon sehen\"), which violates the suitability criteria for a general-audience app."
+    "reason": "The sentence contains a threat (\"du wirst schon sehen\"), which violates the suitability criteria for a general-audience learning app."
   },
   "de/c2.json|PETTING": {
     "sentence": "Mit sanften Petting wurde die Stimmung zwischen ihnen langsam intimer.",
@@ -283778,7 +283775,7 @@
     "level": "b1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"sowohl ... als auch\", which is B2, not B1."
+    "reason": "The sentence uses \"sowohl ... als auch\", which is B2 level, not B1."
   },
   "de/b2.json|ULTIMATIV": {
     "sentence": "Die Frist für die Rückgabe ist ultimativ – sie wird nicht verlängert.",
@@ -284315,7 +284312,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"emitir\" is not used in the meaning \"sacar luz\" (to emit light), and the sentence structure is too complex for A1."
+    "reason": "The word \"emitir\" in the given sentence does not mean \"sacar luz\" (to emit light), but rather \"to express\" or \"to issue\"."
   },
   "es/a1.json|COLONIA": {
     "sentence": "¿Quién ha cogido mi colonia?",
@@ -284572,7 +284569,7 @@
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes \"condenado\" (condemned) and \"suerte le desafió a él\" (luck challenged him), which may imply negative consequences, making it unsuitable for a general-audience app."
+    "reason": "The sentence includes themes of crime (\"condenado\", \"suerte le desafió a él\") and potential violence, which are unsuitable for a general-audience learning app."
   },
   "es/a1.json|TESTAMENTO": {
     "sentence": "Ha elaborado un testamento.",
@@ -284647,13 +284644,13 @@
     "gate": 2
   },
   "es/a1.json|PERVERTIDO": {
-    "sentence": "Ese niño pervertido siempre inventa planes malvados.",
+    "sentence": "Ese niño pervertido siempre inventa planes traviesos para molestar a los demás.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"Pervertido\" is too advanced for A1 and implies inappropriate content."
+    "reason": "\"Pervertido\" is too advanced for A1 and the sentence implies negative behavior beyond typical A1 vocabulary."
   },
   "es/a1.json|SEPTIEMBRE": {
     "sentence": "Ya es septiembre.",
@@ -284844,6 +284841,4428 @@
     "source": "tatoeba",
     "verdict": "pass",
     "level": "b2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|FONDO": {
+    "sentence": "Toccai il fondo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|VIAGGIO": {
+    "sentence": "Buon viaggio!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|POLIZIOTTO": {
+    "sentence": "È un poliziotto?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|CATTIVO": {
+    "sentence": "È cattivo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|GIÙ": {
+    "sentence": "Salta giù.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|GRADO": {
+    "sentence": "Non è in grado di farlo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|ONORE": {
+    "sentence": "Che onore!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|RIGUARDO": {
+    "sentence": "Riguardo a cosa?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|SUONARE": {
+    "sentence": "Voglio suonare.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|RACCONTARE": {
+    "sentence": "Hai voglia di raccontare?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|EFFETTO": {
+    "sentence": "Non avrà effetto.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|SPALLA": {
+    "sentence": "Si ferì la spalla.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|SCENA": {
+    "sentence": "Immagino la scena.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|DOLORE": {
+    "sentence": "Che dolore!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|QUESTIONE": {
+    "sentence": "Non è la questione.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|PORTO": {
+    "sentence": "Il traghetto arriva al porto alle otto.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|CAVALLO": {
+    "sentence": "Ho un cavallo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|PERICOLOSO": {
+    "sentence": "È pericoloso!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|PECCATO": {
+    "sentence": "Che peccato!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|SERGENTE": {
+    "sentence": "Sono ancora un sergente.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|SCERIFFO": {
+    "sentence": "È lo sceriffo?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|MIGLIOR": {
+    "sentence": "Questa è la miglior strada.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|COLLEGE": {
+    "sentence": "Io voglio andare al college.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|BUCO": {
+    "sentence": "Scavò un buco.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|SPIARE": {
+    "sentence": "Spiare dei gangster era un rischio pericoloso.",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The sentence includes \"gangster,\" which implies crime, violating the general-audience suitability guideline."
+  },
+  "it/a1.json|REGOLARE": {
+    "sentence": "È stato tutto regolare!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|COLONNELLO": {
+    "sentence": "Sono un colonnello.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|STRETTO": {
+    "sentence": "Lo stivale è stretto.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|FERITO": {
+    "sentence": "Ero ferito.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|PALLARE": {
+    "sentence": "Perché state sempre a pallare invece di studiare?",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|TRADURRE": {
+    "sentence": "Amo tradurre.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|PARTITO": {
+    "sentence": "Il partito ha una nuova idea per la città.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|PONTE": {
+    "sentence": "Vai al ponte.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|FUMARE": {
+    "sentence": "Non posso fumare perché ho mal di gola.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "\"FUMARE\" does not mean \"prendere aria calda dalla bocca\" (that is \"soffiare\" or \"alitare\"); it means \"to smoke.\""
+  },
+  "it/a1.json|AREA": {
+    "sentence": "Sono nell'area.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|STAVOLTA": {
+    "sentence": "Stavolta mangiamo fuori invece che a casa.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The word \"stavolta\" does not mean \"in questo momento\" (at this moment), but rather \"this time\"."
+  },
+  "it/a1.json|CANCELLARE": {
+    "sentence": "Voglio cancellare questa frase.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|SUGGERIRE": {
+    "sentence": "Può suggerire un albergo?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|POSITIVO": {
+    "sentence": "È positivo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|CACCIARE": {
+    "sentence": "Il cane cerca di cacciare via la pecora dal giardino.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|SGUARDO": {
+    "sentence": "Alzò lo sguardo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|BUIO": {
+    "sentence": "È già buio.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|POLLO": {
+    "sentence": "Amo il pollo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|PARCO": {
+    "sentence": "Vai al parco.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|LASCIATEMI": {
+    "sentence": "Lasciatemi!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|MALARE": {
+    "sentence": "Io non voglio malare mai.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|ANTICIPO": {
+    "sentence": "Pago in anticipo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|PASSIONE": {
+    "sentence": "La passione c'è.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|CARCERE": {
+    "sentence": "Era in carcere.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|ELETTRICO": {
+    "sentence": "Suona il basso elettrico.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|ESEGUIRE": {
+    "sentence": "Dovremmo eseguire alcuni test.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|MAESTÀ": {
+    "sentence": "Buongiorno, Maestà, come sta oggi?",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|VOMITARE": {
+    "sentence": "Non vomitare.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|SCHIFOSO": {
+    "sentence": "È schifoso.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|BOTTA": {
+    "sentence": "Che botta!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|INTIMO": {
+    "sentence": "Lui è un amico intimo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|COSTOSO": {
+    "sentence": "È costoso.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|RARO": {
+    "sentence": "È molto raro.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|PATETICO": {
+    "sentence": "Com'è patetico!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a1.json|CENARE": {
+    "sentence": "Devi cenare?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|FIGURARE": {
+    "sentence": "La mia scuola è nel registro ufficiale e deve figurare in tutte le liste.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|INDIANO": {
+    "sentence": "Sono indiano.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|DORARE": {
+    "sentence": "Il sole al tramonto fa dorare le colline.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|BASEBALL": {
+    "sentence": "Amo il baseball.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|DOSSO": {
+    "sentence": "Rallenta perché c'è un dosso sulla strada.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|SANGUINARE": {
+    "sentence": "La smetti di sanguinare?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|ONLINE": {
+    "sentence": "Sei online?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|SEGNARE": {
+    "sentence": "Questa frase me la devo segnare!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|SPAGNOLO": {
+    "sentence": "È spagnolo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|VOLTARE": {
+    "sentence": "Dovevi voltare prima.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|LIMITARE": {
+    "sentence": "Dobbiamo limitare le spese.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|DANZA": {
+    "sentence": "Lei danza?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|MILIARDO": {
+    "sentence": "Un miliardo di persone parla inglese.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|VINCITORE": {
+    "sentence": "È il vincitore.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|ZUPPA": {
+    "sentence": "Amo la zuppa.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|INSEGNA": {
+    "sentence": "Lui insegna.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|MENTE": {
+    "sentence": "Tienlo in mente.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|CICLO": {
+    "sentence": "Il mio ciclo è regolare.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|ALIMENTARE": {
+    "sentence": "Questo additivo alimentare è tossico.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|OBBLIGO": {
+    "sentence": "È d'obbligo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|TESTARE": {
+    "sentence": "Stasera li veniamo a testare?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|RIBELLE": {
+    "sentence": "È un ribelle.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|ROTELLA": {
+    "sentence": "La rotella della sedia gira piano.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|BUCARE": {
+    "sentence": "Si fece bucare le orecchie.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|SORELLINA": {
+    "sentence": "Ha una sorellina?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|INSINUARE": {
+    "sentence": "Cosa vorresti insinuare?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|LAUREO": {
+    "sentence": "Domani mi laureo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|SALOTTO": {
+    "sentence": "È un salotto.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|SEGARE": {
+    "sentence": "È un cavalletto per segare la legna.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|SERRATURA": {
+    "sentence": "Ho una serratura.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|FRENARE": {
+    "sentence": "Devo frenare un po'.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|CECCHINO": {
+    "sentence": "Il bambino fa il cecchino per vedere chi arriva.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|PULSANTE": {
+    "sentence": "Premi il pulsante.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|OTTOBRE": {
+    "sentence": "È già ottobre.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|MUSICISTA": {
+    "sentence": "È un musicista.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|LEALE": {
+    "sentence": "Era leale.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|PRUDENTE": {
+    "sentence": "È prudente.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|BENEFICIO": {
+    "sentence": "Chi trae beneficio?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|AUTOSTRADA": {
+    "sentence": "Noi siamo in autostrada.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|RIPAGARE": {
+    "sentence": "La devo ripagare.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|FENOMENO": {
+    "sentence": "È un fenomeno.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|FELICITO": {
+    "sentence": "Mi sento felicito perché ho superato l'esame!",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The word \"felicito\" is incorrectly used; the correct form is \"felice\" for the given meaning."
+  },
+  "it/a2.json|PETROLIO": {
+    "sentence": "Questo è petrolio.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|EQUILIBRIO": {
+    "sentence": "Perse l'equilibrio.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|ZOO": {
+    "sentence": "È uno zoo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|DERIVARE": {
+    "sentence": "La saggezza non può non derivare dall'esperienza.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|CHIUSURA": {
+    "sentence": "Aspettò fino alla chiusura della biblioteca.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|PSICHIATRA": {
+    "sentence": "È uno psichiatra, vero?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|COPERTINA": {
+    "sentence": "È una bella copertina!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|CARROZZA": {
+    "sentence": "È la tua carrozza?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|NOTIZIARIO": {
+    "sentence": "Era al notiziario.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|PSICOLOGO": {
+    "sentence": "Non è uno psicologo?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|TORNEO": {
+    "sentence": "Inizia il torneo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|IMPORRE": {
+    "sentence": "Io voglio imporre un'idea.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|ALLERGICO": {
+    "sentence": "Il bimbo è allergico.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|TAC": {
+    "sentence": "Il timer fa tac e la porta si apre.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|BAGAGLIAIO": {
+    "sentence": "Il bagagliaio è vuoto.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/a2.json|DETENUTO": {
+    "sentence": "Sono detenuto?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/b1.json|BARBECUE": {
+    "sentence": "È un fan del barbecue.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/b1.json|CALCOLE": {
+    "sentence": "Oggi a scuola abbiamo fatto le calcole più difficili della settimana.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The word \"calcole\" is incorrect; the correct term is \"calcoli.\""
+  },
+  "it/b1.json|STRACCIO": {
+    "sentence": "Sono peggio di uno straccio.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/b1.json|INTESO": {
+    "sentence": "L'avevo inteso.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/b1.json|PUNTEGGIO": {
+    "sentence": "Com'è il punteggio?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/b1.json|SECCHIO": {
+    "sentence": "Dov'è il secchio?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/b1.json|ZUCCA": {
+    "sentence": "Odora di zucca.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/b1.json|FUNEBRE": {
+    "sentence": "In alcuni paesi è comune incenerire i cadaveri come rito funebre.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/b1.json|PAPARINO": {
+    "sentence": "Chi è il tuo paparino?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/b2.json|RIESSERE": {
+    "sentence": "Spero di riessere in forma per la maratona di domani.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/b2.json|DOLCETTO": {
+    "sentence": "Il Dolcetto è un’uva nera che produce vini dal sapore dolce e fruttato.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/c1.json|TESSITURA": {
+    "sentence": "La tessitura dell'arazzo richiede abilità e pazienza da parte dell'artigiano.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/c1.json|IRRIGATORE": {
+    "sentence": "L'irrigatore automatico è essenziale per mantenere il giardino verde anche quando sei in vacanza.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/c2.json|DEGNARE": {
+    "sentence": "Non degnare di uno sguardo il caos intorno a te.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The sentence includes \"caos,\" which is too vague for C2 learners and may not clearly convey the intended meaning without additional context."
+  },
+  "it/c2.json|FITTAVOLO": {
+    "sentence": "Taglia le verdure sul tagliere di legno per non rovinare la superficie del fittavolo.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The word \"fittavolo\" is not a standard Italian word; the correct term is \"tagliere.\""
+  },
+  "it/c2.json|SOLERE": {
+    "sentence": "Solere passeggiare al mattino presto mi aiuta a iniziare la giornata con maggiore serenità.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "it/c2.json|LATORE": {
+    "sentence": "Il latore della borsa consegnò il documento direttamente al direttore.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|WILLKOMMEN": {
+    "sentence": "Willkommen!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SCHLIEßEN": {
+    "sentence": "Um zwei schließen wir.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BÖSE": {
+    "sentence": "Bist du böse?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ÜBERLEBEN": {
+    "sentence": "Er wird überleben.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERÄNDERN": {
+    "sentence": "Ich will es verändern.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BESCHÜTZEN": {
+    "sentence": "Sie beschützen sie.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|HERAUS": {
+    "sentence": "Lass uns heraus!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERLIEBEN": {
+    "sentence": "Nie mehr will ich mich verlieben!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERFOLGEN": {
+    "sentence": "Sie verfolgen uns.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ERLAUBEN": {
+    "sentence": "Wir erlauben es!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SCHÖNEN": {
+    "sentence": "Einen schönen Maifeiertag!",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "\"Schönen\" in this context means \"happy\" (as in \"Have a nice holiday\"), not \"besser machen\" (to improve)."
+  },
+  "de/a1.json|ENDEN": {
+    "sentence": "Das wird nie enden.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BEKANNT": {
+    "sentence": "Was ist bekannt?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|EINLADEN": {
+    "sentence": "Ich werde dich einladen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FEIERN": {
+    "sentence": "Wir feiern.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|JEDENFALLS": {
+    "sentence": "Jedenfalls ist es zu spät.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ZWINGEN": {
+    "sentence": "Ich lasse mich nicht zwingen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ERWÄHNEN": {
+    "sentence": "Ich werde es erwähnen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|MÜDE": {
+    "sentence": "Er war müde.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FEUERN": {
+    "sentence": "Wir feuern im Ofen, wenn es draußen kalt ist.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|DRÜCKEN": {
+    "sentence": "Meine Schuhe drücken.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERMUTLICH": {
+    "sentence": "Das ist vermutlich klug.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ERGEBEN": {
+    "sentence": "Die Zahlen ergeben 230.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ANKOMMEN": {
+    "sentence": "Sie werden ankommen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BEFINDEN": {
+    "sentence": "Wo befinden wir uns?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ABHOLEN": {
+    "sentence": "Soll ich dich abholen?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ENTFERNT": {
+    "sentence": "Ist es weit entfernt?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERGEBEN": {
+    "sentence": "Wir vergeben ihm.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|AUFTAUCHEN": {
+    "sentence": "Niemand wird auftauchen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ABHAUEN": {
+    "sentence": "Ich muss abhauen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|KLAUEN": {
+    "sentence": "Sie wollten das Auto klauen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ERSCHEINEN": {
+    "sentence": "Sie erscheinen nachts.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|KAPIEREN": {
+    "sentence": "Ich kann’s nicht kapieren.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|MITKOMMEN": {
+    "sentence": "Mitkommen!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|WORAUF": {
+    "sentence": "Worauf sitzt er?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|IRREN": {
+    "sentence": "Irren wir uns?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|DECKEN": {
+    "sentence": "Hast du Decken?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|RICHTEN": {
+    "sentence": "Der Arzt muss den Knochenbruch richten.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|LÄCHERLICH": {
+    "sentence": "Lächerlich!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|RAUSKOMMEN": {
+    "sentence": "Du musst da rauskommen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ZUVOR": {
+    "sentence": "Ich habe das zuvor gesagt.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ZUFRIEDEN": {
+    "sentence": "Seid zufrieden!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BEFREIEN": {
+    "sentence": "Wir müssen sie befreien.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|WUNDERVOLL": {
+    "sentence": "Wundervoll!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|NACHTS": {
+    "sentence": "Er arbeitet nachts.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BEREITEN": {
+    "sentence": "Wir bereiten unser Essen zu.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|RUINIEREN": {
+    "sentence": "Du wirst alles ruinieren.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|WÜNSCHE": {
+    "sentence": "Beste Wünsche!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ÜBERLASSEN": {
+    "sentence": "Das kannst du mir überlassen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ANTWORTEN": {
+    "sentence": "Bitte antworten.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ABGEBEN": {
+    "sentence": "Kann ich den Leihwagen abgeben?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SCHLAU": {
+    "sentence": "Ich bin schlau.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|AUFFALLEN": {
+    "sentence": "Das hätte mir auffallen sollen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ERHEBEN": {
+    "sentence": "Wir erheben uns, um gemeinsam zu singen.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The verb \"erheben\" in the sense of \"to stand up\" is not within CEFR A1 for German learners; it is typically introduced at A2/B1."
+  },
+  "de/a1.json|HEILIGE": {
+    "sentence": "Das ist eine heilige Zahl.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ANSTÄNDIG": {
+    "sentence": "Er war anständig.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERNICHTEN": {
+    "sentence": "Es kann auch Ernten vernichten.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ALBERN": {
+    "sentence": "Das ist albern.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SCHMEIßEN": {
+    "sentence": "Hör auf Käsebällchen auf mich zu schmeißen!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|NÄHERN": {
+    "sentence": "Sie nähern sich.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BILDEN": {
+    "sentence": "Zellen bilden Gewebe.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FÜLLEN": {
+    "sentence": "Nur Leere kann man füllen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|PROZESS": {
+    "sentence": "Das ist ein automatischer Prozess.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|DINGEN": {
+    "sentence": "Fromm sein ist zu allen Dingen gut.",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The sentence is not in German and \"Dingen\" is not used in the given meaning."
+  },
+  "de/a1.json|SPERREN": {
+    "sentence": "Sie mussten die Straße sperren.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|WEGNEHMEN": {
+    "sentence": "Ich werde das von dort wegnehmen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|LEITUNG": {
+    "sentence": "Die Leitung wurde unterbrochen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|EXTRA": {
+    "sentence": "Dauerwelle kostet extra.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SEGNEN": {
+    "sentence": "Möge Gott dich segnen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|POLITISCH": {
+    "sentence": "Der Kapitalismus ist wirtschaftlich und politisch erstarkt.",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The sentence contains complex vocabulary (\"Kapitalismus\", \"wirtschaftlich\", \"erstarkt\") and structures beyond CEFR A1, and \"politisch\" is not used in the simplest possible way."
+  },
+  "de/a1.json|RUHEN": {
+    "sentence": "Ruhen wir uns aus!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BERUF": {
+    "sentence": "Was ist Ihr Beruf?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SCHWÄCHEN": {
+    "sentence": "Jeder hat Schwächen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SPION": {
+    "sentence": "Ich bin Spion.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|LOSLASSEN": {
+    "sentence": "Du musst loslassen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SCHECK": {
+    "sentence": "Er zahlt per Scheck.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ERHÖHEN": {
+    "sentence": "Wir müssen die Preise erhöhen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|EINLADUNG": {
+    "sentence": "Wo ist meine Einladung?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|TÖDLICH": {
+    "sentence": "Gift ist tödlich.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|WAHREN": {
+    "sentence": "Die Tradition soll man wahren.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|DRITTER": {
+    "sentence": "Das ist mein dritter Sieg.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|GAS": {
+    "sentence": "Er roch Gas.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ÜBERWACHEN": {
+    "sentence": "Sie werden dich überwachen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|HINTERHER": {
+    "sentence": "Er kam hinterher.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|UNBEKANNT": {
+    "sentence": "Das Ende ist unbekannt.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SPEZIELL": {
+    "sentence": "Sie sind speziell.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FERNSEHER": {
+    "sentence": "Der Fernseher ist an.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|DÄMLICH": {
+    "sentence": "Das ist aber dämlich!",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "\"Dämlich\" is not a CEFR A1 word; it is more advanced (B2/C1)."
+  },
+  "de/a1.json|SCHALTEN": {
+    "sentence": "Schalten wir den Fernseher ab.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|WONACH": {
+    "sentence": "Wonach suchst du?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|UNRECHT": {
+    "sentence": "Er hat unrecht.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|TYPISCH": {
+    "sentence": "Das ist typisch.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SPITZE": {
+    "sentence": "Katzen haben spitze Ohren.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|GRÜN": {
+    "sentence": "Es ist grün.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|HEUTIG": {
+    "sentence": "Heutig ist mein Geburtstag, und ich bekomme viele Geschenke!",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BEDROHEN": {
+    "sentence": "Sollte dich jemand bedrohen, dann sage, dass du deinen großen Bruder rufen wirst.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FIGUR": {
+    "sentence": "Ich sehe eine bunte Figur auf dem Tisch.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BEDIENEN": {
+    "sentence": "Markku lässt sich gern bedienen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ENTSTEHEN": {
+    "sentence": "Wie entstehen Sterne?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|HERRLICH": {
+    "sentence": "Du duftest herrlich.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|MENSCHHEIT": {
+    "sentence": "Ich glaube an die Menschheit.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|DUTZEND": {
+    "sentence": "Eier kauft man im Dutzend.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERSTECK": {
+    "sentence": "Das Kaninchen schläft in seinem gemütlichen Versteck.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BRÜLLEN": {
+    "sentence": "Hör auf mir ins Ohr zu brüllen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|KOMMANDANT": {
+    "sentence": "Ich bin der Kommandant!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FÜTTERN": {
+    "sentence": "Bitte nicht füttern!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FÄHIG": {
+    "sentence": "Bist du dazu fähig?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|GEFANGENEN": {
+    "sentence": "Wo sind die Gefangenen?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ABLENKEN": {
+    "sentence": "Lass dich nicht ablenken!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|DRAMATISCH": {
+    "sentence": "Es war sehr dramatisch.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|URTEIL": {
+    "sentence": "Das Urteil ist nah.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|OBERST": {
+    "sentence": "Ich bin Oberst.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|GESTEHEN": {
+    "sentence": "Er sollte gestehen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|NÜTZLICH": {
+    "sentence": "War es nützlich?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BEDANKEN": {
+    "sentence": "Ich will mich bedanken.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|RÄCHEN": {
+    "sentence": "Er will sich rächen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|GNADEN": {
+    "sentence": "Ich danke dir für deine GNADEN.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "\"GNADEN\" is not a standard German word; the correct form is \"Gnade\" (mercy), and the sentence structure is too advanced for A1."
+  },
+  "de/a1.json|STÄRKE": {
+    "sentence": "Wissen ist Stärke.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|INTERNET": {
+    "sentence": "Er ist im Internet.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BETEILIGEN": {
+    "sentence": "Kannst du dich auch beteiligen?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BESCHEUERT": {
+    "sentence": "Er denkt, es regnet Suppe, wie bescheuert ist das denn?",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "\"BESCHEUERT\" is not an A1-level word; it's colloquial and advanced."
+  },
+  "de/a1.json|BÜRGER": {
+    "sentence": "Ich bin US-Bürger.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERTRETEN": {
+    "sentence": "Melinda hat mich vertreten.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|KREIS": {
+    "sentence": "Ziehe einen Kreis.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|GRENZE": {
+    "sentence": "Wo liegt die Grenze?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ZERBRECHEN": {
+    "sentence": "Es könnte zerbrechen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BLOND": {
+    "sentence": "Er ist blond.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|HOLZ": {
+    "sentence": "Holz brennt.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|HEIMAT": {
+    "sentence": "Ich habe keine Heimat.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|KAUF": {
+    "sentence": "Kauf Brot!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ABGEMACHT": {
+    "sentence": "Abgemacht?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|LEBEND": {
+    "sentence": "Wir haben ihn lebend gefunden.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|EINKAUFEN": {
+    "sentence": "Sie ging einkaufen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ZIEHST": {
+    "sentence": "Ziehst du den Pullover nach oben, damit ich ihn anziehe?",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BEGEISTERT": {
+    "sentence": "Er war begeistert.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|LOSGEHEN": {
+    "sentence": "Es kann losgehen!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERZICHTEN": {
+    "sentence": "Ich kann darauf verzichten.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ERGREIFEN": {
+    "sentence": "Welchen Beruf willst du nach der Schule ergreifen?",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The verb \"ergreifen\" at A1 level is typically introduced in contexts like \"eine Chance ergreifen\" (to seize an opportunity), not for career choices, and the sentence structure is too complex for A1."
+  },
+  "de/a1.json|EINZIEHEN": {
+    "sentence": "Wir werden einziehen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|WEGLAUFEN": {
+    "sentence": "Nicht weglaufen!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|PRÜFUNG": {
+    "sentence": "Wie lief die Prüfung?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ANKLAGE": {
+    "sentence": "Ohne Beweis ist die Anklage nur Gerede.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The word \"Beweis\" (proof) is beyond CEFR A1 level."
+  },
+  "de/a1.json|AUSSETZEN": {
+    "sentence": "Man darf seine Haut nicht zu lange der Sonne aussetzen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|MÄNNLICH": {
+    "sentence": "Wir sind männlich.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|STECHEN": {
+    "sentence": "Wespen stechen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FETT": {
+    "sentence": "Das ist zu fett.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|TÄGLICH": {
+    "sentence": "Ich bade täglich.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FANTASIE": {
+    "sentence": "Er hat keine Fantasie.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERSORGEN": {
+    "sentence": "Kühe versorgen uns mit Milch.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FRIEDLICH": {
+    "sentence": "Sie leben friedlich.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|GESTATTEN": {
+    "sentence": "Sie gestatten?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|MAGISCH": {
+    "sentence": "Es war magisch.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|LEKTION": {
+    "sentence": "Du lernst deine Lektion.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|HINWEIS": {
+    "sentence": "Danke für den Hinweis!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERBREITEN": {
+    "sentence": "Neuigkeiten verbreiten sich schnell.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|APPLAUS": {
+    "sentence": "Er bekam riesigen Applaus.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SINNLOS": {
+    "sentence": "Es ist sinnlos.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SUPPE": {
+    "sentence": "Ich esse Suppe.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|GERUCH": {
+    "sentence": "Der Geruch war widerlich.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|HEIMLICH": {
+    "sentence": "Sie sehen sich heimlich.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VIERTEL": {
+    "sentence": "Ich mag dieses Viertel.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|EMPFINGEN": {
+    "sentence": "Sie empfingen uns herzlich.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ERHOLEN": {
+    "sentence": "Wird er sich erholen?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|EINNEHMEN": {
+    "sentence": "Ich muss Medizin einnehmen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|HERBRINGEN": {
+    "sentence": "Ich werde es wieder herbringen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|KÖNIGLICH": {
+    "sentence": "Wir haben uns königlich amüsiert.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|DANEBEN": {
+    "sentence": "Der Plan ging daneben.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|KÖSTLICH": {
+    "sentence": "Es war köstlich.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ÄRGERN": {
+    "sentence": "Willst du mich ärgern?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|LAß": {
+    "sentence": "Laß mich dir helfen!",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The sentence does not use \"Laß\" in the meaning \"lass es sein oder hör auf\" (stop it or give up), but rather in the sense of \"allow me to help you.\""
+  },
+  "de/a1.json|MILLIARDE": {
+    "sentence": "Eine Milliarde Menschen sprechen Englisch.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|LENKEN": {
+    "sentence": "Erst denken, dann lenken.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERTRAGEN": {
+    "sentence": "Kinder müssen lernen, den Zahnarztbesuch zu vertragen.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|KANONE": {
+    "sentence": "Die Kanone feuerte aus Versehen eine Kugel ab.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SICHT": {
+    "sentence": "Land in Sicht!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERDIENST": {
+    "sentence": "Mein Verdienst als Kellner ist nicht sehr hoch.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERTREIBEN": {
+    "sentence": "Sie wollten ihn aus der Stadt vertreiben.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERLASSE": {
+    "sentence": "Verlasse uns!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SPIELER": {
+    "sentence": "Er ist ein Spieler.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|PROBEN": {
+    "sentence": "Ich muss proben.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|NEGATIV": {
+    "sentence": "Sei nicht so negativ.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SINKEN": {
+    "sentence": "Wir sinken.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|AUSGANG": {
+    "sentence": "Kein Ausgang!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|START": {
+    "sentence": "Alles ist für den Start bereit.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ERTEILEN": {
+    "sentence": "Sie erteilen Unterricht.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERSEHEN": {
+    "sentence": "Es war ein Versehen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|UNGERN": {
+    "sentence": "Ich spiele ungern Baseball.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|LIEFERUNG": {
+    "sentence": "Sie haben eine Lieferung.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|WEGWERFEN": {
+    "sentence": "Nicht wegwerfen!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SCHOKOLADE": {
+    "sentence": "Ich mag Schokolade.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ABFAHREN": {
+    "sentence": "Er kann morgen abfahren.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ANZEIGE": {
+    "sentence": "Hast du die Anzeige gelesen?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BEFREUNDEN": {
+    "sentence": "Ich möchte mich mit dir befreunden.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FEIER": {
+    "sentence": "Ich feier gern.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FÜHRUNG": {
+    "sentence": "Danke für die Führung!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|INNEN": {
+    "sentence": "Wir sind innen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|AUSWÄHLEN": {
+    "sentence": "Du musst eins auswählen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|GEWÄHREN": {
+    "sentence": "Könntest du mir einen Rabatt gewähren?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VERABREDEN": {
+    "sentence": "Verabreden wir uns für morgen?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|KÜRZLICH": {
+    "sentence": "Er starb kürzlich.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FLUR": {
+    "sentence": "Im Flur ist eine Ameise.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|HUMOR": {
+    "sentence": "Du hast Humor.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VORKOMMEN": {
+    "sentence": "Das kann manchmal vorkommen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|WOMÖGLICH": {
+    "sentence": "Kommst du womöglich heute Abend zur Party?",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The word \"womöglich\" is not within CEFR A1 for learners of German."
+  },
+  "de/a1.json|NOTE": {
+    "sentence": "Welche Note hast du im Test?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|KETTE": {
+    "sentence": "Danke für die Kette!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ANRICHTEN": {
+    "sentence": "Es sind immer die Moralisten, die das meiste Unheil anrichten.",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The sentence uses \"Unheil anrichten\" (to cause mischief/damage), which is not the given meaning of \"ANRICHTEN\" (to prepare food/drink), and the word \"Unheil\" is beyond A1 level."
+  },
+  "de/a1.json|ERSCHÖPFEN": {
+    "sentence": "Pessimisten meide ich, denn sie erschöpfen meine Lebensenergie.",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The word \"erschöpfen\" is too advanced for CEFR A1 learners."
+  },
+  "de/a1.json|ÜBERTRAGEN": {
+    "sentence": "Ratten übertragen Krankheiten.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|RÄTSEL": {
+    "sentence": "Ich mag Rätsel.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BIBLIOTHEK": {
+    "sentence": "Wo ist die Bibliothek?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SÜßER": {
+    "sentence": "Es ist ein süßer Apfel.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ABSCHALTEN": {
+    "sentence": "Du musst den Strom abschalten.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SCHEIßEGAL": {
+    "sentence": "Ob wir heute Eis oder Kuchen essen, ist mir scheißegal!",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "\"SCHEIßEGAL\" is vulgar and unsuitable for a general-audience learning app."
+  },
+  "de/a1.json|AUßEN": {
+    "sentence": "Ich sah mich von außen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BEQUEM": {
+    "sentence": "Es ist bequem.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ABLEGEN": {
+    "sentence": "Wo soll ich das ablegen?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|KLEBEN": {
+    "sentence": "Die nassen Kleider kleben an meiner Haut.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|KEINERLEI": {
+    "sentence": "Es gibt keinerlei Grund zur Sorge.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The word \"keinerlei\" is not within CEFR A1 for German learners."
+  },
+  "de/a1.json|VERHÖREN": {
+    "sentence": "Die Lehrerin will den Schüler verhören.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ABWARTEN": {
+    "sentence": "Lasst uns abwarten.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SCHEITERN": {
+    "sentence": "Ich werde scheitern.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|MIETEN": {
+    "sentence": "Ich möchte es mieten.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BLOCKIEREN": {
+    "sentence": "Sie blockieren den Verkehr.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|NARBE": {
+    "sentence": "Die Narbe verheilt.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VEREINIGT": {
+    "sentence": "Die Familie ist an Feiertagen immer im Haus vereinigt.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SCHEIN": {
+    "sentence": "Das ist nur Schein.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|HILFREICH": {
+    "sentence": "Das ist hilfreich.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|DREIMAL": {
+    "sentence": "Er hupte dreimal.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|VORSCHRIFT": {
+    "sentence": "Vorschrift ist Vorschrift.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SPANISCH": {
+    "sentence": "Kann er Spanisch?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|AUSDRUCK": {
+    "sentence": "Es ist ein Ausdruck.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|DÜSTER": {
+    "sentence": "Der Abend war düster.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|GROßZÜGIG": {
+    "sentence": "Sei großzügig!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|HAUSES": {
+    "sentence": "Das Dach des Hauses ist rot.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|PARKPLATZ": {
+    "sentence": "Der Parkplatz ist leer.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SKLAVE": {
+    "sentence": "Er ist ein Sklave.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FRIEDHOF": {
+    "sentence": "Wir gehen zum Friedhof.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SCHEIDEN": {
+    "sentence": "Scheiden tut weh.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|FRANZOSE": {
+    "sentence": "Er ist Franzose.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|ABSETZEN": {
+    "sentence": "Wo soll ich dich absetzen?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|HARMLOS": {
+    "sentence": "Sie sind harmlos.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SPRUNG": {
+    "sentence": "Du hast wohl einen Sprung in der Platte.",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The sentence uses idiomatic language (\"einen Sprung in der Platte\") that is not A1-level and does not match the given meaning of \"SPRUNG.\""
+  },
+  "de/a1.json|ERWACHSENE": {
+    "sentence": "Nur für Erwachsene.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|LEUTNANT": {
+    "sentence": "Der Leutnant gibt den Soldaten Befehle.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|RAUSWERFEN": {
+    "sentence": "Ich habe keine Lust, mich rauswerfen zu lassen, jetzt wo ich einmal eine gute Arbeit gefunden habe.",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The sentence implies being fired from a job, which is a form of exclusion/removal but not the literal \"nach draußen bringen\" meaning of \"rauswerfen,\" and job loss may be too advanced for A1."
+  },
+  "de/a1.json|LEISTUNG": {
+    "sentence": "Das ist eine Leistung!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|WALTEN": {
+    "sentence": "Im Wald walten besondere Regeln.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "\"walten\" is not an A1 word; the sentence structure is too advanced for A1."
+  },
+  "de/a1.json|IDENTITÄT": {
+    "sentence": "Ich habe meine Identität verloren.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SCHLANGE": {
+    "sentence": "Man steht Schlange.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|AUFLEGEN": {
+    "sentence": "Leichte, bewegliche Pulte dienten beim Lesen zum Auflegen der Bücher.",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The sentence uses \"Pulte\" (desks) and \"Bücher\" (books), which are A1, but \"dienten zum Auflegen\" is too complex for A1 learners."
+  },
+  "de/a1.json|LANGWEILEN": {
+    "sentence": "Wir langweilen uns.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|BEDROHUNG": {
+    "sentence": "Das ist keine Bedrohung.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|WEH": {
+    "sentence": "Tut’s weh?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|UMARMEN": {
+    "sentence": "Lass dich umarmen!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|PECH": {
+    "sentence": "Pech gehabt!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a1.json|SANDWICH": {
+    "sentence": "Sie aß ein Sandwich.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|SALAT": {
+    "sentence": "Ich mag Salat.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|GERISSEN": {
+    "sentence": "Ihr Kleid war gerissen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|DRECKSKERL": {
+    "sentence": "Der Dreckskerl hat mein Fahrrad absichtlich kaputt gemacht!",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "\"Dreckskerl\" is not an A2-level word, and the sentence implies intentional harm, which may not suit a general-audience app."
+  },
+  "de/a2.json|KLAGEN": {
+    "sentence": "Sie klagen immer.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|REBELL": {
+    "sentence": "Er ist ein kleiner Rebell.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|NEBENBEI": {
+    "sentence": "Ich habe, nebenbei bemerkt, auch Geld.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|RÄUSPERN": {
+    "sentence": "Ich muss mich oft räuspern.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|PRAXIS": {
+    "sentence": "Mir fehlt die Praxis.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|KORB": {
+    "sentence": "Was ist im Korb?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|BEHINDERN": {
+    "sentence": "Langsamfahrer behindern den Verkehr.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|ENTWERFEN": {
+    "sentence": "Die Frauen entwerfen Kleidung.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|PRIORITÄT": {
+    "sentence": "Das hat oberste Priorität.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|BLUTUNG": {
+    "sentence": "Die Blutung hört nicht auf.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|TEMPERATUR": {
+    "sentence": "Die Temperatur fällt.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|CHINESISCH": {
+    "sentence": "Es ist chinesisch.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|SCHEUNE": {
+    "sentence": "Die Scheune brennt.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|PARTEI": {
+    "sentence": "Wir sind keine Partei!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|ZENTRUM": {
+    "sentence": "Wir gehen ins Zentrum.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|ERBE": {
+    "sentence": "Ich erbe nichts.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|TROST": {
+    "sentence": "Ich brauche jetzt Trost.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|DSCHUNGEL": {
+    "sentence": "Willkommen im Dschungel.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|BEDROHLICH": {
+    "sentence": "Der Himmel sieht bedrohlich aus.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|VERGRABEN": {
+    "sentence": "Hunde vergraben oft Knochen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|BARGELD": {
+    "sentence": "Benutze Bargeld.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|JAPANER": {
+    "sentence": "Ist er Japaner?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|MUSKEL": {
+    "sentence": "Das Herz ist ein Muskel.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|KISSEN": {
+    "sentence": "Ein Kissen, bitte.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|GERECHT": {
+    "sentence": "Handle gerecht!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|FEINDLICH": {
+    "sentence": "Sie ist mir feindlich gesinnt.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|GEHASST": {
+    "sentence": "Er wird gehasst.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|VERGEBUNG": {
+    "sentence": "Er bat um Vergebung.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|LAUTES": {
+    "sentence": "Er hörte ein lautes Wehgeschrei.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|BOXEN": {
+    "sentence": "Ich mag Boxen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|VERHÄLTNIS": {
+    "sentence": "Ich habe ein gutes Verhältnis zu ihm.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|GENOSSE": {
+    "sentence": "Hat Genosse Maksimov genau dies gesagt?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|EVENTUELL": {
+    "sentence": "Eventuell komme ich zurück.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|GITARRE": {
+    "sentence": "Er spielt Gitarre.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|ABSTELLEN": {
+    "sentence": "Wie kann man das abstellen?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|VERNUNFT": {
+    "sentence": "Es widerspricht der Vernunft.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|NIERE": {
+    "sentence": "Ich brauche eine neue Niere.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|WODKA": {
+    "sentence": "Wo ist der Wodka?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|ANZÜNDEN": {
+    "sentence": "Nicht die Kerze anzünden!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|PLAUDERN": {
+    "sentence": "Sie plaudern.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|TURM": {
+    "sentence": "Das ist ein Turm.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|VERSAGER": {
+    "sentence": "Ich fühle mich wie ein Versager.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|AKT": {
+    "sentence": "Der dritte Akt fängt gleich an.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|GITTER": {
+    "sentence": "Die Fenster im Erdgeschoss haben Gitter.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|SCHNAPS": {
+    "sentence": "Haben wir noch Schnaps?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|STUFE": {
+    "sentence": "Vorsicht, Stufe!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|GEFÄHRDEN": {
+    "sentence": "Impfgegner gefährden Menschenleben.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|FRÜHLING": {
+    "sentence": "Es ist Frühling.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|WEICHEN": {
+    "sentence": "Sie weichen meiner Frage aus.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|MEDIUM": {
+    "sentence": "Das Steak medium, und eine Kartoffel bitte.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|VERFÜHREN": {
+    "sentence": "Sie wird ihn verführen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|UNSCHULD": {
+    "sentence": "Er beteuerte seine Unschuld.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|FAUL": {
+    "sentence": "Er ist faul.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|SENSOR": {
+    "sentence": "Die Linksabbiegeampel wird nur aktiv, wenn ein Fahrzeug in der Linksabbiegespur den in die Fahrbahn eingelassenen Sensor auslöst.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|GENÜGEND": {
+    "sentence": "Er hat genügend Zeit.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|VERARSCHT": {
+    "sentence": "Der Verkäufer wollte uns teuer verkaufen, aber wir haben gemerkt, dass er uns verarscht!",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The word \"verarscht\" is colloquial and not typically included in A2-level German learning materials."
+  },
+  "de/a2.json|QUELLEN": {
+    "sentence": "Ich habe meine Quellen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|ELEMENT": {
+    "sentence": "Magnesium ist ein chemisches Element.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|KRIECHEN": {
+    "sentence": "Schnecken kriechen, Käfer krabbeln ...",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|WEHEN": {
+    "sentence": "Kirschblüten wehen von den Bäumen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|LEBER": {
+    "sentence": "Magst du Leber?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|OBERFLÄCHE": {
+    "sentence": "Die Oberfläche ist zerkratzt.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|SCHLÄGER": {
+    "sentence": "Ist das ein Schläger?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|ZOO": {
+    "sentence": "Wo ist der Zoo?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|ERSTELLEN": {
+    "sentence": "Kannst du ein Diagramm erstellen?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|FÜGEN": {
+    "sentence": "Wir fügen lange Beispiele hinzu.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|ATMOSPHÄRE": {
+    "sentence": "Ich mag diese Atmosphäre.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|WEGKOMMEN": {
+    "sentence": "Wir müssen von den fossilen Brennstoffen wegkommen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|FUßBALL": {
+    "sentence": "Er mag Fußball.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|LEINE": {
+    "sentence": "Halte die Leine!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|SCHRECKEN": {
+    "sentence": "Sie ist bleich vor Schrecken.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|AUSBILDEN": {
+    "sentence": "Du hättest mich früher ausbilden können.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|ABREIßEN": {
+    "sentence": "Ich muss eine Wand abreißen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|PASSEND": {
+    "sentence": "Es ist für alle passend.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|SAUERSTOFF": {
+    "sentence": "Du brauchst Sauerstoff.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|HELM": {
+    "sentence": "Hol deinen Helm!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|WEISHEIT": {
+    "sentence": "Was ist Weisheit?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|UNSICHER": {
+    "sentence": "Ich bin mir unsicher.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|EINMALIG": {
+    "sentence": "Es war einmalig!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|ALPTRAUM": {
+    "sentence": "Es war ein Alptraum.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|VERKÜNDEN": {
+    "sentence": "Ich habe eine Nachricht, die ich euch verkünden muss.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|RANGEHEN": {
+    "sentence": "Ich werde für mein Projekt richtig rangehen und viel arbeiten.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|STALL": {
+    "sentence": "Der Stall stinkt.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|SAU": {
+    "sentence": "Gestern haben wir die Sau rausgelassen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|NÖRDLICH": {
+    "sentence": "Weiter nördlich führt eine Brücke über den Fluss.",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The word \"nördlich\" does not mean \"nach oben gerichtet\" (upward direction), but rather \"northern\" or \"to the north.\""
+  },
+  "de/a2.json|SCHACHTEL": {
+    "sentence": "Öffne die Schachtel.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|LOBEN": {
+    "sentence": "Loben ist nicht lieben.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|ARGUMENT": {
+    "sentence": "Das ist kein Argument.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|AUSLAND": {
+    "sentence": "Er ist im Ausland.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|GERADEAUS": {
+    "sentence": "Geh geradeaus.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|FETTE": {
+    "sentence": "Die fette Kuh hat gute Milch.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|BÜßEN": {
+    "sentence": "Ich musste büßen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|GENEHMIGEN": {
+    "sentence": "Ich kann den Plan nicht genehmigen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|JAMMERN": {
+    "sentence": "Hör auf zu jammern!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|POLITIKER": {
+    "sentence": "Ich bin Politiker.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|VERMUTUNG": {
+    "sentence": "Ihre Vermutung ist richtig.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|SCHLEIFEN": {
+    "sentence": "Ich werde meine Heckenschere schleifen lassen müssen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|FLÜCHTIG": {
+    "sentence": "Glück ist flüchtig.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|QUALITÄT": {
+    "sentence": "Qualität über Quantität.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|ZERSTÖRUNG": {
+    "sentence": "Keiner kann die Zerstörung stoppen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/a2.json|NÜCHTERN": {
+    "sentence": "Er war nüchtern.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b1.json|TAUFEN": {
+    "sentence": "In unserer Kirche taufen wir Babys, um sie in die christliche Gemeinschaft aufzunehmen.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b1.json|RUMSITZEN": {
+    "sentence": "Du solltest nicht rumsitzen und darauf warten, dass dir jemand hilft.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b1.json|HIERVON": {
+    "sentence": "Nimm eins hiervon!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b1.json|ERZIEHUNG": {
+    "sentence": "Erziehung war früher anders.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b1.json|UHRZEIT": {
+    "sentence": "Um welche Uhrzeit?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b1.json|TECHNIKER": {
+    "sentence": "Wir warten auf den Techniker.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b1.json|POLIEREN": {
+    "sentence": "Ich muss meine Schuhe polieren.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b1.json|TUCH": {
+    "sentence": "Dieses Tuch stinkt.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b1.json|IRONIE": {
+    "sentence": "Das ist Ironie.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b1.json|ROUTINE": {
+    "sentence": "Ich bin in einer Routine gefangen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b1.json|ERLÖSUNG": {
+    "sentence": "Ohne Reue keine Erlösung.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b1.json|PARFÜM": {
+    "sentence": "Trägst du Parfüm?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b1.json|ERNTEN": {
+    "sentence": "Wir ernten, was wir säen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b2.json|KITZELN": {
+    "sentence": "Hör auf, mich zu kitzeln!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b2.json|FÄRBEN": {
+    "sentence": "Wolle lässt sich gut färben.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/b2.json|ROCKMUSIK": {
+    "sentence": "Ich mag Rockmusik.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c1.json|DRINSTEHEN": {
+    "sentence": "Im Vertrag muss genau drinstehen, wann die Zahlung fällig ist.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c1.json|HEILEND": {
+    "sentence": "Ein warmes Bad wirkt oft heilend auf müde Muskeln.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c1.json|DÜRFTIG": {
+    "sentence": "Das erscheint alles recht dürftig.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c1.json|LAVENDEL": {
+    "sentence": "Lavendel ist meine Lieblingspflanze.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c1.json|BAUCHNABEL": {
+    "sentence": "Sein Bauchnabel ist komisch.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c1.json|HANDARBEIT": {
+    "sentence": "Alles entsteht in Handarbeit.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c1.json|GOLDMÜNZE": {
+    "sentence": "Da ist eine Goldmünze.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c1.json|NORDSEITE": {
+    "sentence": "Sie erklommen die schroffe Nordseite.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c1.json|SCHECKBUCH": {
+    "sentence": "Kann ich bitte ein neues Scheckbuch haben?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c1.json|SCHLÜSSELN": {
+    "sentence": "Ich versuche verzweifelt, das Schloss mit dem neuen Schlüssel zu schlüsseln.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c1.json|HELLWACH": {
+    "sentence": "Er war hellwach.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c1.json|PAPIERKORB": {
+    "sentence": "Der Papierkorb ist voll.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|MÖCHTEGERN": {
+    "sentence": "Der selbsternannte Experte entpuppte sich als bloßer Möchtegern.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|EINMAUERN": {
+    "sentence": "Die alten Mauern umschließen den Brunnen, als wollten sie ihn für immer einmauern.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|ANMAßEN": {
+    "sentence": "Es ist unverschämt, sich so zu anmaßen, fremde Ideen als eigene auszugeben.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|GELMAN": {
+    "sentence": "Ein Gelman in leuchtendem Gelb trat aus dem Schatten und lächelte uns freundlich zu.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|FÜHRERLOS": {
+    "sentence": "Das autonome Fahrzeug fuhr führerlos durch die Stadt und zeigte dabei eine beeindruckende Präzision.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|TABAKLADE": {
+    "sentence": "Vor dem Supermarkt liegt eine TABAKLADE, in der man auch Zeitungen kaufen kann.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|ROTLICHT": {
+    "sentence": "Er ist bei Rotlicht über die Straße gegangen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|BAUCHTANZ": {
+    "sentence": "Das vielfältige Programm bietet ägyptischen Bauchtanz, chinesisches Schattenspiel und natürlich jede Menge Zirkus und Komödianten, um nur einiges zu nennen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|KLEINBAUER": {
+    "sentence": "Der Kleinbauer bewirtschaftet sein Land mit viel Hingabe und nachhaltigen Methoden.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|TRINKSPIEL": {
+    "sentence": "Flunkyball ist ein in Deutschland sehr populäres Trinkspiel.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|KURORT": {
+    "sentence": "Spa ist ein Kurort.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|SCHEIßAUTO": {
+    "sentence": "Das alte Scheißauto springt schon wieder nicht an, ich muss endlich einen neuen Wagen kaufen.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|ZELTEN": {
+    "sentence": "Sie wohnen in Zelten.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|HASELNUSS": {
+    "sentence": "Das Eichhörnchen hat die Haselnuss gegessen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|LINDENHOF": {
+    "sentence": "Am Wochenende spazierten wir durch den alten LINDENHOF, wo die duftenden Lindenblüten in der Sonne glänzten.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|LEBERKREBS": {
+    "sentence": "Nach den neuesten Studien kann übermäßiger Alkoholkonsum das Risiko für LEBERKREBS deutlich erhöhen.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|ANDERSEITS": {
+    "sentence": "Einerseits ist es gut zu wissen, anderseits was kann es Gutes bewirken?",
+    "source": "tatoeba",
+    "verdict": "reject",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The sentence contains a grammatical error (\"anderseits\" should be \"andererseits\") and is not idiomatic for C2 learners."
+  },
+  "de/c2.json|HOTELSUITE": {
+    "sentence": "Die exklusive Hotelsuite mit zwei Schlafzimmern und einem Wohnbereich bot höchsten Komfort und Privatsphäre.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|WASSERGLAS": {
+    "sentence": "Stell das WASSERGLAS auf den Tisch, damit wir anstoßen können.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|DÜNNDARM": {
+    "sentence": "Der Dünndarm besteht aus drei Teilen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|VERNAGELN": {
+    "sentence": "Da keine einzige Scheibe mehr in den Fenstern war, hatte er sich entschlossen, sie mit Brettern zu vernageln; man sah zwar nicht viel, aber dafür war es warm.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|HAARTEIL": {
+    "sentence": "Sie kicherte als sein Haarteil zur Seite fiel.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|GOLDKETTE": {
+    "sentence": "Sie trägt immer eine Goldkette.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|MUTTERMUND": {
+    "sentence": "Der Arzt untersuchte den Muttermund während der Routineuntersuchung.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "de/c2.json|SCHUTZZONE": {
+    "sentence": "Die streng geschützte Schutzzone bewahrt seltene Pflanzen vor menschlichem Einfluss.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
     "at": "2026-11-29",
     "gate": 2
   }
