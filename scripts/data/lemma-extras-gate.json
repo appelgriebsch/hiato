@@ -209535,7 +209535,7 @@
     "at": "2026-11-29"
   },
   "de|COLONEL|ipa": {
-    "value": "/ˈkœlɔnəl/",
+    "value": "/ˈkɔlɔnəl/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -209660,9 +209660,8 @@
   },
   "de|WEIßT|family": {
     "value": [
-      "wissen",
       "weiß",
-      "wusste"
+      "wissen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -209681,8 +209680,8 @@
   },
   "de|GEHÖREN|family": {
     "value": [
-      "gehörte",
-      "Gehör"
+      "gehörst",
+      "gehört"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -209811,8 +209810,8 @@
   },
   "de|DARUM|family": {
     "value": [
-      "darumherum",
-      "darumbitten"
+      "deshalb",
+      "deswegen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -209842,8 +209841,8 @@
   },
   "de|DRAUF|family": {
     "value": [
-      "drauflegen",
-      "draufgehen"
+      "draufgehen",
+      "drauflegen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -209862,7 +209861,7 @@
   },
   "de|AUSSEHEN|family": {
     "value": [
-      "ansehen"
+      "aussehend"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -209871,8 +209870,7 @@
   },
   "de|BESCHEID|family": {
     "value": [
-      "bescheiden",
-      "entscheid"
+      "bescheiden"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -209881,8 +209879,8 @@
   },
   "de|MAMI|family": {
     "value": [
-      "mama",
-      "mütterchen"
+      "Mama",
+      "Mütterchen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -209891,8 +209889,8 @@
   },
   "de|VAN|family": {
     "value": [
-      "transporter",
-      "lieferwagen"
+      "Transporter",
+      "Lieferwagen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -209901,7 +209899,7 @@
   },
   "de|AMERIKANER|family": {
     "value": [
-      "amerika",
+      "Amerika",
       "amerikanisch"
     ],
     "source": "mistral",
@@ -209911,9 +209909,8 @@
   },
   "de|RECHTER|family": {
     "value": [
-      "recht",
-      "rechts",
-      "rechterhand"
+      "Recht",
+      "Rechts"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -209922,16 +209919,16 @@
   },
   "de|MISTER|family": {
     "value": [
-      "Sir"
+      "Herr"
     ],
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-26"
+    "at": "2026-11-29"
   },
   "de|TATSACHEN|family": {
     "value": [
-      "tatsache",
+      "Tat",
       "tatsächlich"
     ],
     "source": "mistral",
@@ -209941,9 +209938,7 @@
   },
   "de|SCHICKE|family": {
     "value": [
-      "schick",
-      "schicken",
-      "schicklichkeit"
+      "schick"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -209952,8 +209947,8 @@
   },
   "de|ANFÜHRER|family": {
     "value": [
-      "führen",
-      "führung"
+      "anführen",
+      "Führer"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -209963,8 +209958,7 @@
   "de|UNIVERSUM|family": {
     "value": [
       "universell",
-      "universität",
-      "universal"
+      "Universität"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -209983,7 +209977,7 @@
   },
   "de|EIGENTLICH|family": {
     "value": [
-      "eigen"
+      "Eigen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -209992,8 +209986,7 @@
   },
   "de|FAST|family": {
     "value": [
-      "fasten",
-      "fastenzeit"
+      "fasten"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210002,8 +209995,7 @@
   },
   "de|VORBEI|family": {
     "value": [
-      "vorbeigehen",
-      "vorbeikommen"
+      "vorbeigehen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210012,8 +210004,7 @@
   },
   "de|DESHALB|family": {
     "value": [
-      "halb",
-      "deswegen"
+      "halber"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210034,8 +210025,7 @@
   "de|AUFHÖREN|family": {
     "value": [
       "hören",
-      "aufmerksam",
-      "abhören"
+      "aufhörig"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210055,8 +210045,7 @@
   },
   "de|DRÜBEN|family": {
     "value": [
-      "drüber",
-      "drunten"
+      "drüber"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210086,8 +210075,8 @@
   },
   "de|SCHADE|family": {
     "value": [
-      "bedauerlich",
-      "leider"
+      "schad",
+      "bedauern"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210096,13 +210085,12 @@
   },
   "de|DRINNEN|family": {
     "value": [
-      "drinnenbleiben",
-      "drinnenhalten"
+      "innen"
     ],
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-26"
+    "at": "2026-11-29"
   },
   "de|WART|family": {
     "value": [
@@ -210138,8 +210126,7 @@
   "de|RAUSFINDEN|family": {
     "value": [
       "finden",
-      "herausfinden",
-      "erfinden"
+      "herausfinden"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210148,17 +210135,18 @@
   },
   "de|DARAUS|family": {
     "value": [
-      "darausfolgend",
-      "darausmachen"
+      "dar",
+      "aus"
     ],
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-26"
+    "at": "2026-11-29"
   },
   "de|ANFASSEN|family": {
     "value": [
-      "fassen"
+      "fassen",
+      "Fassung"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210169,7 +210157,7 @@
     "value": [
       "drängen",
       "Dringlichkeit",
-      "drängend"
+      "dringlich"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210186,7 +210174,7 @@
   "de|GEWIß|family": {
     "value": [
       "gewisser",
-      "Gewissheit"
+      "gewisslich"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210245,8 +210233,7 @@
   "de|LOSWERDEN|family": {
     "value": [
       "los",
-      "werden",
-      "loslassen"
+      "werden"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210329,8 +210316,8 @@
   },
   "de|WORAN|family": {
     "value": [
-      "daran",
-      "worauf"
+      "an",
+      "daran"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210340,7 +210327,8 @@
   "de|ZUSEHEN|family": {
     "value": [
       "sehen",
-      "Zuschauer"
+      "Zuschauer",
+      "Zuseher"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210349,7 +210337,8 @@
   },
   "de|BRAVO|family": {
     "value": [
-      "Bravour"
+      "Bravour",
+      "applaudieren"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210358,8 +210347,9 @@
   },
   "de|ZULETZT|family": {
     "value": [
-      "letzt",
-      "letzter"
+      "letzter",
+      "letzte",
+      "letztens"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210369,6 +210359,7 @@
   "de|WOANDERS|family": {
     "value": [
       "anders",
+      "wo",
       "irgendwo"
     ],
     "source": "mistral",
@@ -210378,8 +210369,8 @@
   },
   "de|HINEIN|family": {
     "value": [
-      "hineingehen",
-      "hineinlegen"
+      "in",
+      "hineingehen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210401,7 +210392,7 @@
     "value": [
       "Schmutz",
       "schmutzen",
-      "Schmutzfink"
+      "verschmutzen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210410,8 +210401,8 @@
   },
   "de|AMÜSIEREN|family": {
     "value": [
-      "Amüsement",
-      "amüsant"
+      "amüsant",
+      "Amüsement"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210422,7 +210413,7 @@
     "value": [
       "gut",
       "besser",
-      "best"
+      "das Beste"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210441,7 +210432,8 @@
   },
   "de|DRECKIG|family": {
     "value": [
-      "Dreck"
+      "Dreck",
+      "verdrecken"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -210462,7 +210454,8 @@
   "de|WEITERHIN|family": {
     "value": [
       "weiter",
-      "hin"
+      "hin",
+      "fortfahren"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -247852,12 +247845,13 @@
   },
   "it|STESSO|family": {
     "value": [
-      "stessa"
+      "stessa",
+      "stessi"
     ],
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-21"
+    "at": "2026-11-29"
   },
   "it|TROPPO|family": {
     "value": [
@@ -247879,7 +247873,8 @@
   },
   "it|UNICO|family": {
     "value": [
-      "unità"
+      "unica",
+      "unici"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -247888,7 +247883,8 @@
   },
   "it|SPERARE|family": {
     "value": [
-      "speranza"
+      "spero",
+      "sperato"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -247897,7 +247893,7 @@
   },
   "it|DOMANDA|family": {
     "value": [
-      "domandare"
+      "domande"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -247930,7 +247926,7 @@
     "at": "2026-11-29"
   },
   "it|PRESTO|ipa": {
-    "value": "/ˈprɛsto/",
+    "value": "/ˈprɛ.sto/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -247947,7 +247943,7 @@
     "at": "2026-11-29"
   },
   "it|STRADA|ipa": {
-    "value": "/ˈstrada/",
+    "value": "/ˈstra.da/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -247970,7 +247966,7 @@
   "it|COLPA|family": {
     "value": [
       "colpevole",
-      "colpevolizzare"
+      "colpevolezza"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -247978,7 +247974,7 @@
     "at": "2026-11-29"
   },
   "it|ALCUNO|ipa": {
-    "value": "/alˈkuno/",
+    "value": "/alˈku.no/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -247995,7 +247991,7 @@
     "at": "2026-11-29"
   },
   "it|PAPA|ipa": {
-    "value": "/ˈpapa/",
+    "value": "/ˈpa.pa/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -248021,7 +248017,7 @@
     "at": "2026-11-29"
   },
   "it|CUORE|ipa": {
-    "value": "/ˈkwɔːre/",
+    "value": "/ˈkwɔ.re/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -248044,7 +248040,7 @@
     "at": "2026-11-29"
   },
   "it|SCUSO|ipa": {
-    "value": "/ˈskuzo/",
+    "value": "/ˈsku.zo/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -248052,8 +248048,8 @@
   },
   "it|SCUSO|family": {
     "value": [
-      "scusa",
-      "scusare"
+      "scusare",
+      "scusa"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -248070,7 +248066,7 @@
     "at": "2026-11-29"
   },
   "it|SBAGLIARE|ipa": {
-    "value": "/zbaʎˈʎare/",
+    "value": "/zbaʎˈʎa.re/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -248096,8 +248092,7 @@
   "it|FOSSO|family": {
     "value": [
       "fossato",
-      "scavare",
-      "fossa"
+      "scavare"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -248114,7 +248109,6 @@
   "it|RESTO|family": {
     "value": [
       "restare",
-      "restante",
       "restituire"
     ],
     "source": "mistral",
@@ -248138,9 +248132,8 @@
   },
   "it|DIVERTENTE|family": {
     "value": [
-      "divertirsi",
-      "divertimento",
-      "divertito"
+      "divertire",
+      "divertimento"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -248171,8 +248164,7 @@
   "it|SIGNORINO|family": {
     "value": [
       "signore",
-      "signorina",
-      "signorile"
+      "signorina"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -248189,8 +248181,7 @@
   "it|BEN|family": {
     "value": [
       "bene",
-      "benessere",
-      "beneficio"
+      "benessere"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -248225,7 +248216,6 @@
   "it|SPIACERE|family": {
     "value": [
       "spiacente",
-      "spiacersi",
       "dispiacere"
     ],
     "source": "mistral",
@@ -248252,9 +248242,7 @@
   },
   "it|DAVANTI|family": {
     "value": [
-      "avanti",
-      "avanzare",
-      "avanguardia"
+      "avanti"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -248264,8 +248252,7 @@
   "it|PRESIDENTE|family": {
     "value": [
       "presidenza",
-      "presiedere",
-      "vicepresidente"
+      "presiedere"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -248274,8 +248261,7 @@
   },
   "it|VOGLIA|family": {
     "value": [
-      "volere",
-      "voglie"
+      "volere"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -248335,21 +248321,21 @@
     "at": "2026-11-29"
   },
   "it|COSTRUIRE|ipa": {
-    "value": "/koˈstru.i.re/",
+    "value": "/ko.struˈi.re/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
     "at": "2026-11-29"
   },
   "it|LEZIONE|ipa": {
-    "value": "/letˈtso.ne/",
+    "value": "/letˈt͡sjo.ne/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
     "at": "2026-11-29"
   },
   "it|CIOÈ|ipa": {
-    "value": "/tʃoˈɛ/",
+    "value": "/t͡ʃoˈɛ/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -248414,14 +248400,14 @@
     "at": "2026-11-29"
   },
   "it|COMUNE|ipa": {
-    "value": "/koˈmuːne/",
+    "value": "/koˈmuː.ne/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
     "at": "2026-11-29"
   },
   "it|VOLARE|ipa": {
-    "value": "/voˈlaːre/",
+    "value": "/voˈlaː.re/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -248458,7 +248444,7 @@
     "at": "2026-11-29"
   },
   "it|FERIRE|ipa": {
-    "value": "/feˈriːre/",
+    "value": "/feˈriː.re/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -248586,7 +248572,7 @@
     "at": "2026-11-29"
   },
   "it|SPORCO|ipa": {
-    "value": "/ˈspɔr.ko/",
+    "value": "/ˈspor.ko/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -248611,8 +248597,8 @@
   },
   "it|SENSAZIONE|family": {
     "value": [
-      "sensazionale",
-      "sensato"
+      "senso",
+      "sensibile"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -248620,14 +248606,14 @@
     "at": "2026-11-29"
   },
   "it|INFERMIERA|ipa": {
-    "value": "/iɱferˈmjɛra/",
+    "value": "/inferˈmjɛra/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
     "at": "2026-11-29"
   },
   "it|DICHIARARE|ipa": {
-    "value": "/dikiˈaːrare/",
+    "value": "/dikjaˈrare/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -388470,7 +388456,7 @@
     "value": [
       "leid",
       "leidtun",
-      "leidvoll"
+      "bedauern"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -388575,7 +388561,8 @@
   },
   "de|WOVON|family": {
     "value": [
-      "woher",
+      "wo",
+      "von",
       "woraus"
     ],
     "source": "mistral",
@@ -388665,7 +388652,7 @@
     "value": [
       "hinter",
       "Hintergrund",
-      "hinterher"
+      "Rückseite"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -388804,8 +388791,8 @@
   "de|TOLLE|family": {
     "value": [
       "toll",
-      "tollpatschig",
-      "Tollpatsch"
+      "großartig",
+      "fantastisch"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -388821,6 +388808,7 @@
   },
   "de|STÖHNEN|family": {
     "value": [
+      "seufzen",
       "ächzen"
     ],
     "source": "mistral",
@@ -388856,8 +388844,8 @@
   "de|SEKUNDEN|family": {
     "value": [
       "Sekunde",
-      "Sekundär",
-      "Sekundant"
+      "Minute",
+      "Zeit"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -388891,8 +388879,7 @@
   "de|HERZEN|family": {
     "value": [
       "Herz",
-      "herzlich",
-      "herzhaft"
+      "Liebe"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -388927,8 +388914,8 @@
   "de|VERMISST|family": {
     "value": [
       "vermissen",
-      "Vermisste",
-      "verloren"
+      "fehlen",
+      "abhandenkommen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -389016,8 +389003,7 @@
   },
   "de|UNSCHULDIG|family": {
     "value": [
-      "Schuld",
-      "Schuldiger"
+      "Schuld"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -389193,7 +389179,7 @@
     "value": [
       "Abend",
       "essen",
-      "Abendbrot"
+      "Mahlzeit"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -389228,7 +389214,7 @@
   "de|REINKOMMEN|family": {
     "value": [
       "kommen",
-      "hineinkommen",
+      "hineingehen",
       "eintreten"
     ],
     "source": "mistral",
@@ -389368,8 +389354,8 @@
   "de|GEFANGEN|family": {
     "value": [
       "fangen",
-      "Gefangener",
-      "Gefängnis"
+      "Gefangenschaft",
+      "gefangenhalten"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -389651,7 +389637,7 @@
     "value": [
       "Abend",
       "abendlich",
-      "Abendrot"
+      "Abenddämmerung"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -389687,7 +389673,7 @@
     "value": [
       "Riese",
       "riesig",
-      "Riesenkraft"
+      "gewaltig"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -389758,7 +389744,6 @@
   "de|BETRETEN|family": {
     "value": [
       "treten",
-      "Betretung",
       "eintreten"
     ],
     "source": "mistral",
@@ -389937,7 +389922,8 @@
   "de|ANWEISUNG|family": {
     "value": [
       "weisen",
-      "hinweisen"
+      "anweisen",
+      "Weisung"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -390321,8 +390307,8 @@
   "de|AKTEN|family": {
     "value": [
       "Akte",
-      "Aktenordner",
-      "aktenkundig"
+      "aktenkundig",
+      "Aktenlage"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -391236,7 +391222,7 @@
   "de|AUFWACHSEN|family": {
     "value": [
       "Aufwuchs",
-      "aufwachsend"
+      "aufgewachsen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -391538,7 +391524,7 @@
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-26"
+    "at": "2026-11-29"
   },
   "de|FLEHEN|ipa": {
     "value": "/ˈfleːən/",
@@ -391652,7 +391638,8 @@
   },
   "de|EINDEUTIG|family": {
     "value": [
-      "Eindeutigkeit"
+      "Eindeutigkeit",
+      "eindeutiger"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -391938,7 +391925,7 @@
     "value": [
       "Vogel",
       "Vögelchen",
-      "vogelartig"
+      "vogelfrei"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -392547,8 +392534,7 @@
   },
   "de|MEISTENS|family": {
     "value": [
-      "meist",
-      "meistenteils"
+      "meist"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -392619,7 +392605,8 @@
   "de|ORDENTLICH|family": {
     "value": [
       "Ordnung",
-      "ordnen"
+      "ordnen",
+      "unordentlich"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -394733,7 +394720,7 @@
   "de|ABMACHUNG|family": {
     "value": [
       "machen",
-      "Abmach"
+      "ab"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -395013,7 +395000,8 @@
   "de|VORFALL|family": {
     "value": [
       "Vorfälle",
-      "vorfallen"
+      "vorfallen",
+      "Vorfalls"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -395258,7 +395246,8 @@
   },
   "de|BELOHNUNG|family": {
     "value": [
-      "belohnen"
+      "belohnen",
+      "Belohnungen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -395504,9 +395493,9 @@
   },
   "de|BLÖDEN|family": {
     "value": [
-      "Blödsinn",
-      "bloß",
-      "bloßstellen"
+      "blöd",
+      "Blödheit",
+      "Blödmann"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -395541,8 +395530,7 @@
   "de|MANDANT|family": {
     "value": [
       "Mandantin",
-      "Mandat",
-      "mandatieren"
+      "Mandat"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -395611,7 +395599,7 @@
   "de|CHINESE|family": {
     "value": [
       "Chinesisch",
-      "China"
+      "Chinesin"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -395789,8 +395777,7 @@
   "de|SCHEINBAR|family": {
     "value": [
       "Schein",
-      "scheinheilig",
-      "erscheinen"
+      "scheinen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -395913,7 +395900,7 @@
   "de|ERNEUT|family": {
     "value": [
       "erneuern",
-      "erneuerbar"
+      "Erneuerung"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -396268,7 +396255,8 @@
   },
   "de|EINTREFFEN|family": {
     "value": [
-      "eintreffend"
+      "eintreffend",
+      "Eintreffens"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -396389,7 +396377,7 @@
     "value": [
       "laufen",
       "Lauf",
-      "Läufer"
+      "Laufende"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -396497,7 +396485,7 @@
     "value": [
       "Spiel",
       "spielen",
-      "Spieler"
+      "Spielzeugs"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -396514,8 +396502,7 @@
   "de|UNTERLAGEN|family": {
     "value": [
       "unterlegen",
-      "Unterlage",
-      "unterlagern"
+      "Unterlage"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -396531,8 +396518,9 @@
   },
   "de|WOVOR|family": {
     "value": [
-      "vor",
-      "woran"
+      "woran",
+      "wovon",
+      "worüber"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -396978,6 +396966,7 @@
   "de|CHARMANT|family": {
     "value": [
       "Charme",
+      "Charmeur",
       "charmevoll"
     ],
     "source": "mistral",
@@ -397038,8 +397027,7 @@
   "de|ERSTMAL|family": {
     "value": [
       "erst",
-      "Erstlingswerk",
-      "Erstaufführung"
+      "Erstlingswerk"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -397128,8 +397116,7 @@
   "de|ANZEICHEN|family": {
     "value": [
       "anzeigen",
-      "Anzeige",
-      "anzeigepflichtig"
+      "Anzeige"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -397181,7 +397168,8 @@
   },
   "de|FABELHAFT|family": {
     "value": [
-      "Fabel"
+      "Fabel",
+      "Fabelwesen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -397233,7 +397221,7 @@
     "value": [
       "nahe",
       "Nähe",
-      "naheliegend"
+      "nahezu"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -397800,8 +397788,8 @@
   },
   "de|KLASSISCH|family": {
     "value": [
+      "Klassik",
       "Klassiker",
-      "Klassizismus",
       "klassizistisch"
     ],
     "source": "mistral",
@@ -398493,8 +398481,8 @@
   "de|KÖPFE|family": {
     "value": [
       "Kopf",
-      "Kopfschmerz",
-      "Kopfhörer"
+      "Kopfschmerzen",
+      "Kopfbedeckung"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -398953,8 +398941,8 @@
   "de|EKELHAFT|family": {
     "value": [
       "Ekel",
-      "ekeln",
-      "eklig"
+      "eklig",
+      "ekeln"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -399150,6 +399138,7 @@
   },
   "de|AUFBRINGEN|family": {
     "value": [
+      "Aufbringung",
       "aufgebracht"
     ],
     "source": "mistral",
@@ -546705,7 +546694,7 @@
     "at": "2026-11-26"
   },
   "it|DOVE|ipa": {
-    "value": "/ˈdove/",
+    "value": "/ˈdɔve/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -546774,7 +546763,7 @@
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-27"
+    "at": "2026-11-29"
   },
   "it|COMUNQUE|family": {
     "value": [
@@ -546784,7 +546773,7 @@
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-27"
+    "at": "2026-11-29"
   },
   "it|INVECE|family": {
     "value": [
@@ -546825,8 +546814,7 @@
   "it|SIGNOR|family": {
     "value": [
       "signora",
-      "signorile",
-      "signorina"
+      "signorile"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -546850,7 +546838,8 @@
   "it|DOTTOR|family": {
     "value": [
       "dottore",
-      "dottoressa"
+      "dottoressa",
+      "dottorato"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -547058,6 +547047,7 @@
   "it|CONTENTO|family": {
     "value": [
       "contentare",
+      "contentarsi",
       "scontento"
     ],
     "source": "mistral",
@@ -547179,7 +547169,8 @@
   },
   "it|ERRORE|family": {
     "value": [
-      "errato"
+      "errato",
+      "erroneo"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -547214,7 +547205,8 @@
   "it|SCORSO|family": {
     "value": [
       "scorrere",
-      "scorsa"
+      "scorsa",
+      "scorsone"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -547540,7 +547532,8 @@
   "it|FINALMENTE|family": {
     "value": [
       "finale",
-      "finalità"
+      "finalista",
+      "finalizzare"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -547808,7 +547801,8 @@
   "it|OVVIAMENTE|family": {
     "value": [
       "ovvio",
-      "ovvietà"
+      "ovvietà",
+      "ovviare"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -547878,8 +547872,7 @@
   },
   "it|CARINO|family": {
     "value": [
-      "carità",
-      "carezza"
+      "carinamente"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -548097,7 +548090,7 @@
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-27"
+    "at": "2026-11-29"
   },
   "it|PERO|ipa": {
     "value": "/ˈpɛːro/",
@@ -548264,7 +548257,8 @@
   "it|GIURO|family": {
     "value": [
       "giurare",
-      "giuramento"
+      "giuramento",
+      "giurisprudenza"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -548404,7 +548398,8 @@
   "it|REGALO|family": {
     "value": [
       "regalare",
-      "regalità"
+      "regalità",
+      "regalino"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -548506,7 +548501,8 @@
   "it|ASPETTO|family": {
     "value": [
       "aspettare",
-      "aspettativa"
+      "aspettativa",
+      "aspettarsi"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -548666,7 +548662,7 @@
     "at": "2026-11-29"
   },
   "it|PERSINO|ipa": {
-    "value": "/perˈsino/",
+    "value": "/perˈsi.no/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -548733,7 +548729,7 @@
     "at": "2026-11-29"
   },
   "it|FACCENDA|ipa": {
-    "value": "/fatˈt͡ʃɛnda/",
+    "value": "/fatˈt͡ʃɛn.da/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -548751,7 +548747,7 @@
     "at": "2026-11-29"
   },
   "it|RIPOSARE|ipa": {
-    "value": "/ripoˈzare/",
+    "value": "/ri.poˈza.re/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -548934,7 +548930,7 @@
     "at": "2026-11-29"
   },
   "it|PORRE|ipa": {
-    "value": "/ˈporre/",
+    "value": "/ˈpor.re/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -548952,7 +548948,7 @@
     "at": "2026-11-29"
   },
   "it|NATURA|ipa": {
-    "value": "/naˈtura/",
+    "value": "/naˈtu.ra/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -549219,7 +549215,7 @@
     "at": "2026-11-29"
   },
   "it|FIDANZARE|ipa": {
-    "value": "/fidanˈdzare/",
+    "value": "/fi.danˈt͡sa.re/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -549237,7 +549233,7 @@
     "at": "2026-11-29"
   },
   "it|MONTAGNA|ipa": {
-    "value": "/monˈtaɲɲa/",
+    "value": "/monˈtaɲ.ɲa/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -549388,7 +549384,7 @@
   "it|PROIETTILE|family": {
     "value": [
       "proiettare",
-      "proiettore"
+      "proiezione"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -549561,7 +549557,7 @@
     "at": "2026-11-29"
   },
   "it|RAPIRE|ipa": {
-    "value": "/raˈpire/",
+    "value": "/raˈpi.re/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -549687,7 +549683,7 @@
     "at": "2026-11-29"
   },
   "it|RETRO|ipa": {
-    "value": "/ˈrɛtro/",
+    "value": "/ˈrɛ.tro/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -549712,7 +549708,7 @@
     "at": "2026-11-29"
   },
   "it|PANTALONE|ipa": {
-    "value": "/pantaˈlone/",
+    "value": "/pan.taˈlo.ne/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -549725,7 +549721,7 @@
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-27"
+    "at": "2026-11-29"
   },
   "it|SORRIDERE|ipa": {
     "value": "/sorˈridere/",
@@ -549969,7 +549965,7 @@
     "at": "2026-11-29"
   },
   "it|FIGO|ipa": {
-    "value": "/ˈfiɡo/",
+    "value": "/ˈfi.go/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -550107,6 +550103,7 @@
   },
   "it|VILLAGGIO|family": {
     "value": [
+      "villanella",
       "villano"
     ],
     "source": "mistral",
@@ -550237,7 +550234,7 @@
     "at": "2026-11-29"
   },
   "it|FEDERALE|ipa": {
-    "value": "/feˈderale/",
+    "value": "/fe.deˈra.le/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -550369,8 +550366,8 @@
   },
   "it|COMPLEANNO|family": {
     "value": [
-      "anniversario",
-      "natalizio"
+      "anno",
+      "annuale"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -550379,7 +550376,9 @@
   },
   "it|SERATA|family": {
     "value": [
-      "serale"
+      "sera",
+      "serale",
+      "seralmente"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -550388,7 +550387,8 @@
   },
   "it|INTORNO|family": {
     "value": [
-      "attorno"
+      "torno",
+      "tornare"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -550397,7 +550397,9 @@
   },
   "it|NEMICO|family": {
     "value": [
-      "inimicizia"
+      "nemici",
+      "inimicizia",
+      "inimicare"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -550418,7 +550420,7 @@
     "value": [
       "aspettare",
       "aspettativa",
-      "inaspettato"
+      "aspettazione"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -550461,7 +550463,7 @@
     "value": [
       "operare",
       "operatore",
-      "operatorio"
+      "operoso"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -550908,7 +550910,7 @@
     "at": "2026-11-29"
   },
   "it|FIGURARE|ipa": {
-    "value": "/fiɡuˈrare/",
+    "value": "/figuˈrare/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -551258,7 +551260,7 @@
     "at": "2026-11-29"
   },
   "it|MALAPENA|ipa": {
-    "value": "/ˌma.laˈpɛ.na/",
+    "value": "/ˌma.laˈpe.na/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -551551,7 +551553,7 @@
     "at": "2026-11-29"
   },
   "it|GALERA|ipa": {
-    "value": "/ɡaˈlɛ.ra/",
+    "value": "/ɡaˈle.ra/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -551867,7 +551869,7 @@
   },
   "it|BABBO|family": {
     "value": [
-      "padre"
+      "babbuino"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -551917,8 +551919,8 @@
   },
   "it|OVEST|family": {
     "value": [
-      "occidente",
-      "occidentale"
+      "occidentale",
+      "occidente"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -551969,7 +551971,7 @@
   },
   "it|MEZZANOTTE|family": {
     "value": [
-      "mezza",
+      "mezzogiorno",
       "notte"
     ],
     "source": "mistral",
@@ -552855,8 +552857,8 @@
   },
   "it|ACCOMPAGNO|family": {
     "value": [
-      "compagnia",
-      "accompagnare"
+      "accompagnare",
+      "accompagnamento"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -553393,7 +553395,7 @@
   "it|MARCO|family": {
     "value": [
       "marca",
-      "marchetta"
+      "marchese"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -553428,7 +553430,7 @@
   "it|ARE|family": {
     "value": [
       "area",
-      "areale"
+      "aereo"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -553995,7 +553997,8 @@
   },
   "it|RIFUGIO|family": {
     "value": [
-      "rifugiare"
+      "rifugiare",
+      "rifugiato"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -554115,7 +554118,7 @@
   "it|SPARE|family": {
     "value": [
       "spareggio",
-      "spartire"
+      "sparire"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -554437,8 +554440,7 @@
   },
   "it|CARTELLO|family": {
     "value": [
-      "carta",
-      "cartellone"
+      "carta"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -555284,8 +555286,7 @@
   "it|SACRIFICIO|family": {
     "value": [
       "sacrificare",
-      "sacrificato",
-      "sacro"
+      "sacrificato"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -555551,8 +555552,9 @@
   },
   "it|COLERE|family": {
     "value": [
-      "collerico",
-      "collera"
+      "colare",
+      "colerico",
+      "colera"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -555745,7 +555747,8 @@
   "it|BRILLANTE|family": {
     "value": [
       "brillare",
-      "brillanza"
+      "brillio",
+      "brillantezza"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -555822,7 +555825,7 @@
     "at": "2026-11-29"
   },
   "it|GOLF|ipa": {
-    "value": "/ɡolf/",
+    "value": "/ɡɔlf/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -555939,7 +555942,9 @@
   },
   "it|STRANIERO|family": {
     "value": [
-      "stranierismo"
+      "strano",
+      "stranamente",
+      "stranezza"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -556041,7 +556046,8 @@
   "it|PRODUTTORE|family": {
     "value": [
       "produrre",
-      "prodotto"
+      "prodotto",
+      "produzione"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -556101,7 +556107,8 @@
   "it|PRESIDE|family": {
     "value": [
       "presidenza",
-      "presidiare"
+      "presidiare",
+      "presidenziale"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -556319,7 +556326,7 @@
     "at": "2026-11-29"
   },
   "it|FALLARE|ipa": {
-    "value": "/fal.ˈla.re/",
+    "value": "/fal.ˈlaː.re/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -556327,6 +556334,7 @@
   },
   "it|FALLARE|family": {
     "value": [
+      "fallo",
       "fallimento",
       "fallire"
     ],
@@ -556345,7 +556353,8 @@
   "it|RACCONTI|family": {
     "value": [
       "raccontare",
-      "racconto"
+      "racconto",
+      "raccontino"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -556415,7 +556424,7 @@
   "it|CONTEA|family": {
     "value": [
       "conte",
-      "contado"
+      "contessa"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -556574,7 +556583,8 @@
   },
   "it|UDIENZA|family": {
     "value": [
-      "udire"
+      "udire",
+      "uditorio"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -556662,7 +556672,8 @@
   "it|CAMERIERA|family": {
     "value": [
       "camera",
-      "cameriere"
+      "cameriere",
+      "camerino"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -556740,7 +556751,8 @@
   "it|SOTTOFONDO|family": {
     "value": [
       "fondo",
-      "sottostante"
+      "sottostante",
+      "sottosuolo"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -556764,7 +556776,7 @@
     "at": "2026-11-29"
   },
   "it|BENEDIRE|ipa": {
-    "value": "/be.ne.ˈdi.re/",
+    "value": "/be.ne.ˈdiː.re/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -556791,7 +556803,8 @@
   "it|SOMIGLIARE|family": {
     "value": [
       "somiglianza",
-      "simile"
+      "simile",
+      "similitudine"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -556807,8 +556820,9 @@
   },
   "it|RISALIRE|family": {
     "value": [
+      "salire",
       "risalita",
-      "salire"
+      "risalente"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -557148,7 +557162,7 @@
     "at": "2026-11-29"
   },
   "it|FOLLARE|ipa": {
-    "value": "/fol.ˈla.re/",
+    "value": "/fol.ˈlaː.re/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -557157,7 +557171,8 @@
   "it|FOLLARE|family": {
     "value": [
       "folla",
-      "affollare"
+      "affollare",
+      "affollato"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -557181,7 +557196,7 @@
     "at": "2026-11-29"
   },
   "it|COGNOME|ipa": {
-    "value": "/koɲ.ˈɲo.me/",
+    "value": "/koɲ.ˈɲoː.me/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -557283,7 +557298,8 @@
   "it|TRADIMENTO|family": {
     "value": [
       "tradire",
-      "traditore"
+      "traditore",
+      "tradito"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -557430,6 +557446,7 @@
   },
   "it|SALSA|family": {
     "value": [
+      "salsiera",
       "salsiccia"
     ],
     "source": "mistral",
@@ -557447,7 +557464,8 @@
   "it|SINTOMO|family": {
     "value": [
       "sintomatico",
-      "sintomatologia"
+      "sintomatologia",
+      "sintetico"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -557893,7 +557911,8 @@
   "it|SFRUTTARE|family": {
     "value": [
       "sfruttamento",
-      "sfruttatore"
+      "sfruttatore",
+      "frutto"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -558441,7 +558460,7 @@
   "it|CASSARE|family": {
     "value": [
       "cassazione",
-      "cassato"
+      "cassa"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -595774,7 +595793,7 @@
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-26"
+    "at": "2026-11-29"
   },
   "de|SOWIESO|family": {
     "value": [
@@ -599914,7 +599933,7 @@
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-27"
+    "at": "2026-11-29"
   },
   "it|TALMENTE|ipa": {
     "value": "/talˈmente/",
@@ -599953,8 +599972,7 @@
   "it|AMOR|family": {
     "value": [
       "amore",
-      "amoroso",
-      "amorevole"
+      "amoroso"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -599982,8 +600000,7 @@
   "it|STARAI|family": {
     "value": [
       "stare",
-      "stato",
-      "stazione"
+      "starò"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -600011,8 +600028,7 @@
   "it|CUSTODIA|family": {
     "value": [
       "custodire",
-      "custode",
-      "custodito"
+      "custode"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -600032,8 +600048,7 @@
   "it|VERGOGNARE|family": {
     "value": [
       "vergogna",
-      "vergognoso",
-      "vergognarsi"
+      "vergognoso"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -600042,8 +600057,7 @@
   },
   "it|COSO|family": {
     "value": [
-      "cosetta",
-      "cosuccia"
+      "cosino"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -600140,13 +600154,12 @@
   },
   "it|INTANTO|family": {
     "value": [
-      "mentre",
-      "durante"
+      "tanto"
     ],
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-27"
+    "at": "2026-11-29"
   },
   "it|ALIBI|family": {
     "value": [
@@ -600231,8 +600244,8 @@
   "it|EBBENE|family": {
     "value": [
       "bene",
-      "benché",
-      "beneficio"
+      "ben",
+      "benché"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -601983,16 +601996,16 @@
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-27"
+    "at": "2026-11-29"
   },
   "it|LEZIONE|family": {
     "value": [
-      "lezioncina"
+      "lezionario"
     ],
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
-    "at": "2026-11-27"
+    "at": "2026-11-29"
   },
   "it|STANOTTE|family": {
     "value": [
@@ -605103,7 +605116,7 @@
     "at": "2026-11-29"
   },
   "it|COCKTAIL|ipa": {
-    "value": "/kokˈtail/",
+    "value": "/kokˈtɛj/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -605397,7 +605410,8 @@
   },
   "it|RIPARO|family": {
     "value": [
-      "riparare"
+      "riparare",
+      "riparazione"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -607232,8 +607246,7 @@
   "de|GRÜNDE|family": {
     "value": [
       "grund",
-      "begründen",
-      "abgrund"
+      "begründen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -607320,7 +607333,6 @@
   },
   "de|ZURECHT|family": {
     "value": [
-      "recht",
       "zurechtkommen",
       "zurechtlegen"
     ],
@@ -607393,8 +607405,7 @@
   "de|ERSTENS|family": {
     "value": [
       "erste",
-      "erster",
-      "erst"
+      "erster"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -607446,8 +607457,8 @@
   },
   "de|KÖNIGREICH|family": {
     "value": [
-      "könig",
-      "königin"
+      "König",
+      "Königin"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -607833,7 +607844,7 @@
   "de|UNGUT|family": {
     "value": [
       "gut",
-      "Unglück"
+      "Güte"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -607886,8 +607897,7 @@
   "de|VIELMALS|family": {
     "value": [
       "viel",
-      "mal",
-      "manchmal"
+      "Vielfalt"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -608011,7 +608021,8 @@
   "de|LKW|family": {
     "value": [
       "Lastwagen",
-      "Transporter"
+      "Transporter",
+      "Güterverkehr"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -608047,7 +608058,7 @@
     "value": [
       "Rat",
       "ratsam",
-      "beratschlagen"
+      "beraten"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -608134,7 +608145,7 @@
   "de|VOLLIDIOT|family": {
     "value": [
       "dumm",
-      "Volltrottel"
+      "Dummheit"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -608229,7 +608240,7 @@
     "at": "2026-11-29"
   },
   "de|DATA|ipa": {
-    "value": "/ˈdeːta/",
+    "value": "/ˈdaːta/",
     "source": "mistral",
     "verdict": "pass",
     "gate": 1,
@@ -608575,7 +608586,7 @@
   "de|ALTMODISCH|family": {
     "value": [
       "modisch",
-      "alt"
+      "Mode"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -608697,7 +608708,7 @@
   "de|NACHNAME|family": {
     "value": [
       "Name",
-      "Nachnamenrecht"
+      "Familienname"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -608747,7 +608758,8 @@
   },
   "de|UNFASSBAR|family": {
     "value": [
-      "fassbar"
+      "fassbar",
+      "begreifen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -608763,9 +608775,8 @@
   },
   "de|HERUNTER|family": {
     "value": [
-      "her",
       "herab",
-      "herunterfahren"
+      "heruntergehen"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -612621,6 +612632,131 @@
       "Alarm",
       "Gefahr",
       "Signal"
+    ],
+    "source": "mistral",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "de|GENTLEMAN|family": {
+    "value": [
+      "Herr"
+    ],
+    "source": "mistral",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "de|SOGAR|family": {
+    "value": [
+      "gar"
+    ],
+    "source": "mistral",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "de|TRANK|ipa": {
+    "value": "/tʁaŋk/",
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "de|TRANK|family": {
+    "value": [
+      "trinken",
+      "Heiltrank"
+    ],
+    "source": "mistral",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "de|BEILEID|ipa": {
+    "value": "/ˈbaɪ̯laɪ̯t/",
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "de|BEILEID|family": {
+    "value": [
+      "Beileidsbekundung",
+      "Beileidsbesuch",
+      "Beileidsbezeugung"
+    ],
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "de|PANZER|ipa": {
+    "value": "/ˈpant͡sɐ/",
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "de|PANZER|family": {
+    "value": [
+      "gepanzert",
+      "panzerartig",
+      "panzerbrechend"
+    ],
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "it|ESERCIRE|family": {
+    "value": [
+      "esercizio",
+      "esercitarsi",
+      "esercente"
+    ],
+    "source": "mistral",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "it|DNA|ipa": {
+    "value": "/di.enˈna/",
+    "source": "mistral",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "it|PASSAPORTO|family": {
+    "value": [
+      "passare",
+      "porto"
+    ],
+    "source": "mistral",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "it|SQUALO|family": {
+    "value": [
+      "squamato"
+    ],
+    "source": "mistral",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "it|DORARE|ipa": {
+    "value": "/doˈrare/",
+    "source": "mistral",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-29"
+  },
+  "it|DORARE|family": {
+    "value": [
+      "dorato",
+      "doratura"
     ],
     "source": "mistral",
     "verdict": "pass",
