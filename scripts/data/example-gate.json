@@ -55793,7 +55793,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "\"Je suis enceint\" is grammatically incorrect; the correct form is \"Je suis enceinte\" (feminine agreement)."
   },
@@ -56338,7 +56338,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The sentence uses \"AIE\" in the imperative form (\"Aie l'air\") rather than as an expression of sudden pain (\"Aïe !\")."
   },
@@ -117678,13 +117678,12 @@
     "gate": 2
   },
   "fr/c2.json|ADORATEUR": {
-    "sentence": "Toutes les horreurs trouvent leur adorateur.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Un ancien adorateur de ce dieu a choisi de partager ses découvertes avec le monde entier.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The sentence implies a dark or extreme context (e.g., \"horrors\" finding admirers), which may not suit a general-audience app."
+    "at": "2026-11-29",
+    "gate": 2
   },
   "fr/c2.json|MAQUILLEUR": {
     "sentence": "Le maquilleur applique du maquillage.",
@@ -118063,13 +118062,13 @@
     "gate": 2
   },
   "fr/c2.json|MÉTHADONE": {
-    "sentence": "Le médecin prescrit de la méthadone pour aider à réduire la dépendance aux opiacés.",
+    "sentence": "La méthadone est parfois prescrite pour aider à surmonter une dépendance aux opiacés.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes \"dépendance aux opiacés,\" which relates to drugs, violating the general-audience suitability criterion."
+    "reason": "The sentence mentions \"dépendance aux opiacés,\" which falls under the \"drugs\" category, making it unsuitable for a general-audience learning app."
   },
   "fr/c2.json|IMPASSIBLE": {
     "sentence": "Tu es impassible.",
@@ -119760,13 +119759,13 @@
     "gate": 2
   },
   "fr/c2.json|INTER": {
-    "sentence": "L'espace inter entre les deux bâtiments permet une circulation fluide des piétons.",
-    "source": "mistral",
+    "sentence": "On a une heure d'inter-cours après le cours de maths.",
+    "source": "tatoeba",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"inter\" is not a standalone adjective in French; \"inter\" is a prefix (e.g., \"intermédiaire\") and should not be used as a separate word in this context."
+    "reason": "The word \"inter-cours\" is not a standard French word and does not fit the given meaning of \"INTER\" as \"relatif à l'espace entre deux choses.\""
   },
   "fr/c2.json|TROMBE": {
     "sentence": "Il sortit en trombe du bureau.",
@@ -119809,13 +119808,13 @@
     "gate": 2
   },
   "fr/c2.json|SHUI": {
-    "sentence": "J'ai ajouté un shui de sel à la recette pour rehausser le goût.",
+    "sentence": "J’ai ajouté un shui de sucre dans mon café pour adoucir l’amertume.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"Shui\" is not a standard French word at CEFR C2 level; it's a colloquial variant of \"chouïa,\" which itself is informal and not typically taught at advanced levels."
+    "reason": "\"Shui\" is not a standard French word at CEFR C2 level; it's a colloquial/regional variant not typically taught to learners."
   },
   "fr/c2.json|TANTINE": {
     "sentence": "Ma tantine m’a offert un vélo flambant neuf pour mon anniversaire.",
@@ -119894,9 +119893,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"fayot\" in the slang sense \"teacher's pet,\" not the given meaning \"haricot blanc sec.\""
+    "reason": "The sentence uses \"fayot\" in the slang sense (\"toady\"), not the given meaning (\"haricot blanc sec\")."
   },
   "fr/c2.json|SWINGUER": {
     "sentence": "Les branches des saules commencent à swinguer doucement sous la brise du soir.",
@@ -119991,7 +119990,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The word \"frisé\" is used in its culinary sense (curly kale), not in the meaning \"qui forme des boucles serrées\" (tight curls)."
   },
@@ -120372,11 +120371,11 @@
     "gate": 2
   },
   "fr/c2.json|STOKER": {
-    "sentence": "Le matin, il faut toujours stoker la chaudière avant de partir.",
+    "sentence": "Le matin, il faut stoker la chaudière pour maintenir la maison au chaud en hiver.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "\"Stoker\" is not a standard French word; the correct term is \"alimenter\" or \"ravitailler.\""
   },
@@ -206617,13 +206616,12 @@
     "gate": 2
   },
   "fr/a2.json|SUICIDER": {
-    "sentence": "Ne t’inquiète pas, personne ne veut se suicider.",
+    "sentence": "Il ne faut jamais se suicider, même quand la vie est difficile.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "a2",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The sentence contains the word \"suicider,\" which relates to self-harm and suicide, making it unsuitable for a general-audience learning app."
+    "at": "2026-11-29",
+    "gate": 2
   },
   "fr/a2.json|LIAISON": {
     "sentence": "La liaison entre l'école et les parents est très importante.",
@@ -207020,13 +207018,13 @@
     "gate": 2
   },
   "fr/a2.json|PIS": {
-    "sentence": "Le chat dort avec sa tête sur son pis.",
+    "sentence": "Il a mal au pis après être tombé en patinant.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"pis\" is not a standard A2-level term for \"partie postérieure du corps humain\" (that would be \"derrière\" or \"postérieur\"); it means \"udder\" in French."
+    "reason": "The word \"pis\" is not a standard A2-level term for \"partie postérieure du corps humain\" (use \"fesses\" instead), and the sentence implies injury in a way that may be unsuitable for a general-audience app."
   },
   "fr/a2.json|VOLANT": {
     "sentence": "Prends le volant.",
@@ -208022,7 +208020,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The sentence uses \"traite\" in the sense of \"bill of exchange\" (financial document), not \"accord ou contrat entre deux parties,\" and \"Je vous paye la traite\" is too advanced for A2."
   },
@@ -208348,13 +208346,13 @@
     "gate": 2
   },
   "fr/a2.json|LOVER": {
-    "sentence": "Ce lover admire beaucoup la nature et passe ses week-ends à photographier les paysages.",
+    "sentence": "Je suis un lover de la musique classique.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"lover\" is not a standard French word at CEFR A2; the sentence mixes English and French incorrectly."
+    "reason": "\"Lover\" is not a standard French word; the correct term is \"amateur\" or \"fan\"."
   },
   "fr/a2.json|GRIMPER": {
     "sentence": "Continue à grimper.",
@@ -208469,13 +208467,13 @@
     "gate": 2
   },
   "fr/a2.json|COLL": {
-    "sentence": "Le coll porte son cartable lourd.",
+    "sentence": "Un bon coll aide toujours les professeurs en classe.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"COLL\" is not a standard French word; the correct term is \"collégien\" for an A2 learner."
+    "reason": "\"Coll\" is not a standard French word; the correct term is \"élève.\""
   },
   "fr/a2.json|RÉUNIR": {
     "sentence": "Il faut réunir la famille.",
@@ -208618,9 +208616,9 @@
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"Quant\" is not a short form for \"combien\" in standard French; it is a preposition meaning \"as for\" or \"regarding.\""
+    "reason": "\"Quant\" is not a short form for \"combien\" in standard French; it is a preposition meaning \"regarding\" or \"as for.\""
   },
   "fr/a2.json|SACRIFICE": {
     "sentence": "Ton sacrifice ne fut pas vain.",
@@ -208651,7 +208649,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The sentence uses \"passe\" in the sense of \"spends\" (time), not the glossed meaning \"le temps écoulé avant le présent.\""
   },
@@ -209475,13 +209473,13 @@
     "gate": 2
   },
   "fr/a2.json|VIOL": {
-    "sentence": "Ce crime horrible s’appelle un viol.",
+    "sentence": "C'est un crime horrible que le viol.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"viol\" and the concept of \"agression sexuelle grave\" are too advanced for CEFR A2 learners."
+    "reason": "The word \"viol\" and the concept of \"agression sexuelle grave\" are too advanced and inappropriate for a general-audience A2 French learning app."
   },
   "fr/a2.json|THÉRAPIE": {
     "sentence": "La thérapie a échoué.",
@@ -210333,7 +210331,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The sentence contains a violent threat (\"vous poignarder de toutes mes forces\"), which violates the suitability criteria for a general-audience learning app."
   },
@@ -226450,13 +226448,13 @@
     "gate": 2
   },
   "fr/c2.json|HASCHICH": {
-    "sentence": "La combustion du haschich dégage une odeur caractéristique qui persiste longtemps dans une pièce fermée.",
+    "sentence": "L'usage traditionnel du haschich en Inde remonte à des siècles, souvent associé à des pratiques spirituelles.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes a reference to drugs (\"haschich\"), which violates the general-audience suitability criteria."
+    "reason": "The sentence includes a drug reference (\"haschich\"), which violates the general-audience suitability criteria."
   },
   "fr/c2.json|ALIM": {
     "sentence": "Ce nouvel alim bio contient des ingrédients 100% naturels.",
@@ -228631,13 +228629,13 @@
     "gate": 2
   },
   "fr/c2.json|HASCHISCH": {
-    "sentence": "L'usage récréatif du haschisch est strictement réglementé dans de nombreux pays.",
+    "sentence": "L’odeur âcre du haschisch flottait dans l’air, rappelant les soirées estivales en bord de Méditerranée.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes a drug reference (\"haschisch\"), which violates the general-audience suitability criteria."
+    "reason": "The sentence includes a reference to drugs (\"haschisch\"), which violates the general-audience suitability criteria."
   },
   "fr/c2.json|PAPAUTÉ": {
     "sentence": "L’exercice de la papauté exige une sagesse et une humilité exceptionnelles.",
@@ -274848,7 +274846,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The sentence uses \"basket-ball\" (hyphenated) and does not include the word \"basket\" as defined."
   },
@@ -278442,13 +278440,12 @@
     "gate": 2
   },
   "fr/c2.json|AGONISANT": {
-    "sentence": "L’espoir agissant semble agonisant dans la société actuelle.",
+    "sentence": "L’espoir agonisant des derniers partisans s’éteignit avec l’aube.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The sentence uses \"agissant\" instead of \"agonisant,\" which is incorrect for the given meaning."
+    "at": "2026-11-29",
+    "gate": 2
   },
   "fr/c2.json|GÉLATINEUX": {
     "sentence": "Le fromage blanc était trop gélatineux pour être apprécié.",
@@ -279736,6 +279733,39 @@
   },
   "pt/c2.json|ACARICIAR": {
     "sentence": "Eu quero acariciar você.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "fr/a2.json|BOITE": {
+    "sentence": "Cette boite est vide.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "fr/c2.json|CONCORDER": {
+    "sentence": "Les données recueillies concorder avec les résultats de l'étude précédente.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The verb \"concorder\" is incorrectly conjugated; it should be \"concordent\" in the present tense."
+  },
+  "fr/c2.json|ÉGRATIGNER": {
+    "sentence": "En escaladant, il n’a fait que s’égratigner légèrement contre la paroi rocheuse.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "fr/c2.json|ORDONNÉ": {
+    "sentence": "Je suis ordonné.",
     "source": "tatoeba",
     "verdict": "pass",
     "level": "c2",
