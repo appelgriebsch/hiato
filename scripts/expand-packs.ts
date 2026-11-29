@@ -896,7 +896,10 @@ function growFrItFiltered(lang: 'fr' | 'it'): FrFiltered[] {
   const filtered = filterFrRows(
     rows,
     inflected,
-    (word) => !EXTRA_STOP.has(word) && isWordOfLang(lang, word),
+    (word) =>
+      !EXTRA_STOP.has(word) &&
+      isWordOfLang(lang, word) &&
+      !listedNameRejected(lang, word, NAMES),
     DENY,
     lang,
   )

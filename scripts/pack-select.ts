@@ -46,8 +46,8 @@ export const BAND_TARGETS: Record<SelectLang, Record<PackCefr, number>> = {
   pt: { a1: 1000, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
   de: { a1: 1000, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
   es: { a1: 1000, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
-  fr: { a1: 881, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
-  it: { a1: 703, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
+  fr: { a1: 820, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
+  it: { a1: 680, a2: 1000, b1: 1000, b2: 1000, c1: 1000, c2: 1000 },
 }
 
 export function bandTarget(lang: SelectLang, cefr: PackCefr): number {
