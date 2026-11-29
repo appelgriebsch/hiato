@@ -7,6 +7,7 @@
  *
  *   bun run scripts/apply-lemma-pos.ts            (after build-lemma-pos.ts)
  *   bun run scripts/apply-lemma-pos.ts --dry-run
+ *   bun run scripts/apply-lemma-pos.ts --lang=de --levels=a1   # only those packs (#410)
  *
  * ADR 0055 amended (#339): `--fill-exempt` additionally fills lemmas that have no
  * licensed pos source (scripts/data/pos-exempt.txt — all PT plus de/es/it
@@ -35,9 +36,12 @@ import {
 } from './lemma-pos'
 import { mistralChat, readMistralKey } from './mistral-chat'
 import {
+  isPackCefr,
+  isPackLang,
   isPackPos,
   PACK_CEFR_LEVELS,
   PACK_LANGS,
+  type PackCefr,
   type PackLang,
   type PackPos,
 } from '../src/packs/schema'
@@ -136,11 +140,14 @@ function readExemptLines(): ExemptLine[] {
 }
 
 /** gloss per nfcUpper(word) per lang, indexed from the shipped packs. */
-function glossIndex(): Map<PackLang, Map<string, string>> {
+function glossIndex(
+  langs: readonly PackLang[] = PACK_LANGS,
+  levels: readonly PackCefr[] = PACK_CEFR_LEVELS,
+): Map<PackLang, Map<string, string>> {
   const out = new Map<PackLang, Map<string, string>>()
-  for (const lang of PACK_LANGS) {
+  for (const lang of langs) {
     const m = new Map<string, string>()
-    for (const cefr of PACK_CEFR_LEVELS) {
+    for (const cefr of levels) {
       const f = path.join(PACKS, lang, `${cefr}.json`)
       if (!existsSync(f)) continue
       const pack = JSON.parse(readFileSync(f, 'utf8')) as PackFile
@@ -163,9 +170,12 @@ async function fillExemptPos(): Promise<void> {
     console.log('pos-exempt.txt is empty — nothing to fill')
     return
   }
-  const glosses = glossIndex()
+  // Exempt lines carry no CEFR band, so --levels= cannot scope this repair mode.
+  const scopeLangs = new Set(parseScope().langs)
+  const glosses = glossIndex([...scopeLangs])
   const byLang = new Map<PackLang, ExemptLine[]>()
   for (const e of exempt) {
+    if (!scopeLangs.has(e.lang)) continue
     const arr = byLang.get(e.lang) ?? []
     arr.push(e)
     byLang.set(e.lang, arr)
@@ -262,17 +272,47 @@ async function fillExemptPos(): Promise<void> {
   )
 }
 
+/**
+ * Optional --lang=de --levels=a1 scope (#410): only the selected packs are
+ * rewritten (and their pin entries refreshed); all other packs keep their
+ * committed pin entries untouched. Defaults: all languages, all bands.
+ */
+function parseScope(): { langs: PackLang[]; levels: PackCefr[] } {
+  const langs: PackLang[] = []
+  const levels: PackCefr[] = []
+  for (const a of process.argv.slice(2)) {
+    if (a.startsWith('--lang=')) {
+      for (const v of a.slice('--lang='.length).split(',')) {
+        const id = v.trim().toLowerCase()
+        if (!isPackLang(id)) throw new Error(`invalid --lang=${id}`)
+        langs.push(id)
+      }
+    } else if (a.startsWith('--levels=')) {
+      for (const v of a.slice('--levels='.length).split(',')) {
+        const id = v.trim().toLowerCase()
+        if (!isPackCefr(id)) throw new Error(`invalid --levels=${id}`)
+        levels.push(id)
+      }
+    }
+  }
+  return {
+    langs: langs.length ? langs : [...PACK_LANGS],
+    levels: levels.length ? levels : [...PACK_CEFR_LEVELS],
+  }
+}
+
 async function main() {
   const dryRun = process.argv.includes('--dry-run')
   const fillExempt = process.argv.includes('--fill-exempt')
+  const { langs, levels } = parseScope()
   const posMap: LemmaPosMap = loadLemmaPosMap()
   const posGate = loadPosGateLog()
   const pin: PackPinFile = JSON.parse(readFileSync(PIN_PATH, 'utf8')) as PackPinFile
   let totalBefore = 0
   let totalAfter = 0
 
-  for (const lang of PACK_LANGS) {
-    for (const cefr of PACK_CEFR_LEVELS) {
+  for (const lang of langs) {
+    for (const cefr of levels) {
       const rel = `${lang}/${cefr}.json`
       const file = path.join(PACKS, rel)
       const before = readFileSync(file, 'utf8')

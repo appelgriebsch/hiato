@@ -56,4 +56,41 @@ describe('expand-packs --grow --dry-run (fixture candidates, ADR 0058 / #328)', 
     // Zero changes under public/packs/.
     expect(snapshotPacks()).toEqual(before)
   })
+
+  test('--levels=a1 scopes the run to one band and never counts higher-level items for it', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'hiato-grow-levels-'))
+    // One candidate that is already shipped in en/a2 (a higher level): it must
+    // be excluded from en/a1 capacity via the cross-pack fold-key `taken` set.
+    const a2 = JSON.parse(
+      readFileSync(path.join(REPO, 'public/packs/en/a2.json'), 'utf8'),
+    ) as { lemmas: { word: string }[] }
+    const shippedA2Word = a2.lemmas[0]!.word.toUpperCase()
+    const candidates: Record<string, string[]> = {
+      'en/a1': ['ZYXWVQ', 'QZVWXJ', 'JXQWVZ', 'ZQXVWJ', 'XVQZWJ', shippedA2Word],
+      'en/a2': ['AAAAAA'],
+    }
+    const fixture = path.join(dir, 'candidates.json')
+    writeFileSync(fixture, JSON.stringify(candidates))
+
+    const before = snapshotPacks()
+    const res = spawnSync(
+      'bun',
+      ['scripts/expand-packs.ts', '--grow', '--dry-run', '--lang=en', '--levels=a1'],
+      {
+        cwd: REPO,
+        env: { ...process.env, HIATO_GROW_CANDIDATES: fixture },
+        encoding: 'utf8',
+        timeout: 180_000,
+      },
+    )
+    expect(res.status).toBe(0)
+    expect(res.stderr).not.toContain('Error')
+    // Only the selected band is planned/reported.
+    expect(res.stdout).toMatch(/en\/a1: existing \d+, capacity 5,/)
+    expect(res.stdout).not.toMatch(/en\/a2:/)
+    expect(res.stdout).toContain('| en/a1 |')
+    expect(res.stdout).not.toContain('| en/a2 |')
+    // Zero changes under public/packs/.
+    expect(snapshotPacks()).toEqual(before)
+  })
 })

@@ -22,6 +22,7 @@
  *   bun run scripts/lemma-extras.ts            # wiktextract + Mistral fallback (needs key for fallback)
  *   bun run scripts/lemma-extras.ts --dry-run  # wiktextract only, no writes
  *   bun run scripts/lemma-extras.ts --lang=pt   # one language only (#362)
+ *   bun run scripts/lemma-extras.ts --lang=de --levels=a1   # one lang+level pack only (#410)
  */
 import {
   createReadStream,
@@ -43,7 +44,10 @@ import readline from 'node:readline'
 import {
   FAMILY_MAX,
   IPA_MAX,
+  PACK_CEFR_LEVELS,
   PACK_LANGS,
+  isPackCefr,
+  type PackCefr,
   type PackLang,
   type WordPack,
 } from '../src/packs/schema'
@@ -350,9 +354,12 @@ function loadGateLog(): ExtrasGateLog {
   return JSON.parse(readFileSync(GATE_LOG, 'utf8')) as ExtrasGateLog
 }
 
-function shippedLemmas(lang: PackLang): { word: string; gloss?: string }[] {
+function shippedLemmas(
+  lang: PackLang,
+  levels: readonly PackCefr[] = PACK_CEFR_LEVELS,
+): { word: string; gloss?: string }[] {
   const out: { word: string; gloss?: string }[] = []
-  for (const cefr of ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const) {
+  for (const cefr of levels) {
     const f = path.join(PACKS, lang, `${cefr}.json`)
     if (!existsSync(f)) continue
     const pack = JSON.parse(readFileSync(f, 'utf8')) as WordPack
@@ -374,6 +381,16 @@ async function main() {
     }
   }
   const langs = onlyLangs ?? PACK_LANGS
+  // --levels=a1,b2 scopes the run to those CEFR packs (e.g. #410 grow follow-ups
+  // for a single lang+level); default: all six bands.
+  const levelsArg = process.argv.find((a) => a.startsWith('--levels='))
+  const levels = (
+    levelsArg ? levelsArg.slice('--levels='.length).split(',').map((s) => s.trim().toLowerCase()) : []
+  ).filter(Boolean)
+  for (const l of levels) {
+    if (!isPackCefr(l)) throw new Error(`invalid --levels=${l}`)
+  }
+  const levelFilter: PackCefr[] = levels.length ? (levels as PackCefr[]) : [...PACK_CEFR_LEVELS]
   const apiKey = readMistralKey()
   if (!dryRun && !apiKey) {
     console.warn('no MISTRAL_API_KEY — running wiktextract-only (fallback gaps will be reported, not filled)')
@@ -388,7 +405,7 @@ async function main() {
   for (const lang of langs) {
     const dest = await downloadWx(lang)
     void dest
-    const lemmas = shippedLemmas(lang)
+    const lemmas = shippedLemmas(lang, levelFilter)
     const wanted = new Set(lemmas.map((l) => nfcUpper(l.word)))
     const extracted = await extractLang(lang, wanted)
 
@@ -471,7 +488,7 @@ async function main() {
     }
 
     if (!dryRun) {
-      for (const cefr of ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const) {
+      for (const cefr of levelFilter) {
         const rel = `${lang}/${cefr}.json`
         const file = path.join(PACKS, rel)
         if (!existsSync(file)) continue
