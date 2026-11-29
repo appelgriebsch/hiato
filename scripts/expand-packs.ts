@@ -434,6 +434,8 @@ async function generateGlosses(
   lang: Lang,
   words: string[],
   cache: Record<string, string>,
+  /** #423: target pack band — when set, the prompt demands CEFR-band-safe words. */
+  cefr?: PackCefr,
 ): Promise<void> {
   const missing = words.filter((w) => glossRejected(lang, w, cache[w]))
   if (missing.length === 0) return
@@ -445,6 +447,13 @@ async function generateGlosses(
     )
   }
 
+  // #423: band-aware + stem-safe rules, so --grow glosses do not fail the
+  // hint ceiling or the stem/family spoiler gate on first write.
+  const bandRules = cefr
+    ? `CEFR level ${cefr.toUpperCase()}: use ONLY words a ${cefr.toUpperCase()} learner already knows — no word above ${cefr.toUpperCase()} level. ` +
+      `Never use the lemma itself, any inflected/derived form of it, or any word sharing its first 4 letters or its word stem. `
+    : ''
+
   const BATCH = 60
   console.log(`Generating ${missing.length} ${lang} glosses in batches of ${BATCH}…`)
   for (let i = 0; i < missing.length; i += BATCH) {
@@ -452,7 +461,8 @@ async function generateGlosses(
     const prompt =
       `Language: ${LANG_NAME[lang]} (${lang}).\n` +
       `Write a short learner dictionary gloss for each lemma in ${LANG_NAME[lang]} only (one simple sentence or clause).\n` +
-      `Rules: never include the lemma itself as a whole word in its gloss (do not start with the lemma); ` +
+      `Rules: ${bandRules}` +
+      `never include the lemma itself as a whole word in its gloss (do not start with the lemma); ` +
       `no letter-count or classroom-template fluff; no NSFW; never define a lemma as a given name, surname, or person. ${GLOSS_STYLE[lang]}\n` +
       `Return JSON object mapping each UPPERCASE lemma to its gloss string.\n` +
       `Lemmas:\n${batch.join('\n')}`
@@ -490,6 +500,9 @@ async function generateGlosses(
       const prompt =
         `Language: ${LANG_NAME[lang]} (${lang}).\n` +
         `For each lemma, write a short ${LANG_NAME[lang]} learner gloss that does NOT contain the lemma as a whole word at all.\n` +
+        (cefr
+          ? `CEFR level ${cefr.toUpperCase()}: use ONLY words a ${cefr.toUpperCase()} learner already knows. Do NOT use the lemma, any inflected/derived form of it, or any word sharing its first 4 letters or its word stem.\n`
+          : '') +
         `${GLOSS_STYLE[lang]} Define the meaning using other ${LANG_NAME[lang]} words only. JSON object mapping UPPERCASE lemma → gloss.\n` +
         batch.map((w) => `- ${w}`).join('\n')
       try {
@@ -1100,7 +1113,11 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
     if (appendedWords.length === 0) continue
     const glossCache = loadGlossCache(lang)
     const synCache = loadSynonymCache(lang)
-    await generateGlosses(lang, appendedWords, glossCache)
+    // #423: generate per band so each prompt can demand CEFR-band-safe words.
+    for (const cefr of opts.levels) {
+      const ws = bands[cefr]!.appended
+      if (ws.length) await generateGlosses(lang, ws, glossCache, cefr)
+    }
     saveGlossCache(lang, glossCache)
     await generateSynonyms(lang, appendedWords, synCache, DENY, (cache) =>
       saveSynonymCache(lang, cache), dictsReady() ? isWordOfLang : undefined,
@@ -1108,10 +1125,11 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
     saveSynonymCache(lang, synCache)
 
     // #410: gate every appended lemma with the checks packs:check runs after
-    // the write (stem/family spoiler #179/#193, hint ceiling) against the
-    // projected post-grow easiest-band map, so a grow can never ship a pack
-    // that fails the checker. Dropping a low-band append can raise another
-    // append's hint tokens, so iterate until the kept set is stable.
+    // the write (stem/family spoiler #179/#193, hint ceiling, person/place-name
+    // gloss #423) against the projected post-grow easiest-band map, so a grow
+    // can never ship a pack that fails the checker. Dropping a low-band append
+    // can raise another append's hint tokens, so iterate until the kept set is
+    // stable.
     const enTags = lang === 'en' ? loadEnEasiestCefr() : null
     const keptByBand: Record<string, string[]> = {}
     for (const cefr of opts.levels) keptByBand[cefr] = [...bands[cefr]!.appended]
@@ -1128,14 +1146,17 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
         lemmaEasiestBand: buildLemmaEasiestBand(lang, projected),
         stemCache: stemCacheByLang[lang] ?? new Map<string, string[]>(),
         enEasiestTag: enTags,
+        names: NAMES,
       }
       let dropped = 0
+      const retryByBand: Record<string, string[]> = {}
       for (const cefr of opts.levels) {
         const kept: string[] = []
         for (const w of keptByBand[cefr]!) {
           if (glossRejected(lang, w, glossCache[w])) {
             console.warn(`${lang}/${cefr}: grow gate dropped ${w} — no clean gloss`)
             dropped++
+            ;(retryByBand[cefr] ??= []).push(w)
             continue
           }
           const chips = cleanSynonyms(lang, w, synCache[w])
@@ -1152,6 +1173,7 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
           if (!gate.ok) {
             console.warn(`${lang}/${cefr}: grow gate dropped ${w} — ${gate.reasons.join('; ')}`)
             dropped++
+            ;(retryByBand[cefr] ??= []).push(w)
             continue
           }
           if (gate.reasons.length) {
@@ -1162,6 +1184,19 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
         keptByBand[cefr] = kept
       }
       if (!dropped) break
+      // #423: regenerate glosses for the dropped lemmas with the band-aware,
+      // stem-safe prompt and re-queue them, so a ceiling/spoiler failure is
+      // retried in-run instead of sticking on the next run via a stale cache
+      // entry (a cached gloss that fails only the ceiling was never re-made).
+      for (const w of opts.levels.flatMap((c) => retryByBand[c] ?? [])) delete glossCache[w]
+      for (const cefr of opts.levels) {
+        const ws = retryByBand[cefr] ?? []
+        if (ws.length) {
+          await generateGlosses(lang, ws, glossCache, cefr)
+          keptByBand[cefr] = [...keptByBand[cefr]!, ...ws]
+        }
+      }
+      saveGlossCache(lang, glossCache)
     }
     if (synDirty) saveSynonymCache(lang, synCache)
 

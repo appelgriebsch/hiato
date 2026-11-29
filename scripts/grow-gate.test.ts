@@ -92,4 +92,65 @@ describe('gateGrownLemma (#410 grow gate)', () => {
     expect(r.ok).toBe(false)
     expect(r.reasons.join(' ')).toContain('tag')
   })
+
+  test('#423: IT given-name gloss drops the lemma even off the name list (TONINO case)', () => {
+    const r = gateGrownLemma(
+      'it',
+      'c1',
+      { word: 'TONINO', gloss: 'nome proprio maschile.', synonyms: [] },
+      { lemmaEasiestBand: new Map([['TONINO', 'c1']]), stemCache: new Map(), enEasiestTag: null },
+    )
+    expect(r.ok).toBe(false)
+    expect(r.reasons.join(' ')).toContain('person/place-name gloss')
+  })
+
+  test('#423: DE named-place gloss drops the lemma (BRABANT case)', () => {
+    const r = gateGrownLemma(
+      'de',
+      'c2',
+      { word: 'BRABANT', gloss: 'eine historische Region in Europa.', synonyms: [] },
+      { lemmaEasiestBand: new Map([['BRABANT', 'c2']]), stemCache: new Map(), enEasiestTag: null },
+    )
+    expect(r.ok).toBe(false)
+    expect(r.reasons.join(' ')).toContain('person/place-name gloss')
+  })
+
+  test('#423: FR named-place gloss drops the lemma (fr rule needs no name list)', () => {
+    const r = gateGrownLemma(
+      'fr',
+      'a2',
+      { word: 'LILLE', gloss: 'ville du nord de la France', synonyms: [] },
+      { lemmaEasiestBand: new Map([['LILLE', 'a2']]), stemCache: new Map(), enEasiestTag: null },
+    )
+    expect(r.ok).toBe(false)
+    expect(r.reasons.join(' ')).toContain('person/place-name gloss')
+  })
+
+  test('#423: a listed name with a person gloss drops via ctx.names; a clean gloss on an unlisted word passes', () => {
+    const names = new Set(['TONINO'])
+    const listed = gateGrownLemma(
+      'it',
+      'c1',
+      { word: 'TONINO', gloss: 'nome proprio maschile.', synonyms: [] },
+      {
+        lemmaEasiestBand: new Map([['TONINO', 'c1']]),
+        stemCache: new Map(),
+        enEasiestTag: null,
+        names,
+      },
+    )
+    expect(listed.ok).toBe(false)
+    const clean = gateGrownLemma(
+      'de',
+      'a1',
+      { word: 'HAUS', gloss: 'ein Gebäude zum Wohnen', synonyms: [] },
+      {
+        lemmaEasiestBand: new Map([['HAUS', 'a1']]),
+        stemCache: new Map(),
+        enEasiestTag: null,
+        names,
+      },
+    )
+    expect(clean.ok).toBe(true)
+  })
 })
