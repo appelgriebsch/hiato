@@ -4,6 +4,7 @@
  * The scorer runs on every band. packs:check fails A1–C2 (all 30 packs). Pure — no I/O.
  */
 import { foldKey, type SelectLang } from './pack-select'
+import { letterTokens } from './lemma-denylist'
 import { isPackLang, type PackCefr, type PackLang } from '../src/packs/schema'
 
 export const CEFR_RANK: Record<string, number> = {
@@ -95,7 +96,7 @@ function tokenize(text: string): string[] {
   return out
 }
 
-function candidatesFor(
+export function candidatesFor(
   lang: SelectLang,
   surface: string,
   stemCache: HintCeilingInputs['stemCache'],
@@ -218,6 +219,62 @@ export function buildLemmaEasiestBand(
 export type PackBandSnapshot = {
   rel: string
   pack: { lang: string; cefr: string; lemmas: { word: string }[] }
+}
+
+export type AppendSnapshot = {
+  cefr: string
+  lemmas: { word: string; gloss?: string; synonyms?: string[] }[]
+}
+
+/**
+ * Reverse index for the cross-pack coupling the hint ceiling creates (#410):
+ * appending a word to a pack adds its fold-key to the easiest-band map, which can
+ * resolve a gloss/synonym token that previously had NO pack-lemma candidate and
+ * push that token above a lower pack's ceiling (de: appending ABSCHNITT to c2
+ * turns STÜCK's "Abschnitt" chip in a2 into a C2 token). Maps candidate fold-key
+ * → bands of packs holding an unresolved token whose candidates include it.
+ * Tokens already resolved by some pack lemma are safe: adding a map entry can
+ * only lower their easiest band, never raise it.
+ */
+export function appendBreakIndex(
+  lang: SelectLang,
+  snapshots: readonly AppendSnapshot[],
+  stemCache: Map<string, string[]>,
+): Map<string, PackCefr[]> {
+  const easiest = buildLemmaEasiestBand(lang, [...snapshots])
+  const index = new Map<string, PackCefr[]>()
+  for (const pack of snapshots) {
+    const band = pack.cefr as PackCefr
+    for (const L of pack.lemmas) {
+      const tokens = [...letterTokens(L.gloss ?? ''), ...(L.synonyms ?? [])]
+      for (const t of tokens) {
+        const cands = candidatesFor(lang, t, stemCache)
+        if (cands.some((c) => easiest.has(c.folded))) continue
+        for (const c of cands) {
+          const arr = index.get(c.folded) ?? []
+          if (!arr.includes(band)) arr.push(band)
+          index.set(c.folded, arr)
+        }
+      }
+    }
+  }
+  return index
+}
+
+/**
+ * True when appending `word` at band `cefr` would push an unresolved token of a
+ * strictly lower pack above that pack's ceiling. Appends to a1 can never break
+ * (no lower band); appends to c2 can break every lower pack.
+ */
+export function appendBreaksCeiling(
+  lang: SelectLang,
+  word: string,
+  cefr: PackCefr,
+  index: ReadonlyMap<string, readonly PackCefr[]>,
+): boolean {
+  const bands = index.get(foldKey(lang, word))
+  if (!bands) return false
+  return bands.some((b) => cefrAbove(cefr, b))
 }
 
 /** lang → foldKey → easiest band, from a full pack snapshot list. */

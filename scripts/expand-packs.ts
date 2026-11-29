@@ -47,6 +47,8 @@ import {
   planGrowBand,
   PT_EXPAND_EXCLUDE,
 } from './pack-select'
+import { appendBreakIndex, appendBreaksCeiling } from './hint-ceiling'
+import { loadHintStemCache } from './hint-ceiling-data'
 import { checkPackBudget, type PackByteSnapshot } from './packs-check-lib'
 import { loadPackPin, packPinEntry } from './pack-pin'
 import { PACK_CEFR_LEVELS, type PackCefr, type PackPos } from '../src/packs/schema'
@@ -977,11 +979,27 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
     const packs: Record<string, ShippedPack> = {}
     for (const cefr of PACK_CEFR_LEVELS) packs[cefr] = loadShippedPack(lang, cefr)
     const taken = loadFoldKeysFromPackLemmas(lang, Object.values(packs))
+    // #410: the easiest-band map grows with every appended lemma, so a
+    // candidate can resolve a lower pack's unresolved gloss/synonym token and
+    // push it above that pack's hint ceiling (committed-lemma breakage). The
+    // guard drops such candidates before planning, keeping capacity honest.
+    const breakIndex = appendBreakIndex(
+      lang,
+      PACK_CEFR_LEVELS.map((c) => ({ cefr: c, lemmas: packs[c]!.lemmas })),
+      loadHintStemCache()[lang] ?? new Map<string, string[]>(),
+    )
     const bands: Record<string, GrowBandPlan> = {}
     for (const cefr of opts.levels) {
-      const candidates = override
+      let candidates = override
         ? (override[`${lang}/${cefr}`] ?? [])
         : realGrowCandidates(lang, cefr)
+      const before = candidates.length
+      candidates = candidates.filter((w) => !appendBreaksCeiling(lang, w, cefr, breakIndex))
+      if (candidates.length !== before) {
+        console.log(
+          `${lang}/${cefr}: ceiling guard dropped ${before - candidates.length} candidates that would break lower packs`,
+        )
+      }
       const plan = planGrowBand(
         lang,
         cefr,
@@ -990,6 +1008,7 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
         taken,
         DENY,
       )
+      for (const w of plan.appended) breakIndex.delete(foldKey(lang, w))
       bands[cefr] = plan
       console.log(
         `${lang}/${cefr}: existing ${plan.existing}, capacity ${plan.capacity}, target ${plan.target} (cap ${PACK_TARGET_CAP}), bandTarget ${plan.bandTarget}, room ${plan.room}, append ${plan.appended.length}`,
