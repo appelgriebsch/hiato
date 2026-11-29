@@ -35448,7 +35448,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "b2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The sentence does not use \"SIMÓN\" in the meaning given by the gloss (\"que está de acuerdo o responde afirmativamente\")."
   },
@@ -109996,13 +109996,13 @@
     "gate": 2
   },
   "es/c1.json|COLECTO": {
-    "sentence": "El museo colecto obras de artistas emergentes para su nueva exposición.",
+    "sentence": "El museo colecto obras de diversos artistas contemporáneos.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The verb \"colecto\" is incorrect; the correct form is \"colecta\" (3rd person singular present tense)."
+    "reason": "The verb \"colecto\" is not standard Spanish; the correct form is \"colecta\" (3rd person singular present tense)."
   },
   "es/c1.json|ERGUIDO": {
     "sentence": "El roble siguió erguido después de la tormenta.",
@@ -110157,13 +110157,13 @@
     "gate": 2
   },
   "es/c1.json|CARMINAR": {
-    "sentence": "Hoy me gusta carminar por el parque al atardecer.",
+    "sentence": "El anciano suele carminar por el parque al atardecer para relajarse.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "\"Carminar\" is not a standard Spanish word; the correct term is \"caminar.\""
+    "reason": "The word \"carminar\" is not a standard Spanish word; the correct term is \"caminar.\""
   },
   "es/c1.json|INHALADOR": {
     "sentence": "¿Qué tipo de inhalador usas?",
@@ -155609,9 +155609,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "b1",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence does not use \"MIENTA\" in the meaning of \"planta aromática de hojas verdes y sabor fresco\"; it uses the verb \"mentir\" (to lie)."
+    "reason": "The sentence does not use \"MIENTA\" in the meaning \"planta aromática de hojas verdes y sabor fresco\"; it uses the verb \"mentir\" (to lie)."
   },
   "es/b1.json|FICCIÓN": {
     "sentence": "¿Es verdad o ficción?",
@@ -155894,13 +155894,12 @@
     "gate": 2
   },
   "es/b1.json|RECOGIDO": {
-    "sentence": "El trigo se guarda en el lugar recogido para protegerlo del frío.",
+    "sentence": "El lugar recogido para los libros está al fondo del pasillo.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "b1",
-    "at": "2026-11-25",
-    "gate": 2,
-    "reason": "The word \"recogido\" is not typically used in the sense of \"a place where something is stored\" at CEFR B1; it usually means \"secluded\" or \"picked up.\""
+    "at": "2026-11-29",
+    "gate": 2
   },
   "es/b1.json|JAMÓN": {
     "sentence": "Como jamón.",
@@ -157827,9 +157826,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "b1",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence does not use \"ALCANZADO\" in the meaning \"Objeto que está a la distancia necesaria para tomarlo.\""
+    "reason": "The sentence does not use \"alcanzado\" in the given meaning; it means \"reached\" (a verdict), not \"within reach.\""
   },
   "es/b1.json|RUDO": {
     "sentence": "Soy muy rudo.",
@@ -160209,13 +160208,12 @@
     "gate": 2
   },
   "es/b2.json|MICROONDA": {
-    "sentence": "Pon la comida en el microonda para calentarla rápidamente.",
+    "sentence": "Calienta la comida en el microonda en vez del horno para ahorrar energía.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "b2",
-    "at": "2026-11-25",
-    "gate": 2,
-    "reason": "The word \"microonda\" should be masculine (\"el microondas\"), not feminine (\"el microonda\")."
+    "at": "2026-11-29",
+    "gate": 2
   },
   "es/b2.json|NEUTRAL": {
     "sentence": "Soy neutral.",
@@ -161050,13 +161048,13 @@
     "gate": 2
   },
   "es/b2.json|PORRO": {
-    "sentence": "Fumar un porro en público puede causar problemas con la policía.",
+    "sentence": "Fumar un porro en la playa al atardecer relaja más que el té.",
     "source": "mistral",
     "verdict": "reject",
     "level": "b2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes a reference to drugs (\"PORRO\"), which violates the general-audience suitability criteria."
+    "reason": "The sentence includes a reference to drugs (\"porro\"), which violates the general-audience app guidelines."
   },
   "es/b2.json|EFICAZ": {
     "sentence": "Debemos buscar un método eficaz.",
@@ -163947,13 +163945,13 @@
     "gate": 2
   },
   "es/b2.json|GILIPOLLEZ": {
-    "sentence": "¡Vaya gilipollez decir que el cielo es verde solo por verlo así!",
+    "sentence": "Decir que el cielo es verde fue una gilipollez de ese niño.",
     "source": "mistral",
     "verdict": "reject",
     "level": "b2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"gilipollez\" is highly colloquial and vulgar, exceeding B2 level and being unsuitable for a general-audience learning app."
+    "reason": "\"Gilipollez\" is highly colloquial and offensive slang, exceeding B2 level and unsuitable for a general-audience app."
   },
   "es/b2.json|PEPINILLO": {
     "sentence": "Comprá un pepinillo.",
@@ -164692,13 +164690,13 @@
     "gate": 2
   },
   "es/c1.json|LINDAR": {
-    "sentence": "El parque lindar con la escuela es perfecto para que los niños jueguen después de clase.",
+    "sentence": "El parque lindar con nuestra escuela ofrece sombra y aire fresco.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"lindar\" is not commonly used or taught at CEFR C1 level in Spanish; it is too obscure for general learners."
+    "reason": "The verb \"lindar\" is not typically used in this way in standard Spanish; the correct verb for \"to border\" is \"limitar con.\""
   },
   "es/c1.json|UNTAR": {
     "sentence": "Prefiero untar las tostadas con mantequilla salada.",
@@ -165277,13 +165275,13 @@
     "gate": 2
   },
   "es/c1.json|INVENTE": {
-    "sentence": "El artista siempre intenta invente nuevas formas de expresión.",
+    "sentence": "El escritor invente una historia tan original que todos queden fascinados con su imaginación.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The verb \"invente\" is incorrectly conjugated; the correct form for the sentence is \"inventa\" (present indicative)."
+    "reason": "The verb \"invente\" is incorrectly conjugated in the sentence; it should be \"inventó\" (preterite) or \"invente\" (present subjunctive) for the intended meaning, but the sentence structure does not clearly fit C1 level for learners."
   },
   "es/c1.json|ARBITRARIO": {
     "sentence": "El árbitro es arbitrario por definición.",
@@ -165322,7 +165320,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The sentence does not use \"ABARCA\" in the meaning \"calzado rústico sin talón\" (rustic footwear without a heel)."
   },
@@ -165771,9 +165769,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence contains archaic/poetic language (\"necio\", \"aprenden todos\") and a proverb structure that exceeds typical C1 learner content, making it unsuitable for a general-audience app."
+    "reason": "The sentence contains an archaic/poetic structure (\"barba del necio\") and a proverb that may be too culturally specific or complex for a general-audience C1 learning app."
   },
   "es/c1.json|VALIDEZ": {
     "sentence": "¿Hasta cuándo tiene validez el billete?",
@@ -167942,7 +167940,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The sentence uses \"Magneto\" as a proper noun (a character's name) rather than in the given meaning of \"aparato que usa imanes para producir energía.\""
   },
@@ -168580,13 +168578,13 @@
     "gate": 2
   },
   "es/c1.json|PEDERASTA": {
-    "sentence": "El pederasta fue condenado por sus actos inaceptables.",
+    "sentence": "El periódico denunció al pederasta que manipulaba a los niños con engaños.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-26",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence includes a crime-related context (condemned for unacceptable acts), which violates the suitability requirement for a general-audience learning app."
+    "reason": "The word \"pederasta\" is too sensitive and inappropriate for a general-audience learning app, even if it fits the CEFR C1 level."
   },
   "es/c1.json|COMPULSIÓN": {
     "sentence": "Siente una compulsión irrefrenable por limpiar continuamente.",
@@ -279769,6 +279767,62 @@
     "source": "tatoeba",
     "verdict": "pass",
     "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "es/b1.json|VARIEDAD": {
+    "sentence": "No veo mucha variedad.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "es/b2.json|ESTEROIDE": {
+    "sentence": "El médico me recetó un esteroide para reducir la inflamación rápidamente.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "es/b2.json|ATERRAR": {
+    "sentence": "La oscuridad de la noche puede aterrar a los niños pequeños.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "es/b2.json|ARRASAR": {
+    "sentence": "El rey no podía arrasar un olivar o cortar el agua en esta ciudad.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "es/c1.json|ABARCAR": {
+    "sentence": "El festival suele abarcar actuaciones de música, danza y teatro en un solo evento.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "es/c1.json|IDOLATRAR": {
+    "sentence": "En su adolescencia solía idolatrar a ese famoso deportista por su talento y dedicación al entrenamiento.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "es/c1.json|LITIGIO": {
+    "sentence": "El litigio duró varios años.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
     "at": "2026-11-29",
     "gate": 2
   }
