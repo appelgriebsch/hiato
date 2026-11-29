@@ -13,7 +13,7 @@ import { Database } from 'bun:sqlite'
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { gunzipSync } from 'node:zlib'
-import { loadDenylist, nfcUpper } from './lemma-denylist'
+import { isDeniedGlossToken, letterTokens, loadDenylist, nfcUpper } from './lemma-denylist'
 import { listedNameRejected, loadNameList, onNameList } from './lemma-names'
 import { isPersonNameGloss } from './name-gloss'
 import {
@@ -402,6 +402,12 @@ function glossRejected(lang: Lang, word: string, gloss: string | undefined): boo
   // #366: the gloss cannot rescue a listed name. Allowlisted homographs stay.
   if (listedNameRejected(lang, word, NAMES)) return true
   if (onNameList(word, NAMES) && isPersonNameGloss(gloss, lang)) return true
+  // The pack content policy applies the same denylist guards before anything
+  // reaches the caches: a gloss token the checker would reject (ADR 0066
+  // pattern hits, profanity/slur exacts) is never cached or shipped.
+  for (const tok of letterTokens(gloss)) {
+    if (isDeniedGlossToken(tok, lang, word)) return true
+  }
   return isWrongLanguageGloss(lang, gloss, isWordOfLang)
 }
 
