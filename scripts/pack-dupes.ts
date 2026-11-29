@@ -81,6 +81,21 @@ function covers(entries: readonly AccentAllowEntry[], a: string, b: string): boo
 }
 
 /**
+ * True when the accent-only pair (a, b) is covered by a reasoned allowlist
+ * entry for `lang` — genuine homographs only, never the same word twice.
+ * Used by --grow planning so an appended lemma cannot create a pair that
+ * packs:check (packDupeErrors) would fail.
+ */
+export function accentPairAllowed(
+  allowlist: AccentAllowlist,
+  lang: SelectLang,
+  a: string,
+  b: string,
+): boolean {
+  return covers(allowlist[lang] ?? [], nfcUpper(a), nfcUpper(b))
+}
+
+/**
  * Accent-only pairs (same accent key, different fold keys). Fold-key clashes
  * are reported by `exclusiveConflicts` across packs and by `validatePack`
  * inside one pack. An accent-only pair fails unless some allowlist entry

@@ -62,6 +62,7 @@ import { loadEnEasiestCefr, loadHintStemCache } from './hint-ceiling-data'
 import { checkPackBudget, type PackByteSnapshot } from './packs-check-lib'
 import { loadPackPin, packPinEntry } from './pack-pin'
 import { nextPackVersion } from './pack-version'
+import { accentKey, accentPairAllowed, loadAccentAllowlist } from './pack-dupes'
 import { PACK_CEFR_LEVELS, type PackCefr, type PackPos } from '../src/packs/schema'
 
 const ROOT = path.join(import.meta.dir, '..')
@@ -997,6 +998,25 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
     const packs: Record<string, ShippedPack> = {}
     for (const cefr of PACK_CEFR_LEVELS) packs[cefr] = loadShippedPack(lang, cefr)
     const taken = loadFoldKeysFromPackLemmas(lang, Object.values(packs))
+    // ADR 0028 addendum: accent-only pairs fail packs:check across a language's
+    // packs unless allowlisted, so --grow must never append an accent twin of
+    // a shipped or already-appended lemma (BOITE into fr/a2 while fr/a1 ships
+    // BOÎTE). foldKey keeps accents distinct, so `taken` alone misses these.
+    const accentAllow = loadAccentAllowlist()
+    const accentSeen = new Map<string, string>() // accentKey → representative word
+    for (const c of PACK_CEFR_LEVELS) {
+      for (const L of packs[c]!.lemmas) {
+        const w = nfcUpper(L.word)
+        const ak = accentKey(w)
+        if (!accentSeen.has(ak)) accentSeen.set(ak, w)
+      }
+    }
+    const accentOk = (raw: string): boolean => {
+      const other = accentSeen.get(accentKey(raw))
+      if (!other) return true
+      if (foldKey(lang, other) === foldKey(lang, raw)) return true // exact fold dupe: `taken` handles it
+      return accentPairAllowed(accentAllow, lang, other, raw)
+    }
     // #410: the easiest-band map grows with every appended lemma, so a
     // candidate can resolve a lower pack's unresolved gloss/synonym token and
     // push it above that pack's hint ceiling (committed-lemma breakage). The
@@ -1013,9 +1033,20 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
         : realGrowCandidates(lang, cefr)
       const before = candidates.length
       candidates = candidates.filter((w) => !appendBreaksCeiling(lang, w, cefr, breakIndex))
+      // Accent-twin guard: drop candidates whose accent key is already shipped
+      // (or appended earlier this run) unless the pair is allowlisted; also
+      // keep only the first candidate per accent key within this band.
+      const seenAccent = new Set<string>()
+      candidates = candidates.filter((w) => {
+        if (!accentOk(w)) return false
+        const ak = accentKey(w)
+        if (seenAccent.has(ak)) return false
+        seenAccent.add(ak)
+        return true
+      })
       if (candidates.length !== before) {
         console.log(
-          `${lang}/${cefr}: ceiling guard dropped ${before - candidates.length} candidates that would break lower packs`,
+          `${lang}/${cefr}: ceiling/accent guards dropped ${before - candidates.length} candidates that would break lower packs or form accent-only pairs`,
         )
       }
       const plan = planGrowBand(
@@ -1026,7 +1057,11 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
         taken,
         DENY,
       )
-      for (const w of plan.appended) breakIndex.delete(foldKey(lang, w))
+      for (const w of plan.appended) {
+        breakIndex.delete(foldKey(lang, w))
+        const ak = accentKey(w)
+        if (!accentSeen.has(ak)) accentSeen.set(ak, nfcUpper(w))
+      }
       bands[cefr] = plan
       console.log(
         `${lang}/${cefr}: existing ${plan.existing}, capacity ${plan.capacity}, target ${plan.target} (cap ${PACK_TARGET_CAP}), bandTarget ${plan.bandTarget}, room ${plan.room}, append ${plan.appended.length}`,
