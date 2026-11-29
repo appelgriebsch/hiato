@@ -98243,13 +98243,13 @@
     "gate": 2
   },
   "pt/c1.json|ATE": {
-    "sentence": "O marinheiro usou um forte *ate* na corda para prender a âncora.",
+    "sentence": "Ele usou um atado de fios para prender o embrulho com um ate firme.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"ate\" in the given context is archaic/obsolete and not part of standard modern Portuguese, making it unsuitable for a general-audience learning app."
+    "reason": "The word \"ate\" is not a valid Portuguese word; the correct term is \"ato\"."
   },
   "pt/c1.json|AGUENTEM": {
     "sentence": "Calma, aguentem firme.",
@@ -98396,13 +98396,12 @@
     "gate": 2
   },
   "pt/c1.json|CHATEIES": {
-    "sentence": "Os barulhos altos à noite podem chateies se não respeitar o silêncio.",
+    "sentence": "Não é educado que os alunos chateies o professor só porque ele não deixou copiar na prova.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-25",
-    "gate": 2,
-    "reason": "The sentence is grammatically incorrect (\"chateies\" should be \"chateiem\") and does not fit CEFR C1 structure."
+    "at": "2026-11-29",
+    "gate": 2
   },
   "pt/c1.json|TIJOLOS": {
     "sentence": "Onde que eu posso comprar tijolos?",
@@ -180459,13 +180458,13 @@
     "gate": 2
   },
   "pt/a2.json|BIG": {
-    "sentence": "O elefante é um animal muito big.",
+    "sentence": "O prédio novo é muito big.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"big\" is an English word and does not fit the Portuguese sentence structure or vocabulary level for A2 learners."
+    "reason": "The word \"big\" is English and does not fit the Portuguese sentence structure at CEFR A2 level."
   },
   "pt/a2.json|SEGUROS": {
     "sentence": "Estão seguros agora.",
@@ -182848,9 +182847,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"perdeste o rasto\" (lost track) which is not the given meaning of \"rastro\" (footprint/trace on the ground)."
+    "reason": "The sentence uses \"perdeste o rasto\" (lost track), which does not match the given meaning of \"rastro\" as a physical mark left on the ground."
   },
   "pt/a2.json|INICIAR": {
     "sentence": "Vamos iniciar esta noite.",
@@ -182945,7 +182944,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The word \"pênis\" and the concept of male anatomy are too advanced for CEFR A2 learners."
   },
@@ -183022,13 +183021,13 @@
     "gate": 2
   },
   "pt/a2.json|MALDITOS": {
-    "sentence": "Os malditos do povo nunca recebem ajuda quando precisam.",
+    "sentence": "Os malditos sempre têm que fazer tanto drama.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"malditos\" typically means \"damned\" or \"cursed\" (with a negative connotation), not \"pessoas que receberam uma má fama\" (people who have received a bad reputation)."
+    "reason": "The word \"malditos\" typically means \"cursed\" or \"damned\" (negative connotation), not \"pessoas que receberam uma má fama\" (people with a bad reputation), which would require \"malvistos\" or similar."
   },
   "pt/a2.json|ESCOLHIDO": {
     "sentence": "És o escolhido.",
@@ -183435,9 +183434,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"formos\" is not A2 level; it is archaic/poetic and not commonly used in modern Portuguese at any CEFR level."
+    "reason": "The word \"formos\" is not A2 level; it's archaic/poetic, and the sentence structure is too complex for A2."
   },
   "pt/a2.json|AÉREA": {
     "sentence": "Me alistei na força aérea.",
@@ -188885,7 +188884,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "b2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The sentence uses poetic/archaic language (\"atreves\" is not standard B2 Portuguese) and implies a confrontational tone, which may not suit a general-audience app."
   },
@@ -193007,9 +193006,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "b2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"Dispare\" in the context of triggering an alarm, which does not match the given meaning of launching a projectile or moving something quickly."
+    "reason": "The sentence uses \"DISPARE\" in a meaning not provided in the gloss (it means \"to trigger\" here, not \"to launch a projectile\")."
   },
   "pt/b2.json|SEGUEM": {
     "sentence": "Eles seguem-me.",
@@ -193492,13 +193491,13 @@
     "gate": 2
   },
   "pt/c1.json|RUINS": {
-    "sentence": "As paredes da velha igreja estão em ruins após tantos anos de abandono.",
+    "sentence": "As paredes da casa abandonada estão em ruins.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The word \"ruins\" in the sentence is incorrectly used; the correct word would be \"ruínas\" (feminine plural noun) or \"ruins\" (adjective meaning \"bad\")."
+    "reason": "The sentence incorrectly uses \"em ruins\" (which is not standard Portuguese) instead of \"em ruínas\" for the given meaning."
   },
   "pt/c1.json|TORNARIA": {
     "sentence": "A vida se tornaria insossa sem você.",
@@ -194405,13 +194404,13 @@
     "gate": 2
   },
   "pt/c1.json|USARMOS": {
-    "sentence": "Podemos usarmos a criatividade para resolvermos problemas complexos no trabalho.",
+    "sentence": "Podemos usarmos esta ferramenta para facilitar a organização do evento.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence incorrectly uses \"usarmos\" twice (\"Podemos usarmos\") and is unnatural for C1 learners."
+    "reason": "The sentence contains a grammatical error (\"Podemos usarmos\" should be \"Podemos usar\") and is not suitable for a general-audience learning app due to the informal and incorrect structure."
   },
   "pt/c1.json|JUNTEI": {
     "sentence": "Juntei todos os documentos na pasta para facilitar a organização.",
@@ -197277,9 +197276,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"pouse\" in the imperative form, which is not the correct usage for the given meaning of \"POUSE\" as \"que se apoiam ou descansam sobre algo.\" Additionally, the sentence could be perceived as a threat, which does not suit a general-audience learning app."
+    "reason": "The sentence uses \"pouse\" in the imperative form, which is not a standard or common usage for the given meaning of \"POUSE\" in Portuguese. Additionally, the sentence could be perceived as a threat or command, which may not suit a general-audience learning app."
   },
   "pt/c1.json|IBM": {
     "sentence": "A IBM é conhecida por seus avançados laboratórios de pesquisa em inteligência artificial.",
@@ -198194,13 +198193,13 @@
     "gate": 2
   },
   "pt/c2.json|CHACINA": {
-    "sentence": "Os moradores ficaram chocados com a chacina de animais na reserva natural.",
+    "sentence": "A polícia investigou a chacina ocorrida durante o motim na prisão superlotada.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"chacina\" in a way that implies violent killing of animals, which violates the guideline against violence for a general-audience app."
+    "reason": "The sentence includes themes of violence (\"chacina,\" \"motim,\" \"prisão superlotada\") which are unsuitable for a general-audience learning app."
   },
   "pt/c2.json|DESVIE": {
     "sentence": "Não se desvie de sua linha de comportamento.",
@@ -198363,13 +198362,13 @@
     "gate": 2
   },
   "pt/c2.json|CONTAREM": {
-    "sentence": "Eles disseram que não conseguiam contarem quantas estrelas havia no céu.",
+    "sentence": "Até as crianças pequenas conseguem contarem os doces que receberam.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence contains an incorrect infinitive form \"contarem\" (should be \"contar\") and is not natural Portuguese."
+    "reason": "The sentence uses \"contarem\" incorrectly (infinitive with \"conseguem\" requires no \"-em\" ending), and the structure is not natural for C2 learners."
   },
   "pt/c2.json|BARULHEIRA": {
     "sentence": "Não me consigo concentrar com essa barulheira.",
@@ -199120,7 +199119,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The sentence is grammatically correct but uses \"grávido\" in a way that is not standard in Portuguese (it is typically used for animals, not humans)."
   },
@@ -200317,20 +200316,20 @@
     "gate": 2
   },
   "pt/c2.json|RESOLVEREM": {
-    "sentence": "Os especialistas resolverem a crise de forma pacífica e construtiva.",
+    "sentence": "Eles resolverem o problema antes do prazo acabar.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The verb form \"resolverem\" is incorrectly conjugated; the correct future subjunctive form is \"resolverem\" (same spelling but contextually incorrect here), and the sentence structure is too simple for C2."
+    "reason": "The sentence uses the incorrect form \"resolverem\" (future subjunctive) instead of the correct preterite \"resolveram\" for the given meaning."
   },
   "pt/c2.json|DEALER": {
-    "sentence": "O policial suspeitava que o homem fosse um *dealer*, mas não tinha provas suficientes.",
+    "sentence": "O policial suspeitava que o homem no beco fosse um *dealer*.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The sentence includes the word \"drogas\" (drugs), which violates the general-audience guideline."
   },
@@ -201954,13 +201953,13 @@
     "gate": 2
   },
   "pt/c2.json|APRESSES": {
-    "sentence": "O tempo se apresses quando estamos felizes, mas parece parar quando estamos entediados.",
-    "source": "mistral",
+    "sentence": "Não te apresses!",
+    "source": "tatoeba",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The verb \"apresses\" is not standard in this context; the correct form is \"apressa\" (3rd person singular present tense)."
+    "reason": "The sentence is grammatically correct for C2, but \"apresses\" is not a standard word in Portuguese; the correct form is \"apresses-te\" (imperative of \"apressar-se\"), and the gloss provided is more typical of \"envelheces\" (you age) rather than \"apresses.\""
   },
   "pt/c2.json|INCURÁVEL": {
     "sentence": "Isso é incurável.",
@@ -202087,7 +202086,7 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
     "reason": "The sentence uses \"DESPEÇA\" in a figurative sense (\"despeça-se da vida\" = \"give up on life\"), not in the given meaning of firing someone from a job, and it implies self-harm, which violates the suitability criteria."
   },
@@ -273613,13 +273612,13 @@
     "gate": 2
   },
   "pt/c2.json|DESTRUÍREM": {
-    "sentence": "As tempestades podem destruírem florestas inteiras num único dia.",
+    "sentence": "O incêndio pode destruírem a mata nativa se não controlado a tempo.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-25",
+    "at": "2026-11-29",
     "gate": 2,
-    "reason": "The sentence uses \"destruírem\" incorrectly (should be \"destruir\" in this context) and includes a grammatical error (\"podem destruírem\")."
+    "reason": "The sentence incorrectly uses \"destruírem\" with an extra \"m\" (should be \"destruir\") and is grammatically incorrect for C2 learners."
   },
   "pt/c2.json|ANALISADOR": {
     "sentence": "O crítico foi um analisador perspicaz das tendências literárias contemporâneas.",
@@ -279641,6 +279640,103 @@
   "en/c2.json|METALLED": {
     "sentence": "The ancient bridge was metalled to withstand centuries of heavy traffic.",
     "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "pt/a2.json|PÔDE": {
+    "sentence": "Ontem não pôde vir.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "pt/b2.json|ELOGIO": {
+    "sentence": "Isso é um elogio?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "pt/c1.json|TÁCTICAS": {
+    "sentence": "As tácticas de estudo em grupo ajudam a reter informações de forma mais eficiente.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "pt/c1.json|TORNARES": {
+    "sentence": "O tempo irá tornares mais sábio e paciente.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2,
+    "reason": "The verb \"tornares\" is incorrectly conjugated (should be \"tornar-te\" for 2nd person singular) and the sentence structure is unnatural for C1 learners."
+  },
+  "pt/c1.json|CANDIDATA": {
+    "sentence": "A irmã dela é candidata?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "pt/c1.json|INSPIRAR": {
+    "sentence": "Eu me deixo inspirar por minha musa.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "pt/c2.json|ABRANDE": {
+    "sentence": "O governo espera que a nova lei abrande os efeitos da crise econômica.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "pt/c2.json|AGARRAS": {
+    "sentence": "À medida que a montanha-russa desce, tu te agarras com força ao assento, sentindo a adrenalina tomar conta.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "pt/c2.json|MINORIAS": {
+    "sentence": "Ela vem de ambas as minorias.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "pt/c2.json|SALVAREM": {
+    "sentence": "Se os bombeiros não salvarem os gatinhos, eles cairão do telhado.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "pt/c2.json|HEREGES": {
+    "sentence": "Os tradutores do Novo Testamento eram considerados hereges.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-29",
+    "gate": 2
+  },
+  "pt/c2.json|ACARICIAR": {
+    "sentence": "Eu quero acariciar você.",
+    "source": "tatoeba",
     "verdict": "pass",
     "level": "c2",
     "at": "2026-11-29",
