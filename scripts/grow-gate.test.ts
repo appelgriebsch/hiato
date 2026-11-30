@@ -201,4 +201,64 @@ describe('gateKeptFixpoint (final --grow parity pass, packs:check parity)', () =
     expect(r.keptByBand.a1).toEqual(['HUSTEN'])
     expect(r.dropped).toEqual([])
   })
+
+  // #423 review: the cap must never truncate the fixpoint silently. Chain of
+  // three a1 words, each kept only while the next one resolves its gloss token:
+  // pass 1 drops GRUEN (its "KLEID" token stems to a2), pass 2 drops ROT, pass
+  // 3 would drop BLAU — with maxPasses = 2 the function must throw.
+  const chain = () => ({
+    shipped: [
+      { cefr: 'a1', lemmas: [{ word: 'HAUS' }] },
+      { cefr: 'a2', lemmas: [{ word: 'KLEID' }] },
+    ],
+    kept: { a1: ['BLAU', 'ROT', 'GRUEN'] },
+    glosses: {
+      BLAU: 'eine Farbe wie ROT',
+      ROT: 'eine Farbe wie GRUEN',
+      GRUEN: 'eine Farbe wie KLEID',
+    } as Record<string, string>,
+    ctx: {
+      stemCache: new Map([
+        ['ROT', ['KLEID']],
+        ['GRUEN', ['KLEID']],
+        ['KLEID', ['KLEID']],
+      ]),
+      enEasiestTag: null,
+    },
+  })
+
+  test('a drop chain deeper than maxPasses throws instead of returning a truncated kept set (#423 review)', () => {
+    const c = chain()
+    expect(() =>
+      gateKeptFixpoint(
+        'de',
+        ['a1'],
+        c.kept,
+        c.shipped,
+        (w) => c.glosses[w],
+        () => [],
+        c.ctx,
+        2,
+      ),
+    ).toThrow(/non-fixpoint/)
+  })
+
+  test('the same deep chain converges when the cap is not hit', () => {
+    const c = chain()
+    const r = gateKeptFixpoint(
+      'de',
+      ['a1'],
+      c.kept,
+      c.shipped,
+      (w) => c.glosses[w],
+      () => [],
+      c.ctx,
+    )
+    expect(r.keptByBand.a1).toEqual([])
+    expect(r.dropped.map((d) => [d.word, d.pass])).toEqual([
+      ['GRUEN', 1],
+      ['ROT', 2],
+      ['BLAU', 3],
+    ])
+  })
 })

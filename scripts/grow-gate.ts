@@ -143,8 +143,8 @@ export function gateGrownLemma(
 export type GateKeptFixpointResult = {
   /** The stable kept set per band: every survivor passes the gate against the map of exactly the survivors. */
   keptByBand: Record<string, string[]>
-  /** Words dropped by the fixpoint (with the pass they dropped on). */
-  dropped: { word: string; band: string; reasons: string[] }[]
+  /** Words dropped by the fixpoint, with the 1-based pass they dropped on. */
+  dropped: { word: string; band: string; reasons: string[]; pass: number }[]
   /** Words whose chips were trimmed, mapped to the surviving chips. */
   trimmed: Record<string, string[]>
 }
@@ -157,6 +157,11 @@ export type GateKeptFixpointResult = {
  * band (de/a1 UNIFORM shipped with "Kleidung" while KLEIDUNG was dropped in
  * the final pass); without this fixpoint such a lemma is written and
  * packs:check then fails. Gate-only — pure, no regeneration, no I/O.
+ *
+ * The kept set shrinks monotonically, so the loop terminates without the cap;
+ * `maxPasses` is only a safety bound — when it is reached with drops still
+ * pending the function throws rather than return a non-fixpoint kept set
+ * (#423 review: a truncated fixpoint is exactly the final-pass coupling bug).
  */
 export function gateKeptFixpoint(
   lang: SelectLang,
@@ -197,7 +202,7 @@ export function gateKeptFixpoint(
         )
         if (gate.synonyms.length !== chips.length) trimmed[w] = gate.synonyms
         if (!gate.ok) {
-          dropped.push({ word: w, band: cefr, reasons: gate.reasons })
+          dropped.push({ word: w, band: cefr, reasons: gate.reasons, pass: pass + 1 })
           droppedThisPass++
           continue
         }
@@ -206,6 +211,11 @@ export function gateKeptFixpoint(
       kept[cefr] = survivors
     }
     if (!droppedThisPass) break
+    if (pass === maxPasses - 1) {
+      throw new Error(
+        `gateKeptFixpoint: ${droppedThisPass} word(s) still dropping after ${maxPasses} passes — refusing to return a non-fixpoint kept set`,
+      )
+    }
   }
   return { keptByBand: kept, dropped, trimmed }
 }
