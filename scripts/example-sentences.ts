@@ -23,8 +23,11 @@
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { nextPackVersion } from './pack-version'
 import {
   EXAMPLE_SENTENCE_MAX,
+  isPackCefr,
+  isPackLang,
   PACK_CEFR_LEVELS,
   PACK_LANGS,
   type PackCefr,
@@ -449,11 +452,17 @@ export function parseCli(argv: string[]): Cli {
     else if (a === '--no-tatoeba') noTatoeba = true
     else if (a.startsWith('--lang=')) {
       for (const v of a.slice(7).split(',')) {
-        if (v === 'all') langs.push(...PACK_LANGS)
-        else langs.push(v as PackLang)
+        const id = v.trim().toLowerCase()
+        if (id === 'all') langs.push(...PACK_LANGS)
+        else if (isPackLang(id)) langs.push(id)
+        else throw new Error(`invalid --lang=${id}`)
       }
     } else if (a.startsWith('--levels=')) {
-      for (const v of a.slice(9).split(',')) levels.push(v as PackCefr)
+      for (const v of a.slice(9).split(',')) {
+        const id = v.trim().toLowerCase()
+        if (!isPackCefr(id)) throw new Error(`invalid --levels=${id}`)
+        levels.push(id)
+      }
     } else if (a.startsWith('--sentences-file=')) {
       sentencesFile = a.slice(17)
     } else throw new Error(`unknown arg ${a}`)
@@ -662,7 +671,7 @@ async function main() {
       if (out === original) {
         console.log(`${rel}: pack already up to date, no changes (${skipped} skipped)`)
       } else {
-        pack.version += 1
+        pack.version = nextPackVersion(rel, pack.version)
         out = JSON.stringify(pack, null, 2) + '\n'
         writeFileSync(file, out)
         pin[rel] = packPinEntry(pack)

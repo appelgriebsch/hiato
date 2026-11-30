@@ -37,6 +37,10 @@ describe('#369 W8: name-gate call sites in expand-packs.ts', () => {
     expect(window).toContain('!listedNameRejected(')
   })
 
+  test('the --grow FR/IT filter (growFrItFiltered) rejects a listed name — aligned with okLemma (#410)', () => {
+    expect(bodyOf(/function growFrItFiltered\(/)).toContain('listedNameRejected(')
+  })
+
   test('at least three listedNameRejected call sites exist in the file', () => {
     expect(SRC.match(/listedNameRejected\(/g)?.length ?? 0).toBeGreaterThanOrEqual(3)
   })

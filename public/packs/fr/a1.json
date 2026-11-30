@@ -1,5 +1,5 @@
 {
-  "version": 42,
+  "version": 48,
   "lang": "fr",
   "cefr": "a1",
   "license": "CC-BY-SA-4.0 (lemmas from wordhoard frequency-rank bands; glosses original to Hiato); example sentences from Tatoeba, CC-BY 2.0 FR",
@@ -288,7 +288,7 @@
       "ipa": "/puʁ.kwa/",
       "family": [
         "pour",
-        "quoi"
+        "cause"
       ],
       "synonyms": [
         "RAISON"
@@ -489,7 +489,7 @@
       ],
       "example": "Je dois le trouver.",
       "pos": "verb",
-      "ipa": "/tʁu.ve/",
+      "ipa": "/tʁuve/",
       "family": [
         "introuvable",
         "retrouver",
@@ -886,7 +886,7 @@
       ],
       "example": "L'étage est solide grâce à un grand étai en bois.",
       "pos": "noun",
-      "ipa": "/e.tɛ/",
+      "ipa": "/etɛ/",
       "family": [
         "étayer",
         "étançon"
@@ -1171,8 +1171,7 @@
       "pos": "adverb",
       "ipa": "/mjø/",
       "family": [
-        "meilleur",
-        "améliorer"
+        "meilleur"
       ],
       "synonyms": [
         "amélioration"
@@ -1276,8 +1275,8 @@
       "pos": "verb",
       "ipa": "/e.de/",
       "family": [
-        "aide",
-        "aidant"
+        "aidé",
+        "aide"
       ],
       "synonyms": [
         "SECONDER",
@@ -1291,8 +1290,8 @@
       "pos": "noun",
       "ipa": "/de.zɔ.le/",
       "family": [
-        "désoler",
-        "désolation"
+        "désolation",
+        "désoler"
       ],
       "synonyms": [
         "NAVRE",
@@ -1336,7 +1335,7 @@
       ],
       "example": "Tu dois revenir.",
       "pos": "verb",
-      "ipa": "/ʁə.və.niʁ/",
+      "ipa": "/ʁəvəniʁ/",
       "family": [
         "revenez-y"
       ]
@@ -1419,7 +1418,7 @@
       ],
       "example": "J'irai en premier.",
       "pos": "adjective",
-      "ipa": "/pʁə.mje/",
+      "ipa": "/pʁəmje/",
       "family": [
         "premièrement",
         "unième",
@@ -1582,7 +1581,7 @@
       "ipa": "/mu.ʁiʁ/",
       "family": [
         "mort",
-        "mortel"
+        "mourant"
       ]
     },
     {
@@ -2736,7 +2735,7 @@
       "ipa": "/ɑ̃.dʁwa/",
       "family": [
         "droit",
-        "droite"
+        "droitier"
       ]
     },
     {
@@ -3271,7 +3270,7 @@
       "family": [
         "adoration",
         "adorable",
-        "adorateur"
+        "adoré"
       ]
     },
     {
@@ -3388,7 +3387,8 @@
       "pos": "verb",
       "ipa": "/ʁɑ̃.kɔ̃.tʁe/",
       "family": [
-        "rencontre"
+        "rencontre",
+        "rencontré"
       ]
     },
     {
@@ -3447,7 +3447,12 @@
       ],
       "example": "Ah, enfin !",
       "pos": "adjective",
-      "ipa": "/ɑ̃.fɛ̃/"
+      "ipa": "/ɑ̃.fɛ̃/",
+      "family": [
+        "final",
+        "finalement",
+        "finir"
+      ]
     },
     {
       "word": "SERVIR",
@@ -3553,8 +3558,8 @@
       "ipa": "/ʁə.sə.vwaʁ/",
       "family": [
         "réception",
-        "accueillir",
-        "reçu"
+        "recevable",
+        "accueillir"
       ]
     },
     {
@@ -3689,7 +3694,11 @@
       ],
       "example": "Il est plutôt bon.",
       "pos": "adverb",
-      "ipa": "/ply.tɔ/"
+      "ipa": "/ply.tɔ/",
+      "family": [
+        "plus",
+        "tôt"
+      ]
     },
     {
       "word": "SAUVER",
@@ -3716,7 +3725,8 @@
       "pos": "noun",
       "ipa": "/pʁ̥e/",
       "family": [
-        "préparer"
+        "prêter",
+        "prêté"
       ]
     },
     {
@@ -4355,7 +4365,12 @@
       ],
       "example": "Ben vas-y !",
       "pos": "noun",
-      "ipa": "/bɛ̃/"
+      "ipa": "/bɛ̃/",
+      "family": [
+        "bien",
+        "benoît",
+        "bénin"
+      ]
     },
     {
       "word": "CAPITAINE",
@@ -4721,7 +4736,11 @@
       ],
       "example": "À bientôt !",
       "pos": "adverb",
-      "ipa": "/bjɛ̃.to/"
+      "ipa": "/bjɛ̃.to/",
+      "family": [
+        "bien",
+        "tôt"
+      ]
     },
     {
       "word": "IGNORER",
@@ -4734,7 +4753,8 @@
       "ipa": "/i.ɲɔ.ʁe/",
       "family": [
         "ignorance",
-        "ignorant"
+        "ignorant",
+        "méconnaître"
       ]
     },
     {
@@ -4890,7 +4910,10 @@
       ],
       "example": "Il t'aime autant que moi.",
       "pos": "adverb",
-      "ipa": "/o.tɑ̃/"
+      "ipa": "/o.tɑ̃/",
+      "family": [
+        "autre"
+      ]
     },
     {
       "word": "CARTE",
@@ -5023,8 +5046,9 @@
       "family": [
         "détestation",
         "détestable",
-        "détesté"
-      ]
+        "détestablement"
+      ],
+      "example": "Je commence à la détester."
     },
     {
       "word": "ARME",
@@ -5049,7 +5073,7 @@
       "family": [
         "meurtrier",
         "meurtrière",
-        "meurtri"
+        "meurtrir"
       ],
       "ipa": "/mœʁtʁ/"
     },
@@ -5462,7 +5486,7 @@
       "ipa": "/ɑ̃.sɥit/",
       "family": [
         "ensuivre",
-        "ensuivi"
+        "ensuivant"
       ]
     },
     {
@@ -5523,8 +5547,7 @@
       "ipa": "/ʁə.mɛtʁ/",
       "family": [
         "remise",
-        "remettant",
-        "remis"
+        "remettage"
       ]
     },
     {
@@ -5600,7 +5623,7 @@
       "family": [
         "rapporter",
         "rapportage",
-        "rapporté"
+        "rapporteur"
       ]
     },
     {
@@ -5711,8 +5734,7 @@
       "pos": "noun",
       "family": [
         "prouver",
-        "prouvable",
-        "prouvé"
+        "prouvable"
       ],
       "ipa": "/pʁœv/"
     },
@@ -6745,8 +6767,8 @@
       "ipa": "/de.ʁɑ̃.ʒe/",
       "family": [
         "dérangement",
-        "dérangé",
-        "dérangeant"
+        "dérangeant",
+        "dérangeur"
       ]
     },
     {
@@ -6864,7 +6886,8 @@
       "example": "Bonne réponse !",
       "ipa": "/ʁe.pɔ̃s/",
       "family": [
-        "répondre"
+        "répondre",
+        "répons"
       ]
     },
     {
@@ -6937,8 +6960,7 @@
       "example": "Le chat regarde les mets sur la table.",
       "ipa": "/mɛ/",
       "family": [
-        "mettre",
-        "métier"
+        "mettre"
       ]
     },
     {
@@ -7240,8 +7262,7 @@
       "example": "La venue au parc est très agréable le matin.",
       "ipa": "/və.ny/",
       "family": [
-        "venir",
-        "venu"
+        "venir"
       ]
     },
     {
@@ -7337,7 +7358,7 @@
       "ipa": "/pɔt/",
       "family": [
         "poteau",
-        "poterie"
+        "pot"
       ]
     },
     {
@@ -7509,8 +7530,7 @@
       "example": "J'ai promis.",
       "ipa": "/pʁɔ.mi/",
       "family": [
-        "promettre",
-        "promesse"
+        "promettre"
       ]
     },
     {
@@ -7628,9 +7648,9 @@
       "ipa": "/tɥœʁ/",
       "family": [
         "tuer",
-        "tueuse",
-        "tuerie"
-      ]
+        "tueuse"
+      ],
+      "example": "Le policier attrape le tueur dans la forêt."
     },
     {
       "word": "HABITUDE",
@@ -7671,7 +7691,10 @@
       ],
       "pos": "adverb",
       "example": "Il vit ailleurs.",
-      "ipa": "/a.jœʁ/"
+      "ipa": "/a.jœʁ/",
+      "family": [
+        "là-bas"
+      ]
     },
     {
       "word": "LISTE",
@@ -7899,8 +7922,7 @@
       "ipa": "/ɛ̃s.pɛk.tœʁ/",
       "family": [
         "inspecter",
-        "inspection",
-        "inspectrice"
+        "inspection"
       ]
     },
     {
@@ -7930,8 +7952,7 @@
       "ipa": "/kʁɛ̃dʁ/",
       "family": [
         "crainte",
-        "craintif",
-        "redouter"
+        "craintif"
       ]
     },
     {
@@ -7970,7 +7991,7 @@
       "ipa": "/ɛ̃.kje.te/",
       "family": [
         "inquiétude",
-        "inquiétant"
+        "inquiet"
       ]
     },
     {
@@ -8069,7 +8090,7 @@
     {
       "word": "HIER",
       "gloss": "Le jour d'avant aujourd'hui.",
-      "pos": "adverb",
+      "pos": "verb",
       "ipa": "/i.jɛʁ/",
       "example": "Il a crevé hier."
     },
@@ -8168,8 +8189,8 @@
       "example": "Viens nous rejoindre !",
       "ipa": "/ʁə.ʒwɛ̃dʁ/",
       "family": [
-        "joint",
-        "rejoint"
+        "joindre",
+        "joint"
       ]
     },
     {
@@ -8225,8 +8246,7 @@
       "ipa": "/ap.sɔ.ly.mɑ̃/",
       "family": [
         "absolu",
-        "absolution",
-        "absolutisme"
+        "absolution"
       ]
     },
     {
@@ -8419,8 +8439,7 @@
       "ipa": "/o.tuʁ/",
       "family": [
         "tour",
-        "entourer",
-        "tourner"
+        "entourer"
       ]
     },
     {
@@ -8701,7 +8720,7 @@
       "family": [
         "mené",
         "meneur",
-        "promener"
+        "menée"
       ]
     },
     {
@@ -8931,9 +8950,9 @@
       "example": "Cache le sac.",
       "ipa": "/kaʃ/",
       "family": [
+        "caché",
         "cacher",
-        "cachette",
-        "caché"
+        "cachette"
       ]
     },
     {
@@ -9217,8 +9236,8 @@
       "ipa": "/ʁə.paʁ.tiʁ/",
       "family": [
         "partir",
-        "départ",
-        "repartie"
+        "répartiteur",
+        "répartition"
       ]
     },
     {
@@ -9233,7 +9252,7 @@
       "family": [
         "casser",
         "cassure",
-        "cassant"
+        "casseur"
       ]
     },
     {
@@ -9350,7 +9369,8 @@
       "ipa": "/tɛʁm/",
       "family": [
         "terminal",
-        "terminer"
+        "terminer",
+        "terminaison"
       ]
     },
     {
@@ -9851,7 +9871,8 @@
       "ipa": "/o.to.ʁi.ze/",
       "family": [
         "autorité",
-        "autoritaire"
+        "autoritaire",
+        "autorisation"
       ]
     },
     {
@@ -10113,6 +10134,7 @@
       "ipa": "/fa.ji/",
       "family": [
         "faillite",
+        "défaillir",
         "faillir"
       ]
     },
@@ -10521,7 +10543,8 @@
       "ipa": "/fwa/",
       "family": [
         "fidèle",
-        "fidélité"
+        "fidélité",
+        "fidéisme"
       ]
     },
     {
@@ -10551,7 +10574,8 @@
       "ipa": "/ɔ.bli.ʒe/",
       "family": [
         "obligation",
-        "obliger"
+        "obliger",
+        "obligatoire"
       ]
     },
     {
@@ -10597,7 +10621,9 @@
       "example": "Il y a eu une explosion dans le labo.",
       "ipa": "/la.bo/",
       "family": [
-        "laboratoire"
+        "laboratoire",
+        "laborantin",
+        "laborieux"
       ]
     },
     {
@@ -10728,7 +10754,8 @@
       "ipa": "/dis.tʁɛʁ/",
       "family": [
         "distraction",
-        "distrait"
+        "distrait",
+        "distrayant"
       ]
     },
     {
@@ -10758,8 +10785,8 @@
       "ipa": "/ʒys.tə.mɑ̃/",
       "family": [
         "juste",
-        "ajuster",
-        "injustement"
+        "justesse",
+        "ajuster"
       ]
     },
     {
@@ -11273,7 +11300,7 @@
       "gloss": "empêcher une chose ou une personne de bouger",
       "pos": "verb",
       "example": "Il faut le coincer.",
-      "ipa": "/kwɛ̃.se/",
+      "ipa": "/kwɛ̃se/",
       "family": [
         "décoincer",
         "coinçage",
@@ -11287,7 +11314,8 @@
       "example": "À vendredi !",
       "ipa": "/vã.dʁə.ˈd͡zi/",
       "family": [
-        "vendanger"
+        "vendanger",
+        "vendange"
       ]
     },
     {
@@ -11314,7 +11342,7 @@
         "abyssal"
       ],
       "example": "C'est profond.",
-      "ipa": "/pʁɔ.fɔ̃/",
+      "ipa": "/pʁɔfɔ̃/",
       "family": [
         "profondément",
         "profondeur",
@@ -11329,7 +11357,7 @@
       ],
       "pos": "verb",
       "example": "Tu vas échouer.",
-      "ipa": "/e.ʃwe/",
+      "ipa": "/eʃwe/",
       "family": [
         "déséchouer",
         "échouage",
@@ -11391,7 +11419,7 @@
       ],
       "pos": "adjective",
       "example": "Le résultat est final.",
-      "ipa": "/fi.nal/",
+      "ipa": "/final/",
       "family": [
         "finale",
         "finalement",
@@ -11407,7 +11435,7 @@
         "NICOLAS"
       ],
       "example": "Le martin-pêcheur est un oiseau.",
-      "ipa": "/maʁ.tɛ̃/",
+      "ipa": "/maʁtɛ̃/",
       "family": [
         "martinet"
       ]
@@ -11452,8 +11480,7 @@
       "ipa": "/fak/",
       "family": [
         "faculté",
-        "facultatif",
-        "facétie"
+        "facultatif"
       ]
     },
     {
@@ -11591,7 +11618,7 @@
       "family": [
         "guérison",
         "guérisseur",
-        "guérilla"
+        "guéri"
       ]
     },
     {
@@ -11648,6 +11675,101 @@
         "fâché",
         "fâcherie",
         "fâcheux"
+      ]
+    },
+    {
+      "word": "GOÛTER",
+      "gloss": "manger un peu à un moment de la journée",
+      "synonyms": [
+        "collation",
+        "en-cas"
+      ],
+      "pos": "noun",
+      "example": "Venez goûter !",
+      "ipa": "/gu.te/",
+      "family": [
+        "goûteur",
+        "dégoûter",
+        "déjeuner"
+      ]
+    },
+    {
+      "word": "COMMERCE",
+      "gloss": "le fait de vendre ou acheter des choses",
+      "synonyms": [
+        "achat",
+        "marché"
+      ],
+      "pos": "noun",
+      "example": "Le commerce a ses limites.",
+      "ipa": "/kɔ.mɛʁs/",
+      "family": [
+        "commerçable",
+        "commerçant",
+        "commercer"
+      ]
+    },
+    {
+      "word": "BOUGE",
+      "gloss": "change de place ou de posture",
+      "synonyms": [
+        "mouvement",
+        "déplacement"
+      ],
+      "pos": "noun",
+      "example": "Ça bouge !",
+      "ipa": "/buʒ/",
+      "family": [
+        "bouger",
+        "bougé",
+        "bougeotte"
+      ]
+    },
+    {
+      "word": "APPELLE",
+      "gloss": "nom donné à quelqu'un",
+      "synonyms": [
+        "désigner"
+      ],
+      "pos": "noun",
+      "example": "Appelle-moi !",
+      "ipa": "/apɛl/",
+      "family": [
+        "appeler",
+        "appel",
+        "appellation"
+      ]
+    },
+    {
+      "word": "BLAGUE",
+      "gloss": "chose qu’on dit pour faire rire",
+      "synonyms": [
+        "plaisanterie",
+        "farce"
+      ],
+      "pos": "noun",
+      "example": "Je blague !",
+      "ipa": "/blaɡ/",
+      "family": [
+        "blaguer",
+        "blagueur",
+        "blagueuse"
+      ]
+    },
+    {
+      "word": "DÉFAUT",
+      "gloss": "une petite erreur.",
+      "synonyms": [
+        "erreur",
+        "problème"
+      ],
+      "pos": "noun",
+      "example": "Il a un défaut.",
+      "ipa": "/de.fɔ/",
+      "family": [
+        "défaillant",
+        "défaillance",
+        "défectueux"
       ]
     }
   ]

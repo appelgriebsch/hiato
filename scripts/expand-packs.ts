@@ -13,10 +13,16 @@ import { Database } from 'bun:sqlite'
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { gunzipSync } from 'node:zlib'
-import { loadDenylist, nfcUpper } from './lemma-denylist'
+import { isDeniedGlossToken, letterTokens, loadDenylist, nfcUpper } from './lemma-denylist'
 import { listedNameRejected, loadNameList, onNameList } from './lemma-names'
 import { isPersonNameGloss } from './name-gloss'
-import { isTemplateGloss, isWrongLanguageGloss } from './gloss-quality'
+import {
+  familyLeakTokens,
+  isTemplateGloss,
+  isWrongLanguageGloss,
+  stemSpoilerTokens,
+} from './gloss-quality'
+import { gateGrownLemma, gateKeptFixpoint } from './grow-gate'
 import { dictsReady, ensureDicts, isWordOfLang } from './lang-membership'
 import { filterSynonymChips } from './synonym-chips'
 import { generateSynonyms } from './synonym-generate'
@@ -47,8 +53,17 @@ import {
   planGrowBand,
   PT_EXPAND_EXCLUDE,
 } from './pack-select'
+import {
+  appendBreakIndex,
+  appendBreaksCeiling,
+  buildLemmaEasiestBand,
+  CEFR_RANK,
+} from './hint-ceiling'
+import { loadEnEasiestCefr, loadHintStemCache } from './hint-ceiling-data'
 import { checkPackBudget, type PackByteSnapshot } from './packs-check-lib'
 import { loadPackPin, packPinEntry } from './pack-pin'
+import { nextPackVersion } from './pack-version'
+import { accentKey, accentPairAllowed, loadAccentAllowlist } from './pack-dupes'
 import { PACK_CEFR_LEVELS, type PackCefr, type PackPos } from '../src/packs/schema'
 
 const ROOT = path.join(import.meta.dir, '..')
@@ -381,9 +396,19 @@ const GLOSS_STYLE: Record<Lang, string> = {
 
 function glossRejected(lang: Lang, word: string, gloss: string | undefined): boolean {
   if (!gloss || isTemplateGloss(gloss) || spoiler(gloss, word)) return true
+  // #179/#193: packs:check fails stem/family spoilers on every pack (empty
+  // baseline), so generation rejects a leaking gloss instead of caching it.
+  if (stemSpoilerTokens(gloss, word).length > 0) return true
+  if (familyLeakTokens(gloss, word, lang).length > 0) return true
   // #366: the gloss cannot rescue a listed name. Allowlisted homographs stay.
   if (listedNameRejected(lang, word, NAMES)) return true
   if (onNameList(word, NAMES) && isPersonNameGloss(gloss, lang)) return true
+  // The pack content policy applies the same denylist guards before anything
+  // reaches the caches: a gloss token the checker would reject (ADR 0066
+  // pattern hits, profanity/slur exacts) is never cached or shipped.
+  for (const tok of letterTokens(gloss)) {
+    if (isDeniedGlossToken(tok, lang, word)) return true
+  }
   return isWrongLanguageGloss(lang, gloss, isWordOfLang)
 }
 
@@ -410,6 +435,12 @@ async function generateGlosses(
   lang: Lang,
   words: string[],
   cache: Record<string, string>,
+  /** #423: target pack band — when set, the prompt demands CEFR-band-safe words. */
+  cefr?: PackCefr,
+  /** #423: allowed vocabulary (pack lemmas at or below `cefr`), embedded in the prompt. */
+  allowedWords?: string[],
+  /** lemma → gloss tokens the grow gate rejected (above ceiling / stem leak); the prompt forbids them for that lemma. */
+  forbiddenByWord?: Record<string, readonly string[]>,
 ): Promise<void> {
   const missing = words.filter((w) => glossRejected(lang, w, cache[w]))
   if (missing.length === 0) return
@@ -421,17 +452,35 @@ async function generateGlosses(
     )
   }
 
+  // #423: band-aware + stem-safe rules, so --grow glosses do not fail the
+  // hint ceiling or the stem/family spoiler gate on first write.
+  const bandRules = cefr
+    ? `CEFR level ${cefr.toUpperCase()}: use ONLY words a ${cefr.toUpperCase()} learner already knows — no word above ${cefr.toUpperCase()} level. ` +
+      `Never use the lemma itself, any inflected/derived form of it, or any word sharing its first 4 letters or its word stem. ` +
+      (allowedWords?.length
+        ? `Allowed vocabulary (use ONLY words from this list, normal inflections fine): ${allowedWords.join(', ')}. `
+        : '')
+    : ''
+
   const BATCH = 60
   console.log(`Generating ${missing.length} ${lang} glosses in batches of ${BATCH}…`)
   for (let i = 0; i < missing.length; i += BATCH) {
     const batch = missing.slice(i, i + BATCH)
+    const lemmaLines = batch.map((w) => {
+      const fb = forbiddenByWord?.[w]
+      return fb?.length ? `${w} (do NOT use: ${fb.join(', ')})` : w
+    })
+    const forbiddenRule = batch.some((w) => (forbiddenByWord?.[w] ?? []).length)
+      ? `A lemma annotated "(do NOT use: …)" lists words that are above the ${cefr?.toUpperCase() ?? ''} level or leak the lemma — never use them in that lemma's gloss.\n`
+      : ''
     const prompt =
       `Language: ${LANG_NAME[lang]} (${lang}).\n` +
       `Write a short learner dictionary gloss for each lemma in ${LANG_NAME[lang]} only (one simple sentence or clause).\n` +
-      `Rules: never include the lemma itself as a whole word in its gloss (do not start with the lemma); ` +
+      `Rules: ${bandRules}${forbiddenRule}` +
+      `never include the lemma itself as a whole word in its gloss (do not start with the lemma); ` +
       `no letter-count or classroom-template fluff; no NSFW; never define a lemma as a given name, surname, or person. ${GLOSS_STYLE[lang]}\n` +
       `Return JSON object mapping each UPPERCASE lemma to its gloss string.\n` +
-      `Lemmas:\n${batch.join('\n')}`
+      `Lemmas:\n${lemmaLines.join('\n')}`
 
     const content = await mistralChat(
       key,
@@ -466,8 +515,20 @@ async function generateGlosses(
       const prompt =
         `Language: ${LANG_NAME[lang]} (${lang}).\n` +
         `For each lemma, write a short ${LANG_NAME[lang]} learner gloss that does NOT contain the lemma as a whole word at all.\n` +
+        (cefr
+          ? `CEFR level ${cefr.toUpperCase()}: use ONLY words a ${cefr.toUpperCase()} learner already knows. Do NOT use the lemma, any inflected/derived form of it, or any word sharing its first 4 letters or its word stem. ` +
+            (allowedWords?.length
+              ? `Allowed vocabulary (only these words, inflections fine): ${allowedWords.join(', ')}. `
+              : '') +
+            '\n'
+          : '') +
         `${GLOSS_STYLE[lang]} Define the meaning using other ${LANG_NAME[lang]} words only. JSON object mapping UPPERCASE lemma → gloss.\n` +
-        batch.map((w) => `- ${w}`).join('\n')
+        batch
+          .map((w) => {
+            const fb = forbiddenByWord?.[w]
+            return fb?.length ? `- ${w} (do NOT use: ${fb.join(', ')})` : `- ${w}`
+          })
+          .join('\n')
       try {
         const content = await mistralChat(
           key,
@@ -715,7 +776,7 @@ async function repairGlossLanguage(langs: Lang[]): Promise<void> {
       }
       if (!changed) continue
       if (!isExistingCefr(cefr)) assertPackWriteAllowed(file, cefr)
-      pack.version = pack.version + 1
+      pack.version = nextPackVersion(`${lang}/${cefr}.json`, pack.version)
       writeFileSync(file, JSON.stringify(pack, null, 2) + '\n')
       console.log(`${lang}/${cefr}: repaired ${changed} glosses`)
     }
@@ -896,7 +957,10 @@ function growFrItFiltered(lang: 'fr' | 'it'): FrFiltered[] {
   const filtered = filterFrRows(
     rows,
     inflected,
-    (word) => !EXTRA_STOP.has(word) && isWordOfLang(lang, word),
+    (word) =>
+      !EXTRA_STOP.has(word) &&
+      isWordOfLang(lang, word) &&
+      !listedNameRejected(lang, word, NAMES),
     DENY,
     lang,
   )
@@ -957,13 +1021,16 @@ function projectPackBudget(grown: readonly GrownPack[]): string[] {
  * `--grow [--lang=X] [--levels=…] [--dry-run]` (ADR 0058): load the shipped
  * pack, keep existing lemma slots, treat all six packs' fold-keys as taken,
  * append in-band candidates from the widened windows through the existing
- * gates, generate Mistral glosses/synonyms for appended lemmas only, and
- * write with version+1. Hard-refuses any rewrite of an existing slot and any
- * budget overrun. The only mode allowed to write a1–b1 for en/pt/de/es.
+ * gates, generate Mistral glosses/synonyms for appended lemmas only, gate
+ * every appended lemma with the same checks packs:check runs later (#179/#193
+ * stem/family spoiler, hint ceiling), and write with version+1. Hard-refuses
+ * any rewrite of an existing slot and any budget overrun. The only mode
+ * allowed to write a1–b1 for en/pt/de/es.
  */
 async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[] }): Promise<void> {
   const override = loadGrowCandidatesOverride()
   if (!override) await ensureSources()
+  const stemCacheByLang = loadHintStemCache()
 
   const plans: {
     lang: Lang
@@ -974,11 +1041,57 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
     const packs: Record<string, ShippedPack> = {}
     for (const cefr of PACK_CEFR_LEVELS) packs[cefr] = loadShippedPack(lang, cefr)
     const taken = loadFoldKeysFromPackLemmas(lang, Object.values(packs))
+    // ADR 0028 addendum: accent-only pairs fail packs:check across a language's
+    // packs unless allowlisted, so --grow must never append an accent twin of
+    // a shipped or already-appended lemma (BOITE into fr/a2 while fr/a1 ships
+    // BOÎTE). foldKey keeps accents distinct, so `taken` alone misses these.
+    const accentAllow = loadAccentAllowlist()
+    const accentSeen = new Map<string, string>() // accentKey → representative word
+    for (const c of PACK_CEFR_LEVELS) {
+      for (const L of packs[c]!.lemmas) {
+        const w = nfcUpper(L.word)
+        const ak = accentKey(w)
+        if (!accentSeen.has(ak)) accentSeen.set(ak, w)
+      }
+    }
+    const accentOk = (raw: string): boolean => {
+      const other = accentSeen.get(accentKey(raw))
+      if (!other) return true
+      if (foldKey(lang, other) === foldKey(lang, raw)) return true // exact fold dupe: `taken` handles it
+      return accentPairAllowed(accentAllow, lang, other, raw)
+    }
+    // #410: the easiest-band map grows with every appended lemma, so a
+    // candidate can resolve a lower pack's unresolved gloss/synonym token and
+    // push it above that pack's hint ceiling (committed-lemma breakage). The
+    // guard drops such candidates before planning, keeping capacity honest.
+    const breakIndex = appendBreakIndex(
+      lang,
+      PACK_CEFR_LEVELS.map((c) => ({ cefr: c, lemmas: packs[c]!.lemmas })),
+      stemCacheByLang[lang] ?? new Map<string, string[]>(),
+    )
     const bands: Record<string, GrowBandPlan> = {}
     for (const cefr of opts.levels) {
-      const candidates = override
+      let candidates = override
         ? (override[`${lang}/${cefr}`] ?? [])
         : realGrowCandidates(lang, cefr)
+      const before = candidates.length
+      candidates = candidates.filter((w) => !appendBreaksCeiling(lang, w, cefr, breakIndex))
+      // Accent-twin guard: drop candidates whose accent key is already shipped
+      // (or appended earlier this run) unless the pair is allowlisted; also
+      // keep only the first candidate per accent key within this band.
+      const seenAccent = new Set<string>()
+      candidates = candidates.filter((w) => {
+        if (!accentOk(w)) return false
+        const ak = accentKey(w)
+        if (seenAccent.has(ak)) return false
+        seenAccent.add(ak)
+        return true
+      })
+      if (candidates.length !== before) {
+        console.log(
+          `${lang}/${cefr}: ceiling/accent guards dropped ${before - candidates.length} candidates that would break lower packs or form accent-only pairs`,
+        )
+      }
       const plan = planGrowBand(
         lang,
         cefr,
@@ -987,6 +1100,11 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
         taken,
         DENY,
       )
+      for (const w of plan.appended) {
+        breakIndex.delete(foldKey(lang, w))
+        const ak = accentKey(w)
+        if (!accentSeen.has(ak)) accentSeen.set(ak, nfcUpper(w))
+      }
       bands[cefr] = plan
       console.log(
         `${lang}/${cefr}: existing ${plan.existing}, capacity ${plan.capacity}, target ${plan.target} (cap ${PACK_TARGET_CAP}), bandTarget ${plan.bandTarget}, room ${plan.room}, append ${plan.appended.length}`,
@@ -1019,20 +1137,185 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
     if (appendedWords.length === 0) continue
     const glossCache = loadGlossCache(lang)
     const synCache = loadSynonymCache(lang)
-    await generateGlosses(lang, appendedWords, glossCache)
+    // #423: allowed vocabulary per band — pack lemmas whose easiest band is at
+    // or below the target band, embedded in the gloss prompt so the model's
+    // output passes the hint ceiling by construction.
+    const easiestAll = buildLemmaEasiestBand(
+      lang,
+      PACK_CEFR_LEVELS.map((c) => ({ cefr: c, lemmas: packs[c]!.lemmas })),
+    )
+    const allowedByBand: Record<string, string[]> = {}
+    for (const cefr of opts.levels) {
+      const max = CEFR_RANK[cefr] ?? 99
+      const seen = new Set<string>()
+      const words: string[] = []
+      for (const c of PACK_CEFR_LEVELS) {
+        for (const L of packs[c]!.lemmas) {
+          const band = easiestAll.get(foldKey(lang, L.word))
+          if (band && (CEFR_RANK[band] ?? 99) <= max) {
+            const w = L.word.toLowerCase()
+            if (!seen.has(w)) {
+              seen.add(w)
+              words.push(w)
+            }
+          }
+        }
+      }
+      allowedByBand[cefr] = words.slice(0, 900)
+    }
+    // #423: generate per band so each prompt can demand CEFR-band-safe words.
+    for (const cefr of opts.levels) {
+      const ws = bands[cefr]!.appended
+      if (ws.length) await generateGlosses(lang, ws, glossCache, cefr, allowedByBand[cefr])
+    }
     saveGlossCache(lang, glossCache)
     await generateSynonyms(lang, appendedWords, synCache, DENY, (cache) =>
       saveSynonymCache(lang, cache), dictsReady() ? isWordOfLang : undefined,
     )
     saveSynonymCache(lang, synCache)
+
+    // #410: gate every appended lemma with the checks packs:check runs after
+    // the write (stem/family spoiler #179/#193, hint ceiling, person/place-name
+    // gloss #423) against the projected post-grow easiest-band map, so a grow
+    // can never ship a pack that fails the checker. Dropping a low-band append
+    // can raise another append's hint tokens, so iterate until the kept set is
+    // stable.
+    const enTags = lang === 'en' ? loadEnEasiestCefr() : null
+    const keptByBand: Record<string, string[]> = {}
+    for (const cefr of opts.levels) keptByBand[cefr] = [...bands[cefr]!.appended]
+    let synDirty = false
+    // Tokens the gate rejected per lemma (above ceiling / stem leak) — fed back
+    // as explicit "(do NOT use: …)" annotations on the regeneration prompt, so a
+    // retry does not deterministically repeat the same over-ceiling gloss.
+    const forbiddenByWord: Record<string, string[]> = {}
+    for (let pass = 0; pass < 8; pass++) {
+      const projected = PACK_CEFR_LEVELS.map((c) => ({
+        cefr: c,
+        lemmas: [
+          ...packs[c]!.lemmas.map((l) => ({ word: l.word })),
+          ...(keptByBand[c] ?? []).map((w) => ({ word: w })),
+        ],
+      }))
+      const gateCtx = {
+        lemmaEasiestBand: buildLemmaEasiestBand(lang, projected),
+        stemCache: stemCacheByLang[lang] ?? new Map<string, string[]>(),
+        enEasiestTag: enTags,
+        names: NAMES,
+      }
+      let dropped = 0
+      const retryByBand: Record<string, string[]> = {}
+      for (const cefr of opts.levels) {
+        const kept: string[] = []
+        for (const w of keptByBand[cefr]!) {
+          if (glossRejected(lang, w, glossCache[w])) {
+            console.warn(`${lang}/${cefr}: grow gate dropped ${w} — no clean gloss`)
+            dropped++
+            const g = glossCache[w] ?? ''
+            forbiddenByWord[w] = [
+              ...new Set([
+                ...(forbiddenByWord[w] ?? []),
+                ...stemSpoilerTokens(g, w),
+                ...familyLeakTokens(g, w, lang),
+              ]),
+            ]
+            ;(retryByBand[cefr] ??= []).push(w)
+            continue
+          }
+          const chips = cleanSynonyms(lang, w, synCache[w])
+          const gate = gateGrownLemma(
+            lang,
+            cefr,
+            { word: w, gloss: glossCache[w], synonyms: chips },
+            gateCtx,
+          )
+          if (gate.synonyms.length !== chips.length) {
+            synCache[w] = gate.synonyms
+            synDirty = true
+          }
+          if (!gate.ok) {
+            console.warn(`${lang}/${cefr}: grow gate dropped ${w} — ${gate.reasons.join('; ')}`)
+            dropped++
+            forbiddenByWord[w] = [
+              ...new Set([...(forbiddenByWord[w] ?? []), ...gate.leaks, ...gate.hits.map((h) => h.token)]),
+            ]
+            ;(retryByBand[cefr] ??= []).push(w)
+            continue
+          }
+          if (gate.reasons.length) {
+            console.warn(`${lang}/${cefr}: grow gate trimmed ${w} — ${gate.reasons.join('; ')}`)
+          }
+          kept.push(w)
+        }
+        keptByBand[cefr] = kept
+      }
+      if (!dropped) break
+      // #423: always delete the dropped lemmas' gloss-cache entries — a cached
+      // gloss that fails only the ceiling must never stick across runs (the
+      // next run would not regenerate it and re-drop it forever). Regenerate
+      // with the band-aware, stem-safe prompt and re-queue only when another
+      // pass follows; on the last pass the dropped words stay out of keptByBand
+      // and are never written.
+      const retryWords = opts.levels.flatMap((c) => retryByBand[c] ?? [])
+      for (const w of retryWords) delete glossCache[w]
+      if (pass + 1 < 8) {
+        for (const cefr of opts.levels) {
+          const ws = retryByBand[cefr] ?? []
+          if (ws.length) {
+            await generateGlosses(lang, ws, glossCache, cefr, allowedByBand[cefr], forbiddenByWord)
+            keptByBand[cefr] = [...keptByBand[cefr]!, ...ws]
+          }
+        }
+      }
+      // ADR 0067: save whenever a pass deleted gloss entries — also on the
+      // literal last pass, where the old `pass + 1 < 8` guard left the stale
+      // over-ceiling gloss on disk (the post-fixpoint save only fires when the
+      // fixpoint itself dropped something).
+      if (retryWords.length) saveGlossCache(lang, glossCache)
+    }
+    // Final parity fixpoint: re-gate the kept set against the easiest-band map
+    // of exactly the kept appends until stable. A lemma can pass a gate pass
+    // only because another lemma dropped in that same pass still resolved one
+    // of its gloss tokens at a lower band (de/a1 UNIFORM shipped with
+    // "Kleidung" while KLEIDUNG was dropped in the final pass) — without this
+    // pass it is written and packs:check fails. Gate-only, no regeneration.
+    const fixpoint = gateKeptFixpoint(
+      lang,
+      opts.levels,
+      keptByBand,
+      PACK_CEFR_LEVELS.map((c) => ({
+        cefr: c,
+        lemmas: packs[c]!.lemmas.map((l) => ({ word: l.word })),
+      })),
+      (w) => glossCache[w],
+      (w) => cleanSynonyms(lang, w, synCache[w]),
+      {
+        stemCache: stemCacheByLang[lang] ?? new Map<string, string[]>(),
+        enEasiestTag: enTags,
+        names: NAMES,
+      },
+    )
+    for (const d of fixpoint.dropped) {
+      console.warn(`${lang}/${d.band}: final parity gate dropped ${d.word} — ${d.reasons.join('; ')}`)
+      delete glossCache[d.word]
+    }
+    if (fixpoint.dropped.length) saveGlossCache(lang, glossCache)
+    for (const [w, chips] of Object.entries(fixpoint.trimmed)) {
+      if ((synCache[w] ?? []).length !== chips.length) {
+        synCache[w] = chips
+        synDirty = true
+      }
+    }
+    for (const cefr of opts.levels) keptByBand[cefr] = fixpoint.keptByBand[cefr] ?? []
+    if (synDirty) saveSynonymCache(lang, synCache)
+
     for (const cefr of opts.levels) {
-      const band = bands[cefr]!
-      if (band.appended.length === 0) continue
-      const lemmas = buildLemmas(lang, cefr, band.appended, glossCache, synCache)
+      const appended = keptByBand[cefr]!
+      if (appended.length === 0) continue
+      const lemmas = buildLemmas(lang, cefr, appended, glossCache, synCache)
       const before = packs[cefr]!
       const after: ShippedPack = {
         ...before,
-        version: before.version + 1,
+        version: nextPackVersion(`${lang}/${cefr}.json`, before.version),
         lemmas: [...before.lemmas, ...lemmas],
       }
       assertGrowAppendOnly(`${lang}/${cefr}.json`, before.lemmas, after.lemmas)

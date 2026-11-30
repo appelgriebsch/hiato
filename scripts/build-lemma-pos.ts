@@ -5,12 +5,22 @@
  * (gitignored); the generated map is committed so packs:check stays offline.
  *
  *   bun run scripts/build-lemma-pos.ts
+ *   bun run scripts/build-lemma-pos.ts --lang=de --levels=a1   # scoped merge (#410):
+ *     only the selected packs are re-read; entries for all other packs are kept
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { nfcUpper } from './lemma-denylist'
-import { PACK_LANGS, PACK_CEFR_LEVELS, type PackLang, type PackPos } from '../src/packs/schema'
+import {
+  PACK_LANGS,
+  PACK_CEFR_LEVELS,
+  isPackCefr,
+  isPackLang,
+  type PackCefr,
+  type PackLang,
+  type PackPos,
+} from '../src/packs/schema'
 import {
   CEFRJ_CSV_PATH,
   DATA_DIR,
@@ -57,25 +67,103 @@ async function ensureSources(): Promise<void> {
   }
 }
 
+/**
+ * Optional --lang=de --levels=a1 scope (#410): only the selected packs are
+ * re-read. A scoped run MERGES into the committed map/exempt files (entries for
+ * unscoped languages and words are preserved); an unscoped run rebuilds both
+ * files from scratch exactly as before.
+ */
+export function parseScope(
+  argv: readonly string[] = process.argv.slice(2),
+): { langs: PackLang[]; levels: PackCefr[]; scoped: boolean } {
+  const langs: PackLang[] = []
+  const levels: PackCefr[] = []
+  for (const a of argv) {
+    if (a.startsWith('--lang=')) {
+      for (const v of a.slice('--lang='.length).split(',')) {
+        const id = v.trim().toLowerCase()
+        if (!isPackLang(id)) throw new Error(`invalid --lang=${id}`)
+        langs.push(id)
+      }
+    } else if (a.startsWith('--levels=')) {
+      for (const v of a.slice('--levels='.length).split(',')) {
+        const id = v.trim().toLowerCase()
+        if (!isPackCefr(id)) throw new Error(`invalid --levels=${id}`)
+        levels.push(id)
+      }
+    } else {
+      throw new Error(`unknown arg ${a}`)
+    }
+  }
+  return {
+    langs: langs.length ? langs : [...PACK_LANGS],
+    levels: levels.length ? levels : [...PACK_CEFR_LEVELS],
+    scoped: langs.length > 0 || levels.length > 0,
+  }
+}
+
+export const EXEMPT_HEADER =
+  '# lang|WORD\treason — shipped lemmas with no licensed pos source (ADR 0055 / #315).'
+
+/**
+ * Pure scoped merge for pos-exempt.txt (#410): the freshly computed lines plus
+ * the committed lines of every word this run did NOT recompute (`scopedWords`
+ * maps lang → words seen in the scoped packs). The header survives exactly
+ * once and the result is deduped and sorted. An unscoped run passes
+ * `prevLines = []` and rebuilds the file from scratch.
+ */
+export function mergeExemptLines(
+  prevLines: readonly string[],
+  freshLines: readonly string[],
+  scopedWords: ReadonlyMap<string, ReadonlySet<string>>,
+): string[] {
+  const kept = prevLines.filter((line) => {
+    const t = line.trim()
+    if (!t) return false
+    if (t.startsWith('#')) return true
+    const key = t.split('\t')[0]!.trim()
+    const [lang, word] = key.split('|')
+    return !(scopedWords.has(lang ?? '') && scopedWords.get(lang!)!.has(word ?? ''))
+  })
+  const all = [...freshLines, ...kept]
+  if (!all.some((l) => l.startsWith('#'))) all.unshift(EXEMPT_HEADER)
+  // Dedupe: a scoped merge appends the committed lines (header included) to the
+  // freshly computed ones; the header must survive exactly once, first ('#' < 'p').
+  const uniq = [...new Set(all.filter((l) => l.trim()))]
+  uniq.sort((a, b) => a.localeCompare(b))
+  return uniq
+}
+
 function main() {
-  const map: LemmaPosMap = {}
-  const exemptLines: string[] = [
-    '# lang|WORD\treason — shipped lemmas with no licensed pos source (ADR 0055 / #315).',
-  ]
+  const { langs, levels, scoped } = parseScope()
+  const prevMap: LemmaPosMap =
+    scoped && existsSync(LEMMA_POS_PATH)
+      ? (JSON.parse(readFileSync(LEMMA_POS_PATH, 'utf8')) as LemmaPosMap)
+      : {}
+  const prevExemptLines =
+    scoped && existsSync(POS_EXEMPT_PATH) ? readFileSync(POS_EXEMPT_PATH, 'utf8').split('\n') : []
+  // Scoped runs merge into the committed map; unscoped runs rebuild it fully.
+  const map: LemmaPosMap = scoped ? { ...prevMap } : {}
+  const exemptLines: string[] = [EXEMPT_HEADER]
   const perLang: Record<string, { pos: number; exempt: number; total: number }> = {}
   // #339/#362: a lemma filled by the gated Mistral fallback has a current
   // passing pos gate entry — it is not exempt, so filled lemmas leave this list.
   const posGate = loadPosGateLog()
+  // lang -> words seen in the scoped packs, so a scoped run only replaces the
+  // exempt lines of the words it actually recomputed.
+  const scopedWords = new Map<string, Set<string>>()
 
-  for (const lang of PACK_LANGS) {
-    map[lang] = {}
+  for (const lang of langs) {
+    map[lang] = scoped ? { ...(prevMap[lang] ?? {}) } : {}
+    scopedWords.set(lang, new Set())
     perLang[lang] = { pos: 0, exempt: 0, total: 0 }
-    for (const cefr of PACK_CEFR_LEVELS) {
+    for (const cefr of levels) {
       const file = path.join(PACKS, lang, `${cefr}.json`)
       if (!existsSync(file)) continue
       const pack = JSON.parse(readFileSync(file, 'utf8')) as { lemmas: { word: string }[] }
       for (const L of pack.lemmas) {
         const word = nfcUpper(L.word)
+        scopedWords.get(lang)!.add(word)
         perLang[lang]!.total += 1
         const info = posSourceInfo(lang as PackLang, cefr, L.word)
         if (info.pos) {
@@ -83,9 +171,11 @@ function main() {
           perLang[lang]!.pos += 1
         } else if (isCurrentPosPass(posGate[posGateKey(lang, word)])) {
           perLang[lang]!.pos += 1
+          if (scoped) delete map[lang]![word]
         } else {
           exemptLines.push(`${lang}|${word}\t${info.reason}`)
           perLang[lang]!.exempt += 1
+          if (scoped) delete map[lang]![word]
         }
       }
     }
@@ -94,17 +184,21 @@ function main() {
   }
 
   writeFileSync(LEMMA_POS_PATH, JSON.stringify(map, null, 2) + '\n')
-  exemptLines.sort((a, b) => a.localeCompare(b))
-  writeFileSync(POS_EXEMPT_PATH, exemptLines.join('\n') + '\n')
+  // Scoped runs keep the committed exempt lines of everything they did not
+  // recompute; unscoped runs pass no previous lines and rebuild from scratch.
+  const mergedExempt = mergeExemptLines(scoped ? prevExemptLines : [], exemptLines, scopedWords)
+  writeFileSync(POS_EXEMPT_PATH, mergedExempt.join('\n') + '\n')
 
-  for (const lang of PACK_LANGS) {
+  for (const lang of langs) {
     const s = perLang[lang]!
     console.log(
       `${lang}: ${s.pos}/${s.total} lemmas with pos (${((100 * s.pos) / Math.max(1, s.total)).toFixed(1)}%), ${s.exempt} exempt`,
     )
   }
-  console.log(`wrote ${LEMMA_POS_PATH} and ${POS_EXEMPT_PATH}`)
+  console.log(`wrote ${LEMMA_POS_PATH} and ${POS_EXEMPT_PATH}${scoped ? ' (scoped merge)' : ''}`)
 }
 
-await ensureSources()
-main()
+if (import.meta.main) {
+  await ensureSources()
+  main()
+}

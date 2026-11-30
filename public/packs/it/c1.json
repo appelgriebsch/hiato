@@ -1,5 +1,5 @@
 {
-  "version": 25,
+  "version": 29,
   "lang": "it",
   "cefr": "c1",
   "license": "CC-BY-SA-4.0 (lemmas from wordhoard frequency-rank bands; glosses original to Hiato); example sentences from Tatoeba, CC-BY 2.0 FR",
@@ -20,7 +20,7 @@
       ],
       "example": "Lo devo rileggere comunque.",
       "pos": "verb",
-      "ipa": "/riˈlɛd.d͡ʒe.re/",
+      "ipa": "/ri.ledˈdʒe.re/",
       "family": [
         "leggere"
       ]
@@ -36,9 +36,8 @@
       "pos": "noun",
       "ipa": "/pre.maˈtu.ra/",
       "family": [
-        "prematuro",
         "maturare",
-        "maturità"
+        "prematuro"
       ]
     },
     {
@@ -68,7 +67,6 @@
       "ipa": "/bulˈlone/",
       "family": [
         "bulloneria",
-        "bullonato",
         "bullonare"
       ]
     },
@@ -133,8 +131,7 @@
       "ipa": "/spoˈzino/",
       "family": [
         "sposo",
-        "sposare",
-        "sponsale"
+        "sposare"
       ]
     },
     {
@@ -191,8 +188,7 @@
       "ipa": "/a.neˈstɛ.ti.ko/",
       "family": [
         "anestesia",
-        "anestesista",
-        "anestetizzare"
+        "anestesista"
       ]
     },
     {
@@ -218,8 +214,7 @@
       "pos": "noun",
       "ipa": "/ˈallut͡ʃe/",
       "family": [
-        "allucinare",
-        "allucinazione"
+        "alluci"
       ]
     },
     {
@@ -318,8 +313,7 @@
       "pos": "verb",
       "ipa": "/rimud͡ʒiˈnare/",
       "family": [
-        "mugugnare",
-        "mugugno"
+        "rimuginato"
       ]
     },
     {
@@ -330,11 +324,10 @@
       ],
       "example": "Sarò lì tra mezzora.",
       "pos": "noun",
-      "ipa": "/medˈd͡zo.ra/",
+      "ipa": "/ˈmɛd.dzo.ra/",
       "family": [
         "mezzo",
-        "mezzogiorno",
-        "mezzanotte"
+        "ora"
       ]
     },
     {
@@ -433,8 +426,7 @@
       "ipa": "/ˈsan.te/",
       "family": [
         "santo",
-        "santità",
-        "santificare"
+        "santità"
       ]
     },
     {
@@ -485,7 +477,7 @@
       ],
       "example": "Il backup dei dati è una precauzione essenziale per evitare la perdita di informazioni.",
       "pos": "noun",
-      "ipa": "/ˈbak.ap/"
+      "ipa": "/ˈbæk.ʌp/"
     },
     {
       "word": "STUPIDITÀ",
@@ -498,8 +490,7 @@
       "ipa": "/stupidiˈta/",
       "family": [
         "stupido",
-        "stupidaggine",
-        "stupire"
+        "stupidaggine"
       ]
     },
     {
@@ -605,7 +596,11 @@
       "gloss": "gioco elettronico interattivo",
       "example": "Ho battuto il mio punteggio personale in quel videogame di corsa.",
       "pos": "noun",
-      "ipa": "/ˈvi.de.o.ɡeim/"
+      "ipa": "/ˈvi.de.o.ɡeim/",
+      "family": [
+        "videogiocatore",
+        "videogioco"
+      ]
     },
     {
       "word": "RISTRETTO",
@@ -669,9 +664,9 @@
       ],
       "example": "Il falcone planava alto nel cielo limpido, scrutando il terreno con i suoi acuti occhi gialli.",
       "pos": "noun",
-      "ipa": "/falˈkoː.ne/",
+      "ipa": "/falˈko.ne/",
       "family": [
-        "falco",
+        "falconiere",
         "falconeria"
       ]
     },
@@ -683,7 +678,12 @@
       ],
       "example": "Quell'azienda produce microchip.",
       "pos": "noun",
-      "ipa": "/mikroˈt͡ʃip/"
+      "ipa": "/mikroˈt͡ʃip/",
+      "family": [
+        "microprocessore",
+        "microelettronica",
+        "microcircuito"
+      ]
     },
     {
       "word": "CENSURA",
@@ -724,7 +724,7 @@
       ],
       "example": "Nutro il mio bambino con il biberon.",
       "pos": "noun",
-      "ipa": "/biˈber.on/"
+      "ipa": "/biˈbɛr.on/"
     },
     {
       "word": "MEDIOEVO",
@@ -734,7 +734,7 @@
       ],
       "example": "Il Medioevo veniva travisato.",
       "pos": "noun",
-      "ipa": "/me.djoˈɛː.vo/",
+      "ipa": "/me.djoˈɛ.vo/",
       "family": [
         "medioevale",
         "medievale",
@@ -922,7 +922,7 @@
       ],
       "example": "I samurai erano una sorta di esercito personale degli shogun e dei daimyo.",
       "pos": "noun",
-      "ipa": "/ˈʃo.ɡun/"
+      "ipa": "/ʃoˈɡun/"
     },
     {
       "word": "LANCIATO",
@@ -975,7 +975,7 @@
       "pos": "noun",
       "ipa": "/sekˈkjone/",
       "family": [
-        "secchio"
+        "secchiona"
       ]
     },
     {
@@ -1020,7 +1020,6 @@
       "pos": "noun",
       "ipa": "/aniˈmato/",
       "family": [
-        "anima",
         "animare",
         "animazione"
       ]
@@ -1118,7 +1117,7 @@
         "bellissimo"
       ],
       "pos": "adjective",
-      "ipa": "/fiɡisˈsiːmo/",
+      "ipa": "/fiˈɡis.si.mo/",
       "family": [
         "figo"
       ],
@@ -1142,10 +1141,11 @@
       ],
       "example": "Devo assemblare questo armadio.",
       "pos": "verb",
-      "ipa": "/assemˈblaːre/",
+      "ipa": "/as.semˈbla.re/",
       "family": [
         "assemblaggio",
-        "assemblato"
+        "assemblato",
+        "assemblatore"
       ]
     },
     {
@@ -1159,7 +1159,7 @@
       "ipa": "/rendiˈmento/",
       "family": [
         "rendere",
-        "redditività"
+        "rendiconto"
       ]
     },
     {
@@ -1170,7 +1170,7 @@
       ],
       "example": "Lavoro come facchino per questa ditta di trasporti.",
       "pos": "noun",
-      "ipa": "/faˈkkiːno/",
+      "ipa": "/faˈki.no/",
       "family": [
         "facchinaggio",
         "sfacchinare",
@@ -1208,11 +1208,11 @@
       "gloss": "gomma usata per le suole delle scarpe",
       "example": "Ho sostituito la para delle scarpe da ginnastica perché si era consumata.",
       "pos": "adjective",
-      "ipa": "/ˈpara/",
+      "ipa": "/ˈpa.ra/",
       "family": [
-        "paracarro",
         "paracadute",
-        "paracqua"
+        "paralume",
+        "paravento"
       ]
     },
     {
@@ -1225,7 +1225,9 @@
       "pos": "noun",
       "ipa": "/briɡaˈdjɛre/",
       "family": [
-        "brigata"
+        "brigata",
+        "brigantino",
+        "brigantesco"
       ]
     },
     {
@@ -1277,7 +1279,10 @@
       ],
       "example": "Basterebbe uno sgabuzzino.",
       "pos": "noun",
-      "ipa": "/zɡabutˈt͡siːno/"
+      "ipa": "/zɡa.butˈt͡si.no/",
+      "family": [
+        "sgabello"
+      ]
     },
     {
       "word": "CONTATORE",
@@ -1289,7 +1294,8 @@
       "pos": "noun",
       "ipa": "/kontaˈtore/",
       "family": [
-        "contare"
+        "contare",
+        "contabilità"
       ]
     },
     {
@@ -1300,7 +1306,7 @@
       ],
       "example": "Mentre facevo una corsetta, qualcuno mi ha dato un colpetto sulla spalla.",
       "pos": "noun",
-      "ipa": "/kolˈpetto/",
+      "ipa": "/kolˈpet.to/",
       "family": [
         "colpo"
       ]
@@ -1361,10 +1367,11 @@
       "gloss": "io vengo giù, io crollo",
       "example": "Quando sento troppo stress, dentro di me frano.",
       "pos": "adjective",
-      "ipa": "/ˈfraːno/",
+      "ipa": "/ˈfra.no/",
       "family": [
         "franare",
-        "franamento"
+        "franamento",
+        "franoso"
       ]
     },
     {
@@ -1375,10 +1382,11 @@
       ],
       "example": "Tua moglie è bionda o bruna?",
       "pos": "noun",
-      "ipa": "/ˈbruːna/",
+      "ipa": "/ˈbru.na/",
       "family": [
         "bruno",
-        "brunastro"
+        "brunastro",
+        "brunitura"
       ]
     },
     {
@@ -1400,9 +1408,10 @@
       ],
       "example": "Puoi mescolare cibi differenti in un frullatore.",
       "pos": "noun",
-      "ipa": "/frullatoˈre/",
+      "ipa": "/frul.laˈto.re/",
       "family": [
         "frullare",
+        "frullino",
         "frullato"
       ]
     },
@@ -1414,9 +1423,10 @@
       ],
       "example": "Ti abbraccio fortissimo.",
       "pos": "adjective",
-      "ipa": "/forˈtissimo/",
+      "ipa": "/forˈtis.si.mo/",
       "family": [
-        "forte"
+        "forte",
+        "fortitudine"
       ]
     },
     {
@@ -1439,7 +1449,7 @@
       "gloss": "fascia elastica che sostiene il malleolo",
       "example": "Dopo l’infortunio, il medico mi ha consigliato di indossare una cavigliera per ridurre il carico sul malleolo.",
       "pos": "noun",
-      "ipa": "/kaviʎˈʎɛːra/",
+      "ipa": "/ka.viʎˈʎɛ.ra/",
       "family": [
         "caviglia",
         "cavigliere"
@@ -1456,17 +1466,19 @@
       "ipa": "/inteˈrjora/",
       "family": [
         "interno",
-        "interiorità"
+        "interiorità",
+        "interiorizzare"
       ]
     },
     {
       "word": "RISAPERE",
       "gloss": "venire a conoscenza di un fatto da altri",
       "pos": "verb",
-      "ipa": "/risaˈpeːre/",
+      "ipa": "/riˈsa.pe.re/",
       "family": [
         "sapere",
-        "risaputo"
+        "risaputo",
+        "saputo"
       ]
     },
     {
@@ -1518,8 +1530,8 @@
       "pos": "noun",
       "ipa": "/pret͡ʃiˈpittsjo/",
       "family": [
-        "precipite",
-        "precipitare"
+        "precipitare",
+        "precipitoso"
       ]
     },
     {
@@ -1583,10 +1595,10 @@
       ],
       "example": "Sei al capolinea.",
       "pos": "noun",
-      "ipa": "/kapoliˈnea/",
+      "ipa": "/ka.po.liˈne.a/",
       "family": [
-        "capo",
-        "linea"
+        "linea",
+        "lineare"
       ]
     },
     {
@@ -1625,7 +1637,7 @@
       ],
       "example": "Sono decisamente fusa.",
       "pos": "noun",
-      "ipa": "/ˈfuːza/",
+      "ipa": "/ˈfu.za/",
       "family": [
         "fuso"
       ]
@@ -1640,7 +1652,7 @@
       "pos": "noun",
       "ipa": "/ˈtimo/",
       "family": [
-        "timone"
+        "timolo"
       ]
     },
     {
@@ -1651,7 +1663,7 @@
       ],
       "example": "Le scarpe e la toga bianca sono in camera da letto.",
       "pos": "noun",
-      "ipa": "/ˈtɔːɡa/",
+      "ipa": "/ˈtɔ.ɡa/",
       "family": [
         "togato"
       ]
@@ -1664,9 +1676,10 @@
       ],
       "example": "Nel Settecento una ghinea valeva ventuno scellini.",
       "pos": "noun",
-      "ipa": "/ɡiˈnea/",
+      "ipa": "/ɡiˈne.a/",
       "family": [
-        "guinea"
+        "guinea",
+        "guineano"
       ]
     },
     {
@@ -1677,9 +1690,9 @@
       ],
       "example": "Il cavallo più bello del branco era un morello con criniera lucida.",
       "pos": "noun",
-      "ipa": "/moˈrɛllo/",
+      "ipa": "/moˈrɛl.lo/",
       "family": [
-        "morella"
+        "mora"
       ]
     },
     {
@@ -1705,7 +1718,7 @@
       ],
       "example": "Il talento è qualcosa di innato.",
       "pos": "adjective",
-      "ipa": "/inˈnaːto/",
+      "ipa": "/inˈna.to/",
       "family": [
         "innatismo",
         "potenzialità"
@@ -1793,8 +1806,7 @@
       "pos": "adjective",
       "ipa": "/bisessuˈale/",
       "family": [
-        "bisessualità",
-        "bisessuato"
+        "bisessualità"
       ]
     },
     {
@@ -1831,7 +1843,7 @@
       ],
       "example": "Mi piace passeggiare tra i banchi del market per scoprire offerte interessanti.",
       "pos": "noun",
-      "ipa": "/ˈmarket/",
+      "ipa": "/ˈmar.ket/",
       "family": [
         "marketing"
       ]
@@ -1858,8 +1870,7 @@
       "pos": "adjective",
       "ipa": "/vitˈtsjoso/",
       "family": [
-        "vizio",
-        "viziosità"
+        "vizio"
       ]
     },
     {
@@ -1870,7 +1881,7 @@
       ],
       "example": "Il reparto pediatrico dell'ospedale offre cure specializzate per i bambini.",
       "pos": "adjective",
-      "ipa": "/peˈdjaːtriko/",
+      "ipa": "/peˈdja.tri.ko/",
       "family": [
         "pediatria",
         "pediatra"
@@ -1960,7 +1971,7 @@
       ],
       "example": "Dovrete solo pagare vitto e alloggio.",
       "pos": "adverb",
-      "ipa": "/ˈvitto/",
+      "ipa": "/ˈvit.to/",
       "family": [
         "vivere"
       ]
@@ -1973,9 +1984,10 @@
       ],
       "example": "Indossava sempre una giubba di pelle nera per andare in moto.",
       "pos": "noun",
-      "ipa": "/ˈdʒubba/",
+      "ipa": "/ˈd͡ʒub.ba/",
       "family": [
-        "giubbotto"
+        "giubbotto",
+        "giubbone"
       ]
     },
     {
@@ -2002,7 +2014,7 @@
       ],
       "example": "Il bambino continua ad essere turbolento.",
       "pos": "adjective",
-      "ipa": "/turboˈlɛnto/",
+      "ipa": "/tur.boˈlɛn.to/",
       "family": [
         "turbolentemente"
       ]
@@ -2017,8 +2029,8 @@
       "pos": "noun",
       "ipa": "/ˈprassi/",
       "family": [
-        "praticare",
-        "praticità"
+        "pratico",
+        "praticare"
       ]
     },
     {
@@ -2031,8 +2043,8 @@
       "pos": "adjective",
       "ipa": "/raˈd͡ʒante/",
       "family": [
-        "raggiare",
-        "raggio"
+        "raggio",
+        "raggiare"
       ]
     },
     {
@@ -2044,7 +2056,7 @@
       ],
       "example": "In alcune culture antiche si usava mutilare i prigionieri per renderli riconoscibili.",
       "pos": "noun",
-      "ipa": "/mutilˈlare/",
+      "ipa": "/mu.tiˈla.re/",
       "family": [
         "mutilazione",
         "mutilato"
@@ -2058,7 +2070,7 @@
       ],
       "example": "Ogni rapporto ha bisogno di rispetto per prosperare.",
       "pos": "verb",
-      "ipa": "/prospeˈrare/",
+      "ipa": "/pro.speˈra.re/",
       "family": [
         "prosperità",
         "prospero"
@@ -2072,7 +2084,7 @@
       ],
       "example": "L'annullo della prenotazione è possibile fino a 24 ore prima della partenza.",
       "pos": "noun",
-      "ipa": "/anˈnullo/",
+      "ipa": "/anˈnul.lo/",
       "family": [
         "annullare",
         "annullamento"
@@ -2103,8 +2115,7 @@
       "pos": "verb",
       "ipa": "/varˈkare/",
       "family": [
-        "varco",
-        "varcabile"
+        "varco"
       ]
     },
     {
@@ -2115,10 +2126,10 @@
       ],
       "example": "La vacanza al mare mi aiuta a rigenerare le energie dopo un anno di lavoro intenso.",
       "pos": "verb",
-      "ipa": "/ridʒeneˈrare/",
+      "ipa": "/ri.d͡ʒe.neˈra.re/",
       "family": [
         "rigenerazione",
-        "rigenerativo"
+        "rigenerato"
       ]
     },
     {
@@ -2163,7 +2174,8 @@
       "pos": "noun",
       "ipa": "/ˈɡɔːra/",
       "family": [
-        "gorgo"
+        "gorgo",
+        "gorgogliare"
       ]
     },
     {
@@ -2171,7 +2183,7 @@
       "gloss": "la sacca cutanea che contiene i testicoli",
       "example": "Durante la pubertà, vi è un notevole sviluppo dello scroto e dei testicoli nei ragazzi.",
       "pos": "noun",
-      "ipa": "/ˈskroto/",
+      "ipa": "/ˈskro.to/",
       "family": [
         "scrotale"
       ]
@@ -2215,8 +2227,8 @@
       "pos": "noun",
       "ipa": "/t͡ʃi'klista/",
       "family": [
-        "ciclismo",
-        "ciclistico"
+        "ciclo",
+        "ciclismo"
       ]
     },
     {
@@ -2227,7 +2239,7 @@
       ],
       "example": "Mario è un amicone, mi aiuta sempre senza chiedere nulla in cambio.",
       "pos": "noun",
-      "ipa": "/amiˈkone/",
+      "ipa": "/a.miˈko.ne/",
       "family": [
         "amico",
         "amicizia"
@@ -2244,7 +2256,7 @@
       "ipa": "/tetˈtutt͡ʃo/",
       "family": [
         "tetto",
-        "tettarella"
+        "tettino"
       ]
     },
     {
@@ -2272,10 +2284,9 @@
       ],
       "example": "Il poeta amava far rimare le parole nei suoi versi per creare armonia.",
       "pos": "verb",
-      "ipa": "/riˈmare/",
+      "ipa": "/riˈma.re/",
       "family": [
-        "rima",
-        "rimatore"
+        "rima"
       ]
     },
     {
@@ -2283,7 +2294,7 @@
       "gloss": "cucciolo della pecora",
       "example": "Sul prato pascolano un montone, una pecora e un agnellino.",
       "pos": "noun",
-      "ipa": "/aɲɲelˈliːno/",
+      "ipa": "/aɲ.ɲelˈli.no/",
       "family": [
         "agnello"
       ]
@@ -2320,7 +2331,7 @@
       "ipa": "/kameˈrata/",
       "family": [
         "camera",
-        "camerino"
+        "cameratismo"
       ]
     },
     {
@@ -2424,7 +2435,7 @@
       "gloss": "inserire strisce di grasso di maiale nella carne",
       "example": "Per insaporire il pollo, è tradizione lardare la carne con strisce di pancetta.",
       "pos": "verb",
-      "ipa": "/larˈdaːre/",
+      "ipa": "/larˈda.re/",
       "family": [
         "lardo",
         "lardellare"
@@ -2435,10 +2446,10 @@
       "gloss": "chi presenta una proposta in un'asta",
       "example": "Sono sempre pronti a svendersi al migliore offerente?",
       "pos": "noun",
-      "ipa": "/offerˈtɛnte/",
+      "ipa": "/of.feˈren.te/",
       "family": [
-        "offerta",
-        "offrire"
+        "offrire",
+        "offerta"
       ]
     },
     {
@@ -2452,7 +2463,7 @@
       "ipa": "/unikaˈmente/",
       "family": [
         "unico",
-        "unicità"
+        "unità"
       ]
     },
     {
@@ -2481,7 +2492,7 @@
       "ipa": "/kazaˈliŋɡa/",
       "family": [
         "casa",
-        "casalingo"
+        "lingua"
       ]
     },
     {
@@ -2492,7 +2503,7 @@
       ],
       "example": "Siamo partiti da zero.",
       "pos": "noun",
-      "ipa": "/ˈdzɛːro/",
+      "ipa": "/ˈdze.ro/",
       "family": [
         "sottozero",
         "azzeramento",
@@ -2536,7 +2547,7 @@
       ],
       "example": "Amo questi gadget.",
       "pos": "noun",
-      "ipa": "/ˈɡadʒet/",
+      "ipa": "/ɡadˈʒɛ/",
       "family": [
         "peluche",
         "giocattolo",
@@ -2632,7 +2643,7 @@
       ],
       "example": "Si chiama calunnia.",
       "pos": "noun",
-      "ipa": "/kaˈlunnja/",
+      "ipa": "/kaˈlun.nja/",
       "family": [
         "autocalunnia",
         "calunnioso",
@@ -2673,7 +2684,7 @@
       ],
       "example": "Voglio del sidro.",
       "pos": "noun",
-      "ipa": "/ˈsidro/"
+      "ipa": "/ˈsi.dro/"
     },
     {
       "word": "TINO",
@@ -2723,7 +2734,7 @@
       "ipa": "/ledd͡ʒeˈrettsa/",
       "family": [
         "leggero",
-        "leggere"
+        "alleggerire"
       ]
     },
     {
@@ -2758,7 +2769,7 @@
       "gloss": "detto di cellula che può trasformarsi in altre",
       "example": "Cos'è una cellula staminale?",
       "pos": "adjective",
-      "ipa": "/stamiˈnaːle/",
+      "ipa": "/sta.miˈna.le/",
       "family": [
         "stame"
       ]
@@ -2785,9 +2796,9 @@
       ],
       "example": "La pagella può rimanere a scuola.",
       "pos": "noun",
-      "ipa": "/paˈdʒɛlla/",
+      "ipa": "/paˈɡɛl.la/",
       "family": [
-        "paga"
+        "pagina"
       ]
     },
     {
@@ -2834,7 +2845,7 @@
       "gloss": "cartone sottile e liscio per disegnare",
       "example": "Ho comprato un foglio di bristol per fare un disegno a matita.",
       "pos": "noun",
-      "ipa": "/ˈbristol/"
+      "ipa": "/ˈbri.stol/"
     },
     {
       "word": "SINGHIOZZO",
@@ -2844,7 +2855,7 @@
       "ipa": "/sinˈɡhjozzo/",
       "family": [
         "singhiozzare",
-        "singhiozzante"
+        "singulto"
       ]
     },
     {
@@ -2894,10 +2905,10 @@
         "bufere"
       ],
       "pos": "noun",
-      "ipa": "/torˈmente/",
+      "ipa": "/torˈmen.te/",
       "family": [
-        "tormentoso",
-        "tormentare"
+        "tormentare",
+        "tormento"
       ],
       "example": "Durante il viaggio, siamo stati sorpresi da un improvviso tormente che ha reso la strada quasi invisibile."
     },
@@ -2909,7 +2920,7 @@
       ],
       "example": "C'è uno scuolabus?",
       "pos": "noun",
-      "ipa": "/ˈskwɔlabus/",
+      "ipa": "/ˈskuːolaˌbus/",
       "family": [
         "scuola",
         "bus"
@@ -2922,7 +2933,8 @@
       "pos": "adjective",
       "ipa": "/nerˈvino/",
       "family": [
-        "nervosismo"
+        "nervo",
+        "nervoso"
       ]
     },
     {
@@ -2935,7 +2947,8 @@
       "pos": "noun",
       "ipa": "/sottoˈposto/",
       "family": [
-        "sottoporre"
+        "sotto",
+        "posto"
       ]
     },
     {
@@ -2959,7 +2972,7 @@
       "ipa": "/rakˈkɔrdo/",
       "family": [
         "raccordare",
-        "raccordatura"
+        "correre"
       ]
     },
     {
@@ -2973,7 +2986,7 @@
       "ipa": "/rilevaˈtore/",
       "family": [
         "rivelare",
-        "rivelazione"
+        "velare"
       ]
     },
     {
@@ -3040,8 +3053,8 @@
       "pos": "noun",
       "ipa": "/ˈzbaltso/",
       "family": [
-        "sbalzare",
-        "sbalzato"
+        "balzo",
+        "sbalzare"
       ]
     },
     {
@@ -3054,7 +3067,8 @@
       "pos": "adjective",
       "ipa": "/kalˈmante/",
       "family": [
-        "calmare"
+        "calmare",
+        "calma"
       ]
     },
     {
@@ -3080,10 +3094,10 @@
       ],
       "example": "Realizzo il mio progetto quando vedo i primi disegni sulla carta.",
       "pos": "noun",
-      "ipa": "/realˈdːzo/",
+      "ipa": "/re.aˈlid.dzo/",
       "family": [
         "realizzare",
-        "realizzazione"
+        "reale"
       ]
     },
     {
@@ -3108,7 +3122,7 @@
       ],
       "example": "Il fabbro era un membro di una gilda.",
       "pos": "noun",
-      "ipa": "/ˈɡilda/"
+      "ipa": "/ˈɡil.da/"
     },
     {
       "word": "ARTRITE",
@@ -3133,7 +3147,7 @@
       ],
       "example": "L'azienda ha spostato tutti i dati aziendali sul nuovo mainframe per migliorare l'efficienza.",
       "pos": "noun",
-      "ipa": "/ˈmejmfrejm/"
+      "ipa": "/ˈmejn.frejm/"
     },
     {
       "word": "CARROZZINA",
@@ -3143,7 +3157,7 @@
       "ipa": "/karrotˈtsina/",
       "family": [
         "carrozza",
-        "carrozzabile"
+        "carrozzare"
       ]
     },
     {
@@ -3157,7 +3171,7 @@
       "ipa": "/ˈvɛd͡ʒeto/",
       "family": [
         "vegetare",
-        "vegetativo"
+        "vegetale"
       ]
     },
     {
@@ -3168,7 +3182,7 @@
       ],
       "example": "Ma guarda, è arrivato il sapientone!",
       "pos": "noun",
-      "ipa": "/sapjenˈtoːne/",
+      "ipa": "/sa.pjɛnˈtoː.ne/",
       "family": [
         "sapiente",
         "sapienza"
@@ -3185,7 +3199,7 @@
       "ipa": "/alluˈzjone/",
       "family": [
         "alludere",
-        "allusivo"
+        "ludico"
       ]
     },
     {
@@ -3212,7 +3226,7 @@
       "pos": "noun",
       "ipa": "/olˈfatto/",
       "family": [
-        "olfattivo"
+        "odorato"
       ]
     },
     {
@@ -3236,7 +3250,7 @@
       ],
       "example": "Ho dei flashback.",
       "pos": "noun",
-      "ipa": "/ˈflaʃbak/"
+      "ipa": "/ˈflaʃ.bak/"
     },
     {
       "word": "LASCITO",
@@ -3259,7 +3273,7 @@
       ],
       "example": "La sorellanza tra collettive ambientaliste rafforza la loro lotta per il clima.",
       "pos": "noun",
-      "ipa": "/sorelˈlant͡sa/",
+      "ipa": "/so.relˈlan.t͡sa/",
       "family": [
         "sorella"
       ]
@@ -3272,8 +3286,7 @@
       "ipa": "/projetˈtore/",
       "family": [
         "proiettare",
-        "proiezione",
-        "proiettile"
+        "getto"
       ]
     },
     {
@@ -3296,7 +3309,7 @@
       "gloss": "non ancora confermato in modo formale",
       "example": "L'ora di partenza è ufficioso: dobbiamo aspettare la conferma ufficiale.",
       "pos": "adjective",
-      "ipa": "/uffiˈtʃoso/",
+      "ipa": "/uf.fiˈt͡ʃoː.zo/",
       "family": [
         "ufficiosità"
       ]
@@ -3309,7 +3322,7 @@
       ],
       "example": "Per conservare la frutta estiva, si può surgelare immediatamente dopo la raccolta.",
       "pos": "noun",
-      "ipa": "/surdʒeˈlare/",
+      "ipa": "/sur.dʒeˈlaː.re/",
       "family": [
         "surgelamento",
         "surgelato",
@@ -3326,9 +3339,7 @@
       "pos": "noun",
       "ipa": "/dzotiˈkone/",
       "family": [
-        "zotico",
-        "zoticaggine",
-        "zotichezza"
+        "zotico"
       ]
     },
     {
@@ -3368,8 +3379,7 @@
       "ipa": "/pulsaˈtsjone/",
       "family": [
         "pulsare",
-        "polso",
-        "impulso"
+        "pulsante"
       ]
     },
     {
@@ -3397,6 +3407,7 @@
       "ipa": "/kulmine/",
       "family": [
         "culminare",
+        "culminante",
         "culminazione"
       ]
     },
@@ -3420,9 +3431,9 @@
       "pos": "adjective",
       "ipa": "/rikaˈriko/",
       "family": [
-        "caricare",
+        "ricaricare",
         "ricarica",
-        "carico"
+        "ricaricabile"
       ]
     },
     {
@@ -3461,7 +3472,7 @@
       "ipa": "/sudˈdetto/",
       "family": [
         "detto",
-        "dire",
+        "dettare",
         "dizione"
       ]
     },
@@ -3504,6 +3515,7 @@
       "ipa": "/ˈduplit͡ʃe/",
       "family": [
         "duplicare",
+        "duplicato",
         "duplicità"
       ]
     },
@@ -3544,7 +3556,7 @@
       ],
       "example": "Bisogna distaccare con delicatezza le due parti incollate per non rovinarle.",
       "pos": "noun",
-      "ipa": "/diˈstakkaːre/",
+      "ipa": "/diˈstakkaˌre/",
       "family": [
         "distaccarsi"
       ]
@@ -3589,7 +3601,7 @@
       "pos": "noun",
       "ipa": "/salˈvjetta/",
       "family": [
-        "salvare"
+        "salviettina"
       ]
     },
     {
@@ -3752,8 +3764,9 @@
       "pos": "noun",
       "ipa": "/konoʃˈʃɛnte/",
       "family": [
+        "conoscenza",
         "conoscere",
-        "conoscenza"
+        "conosciuto"
       ]
     },
     {
@@ -3764,7 +3777,7 @@
       ],
       "example": "Hai voluto il terrazzo?",
       "pos": "noun",
-      "ipa": "/terˈrattsjo/",
+      "ipa": "/terˈrat͡so/",
       "family": [
         "terrazzare",
         "terrazzino"
@@ -3795,8 +3808,8 @@
       "ipa": "/ˈbando/",
       "family": [
         "bandire",
-        "banditore",
-        "bandito"
+        "bandito",
+        "banditore"
       ]
     },
     {
@@ -3832,7 +3845,7 @@
       "gloss": "una fessura stretta in cui si inserisce qualcosa",
       "example": "Inserisci la carta nella slot del distributore automatico.",
       "pos": "noun",
-      "ipa": "/ˈzlɔt/"
+      "ipa": "/ˈslɔt/"
     },
     {
       "word": "CAGNOLINO",
@@ -3869,7 +3882,7 @@
       "pos": "noun",
       "ipa": "/lamˈpone/",
       "family": [
-        "lampadina"
+        "lampo"
       ]
     },
     {
@@ -3882,7 +3895,8 @@
       "pos": "adjective",
       "ipa": "/moˈnɔtono/",
       "family": [
-        "monotonia"
+        "monotonia",
+        "monotonamente"
       ]
     },
     {
@@ -3895,7 +3909,7 @@
       "pos": "noun",
       "ipa": "/tsimˈbɛllo/",
       "family": [
-        "beffa"
+        "zimbellare"
       ]
     },
     {
@@ -3905,7 +3919,7 @@
       "pos": "noun",
       "ipa": "/portelˈloːne/",
       "family": [
-        "porta",
+        "portello",
         "portellino"
       ]
     },
@@ -3932,8 +3946,8 @@
       "pos": "verb",
       "ipa": "/presˈsare/",
       "family": [
-        "pressa",
-        "pressione"
+        "pressatura",
+        "pressato"
       ]
     },
     {
@@ -3943,8 +3957,8 @@
       "pos": "noun",
       "ipa": "/radjoloˈd͡ʒia/",
       "family": [
-        "radiografia",
-        "radiologo"
+        "radiologo",
+        "radiografico"
       ]
     },
     {
@@ -4011,7 +4025,7 @@
       "ipa": "/allarˈmante/",
       "family": [
         "allarme",
-        "allertare"
+        "allarmare"
       ]
     },
     {
@@ -4081,7 +4095,8 @@
       "pos": "noun",
       "ipa": "/torˈtiːna/",
       "family": [
-        "torta"
+        "torta",
+        "tortino"
       ]
     },
     {
@@ -4193,7 +4208,7 @@
       ],
       "example": "L'azienda ha aperto una nuova piattaforma offshore per sfruttare i venti più forti in mare.",
       "pos": "noun",
-      "ipa": "/ˈɔfʃor/"
+      "ipa": "/ˈɔffʃor/"
     },
     {
       "word": "SPUTO",
@@ -4332,8 +4347,9 @@
       "pos": "noun",
       "ipa": "/komˈmando/",
       "family": [
-        "comandante",
-        "comando"
+        "comando",
+        "comandare",
+        "comandante"
       ]
     },
     {
@@ -4357,7 +4373,8 @@
       "pos": "verb",
       "ipa": "/proɡreˈdire/",
       "family": [
-        "progresso"
+        "progresso",
+        "progressivo"
       ]
     },
     {
@@ -4464,7 +4481,7 @@
       ],
       "example": "È una geisha.",
       "pos": "noun",
-      "ipa": "/ˈɡeːiʃa/"
+      "ipa": "/ˈɡeːʃa/"
     },
     {
       "word": "SCHEDARE",
@@ -4588,8 +4605,9 @@
       ],
       "example": "Il loro disagio si manifesta anche in questo!",
       "pos": "adjective",
-      "ipa": "/maniˈfɛsta/",
+      "ipa": "/maˈni.fes.ta/",
       "family": [
+        "manifesto",
         "manifestare",
         "manifestazione"
       ]
@@ -4612,7 +4630,7 @@
       ],
       "example": "Ora dobbiamo infarinare il filetto.",
       "pos": "noun",
-      "ipa": "/fiˈlɛtto/",
+      "ipa": "/fiˈlet.to/",
       "family": [
         "controfiletto",
         "filettino"
@@ -4629,7 +4647,7 @@
       "ipa": "/pesˈtadd͡ʒo/",
       "family": [
         "pestare",
-        "pestone"
+        "pestello"
       ]
     },
     {
@@ -4642,8 +4660,8 @@
       "pos": "noun",
       "ipa": "/iˈdrante/",
       "family": [
-        "idra",
-        "idraulico"
+        "idraulico",
+        "idraulica"
       ]
     },
     {
@@ -4664,9 +4682,10 @@
       ],
       "example": "Eros e Cupido sono due figure della stessa divinità nella mitologia; una greca e l'altra romana.",
       "pos": "noun",
-      "ipa": "/ˈɛros/",
+      "ipa": "/ˈɛ.ros/",
       "family": [
-        "erotismo"
+        "erotismo",
+        "amore"
       ]
     },
     {
@@ -4700,7 +4719,7 @@
       "gloss": "arte di costruire e riparare strumenti per misurare il tempo",
       "example": "La passione per l'orologeria lo portò a restaurare con precisione gli antichi orologi della sua collezione.",
       "pos": "noun",
-      "ipa": "/oroloˈd͡ʒɛrja/",
+      "ipa": "/o.ro.lo.d͡ʒeˈri.a/",
       "family": [
         "orologio",
         "orologiaio"
@@ -4758,10 +4777,11 @@
       ],
       "example": "Sono quasi soffocata.",
       "pos": "noun",
-      "ipa": "/soffoˈkaːta/",
+      "ipa": "/sof.foˈka.ta/",
       "family": [
         "soffocare",
-        "soffocamento"
+        "soffocamento",
+        "soffocato"
       ]
     },
     {
@@ -4774,8 +4794,8 @@
       "pos": "adjective",
       "ipa": "/ˈfausto/",
       "family": [
-        "favorevole",
-        "faustiano"
+        "faustiano",
+        "fortuna"
       ]
     },
     {
@@ -4812,7 +4832,8 @@
       "pos": "adjective",
       "ipa": "/inˈnɛsto/",
       "family": [
-        "innestare"
+        "innestare",
+        "innestatura"
       ]
     },
     {
@@ -4840,8 +4861,8 @@
       "pos": "noun",
       "ipa": "/puˈledro/",
       "family": [
-        "puledra",
-        "puledrino"
+        "puledrina",
+        "cavallino"
       ]
     },
     {
@@ -4852,7 +4873,7 @@
       ],
       "example": "Ho un handicap.",
       "pos": "noun",
-      "ipa": "/ˈɛndikap/",
+      "ipa": "/ˈan.di.kap/",
       "family": [
         "handicappare"
       ]
@@ -4865,7 +4886,7 @@
       ],
       "example": "Basi piene, due fuori nel nono inning.",
       "pos": "noun",
-      "ipa": "/ˈinːiŋ/"
+      "ipa": "/ˈin.niŋ/"
     },
     {
       "word": "SBALLATO",
@@ -4876,7 +4897,8 @@
       "pos": "adjective",
       "ipa": "/zbalˈlato/",
       "family": [
-        "sballare"
+        "sballare",
+        "sballo"
       ]
     },
     {
@@ -4913,7 +4935,7 @@
       "gloss": "seguace della dottrina religiosa nata in India con Siddharta",
       "example": "È buddista.",
       "pos": "noun",
-      "ipa": "/budˈdista/",
+      "ipa": "/budˈdi.sta/",
       "family": [
         "buddismo",
         "buddhismo"
@@ -4924,14 +4946,19 @@
       "gloss": "io manderò giù da bere in futuro",
       "example": "Berrò il tè.",
       "pos": "noun",
-      "ipa": "/berˈrɔ/"
+      "ipa": "/berˈrɔ/",
+      "family": [
+        "bere",
+        "bevuto",
+        "bevanda"
+      ]
     },
     {
       "word": "SCALPARE",
       "gloss": "togliere la pelle della testa a un nemico",
       "example": "Gli antichi guerrieri usavano scalpare i nemici vinti per mostrare la loro forza.",
       "pos": "noun",
-      "ipa": "/skalˈpaːre/",
+      "ipa": "/skalˈpa.re/",
       "family": [
         "scalpo",
         "scalpello"
@@ -4945,7 +4972,7 @@
       ],
       "example": "Il tartaro è una forma di placca dentale indurita.",
       "pos": "noun",
-      "ipa": "/denˈtaːle/",
+      "ipa": "/denˈta.le/",
       "family": [
         "interdentale"
       ]
@@ -4973,10 +5000,11 @@
       ],
       "example": "Facemmo uno striscione.",
       "pos": "noun",
-      "ipa": "/striʃˈʃoːne/",
+      "ipa": "/striʃˈʃo.ne/",
       "family": [
         "striscia",
-        "strisciato"
+        "strisciante",
+        "strisciamento"
       ]
     },
     {
@@ -5029,7 +5057,7 @@
       ],
       "example": "Se semino questo sassolino, crescerà una montagna?",
       "pos": "noun",
-      "ipa": "/seˈmiːno/",
+      "ipa": "/seˈmi.no/",
       "family": [
         "seminatrice",
         "seminata",
@@ -5082,10 +5110,11 @@
       "gloss": "piccolo regalo o breve riflessione",
       "example": "Ci farò un pensierino.",
       "pos": "noun",
-      "ipa": "/pensjeˈriːno/",
+      "ipa": "/pen.sjeˈri.no/",
       "family": [
         "pensiero",
-        "pensieroso"
+        "pensieroso",
+        "pensare"
       ]
     },
     {
@@ -5250,7 +5279,7 @@
       ],
       "example": "Non dovresti indugiare troppo prima di prendere una decisione importante.",
       "pos": "verb",
-      "ipa": "/induˈdʒaːre/",
+      "ipa": "/induˈdʒare/",
       "family": [
         "indugiarsi",
         "indugiato",
@@ -5292,7 +5321,7 @@
       ],
       "example": "Ha provato a blandire il capo con lusinghe per ottenere una promozione.",
       "pos": "verb",
-      "ipa": "/blanˈdiːre/",
+      "ipa": "/blanˈdire/",
       "family": [
         "blando",
         "blandizie"
@@ -5646,7 +5675,7 @@
       ],
       "pos": "verb",
       "example": "Dopo l’intervento, hanno dovuto intubare la paziente per drenare il liquido accumulato.",
-      "ipa": "/intuˈbaːre/",
+      "ipa": "/intuˈbare/",
       "family": [
         "tubo",
         "intubazione"
@@ -5677,7 +5706,7 @@
       "example": "Ha visto il mio portfolio?",
       "ipa": "/portˈfɔlio/",
       "family": [
-        "portare",
+        "porta",
         "folio"
       ]
     },
@@ -5712,7 +5741,7 @@
       "gloss": "piccolo organismo vegetale senza fiori né radici.",
       "pos": "noun",
       "example": "Il funghetto cresceva silenzioso sotto l’albero, sfidando la siccità con la sua tenacia.",
-      "ipa": "/fuŋˈɡet.to/",
+      "ipa": "/funˈɡetto/",
       "family": [
         "funghicoltore",
         "fungo",
@@ -5728,7 +5757,7 @@
       ],
       "pos": "noun",
       "example": "Quel lebbroso antico ospedale ora è un museo moderno.",
-      "ipa": "/lebˈbro.so/",
+      "ipa": "/lebˈbrozo/",
       "family": [
         "lebbra"
       ]
@@ -5755,10 +5784,9 @@
       ],
       "pos": "noun",
       "example": "Ma quanto è bella la mia macchinina nuova?",
-      "ipa": "/mak.kiˈni.na/",
+      "ipa": "/makkiˈnina/",
       "family": [
-        "macchina",
-        "macchinista"
+        "macchina"
       ]
     },
     {
@@ -5846,7 +5874,9 @@
       "example": "Durante l'ora di musica abbiamo fatto una solfa in do maggiore.",
       "ipa": "/ˈsɔlfa/",
       "family": [
-        "solfeggio"
+        "solfeggio",
+        "solista",
+        "solistico"
       ]
     },
     {
@@ -5903,7 +5933,8 @@
       "example": "Il fermaglio della borsa era così stretto che non si apriva.",
       "ipa": "/ferˈmaʎʎo/",
       "family": [
-        "fermare"
+        "fermare",
+        "fermo"
       ]
     },
     {
@@ -5918,7 +5949,8 @@
       "ipa": "/kart͡ʃeˈrjɛre/",
       "family": [
         "carcere",
-        "carcerato"
+        "carcerato",
+        "carcerazione"
       ]
     },
     {
@@ -5948,7 +5980,8 @@
       "ipa": "/arredaˈtore/",
       "family": [
         "arredare",
-        "arredamento"
+        "arredamento",
+        "arredato"
       ]
     },
     {
@@ -6005,10 +6038,11 @@
       ],
       "pos": "noun",
       "example": "Ho male agli zigomi.",
-      "ipa": "/ˈdzi.go.mi/",
+      "ipa": "/dziˈɡɔ.mi/",
       "family": [
         "zigomo",
-        "zigomatico"
+        "zigomatico",
+        "zigzag"
       ]
     },
     {
@@ -6058,7 +6092,8 @@
       "ipa": "/maɲˈɲat.tʃa/",
       "family": [
         "manganello",
-        "magna"
+        "mangano",
+        "mangiare"
       ]
     },
     {
@@ -6072,7 +6107,8 @@
       "ipa": "/skreˈma.re/",
       "family": [
         "crema",
-        "scrematura"
+        "scrematura",
+        "scremato"
       ]
     },
     {
@@ -6130,7 +6166,8 @@
       "ipa": "/zɡotˈtsare/",
       "family": [
         "gozzo",
-        "sgozzamento"
+        "sgozzamento",
+        "sgozzato"
       ],
       "example": "Il lupo avrebbe potuto sgozzare la pecora se il pastore non fosse intervenuto."
     },
@@ -6157,7 +6194,8 @@
       "ipa": "/paterniˈta/",
       "family": [
         "padre",
-        "paterno"
+        "paterno",
+        "paternale"
       ]
     },
     {
@@ -6167,7 +6205,8 @@
       "example": "Il balboa è la moneta ufficiale di Panama, usata insieme al dollaro statunitense.",
       "ipa": "/balˈbo.a/",
       "family": [
-        "panamense"
+        "balbo",
+        "balbettare"
       ]
     },
     {
@@ -6178,6 +6217,7 @@
       "ipa": "/klariˈnetto/",
       "family": [
         "clarino",
+        "clarinista",
         "clarinettista"
       ]
     },
@@ -6204,7 +6244,7 @@
       "example": "Lui tradusse la strofa in Inglese.",
       "ipa": "/ˈstro.fa/",
       "family": [
-        "strofico"
+        "strofetta"
       ]
     },
     {
@@ -6215,10 +6255,11 @@
       ],
       "pos": "noun",
       "example": "Ho deciso di provare le extension perché volevo più volume ai miei capelli fini.",
-      "ipa": "/ekˈsten.sjon/",
+      "ipa": "/ɛksˈtɛn.sjon/",
       "family": [
         "estensione",
-        "estensibile"
+        "estensibile",
+        "estensivo"
       ]
     },
     {
@@ -6266,7 +6307,8 @@
       "ipa": "/skwiˈlibrjo/",
       "family": [
         "equilibrio",
-        "squilibrato"
+        "squilibrato",
+        "squilibrare"
       ]
     },
     {
@@ -6420,7 +6462,7 @@
       "gloss": "un periodo di isolamento per evitare contagi.",
       "pos": "noun",
       "example": "La quarantina è stata necessaria per proteggere la salute pubblica.",
-      "ipa": "/kwa.ran.ˈti.na/",
+      "ipa": "/kwa.ranˈti.na/",
       "family": [
         "quarantena",
         "quarantenne",
@@ -6439,7 +6481,7 @@
       "family": [
         "nausea",
         "nauseare",
-        "nauseabondo"
+        "nauseato"
       ]
     },
     {
@@ -6490,8 +6532,7 @@
       "ipa": "/sas.so.ˈli.no/",
       "family": [
         "sasso",
-        "sassoso",
-        "sassaiola"
+        "sassoso"
       ]
     },
     {
@@ -6518,8 +6559,7 @@
       "ipa": "/malfaˈmato/",
       "family": [
         "fama",
-        "infamare",
-        "infame"
+        "infamare"
       ]
     },
     {
@@ -6634,8 +6674,7 @@
       "ipa": "/pi.ˈɡro.ne/",
       "family": [
         "pigro",
-        "pigrizia",
-        "pigramente"
+        "pigrizia"
       ]
     },
     {
@@ -6649,8 +6688,7 @@
       "ipa": "/osˈsuto/",
       "family": [
         "osso",
-        "ossario",
-        "ossificare"
+        "ossatura"
       ]
     },
     {
@@ -6698,8 +6736,8 @@
       "ipa": "/psi/",
       "family": [
         "psicologia",
-        "psichico",
-        "psichiatria"
+        "psichiatria",
+        "psichedelico"
       ]
     },
     {
@@ -6712,9 +6750,7 @@
       "example": "Il megafono è rotto.",
       "ipa": "/meˈgafono/",
       "family": [
-        "fono",
-        "fonico",
-        "megaciclo"
+        "fono"
       ]
     },
     {
@@ -6727,8 +6763,7 @@
       "example": "Dopo mesi di cure, la sua malattia è entrata in una fase di remissione.",
       "ipa": "/remisˈsjone/",
       "family": [
-        "remissivo",
-        "remissorio"
+        "remissivo"
       ]
     },
     {
@@ -6741,9 +6776,8 @@
       "example": "Il traffico della città è snervante quando sei già in ritardo.",
       "ipa": "/znerˈvante/",
       "family": [
-        "snervare",
-        "snervamento",
-        "snervato"
+        "nervo",
+        "snervare"
       ]
     },
     {
@@ -6793,8 +6827,7 @@
       "example": "Le mie emozioni sono in subbuglio.",
       "ipa": "/subˈbuʎʎo/",
       "family": [
-        "scompiglio",
-        "scompigliare"
+        "buglio"
       ]
     },
     {
@@ -6807,8 +6840,8 @@
       "example": "Rimuovete il laccio emostatico.",
       "ipa": "/emosˈtatiko/",
       "family": [
-        "emostasi",
-        "emostatica"
+        "stasi",
+        "emostasi"
       ]
     },
     {
@@ -6847,7 +6880,8 @@
       "example": "Gli Stati Uniti sono stati soprannominati il \"gendarme del mondo\", ma alcuni intellettuali americani non esitate a chiamare il proprio paese \"stato canaglia\".",
       "ipa": "/d͡ʒenˈdarme/",
       "family": [
-        "gendarmeria"
+        "gendarmeria",
+        "gendarmi"
       ]
     },
     {
@@ -6861,8 +6895,7 @@
       "ipa": "/portɪˌnaːjo/",
       "family": [
         "porta",
-        "portinaia",
-        "portineria"
+        "portinaia"
       ]
     },
     {
@@ -6885,8 +6918,8 @@
       "example": "È un geologo.",
       "ipa": "/d͡ʒeˈɔloɡo/",
       "family": [
-        "geologia",
-        "geologico"
+        "geo",
+        "geologia"
       ]
     },
     {
@@ -6911,11 +6944,10 @@
       ],
       "pos": "adjective",
       "example": "Loro sono tese.",
-      "ipa": "/ˈteze/",
+      "ipa": "/ˈte.ze/",
       "family": [
         "teso",
-        "tensione",
-        "tendere"
+        "tensione"
       ]
     },
     {
@@ -6936,11 +6968,10 @@
       ],
       "pos": "noun",
       "example": "Si è battuto per gli oppressi.",
-      "ipa": "/opˈprɛssi/",
+      "ipa": "/op.ˈpres.si/",
       "family": [
         "opprimere",
-        "oppressione",
-        "oppressore"
+        "oppressione"
       ]
     },
     {
@@ -6987,8 +7018,7 @@
       "ipa": "/baˈtɔsta/",
       "family": [
         "battere",
-        "battuta",
-        "battaglia"
+        "battuta"
       ]
     },
     {
@@ -6998,9 +7028,7 @@
       "example": "Il neutrone è fondamentale nei nuclei atomici per la stabilità della materia.",
       "ipa": "/neuˈtrone/",
       "family": [
-        "neutro",
-        "neutrino",
-        "neutrale"
+        "neutrino"
       ]
     },
     {
@@ -7026,8 +7054,7 @@
       "example": "La cuccetta del treno si trasformò in un piccolo rifugio personale durante il lungo viaggio notturno.",
       "ipa": "/kutˈt͡ʃetta/",
       "family": [
-        "cuccia",
-        "cucciare"
+        "cuccia"
       ]
     },
     {
@@ -7040,7 +7067,8 @@
       "example": "Il suo coraggio nel salvare il bambino è stato sovrumano.",
       "ipa": "/sovruˈmano/",
       "family": [
-        "umano"
+        "sovrumana",
+        "sovrumani"
       ]
     },
     {
@@ -7053,8 +7081,7 @@
       "example": "Il cuoco usa un coltello affilato per squartare il pollo in quattro pezzi.",
       "ipa": "/skwarˈtare/",
       "family": [
-        "squartamento",
-        "squartatore"
+        "squartamento"
       ]
     },
     {
@@ -7068,9 +7095,7 @@
       "example": "Il raddoppio della popolazione ha richiesto più risorse per tutti.",
       "ipa": "/radˈdoppjo/",
       "family": [
-        "doppio",
-        "raddoppiare",
-        "doppiare"
+        "raddoppiare"
       ]
     },
     {
@@ -7092,8 +7117,7 @@
       "example": "L'angolino tra il frigorifero e il muro è perfetto per nascondere la scorta di cioccolata.",
       "ipa": "/ango'lino/",
       "family": [
-        "angolo",
-        "angolare"
+        "angolo"
       ]
     },
     {
@@ -7106,9 +7130,7 @@
       "example": "La spallina della maglietta nuova si è rotta dopo pochi lavaggi.",
       "ipa": "/spalˈlina/",
       "family": [
-        "spalla",
-        "spalliera",
-        "spallato"
+        "spalla"
       ]
     },
     {
@@ -7119,10 +7141,9 @@
       ],
       "pos": "verb",
       "example": "Vado ad attingere dell'acqua dal pozzo.",
-      "ipa": "/atˈtind͡ʒere/",
+      "ipa": "/atˈtinɡere/",
       "family": [
-        "attinto",
-        "attingimento"
+        "attinto"
       ]
     },
     {
@@ -7192,7 +7213,7 @@
       "ipa": "/ˈfikʃon/",
       "family": [
         "fittizio",
-        "fingere"
+        "fittizia"
       ]
     },
     {
@@ -7203,7 +7224,7 @@
       ],
       "pos": "noun",
       "example": "Il giornalista ha comprato un tabloid per leggere le news in metropolitana.",
-      "ipa": "/ˈtablɔjd/"
+      "ipa": "/ˈtɛbloid/"
     },
     {
       "word": "ASSETTO",
@@ -7239,10 +7260,9 @@
       ],
       "pos": "noun",
       "example": "Un pittore famoso si distingueva per il suo pizzetto perfettamente curato.",
-      "ipa": "/pitˈt͡setto/",
+      "ipa": "/pitˈtsetto/",
       "family": [
-        "pizza",
-        "pizzicare"
+        "pizzo"
       ]
     },
     {
@@ -7292,7 +7312,8 @@
       "example": "Probabilmente non era uno stinco di santo.",
       "ipa": "/stinko/",
       "family": [
-        "stinchi"
+        "stinchi",
+        "stincata"
       ]
     },
     {
@@ -7305,9 +7326,8 @@
       "example": "Il suo carattere reattivo lo rende sensibile a ogni cambiamento nel gruppo.",
       "ipa": "/reatˈtivo/",
       "family": [
-        "reagire",
-        "reazione",
-        "attivo"
+        "reattività",
+        "reattore"
       ]
     },
     {
@@ -7358,8 +7378,7 @@
       "example": "Bisognava trovare le responsabilità del cattivo andamento delle pianificazioni.",
       "ipa": "/andaˈmento/",
       "family": [
-        "andare",
-        "andatura"
+        "andare"
       ]
     },
     {
@@ -7382,7 +7401,6 @@
       "example": "Le pecore sono nell'ovile.",
       "ipa": "/oˈvile/",
       "family": [
-        "pecora",
         "ovino"
       ]
     },
@@ -7404,11 +7422,10 @@
       "gloss": "passare da una parte all’altra di un luogo.",
       "pos": "adjective",
       "example": "L'alpinista decise di traversare il fiume ghiacciato con cautela.",
-      "ipa": "/tra.verˈsa.re/",
+      "ipa": "/traverˈsare/",
       "family": [
         "traversata",
-        "attraversare",
-        "traverso"
+        "attraversare"
       ]
     },
     {
@@ -7447,11 +7464,9 @@
       ],
       "pos": "noun",
       "example": "Dovrai vedertela con il problema da solo, ma sono sicuro che riuscirai.",
-      "ipa": "/ve.derˈte.la/",
+      "ipa": "/vederˈtela/",
       "family": [
-        "vedersela",
-        "vedere",
-        "affrontare"
+        "vedersela"
       ]
     },
     {
@@ -7464,9 +7479,7 @@
       "example": "Il recipiente è pieno.",
       "ipa": "/ret͡ʃiˈpjɛnte/",
       "family": [
-        "ricevere",
-        "accogliere",
-        "contenitore"
+        "reciprocità"
       ]
     },
     {
@@ -7494,8 +7507,7 @@
       "example": "La giostra rotante affascinava i bambini con i suoi colori vivaci.",
       "ipa": "/roˈtante/",
       "family": [
-        "rotazione",
-        "rotondo"
+        "rotazione"
       ]
     },
     {
@@ -7509,8 +7521,7 @@
       "ipa": "/poˈlɛmiko/",
       "family": [
         "polemica",
-        "polemizzare",
-        "controverso"
+        "polemizzare"
       ]
     },
     {
@@ -7531,11 +7542,11 @@
       ],
       "pos": "adjective",
       "example": "Il ristorante è strapieno.",
-      "ipa": "/straˈpjɛ.no/",
+      "ipa": "/strapˈpjɛno/",
       "family": [
         "pieno",
         "riempire",
-        "traboccare"
+        "straripare"
       ]
     },
     {
@@ -7578,7 +7589,7 @@
       "family": [
         "apporre",
         "posizione",
-        "adatto"
+        "opposto"
       ]
     },
     {
@@ -7589,7 +7600,7 @@
       ],
       "pos": "verb",
       "example": "Per ottenere risultati ottimali, è fondamentale calibrare con precisione gli strumenti prima dell'uso.",
-      "ipa": "/ka.liˈbra.re/",
+      "ipa": "/kaliˈbrare/",
       "family": [
         "calibratura",
         "calibrazione",
@@ -7604,8 +7615,7 @@
       "ipa": "/variˈt͡ʃɛlla/",
       "family": [
         "varice",
-        "varicoso",
-        "malattia"
+        "varicoso"
       ]
     },
     {
@@ -7631,11 +7641,11 @@
       ],
       "pos": "noun",
       "example": "Ci ripenso spesso.",
-      "ipa": "/riˈpɛn.so/",
+      "ipa": "/riˈpɛnso/",
       "family": [
         "pensare",
-        "riflettere",
-        "pensiero"
+        "pensiero",
+        "ripensare"
       ]
     },
     {
@@ -7662,11 +7672,11 @@
       ],
       "pos": "noun",
       "example": "Gli affari vanno a rilento.",
-      "ipa": "/riˈlɛn.to/",
+      "ipa": "/riˈlɛnto/",
       "family": [
         "lento",
-        "rallentare",
-        "lentamente"
+        "lentamente",
+        "rallentare"
       ]
     },
     {
@@ -7676,7 +7686,7 @@
       "ipa": "/tintinˈnare/",
       "family": [
         "tintinnio",
-        "suono"
+        "tintinnante"
       ],
       "example": "Le chiavi mi sono cadute e hanno cominciato a tintinnare rumorosamente."
     },
@@ -7742,7 +7752,7 @@
       "ipa": "/ˈsizmiko/",
       "family": [
         "sisma",
-        "terremoto"
+        "sismografo"
       ]
     },
     {
@@ -7823,7 +7833,7 @@
       "family": [
         "beneficio",
         "benefattore",
-        "vantaggio"
+        "benefico"
       ]
     },
     {
@@ -7834,11 +7844,10 @@
         "falciatrice"
       ],
       "example": "Il mio tosaerba è rotto.",
-      "ipa": "/to.zaˈɛr.ba/",
+      "ipa": "/tozaˈɛrba/",
       "family": [
         "tosa",
-        "erba",
-        "tagliare"
+        "erba"
       ]
     },
     {
@@ -7866,8 +7875,7 @@
       "ipa": "/portaˈmento/",
       "family": [
         "portare",
-        "portatore",
-        "atteggiamento"
+        "portatore"
       ]
     },
     {
@@ -7875,7 +7883,7 @@
       "gloss": "ostruzione di un vaso sanguigno",
       "pos": "noun",
       "example": "L'uso prolungato di contraccettivi orali può aumentare il rischio di embolia.",
-      "ipa": "/emˈbo.lja/",
+      "ipa": "/emˈbɔlja/",
       "family": [
         "tromboembolia"
       ]
@@ -7920,8 +7928,8 @@
       "example": "Mi sa che era indelebile!",
       "ipa": "/indeˈlɛbile/",
       "family": [
-        "cancellare",
-        "permanente"
+        "delezione",
+        "indelebilità"
       ]
     },
     {
@@ -7932,8 +7940,7 @@
       "ipa": "/ɡalˈletto/",
       "family": [
         "gallo",
-        "gallina",
-        "pollame"
+        "gallina"
       ]
     },
     {
@@ -7941,11 +7948,10 @@
       "gloss": "piccola stanza o cella",
       "pos": "noun",
       "example": "Voglio tornare nel mio cubicolo.",
-      "ipa": "/kuˈbi.ko.lo/",
+      "ipa": "/kuˈbikolo/",
       "family": [
         "cubo",
-        "cubico",
-        "stanza"
+        "cubico"
       ]
     },
     {
@@ -7957,11 +7963,10 @@
       ],
       "pos": "noun",
       "example": "Quella donnaccia non si fa mettere i piedi in testa da nessuno.",
-      "ipa": "/donˈnat.t͡ʃa/",
+      "ipa": "/donˈnattʃa/",
       "family": [
         "donna",
-        "donzella",
-        "aggressivo"
+        "donnone"
       ]
     },
     {
@@ -7982,11 +7987,11 @@
       "gloss": "piccola sporgenza dura nella bocca dei bambini.",
       "pos": "noun",
       "example": "Il dentino del bimbo brillava mentre rideva al sole.",
-      "ipa": "/denˈti.no/",
+      "ipa": "/denˈtino/",
       "family": [
         "dente",
         "dentatura",
-        "bocca"
+        "dentifricio"
       ]
     },
     {
@@ -8044,7 +8049,7 @@
       "family": [
         "figlio",
         "figliata",
-        "bambino"
+        "figliolo"
       ]
     },
     {
@@ -8055,11 +8060,11 @@
       ],
       "pos": "noun",
       "example": "Terra coltivata, raccolta sperata.",
-      "ipa": "/speˈra.ta/",
+      "ipa": "/speˈrata/",
       "family": [
         "sperare",
         "speranza",
-        "aspettare"
+        "speranzoso"
       ]
     },
     {
@@ -8087,7 +8092,7 @@
       ],
       "pos": "adjective",
       "example": "È vanitoso.",
-      "ipa": "/vaniˈtozo/",
+      "ipa": "/vaniˈtoso/",
       "family": [
         "vanitosamente"
       ]
@@ -8113,7 +8118,7 @@
       ],
       "pos": "noun",
       "example": "Mi spiace leggere tanta codardia.",
-      "ipa": "/koˈdardja/",
+      "ipa": "/koˈdardia/",
       "family": [
         "codardo",
         "codardamente"
@@ -8130,7 +8135,8 @@
       "example": "L'ottone è una lega di rame e zinco.",
       "ipa": "/ˈleɡa/",
       "family": [
-        "legare"
+        "legare",
+        "legame"
       ]
     },
     {
@@ -8159,6 +8165,7 @@
       "ipa": "/kuˈrabile/",
       "family": [
         "curare",
+        "cura",
         "curativo"
       ]
     },
@@ -8229,7 +8236,10 @@
       "gloss": "fetta sottile di pane usata nella comunione",
       "pos": "noun",
       "example": "Il sacerdote spezzò l'ostia consacrata con grande devozione.",
-      "ipa": "/ˈɔstja/"
+      "ipa": "/ˈɔstja/",
+      "family": [
+        "ostie"
+      ]
     },
     {
       "word": "BRACIOLA",
@@ -8251,8 +8261,8 @@
       "example": "C'è stato un guasto alla conduttura del gas.",
       "ipa": "/kondutˈtura/",
       "family": [
-        "condurre",
-        "condotto"
+        "condotta",
+        "condurre"
       ]
     },
     {
@@ -8280,7 +8290,7 @@
       "ipa": "/leˈɡalo/",
       "family": [
         "legare",
-        "lega"
+        "legatura"
       ]
     },
     {
@@ -8291,7 +8301,7 @@
       ],
       "pos": "noun",
       "example": "Perché abbiamo bisogno di rappresentare questo come una stringa?",
-      "ipa": "/ˈstrinja/",
+      "ipa": "/ˈstriŋɡa/",
       "family": [
         "stringato"
       ]
@@ -8329,7 +8339,7 @@
       "ipa": "/brutaliˈta/",
       "family": [
         "brutto",
-        "brutalmente"
+        "brutale"
       ]
     },
     {
@@ -8371,8 +8381,7 @@
       "example": "Giaceva sull'amaca per ore.",
       "ipa": "/aˈmaka/",
       "family": [
-        "rete",
-        "riposo"
+        "amache"
       ]
     },
     {
@@ -8431,7 +8440,7 @@
       "example": "È uno scroccone.",
       "ipa": "/skrokˈkone/",
       "family": [
-        "scroccare"
+        "scrocchiare"
       ]
     },
     {
@@ -8505,7 +8514,7 @@
       "ipa": "/konˈt͡ʃiljo/",
       "family": [
         "conciliare",
-        "conciliatore"
+        "conciliabolo"
       ]
     },
     {
@@ -8519,8 +8528,8 @@
       "example": "Sono propenso a dargli ragione.",
       "ipa": "/proˈpɛnso/",
       "family": [
-        "propensione",
-        "propendere"
+        "propendere",
+        "propensione"
       ]
     },
     {
@@ -8603,8 +8612,8 @@
       "example": "Il sole di mezzogiorno fornisce scaldi così intensi da rendere l'asfalto quasi bollente.",
       "ipa": "/ˈskaldi/",
       "family": [
-        "scaldare",
-        "scaldino"
+        "caldo",
+        "scaldare"
       ]
     },
     {
@@ -8618,8 +8627,7 @@
       "example": "Gli diede un cazzotto scherzoso sulla spalla per attirare la sua attenzione.",
       "ipa": "/katˈtsɔtto/",
       "family": [
-        "pugno",
-        "colpo"
+        "cazzottata"
       ]
     },
     {
@@ -8646,7 +8654,7 @@
       "ipa": "/sedeˈrino/",
       "family": [
         "sedere",
-        "seduta"
+        "sedile"
       ]
     },
     {
@@ -8776,7 +8784,7 @@
       ],
       "pos": "noun",
       "example": "Il meccanico ha diagnosticato un avario al motore dopo il rumore strano.",
-      "ipa": "/aˈvarjo/",
+      "ipa": "/aˈva.rjo/",
       "family": [
         "avaria",
         "avariato"
@@ -8806,7 +8814,7 @@
       "example": "Il testimone è stato accusato di spergiuro per aver mentito in tribunale.",
       "ipa": "/sperˈd͡ʒuro/",
       "family": [
-        "giurare"
+        "spergiurare"
       ]
     },
     {
@@ -8816,6 +8824,7 @@
       "ipa": "/nutriˈtivo/",
       "family": [
         "nutrire",
+        "nutriente",
         "nutrimento"
       ],
       "example": "Le bevande contenenti zucchero non hanno alcun valore nutritivo, e contribuiscono notevolmente all'aumento di peso."
@@ -8845,7 +8854,7 @@
       ],
       "pos": "adjective",
       "example": "Di chi è questa pila tascabile?",
-      "ipa": "/tasˈkabile/",
+      "ipa": "/ta.skaˈbi.le/",
       "family": [
         "tasca"
       ]
@@ -8861,8 +8870,7 @@
       "example": "Guardo dove ho messo la borraccia termica.",
       "ipa": "/borˈratt͡ʃa/",
       "family": [
-        "brocca",
-        "bottiglia"
+        "borracce"
       ]
     },
     {
@@ -8877,7 +8885,8 @@
       "ipa": "/ɡalanˈtwɔmo/",
       "family": [
         "galante",
-        "uomo"
+        "galantuomini",
+        "galanteria"
       ]
     },
     {
@@ -8902,10 +8911,11 @@
       ],
       "pos": "noun",
       "example": "L'orfanello sorrideva felice mentre giocava nel parco con i suoi amici.",
-      "ipa": "/orfaˈnɛllo/",
+      "ipa": "/or.faˈnɛl.lo/",
       "family": [
         "orfano",
-        "orfanotrofio"
+        "orfanotrofio",
+        "orfanella"
       ]
     },
     {
@@ -8918,7 +8928,8 @@
       "example": "La Svezia è un paese nordico.",
       "ipa": "/ˈnɔrdiko/",
       "family": [
-        "nord"
+        "nord",
+        "nordista"
       ]
     },
     {
@@ -8930,10 +8941,10 @@
       ],
       "pos": "verb",
       "example": "Il sole cominciò a schiudere delicatamente i petali della rosa al mattino.",
-      "ipa": "/ˈskjuedere/",
+      "ipa": "/ˈskju.de.re/",
       "family": [
         "schiuso",
-        "aprire"
+        "schiudersi"
       ]
     },
     {
@@ -8947,7 +8958,7 @@
       "ipa": "/ˈlupa/",
       "family": [
         "lupo",
-        "lupetto"
+        "lupanare"
       ]
     },
     {
@@ -8959,10 +8970,11 @@
       ],
       "pos": "adjective",
       "example": "Il marinaio fece un lacco perfetto per chiudere la vela.",
-      "ipa": "/ˈlakko/",
+      "ipa": "/ˈlak.ko/",
       "family": [
-        "nodo",
-        "legare"
+        "laccare",
+        "laccatura",
+        "laccato"
       ]
     },
     {
@@ -8990,7 +9002,7 @@
       ],
       "pos": "noun",
       "example": "Prendo lo zainetto.",
-      "ipa": "/dzaˈnetto/",
+      "ipa": "/dza.iˈnɛt.to/",
       "family": [
         "zaino"
       ]
@@ -9036,8 +9048,7 @@
       "example": "La piovra è nel mare.",
       "ipa": "/ˈpjɔvra/",
       "family": [
-        "polpo",
-        "cefalopode"
+        "polpo"
       ]
     },
     {
@@ -9090,7 +9101,7 @@
       ],
       "pos": "noun",
       "example": "Il camion trasportava un quintale di sabbia per il cantiere.",
-      "ipa": "/kwinˈtale/",
+      "ipa": "/kwinˈta.le/",
       "family": [
         "chilogrammo"
       ]
@@ -9120,7 +9131,7 @@
       "example": "Si accede al parco attraverso un portale di granito.",
       "ipa": "/ɡraˈnito/",
       "family": [
-        "roccia"
+        "granitico"
       ]
     },
     {
@@ -9146,7 +9157,7 @@
       ],
       "pos": "noun",
       "example": "Al teatro abbiamo trovato un teatrino nascosto dietro le quinte.",
-      "ipa": "/teaˈtrino/",
+      "ipa": "/te.aˈtri.no/",
       "family": [
         "teatro",
         "teatrale"
@@ -9164,7 +9175,8 @@
       "ipa": "/arˈte.fi.t͡ʃe/",
       "family": [
         "arte",
-        "artista"
+        "artigiano",
+        "artificio"
       ]
     },
     {
@@ -9177,8 +9189,7 @@
       "example": "Ma il bambolotto lì dietro è la mascotte dei giornalisti?",
       "ipa": "/bamboˈlɔtto/",
       "family": [
-        "bambola",
-        "bambino"
+        "bambola"
       ]
     },
     {
@@ -9189,8 +9200,9 @@
         "debole"
       ],
       "pos": "noun",
-      "ipa": "/kaɲˈɲattʃo/",
+      "ipa": "/kaɲˈɲat.tʃo/",
       "family": [
+        "cagna",
         "cagnara"
       ]
     },
@@ -9202,7 +9214,7 @@
         "decidere"
       ],
       "pos": "verb",
-      "ipa": "/dekretˈtare/",
+      "ipa": "/de.kreˈta.re/",
       "family": [
         "decretazione",
         "decreto"
@@ -9215,8 +9227,8 @@
       "example": "Prendi un cornetto.",
       "ipa": "/korˈnetto/",
       "family": [
-        "cornetta",
-        "cornicione"
+        "corno",
+        "cornettista"
       ]
     },
     {
@@ -9264,8 +9276,8 @@
       "example": "Penso di averla vista in gelateria.",
       "ipa": "/d͡ʒelateˈria/",
       "family": [
-        "gelato",
-        "gelataio"
+        "gelataio",
+        "gelato"
       ]
     },
     {
@@ -9378,7 +9390,7 @@
       ],
       "pos": "noun",
       "example": "Melodramma significa dramma in musica.",
-      "ipa": "/melodˈdrama/",
+      "ipa": "/meloˈdramma/",
       "family": [
         "melodrammatico"
       ]
@@ -9653,8 +9665,7 @@
       "example": "Durante la guerra, molti giovani si unirono ai Vietcong per difendere il proprio paese.",
       "ipa": "/ˌvjɛtˈkɔŋ/",
       "family": [
-        "Vietnam",
-        "comunista"
+        "Vietnam"
       ]
     },
     {
@@ -9700,6 +9711,7 @@
       "ipa": "/freɡaˈtene/",
       "family": [
         "fregarsene",
+        "fregare",
         "fregatura"
       ]
     },
@@ -9916,7 +9928,8 @@
       "example": "Durante la visita guidata abbiamo esplorato un’antica catacomba sotterranea.",
       "ipa": "/kataˈkomba/",
       "family": [
-        "catacombe"
+        "catacombe",
+        "catacombale"
       ]
     },
     {
@@ -9924,11 +9937,11 @@
       "gloss": "gruppo che decide il verdetto in un processo.",
       "pos": "noun",
       "example": "Il giurì ha impiegato due giorni per raggiungere un verdetto unanime.",
-      "ipa": "/dʒuˈri/",
+      "ipa": "/d͡ʒuˈri/",
       "family": [
-        "giuria",
-        "giurato",
-        "giurare"
+        "giudice",
+        "giudicare",
+        "giurato"
       ]
     },
     {
@@ -9951,10 +9964,11 @@
       "gloss": "popolazione dell'antico Egitto o loro discendenti.",
       "pos": "noun",
       "example": "Gli egiziani sono dei gran lavoratori.",
-      "ipa": "/edʒiˈtsjani/",
+      "ipa": "/ed͡ʒitˈtsjani/",
       "family": [
+        "Egitto",
         "egizio",
-        "Egitto"
+        "egiziano"
       ]
     },
     {
@@ -9976,7 +9990,10 @@
       "gloss": "canna da pesca flessibile.",
       "pos": "noun",
       "example": "Mi si è spezzata la lenza.",
-      "ipa": "/ˈlɛntsa/"
+      "ipa": "/ˈlɛntsa/",
+      "family": [
+        "lenze"
+      ]
     },
     {
       "word": "TIFONE",
@@ -9986,7 +10003,10 @@
       ],
       "pos": "noun",
       "example": "Il tifone è passato.",
-      "ipa": "/tiˈfone/"
+      "ipa": "/tiˈfone/",
+      "family": [
+        "tifoni"
+      ]
     },
     {
       "word": "AUTOREVOLE",
@@ -10014,7 +10034,8 @@
       "example": "Il cavallo cominciò a nitrire quando vide avvicinarsi il suo padrone.",
       "ipa": "/niˈtrire/",
       "family": [
-        "nitrito"
+        "nitrito",
+        "nitrente"
       ]
     },
     {
@@ -10065,7 +10086,8 @@
       "ipa": "/improvˈvisi/",
       "family": [
         "improvviso",
-        "improvvisare"
+        "improvvisare",
+        "improvvisazione"
       ]
     },
     {
@@ -10079,7 +10101,8 @@
       "example": "Accelerammo la nostra andatura.",
       "ipa": "/andaˈtura/",
       "family": [
-        "andare"
+        "andare",
+        "andamento"
       ]
     },
     {
@@ -10089,8 +10112,7 @@
       "example": "Il mito del vampire che si nutre di sangue risale a leggende antiche.",
       "ipa": "/ˈvampire/",
       "family": [
-        "vampiresco",
-        "vampirismo"
+        "vampiro"
       ]
     },
     {
@@ -10119,7 +10141,8 @@
       "family": [
         "linea",
         "lineare"
-      ]
+      ],
+      "example": "Il suo lineamento aquilino spiccava tra i volti dei presenti."
     },
     {
       "word": "PLACCA",
@@ -10143,7 +10166,8 @@
       "example": "Il sudario avvolgeva con delicatezza le spoglie, pronto per il lungo riposo.",
       "ipa": "/suˈdarjo/",
       "family": [
-        "sudare"
+        "sudare",
+        "sudorazione"
       ]
     },
     {
@@ -10158,7 +10182,7 @@
       "ipa": "/eˈtɛreo/",
       "family": [
         "etere",
-        "aereo"
+        "eterico"
       ]
     },
     {
@@ -10181,7 +10205,7 @@
       "ipa": "/porˈkata/",
       "family": [
         "porco",
-        "porcheria"
+        "porcaccione"
       ]
     },
     {
@@ -10204,7 +10228,8 @@
       "example": "Quel giacimento aurifero era noto per la sua ricchezza di metallo prezioso.",
       "ipa": "/d͡ʒat͡ʃiˈmento/",
       "family": [
-        "giacere"
+        "giacere",
+        "giacitura"
       ]
     },
     {
@@ -10304,7 +10329,8 @@
       "example": "È un concentrato di virilità.",
       "ipa": "/viriliˈta/",
       "family": [
-        "virile"
+        "virile",
+        "virilismo"
       ]
     },
     {
@@ -10362,7 +10388,7 @@
         "oppio"
       ],
       "pos": "noun",
-      "ipa": "/ˈɔpja/",
+      "ipa": "/oˈpia/",
       "family": [
         "oppio",
         "oppiaceo"
@@ -10391,6 +10417,7 @@
       "example": "Il suo atteggiamento freddo e distaccato sembrava proprio frigido.",
       "ipa": "/ˈfrid͡ʒido/",
       "family": [
+        "freddo",
         "frigidità"
       ]
     },
@@ -10399,7 +10426,7 @@
       "gloss": "fazzoletto colorato da portare in testa.",
       "pos": "noun",
       "example": "Indossava sempre una bandana a quadri per proteggersi dal sole durante le passeggiate al parco.",
-      "ipa": "/banˈdana/"
+      "ipa": "/banˈda.na/"
     },
     {
       "word": "BISCA",
@@ -10409,7 +10436,10 @@
       ],
       "pos": "noun",
       "example": "Fra amici organizziamo una bisca ogni fine settimana.",
-      "ipa": "/biska/"
+      "ipa": "/biska/",
+      "family": [
+        "biscaiole"
+      ]
     },
     {
       "word": "STAGIONALE",
@@ -10487,10 +10517,10 @@
       "gloss": "pratica sessuale basata su dominio e sottomissione.",
       "pos": "noun",
       "example": "Hanno organizzato un workshop per spiegare le dinamiche del sadomaso in modo rispettoso e consapevole.",
-      "ipa": "/sadomaˈzo/",
+      "ipa": "/sa.doˈma.zo/",
       "family": [
-        "sadismo",
-        "masochismo"
+        "sadomasochismo",
+        "masochista"
       ]
     },
     {
@@ -10550,7 +10580,7 @@
       ],
       "pos": "noun",
       "example": "Ho conosciuto il revisore dell'opera.",
-      "ipa": "/reviˈzore/",
+      "ipa": "/re.viˈzo.re/",
       "family": [
         "revisione"
       ]
@@ -10578,8 +10608,9 @@
       ],
       "pos": "noun",
       "example": "È l'unica cosa un po' decente in dotazione.",
-      "ipa": "/dotaˈtsjone/",
+      "ipa": "/do.taˈt͡sjo.ne/",
       "family": [
+        "dote",
         "dotare"
       ]
     },
@@ -10593,7 +10624,8 @@
       "example": "Questa è una barbarie.",
       "ipa": "/barˈbarje/",
       "family": [
-        "barbaro"
+        "barbaro",
+        "barbarico"
       ]
     },
     {
@@ -10606,7 +10638,8 @@
       "example": "Negli Stati Uniti c'è un censimento ogni dieci anni.",
       "ipa": "/t͡ʃensiˈmento/",
       "family": [
-        "censire"
+        "censire",
+        "censura"
       ]
     },
     {
@@ -10633,7 +10666,7 @@
       ],
       "pos": "noun",
       "example": "Quel cantante rubacuori ha fatto impazzire il pubblico con la sua voce magnetica.",
-      "ipa": "/rubakuˈori/",
+      "ipa": "/ru.baˈkwɔ.ri/",
       "family": [
         "rubare",
         "cuore"
@@ -10661,7 +10694,7 @@
       ],
       "pos": "noun",
       "example": "È il capogruppo.",
-      "ipa": "/kapoˈɡrupːo/",
+      "ipa": "/ka.poˈɡrup.po/",
       "family": [
         "capo",
         "gruppo"
@@ -10677,7 +10710,8 @@
       "example": "Il granchio usa la chela per afferrare il cibo.",
       "ipa": "/ˈkɛla/",
       "family": [
-        "chele"
+        "chele",
+        "chelicero"
       ]
     },
     {
@@ -10689,7 +10723,7 @@
       ],
       "pos": "adjective",
       "example": "Alcuni settori sarebbero favoriti da un sistema doganale più permissivo.",
-      "ipa": "/doɡaˈnale/",
+      "ipa": "/do.ɡaˈna.le/",
       "family": [
         "dogana"
       ]
@@ -10732,7 +10766,8 @@
       "example": "Jacini era un grande proprietario terriero.",
       "ipa": "/terˈrjɛro/",
       "family": [
-        "terra"
+        "terra",
+        "terreno"
       ]
     },
     {
@@ -10741,7 +10776,8 @@
       "pos": "noun",
       "ipa": "/ˈt͡ʃirko/",
       "family": [
-        "circense"
+        "circense",
+        "circolare"
       ],
       "example": "Il circo finì."
     },
@@ -10754,9 +10790,10 @@
       ],
       "pos": "adverb",
       "example": "Invero, non mi aspettavo di vincere così facilmente il concorso.",
-      "ipa": "/inˈvɛːro/",
+      "ipa": "/inˈve.ro/",
       "family": [
-        "difatti"
+        "vero",
+        "inverosimile"
       ]
     },
     {
@@ -10764,10 +10801,10 @@
       "gloss": "esclamazione per esprimere gioia nel rivedere qualcuno.",
       "pos": "adverb",
       "example": "E dopo tanto tempo rieccoci qui.",
-      "ipa": "/ˈrjɛk.ko.tʃi/",
+      "ipa": "/riˈɛk.ko.t͡ʃi/",
       "family": [
-        "riecco",
-        "ci"
+        "ecco",
+        "riavere"
       ]
     },
     {
@@ -10836,7 +10873,7 @@
       ],
       "pos": "adjective",
       "example": "Non verrà bocciato.",
-      "ipa": "/botˈtʃa.to/",
+      "ipa": "/botˈt͡ʃa.to/",
       "family": [
         "rimandato"
       ]
@@ -10848,8 +10885,9 @@
       "example": "Dopo la battaglia, i soldati si ritirarono dalla campa per riorganizzarsi.",
       "ipa": "/ˈkam.pa/",
       "family": [
+        "campale",
         "campo",
-        "combattimento"
+        "accampare"
       ]
     },
     {
@@ -10877,7 +10915,8 @@
       "ipa": "/njɛnteˈmeno/",
       "family": [
         "niente",
-        "meno"
+        "nulla",
+        "nemmeno"
       ]
     },
     {
@@ -10906,8 +10945,9 @@
       "example": "I pescatori preferiscono ramare nelle acque calme del lago.",
       "ipa": "/raˈmare/",
       "family": [
-        "rama",
-        "pesca"
+        "ramo",
+        "ramato",
+        "ramaglia"
       ]
     },
     {
@@ -10922,7 +10962,8 @@
       "ipa": "/ˈdɔʎʎa/",
       "family": [
         "dolore",
-        "dolente"
+        "dolente",
+        "addolorare"
       ]
     },
     {
@@ -10950,7 +10991,8 @@
       "example": "Il nuovo stalliere si occupa con grande attenzione delle stalle e dei cavalli.",
       "ipa": "/stalˈljɛre/",
       "family": [
-        "stalla"
+        "stalla",
+        "stallatico"
       ]
     },
     {
@@ -10990,7 +11032,8 @@
       "example": "Penso di avere ingoiato un moscerino.",
       "ipa": "/moʃʃeˈrino/",
       "family": [
-        "mosca"
+        "mosca",
+        "moschettone"
       ]
     },
     {
@@ -11020,7 +11063,8 @@
       "example": "È dispettoso.",
       "ipa": "/dispetˈtoso/",
       "family": [
-        "dispetto"
+        "dispetto",
+        "dispettosamente"
       ]
     },
     {
@@ -11034,7 +11078,8 @@
       "example": "Il rigetto della sua proposta da parte del comitato è stato una delusione.",
       "ipa": "/riˈd͡ʒɛtto/",
       "family": [
-        "rigettare"
+        "rigettare",
+        "rigettato"
       ]
     },
     {
@@ -11048,8 +11093,8 @@
       "example": "La proprietà fu divisa equamente tra gli eredi.",
       "ipa": "/ekwaˈmente/",
       "family": [
-        "uguale",
-        "equo"
+        "equo",
+        "equità"
       ]
     },
     {
@@ -11063,7 +11108,9 @@
       "example": "Siete pronti all'avvento di una nuova era?",
       "ipa": "/avˈvɛnto/",
       "family": [
-        "avvenire"
+        "avvenire",
+        "avvenimento",
+        "avventizio"
       ]
     },
     {
@@ -11100,6 +11147,7 @@
       "ipa": "/sfiˈdu.tʃa/",
       "family": [
         "fiducia",
+        "fidare",
         "sfidare"
       ]
     },
@@ -11198,7 +11246,8 @@
       "example": "È un golfista.",
       "ipa": "/ɡolˈfista/",
       "family": [
-        "golf"
+        "golf",
+        "golfistico"
       ]
     },
     {
@@ -11213,7 +11262,8 @@
       "ipa": "/oppoziˈtore/",
       "family": [
         "opporre",
-        "opposizione"
+        "opposizione",
+        "opposto"
       ]
     },
     {
@@ -11252,7 +11302,7 @@
       "example": "Un peto di un elefante può causare un terremoto?",
       "ipa": "/ˈpeto/",
       "family": [
-        "scoreggia"
+        "petulante"
       ]
     },
     {
@@ -11278,8 +11328,7 @@
       "example": "Loro mangiano un tramezzino.",
       "ipa": "/tramedˈdzino/",
       "family": [
-        "tramezzo",
-        "panino"
+        "tramezza"
       ]
     },
     {
@@ -11303,7 +11352,8 @@
       "example": "Avevi detto che era gentile e difatti lo è.",
       "ipa": "/diˈfat.ti/",
       "family": [
-        "infatti"
+        "fatto",
+        "fattuale"
       ]
     },
     {
@@ -11332,7 +11382,8 @@
       "ipa": "/ɡwa.daɲˈɲa.ta/",
       "family": [
         "guadagnare",
-        "guadagno"
+        "guadagno",
+        "guadagnato"
       ]
     },
     {
@@ -11346,7 +11397,8 @@
       "example": "Non farlo per ripicca.",
       "ipa": "/riˈpik.ka/",
       "family": [
-        "picca"
+        "picca",
+        "picchiare"
       ]
     },
     {
@@ -11357,6 +11409,7 @@
       "ipa": "/ˈkrɛm.li.no/",
       "family": [
         "crema",
+        "cremino",
         "cremoso"
       ]
     },
@@ -11383,7 +11436,8 @@
       "ipa": "/riˈbat.te.re/",
       "family": [
         "battere",
-        "ribattuta"
+        "ribattuta",
+        "battuta"
       ]
     },
     {
@@ -11441,7 +11495,7 @@
       "example": "Il muratore spingeva la carretta carica di mattoni verso il cantiere.",
       "ipa": "/karˈretta/",
       "family": [
-        "carro",
+        "carretto",
         "carrettiere"
       ]
     },
@@ -11453,7 +11507,11 @@
       ],
       "pos": "noun",
       "example": "Usa cesoie affilate per tagli netti.",
-      "ipa": "/t͡ʃeˈzoje/"
+      "ipa": "/t͡ʃeˈzoje/",
+      "family": [
+        "tagliare",
+        "tagliere"
+      ]
     },
     {
       "word": "STRAPAZZO",
@@ -11465,8 +11523,8 @@
       "example": "Lo stato mi ha assegnato un avvocato da strapazzo che non ha nemmeno letto il mio fascicolo.",
       "ipa": "/straˈpat.tso/",
       "family": [
-        "pazzo",
-        "pazzia"
+        "strapazzare",
+        "strapazzato"
       ]
     },
     {
@@ -11478,14 +11536,21 @@
       ],
       "pos": "noun",
       "example": "Non è calata la libido?",
-      "ipa": "/ˈli.bi.do/"
+      "ipa": "/ˈli.bi.do/",
+      "family": [
+        "libidinoso",
+        "libidine"
+      ]
     },
     {
       "word": "INSIDER",
       "gloss": "persona che ha accesso a informazioni riservate.",
       "pos": "noun",
       "example": "L'azienda ha assunto un insider per migliorare la sicurezza dei dati riservati.",
-      "ipa": "/inˈsaɪ̯.dɛr/"
+      "ipa": "/inˈsaɪ̯.der/",
+      "family": [
+        "insidioso"
+      ]
     },
     {
       "word": "MALAMENTE",
@@ -11550,7 +11615,11 @@
       ],
       "pos": "noun",
       "example": "Ho ricevuto un buon discount sul nuovo tablet grazie alla promozione di fine stagione.",
-      "ipa": "/ˈdis.kaʊ̯nt/"
+      "ipa": "/ˈdis.kaʊ̯nt/",
+      "family": [
+        "sconto",
+        "scontare"
+      ]
     },
     {
       "word": "SECCHIELLO",
@@ -11670,7 +11739,7 @@
       "ipa": "/ˈkɔ.le/",
       "family": [
         "cavolo",
-        "colino"
+        "coleottero"
       ]
     },
     {
@@ -11742,7 +11811,7 @@
       "ipa": "/deˈli.ro/",
       "family": [
         "delirio",
-        "delirare"
+        "delirante"
       ]
     },
     {
@@ -11820,7 +11889,8 @@
       "family": [
         "cospicuamente",
         "cospicuità"
-      ]
+      ],
+      "example": "Il suo ruolo nel progetto è stato così **cospicuo** che tutti gli hanno riconosciuto le sue capacità."
     },
     {
       "word": "BAZZICARE",
@@ -11833,7 +11903,7 @@
       "example": "Lo vedo spesso bazzicare la biblioteca.",
       "ipa": "/battsiˈkare/",
       "family": [
-        "bazzica"
+        "bazzicata"
       ]
     },
     {
@@ -11847,8 +11917,7 @@
       "example": "Il consiglio direttivo si è incontrato per conferire il titolo di presidente all'eletto.",
       "ipa": "/di.retˈti.vo/",
       "family": [
-        "direzione",
-        "dirigere",
+        "direttiva",
         "direttore"
       ]
     },
@@ -11861,9 +11930,7 @@
       "pos": "noun",
       "ipa": "/pren.diˈte.lo/",
       "family": [
-        "prendere",
-        "prendersi",
-        "prenditore"
+        "prendere"
       ]
     },
     {
@@ -11877,8 +11944,7 @@
       "example": "Pulii la lettiera.",
       "ipa": "/letˈtjɛra/",
       "family": [
-        "letto",
-        "lettino"
+        "letto"
       ]
     },
     {
@@ -11905,11 +11971,10 @@
       ],
       "pos": "adjective",
       "example": "Il suo discorso è stato ampiamente applaudito dalla folla entusiasta.",
-      "ipa": "/ap.plauˈdi.to/",
+      "ipa": "/ap.plau̯ˈdi.to/",
       "family": [
         "applaudire",
-        "applauso",
-        "applaudente"
+        "applauso"
       ]
     },
     {
@@ -11921,11 +11986,10 @@
       ],
       "pos": "noun",
       "example": "Se ti serve un po' più di pratica, il nostro studio ha bisogno di una bella ripulita!",
-      "ipa": "/ri.puˈli.ta/",
+      "ipa": "/riˈpuːlita/",
       "family": [
         "pulire",
-        "pulizia",
-        "pulito"
+        "pulizia"
       ]
     },
     {
@@ -11960,9 +12024,8 @@
       "example": "La sua risata traente fece girare tutti verso di lei.",
       "ipa": "/traˈɛnte/",
       "family": [
-        "trarre",
-        "attraente",
-        "trattore"
+        "attrarre",
+        "attraente"
       ]
     },
     {
@@ -11973,9 +12036,10 @@
       ],
       "pos": "noun",
       "example": "Visiteremo l'entroterra.",
-      "ipa": "/en.troˈtɛr.ra/",
+      "ipa": "/ˌɛntroˈtɛrra/",
       "family": [
-        "territorio"
+        "terra",
+        "interno"
       ]
     },
     {
@@ -12013,7 +12077,7 @@
       ],
       "pos": "noun",
       "example": "Di buon mattino ho percorso una stradina ombreggiata dai pini verso il lago.",
-      "ipa": "/straˈdi.na/",
+      "ipa": "/straˈdina/",
       "family": [
         "strada",
         "stradale"
@@ -12049,11 +12113,10 @@
       "word": "COGLIA",
       "gloss": "prendere frutti o fiori da una pianta.",
       "pos": "noun",
-      "ipa": "/ˈkoʎ.ʎa/",
+      "ipa": "/ˈkɔʎʎa/",
       "family": [
         "cogliere",
-        "raccogliere",
-        "colto"
+        "raccogliere"
       ]
     },
     {
@@ -12074,7 +12137,11 @@
       "gloss": "tipo di tessuto sintetico.",
       "pos": "noun",
       "example": "Il maglione in poliestere è economico e facile da lavare, ma non respira come la lana.",
-      "ipa": "/po.li.eˈstɛ.re/"
+      "ipa": "/poliˈɛstere/",
+      "family": [
+        "poli",
+        "estere"
+      ]
     },
     {
       "word": "TIPOGRAFIA",
@@ -12116,9 +12183,7 @@
       "pos": "verb",
       "ipa": "/rieˈlɛdd͡ʒere/",
       "family": [
-        "leggere",
-        "rileggere",
-        "eleggere"
+        "leggere"
       ]
     },
     {
@@ -12144,8 +12209,7 @@
       "example": "Dopo aver forato, ho sostituito il cerchione danneggiato con uno nuovo.",
       "ipa": "/t͡ʃerˈkjone/",
       "family": [
-        "cerchio",
-        "cerchiare"
+        "cerchio"
       ]
     },
     {
@@ -12186,7 +12250,7 @@
       ],
       "pos": "adjective",
       "example": "Durante la festa di famiglia, abbiamo servito un lesso succulento come piatto principale.",
-      "ipa": "/suk.kuˈlɛn.to/",
+      "ipa": "/sukkuˈlɛnto/",
       "family": [
         "succo",
         "succhiare"
@@ -12218,8 +12282,7 @@
       "example": "L'esterno della casa era molto malandato.",
       "ipa": "/malanˈdato/",
       "family": [
-        "malandare",
-        "malandrino"
+        "malandare"
       ]
     },
     {
@@ -12228,8 +12291,7 @@
       "pos": "verb",
       "ipa": "/skjatˈtare/",
       "family": [
-        "schiacciare",
-        "schianto"
+        "schiacciare"
       ]
     },
     {
@@ -12247,10 +12309,9 @@
       "word": "DROGO",
       "gloss": "sostanza che cambia il modo di pensare o sentire.",
       "pos": "noun",
-      "ipa": "/ˈdro.go/",
+      "ipa": "/ˈdroːɡo/",
       "family": [
-        "drogato",
-        "drogare"
+        "drogato"
       ]
     },
     {
@@ -12272,7 +12333,7 @@
       ],
       "pos": "adjective",
       "example": "È maniacale.",
-      "ipa": "/ma.njaˈka.le/",
+      "ipa": "/maniˈakale/",
       "family": [
         "monomaniacale",
         "maniacalmente",
@@ -12290,8 +12351,7 @@
       "ipa": "/eˈstɔrt͡ʃere/",
       "family": [
         "torcere",
-        "estorsione",
-        "torcimento"
+        "estorsione"
       ]
     },
     {
@@ -12320,8 +12380,7 @@
       "example": "Il saltatore si esibì con una serie di acrobazie mozzafiato sulla trave.",
       "ipa": "/saltaˈtore/",
       "family": [
-        "saltare",
-        "saltellare"
+        "saltare"
       ]
     },
     {
@@ -12346,7 +12405,7 @@
         "buttare"
       ],
       "pos": "verb",
-      "ipa": "/ʃuˈpa.re/",
+      "ipa": "/ʃuˈpare/",
       "family": [
         "sciuparsi",
         "sciupato",
@@ -12395,9 +12454,8 @@
       "example": "È una levatrice.",
       "ipa": "/levaˈtrit͡ʃe/",
       "family": [
-        "partoriente",
-        "ostetrica",
-        "nascita"
+        "levare",
+        "partorire"
       ]
     },
     {
@@ -12407,9 +12465,7 @@
       "example": "Gli esploratori incontrarono una comunità eschimese durante il loro viaggio artico.",
       "ipa": "/eskiˈmese/",
       "family": [
-        "Inuit",
-        "groenlandese",
-        "artico"
+        "Eschimesi"
       ]
     },
     {
@@ -12423,8 +12479,8 @@
       "example": "Il crematorio era silenzioso sotto la pioggia sottile di novembre.",
       "ipa": "/kremaˈtɔrjo/",
       "family": [
-        "cremazione",
-        "cremare"
+        "cremare",
+        "cremazione"
       ]
     },
     {
@@ -12436,11 +12492,10 @@
       ],
       "pos": "noun",
       "example": "Ho l'orticaria.",
-      "ipa": "/or.ti.kaˈri.a/",
+      "ipa": "/ortikaˈria/",
       "family": [
         "ortica",
-        "prurito",
-        "eruzione"
+        "orticante"
       ]
     },
     {
@@ -12454,8 +12509,7 @@
       "ipa": "/steˈsura/",
       "family": [
         "stendere",
-        "testo",
-        "scrivere"
+        "steso"
       ]
     },
     {
@@ -12467,7 +12521,7 @@
       "family": [
         "pantomima",
         "mimo",
-        "gestuale"
+        "mimica"
       ]
     },
     {
@@ -12496,8 +12550,8 @@
       "ipa": "/volˈtadd͡ʒo/",
       "family": [
         "volt",
-        "elettrico",
-        "potenziale"
+        "voltmetro",
+        "sovraccarico"
       ]
     },
     {
@@ -12525,8 +12579,7 @@
       "ipa": "/maˈlɔk.kjo/",
       "family": [
         "occhio",
-        "sfortuna",
-        "influsso"
+        "occhiale"
       ]
     },
     {
@@ -12540,7 +12593,6 @@
       "ipa": "/tiˈzana/",
       "family": [
         "erbe",
-        "bevanda",
         "infuso"
       ]
     },
@@ -12570,9 +12622,9 @@
       "example": "Il cane può rizzare il pelo sulla schiena quando si sente minacciato.",
       "ipa": "/dritˈtsare/",
       "family": [
-        "erigere",
-        "verticale",
-        "alzare"
+        "rizzo",
+        "eretto",
+        "drizzare"
       ]
     },
     {
@@ -12603,8 +12655,8 @@
       "ipa": "/edukaˈtore/",
       "family": [
         "educare",
-        "istruzione",
-        "pedagogia"
+        "educazione",
+        "educativo"
       ]
     },
     {
@@ -12647,7 +12699,7 @@
       "example": "I suoi stivali sbattevano sul parquet.",
       "ipa": "/parˈkɛ/",
       "family": [
-        "parchettista"
+        "parchetto"
       ]
     },
     {
@@ -12662,8 +12714,7 @@
       "ipa": "/luˈstri.no/",
       "family": [
         "lustro",
-        "lucidare",
-        "superficie"
+        "lucidare"
       ]
     },
     {
@@ -12677,8 +12728,8 @@
       "example": "Noi siamo macellai.",
       "ipa": "/ma.t͡ʃelˈla.i/",
       "family": [
+        "macellaio",
         "macelleria",
-        "carne",
         "macellare"
       ]
     },
@@ -12693,8 +12744,7 @@
       "example": "Il museo espone un antico sarcofago egizio decorato con geroglifici.",
       "ipa": "/sarˈkɔfaɡo/",
       "family": [
-        "sepolcro",
-        "bara"
+        "sarcofagi"
       ]
     },
     {
@@ -12722,8 +12772,8 @@
       "ipa": "/valˈlata/",
       "family": [
         "valle",
-        "pianura",
-        "montagna"
+        "vallivo",
+        "vallone"
       ]
     },
     {
@@ -12737,9 +12787,9 @@
       "example": "Per quale motivo rivangare il passato?",
       "ipa": "/ri.vanˈɡa.re/",
       "family": [
+        "vanga",
         "vangare",
-        "terra",
-        "zappare"
+        "vangatura"
       ]
     },
     {
@@ -12754,8 +12804,8 @@
       "ipa": "/paterˈnale/",
       "family": [
         "padre",
-        "correzione",
-        "severità"
+        "paterno",
+        "paternità"
       ]
     },
     {
@@ -12814,9 +12864,8 @@
       "example": "L'hanno arrestato il sabotatore?",
       "ipa": "/sa.bo.taˈto.re/",
       "family": [
-        "sabotaggio",
-        "danneggiare",
-        "ostacolare"
+        "sabotare",
+        "sabotaggio"
       ]
     },
     {
@@ -12854,8 +12903,7 @@
       "example": "Speriamo sia un buon auspicio.",
       "ipa": "/awsˈpit͡ʃo/",
       "family": [
-        "inizio",
-        "sostegno"
+        "auspicare"
       ]
     },
     {
@@ -12866,7 +12914,7 @@
       ],
       "pos": "noun",
       "example": "Non mi perdonerebbe mai un'infedeltà.",
-      "ipa": "/in.fed.delˈta/",
+      "ipa": "/in.fe.delˈta/",
       "family": [
         "infedele"
       ]
@@ -12883,7 +12931,7 @@
       "family": [
         "cremare",
         "crematorio",
-        "cenere"
+        "cremato"
       ]
     },
     {
@@ -12897,8 +12945,7 @@
       "ipa": "/afˈflusso/",
       "family": [
         "affluire",
-        "arrivo",
-        "confluenza"
+        "affluente"
       ]
     },
     {
@@ -12911,8 +12958,8 @@
       "example": "Molti giovani giapponesi viaggiano oltremare di questi tempi.",
       "ipa": "/oltreˈmare/",
       "family": [
-        "straniero",
-        "estero"
+        "oltremondano",
+        "oltremodo"
       ]
     },
     {
@@ -12923,7 +12970,7 @@
       ],
       "pos": "adjective",
       "example": "Ho inoltrato la petizione al sindaco.",
-      "ipa": "/inolˈtrato/",
+      "ipa": "/in.olˈtra.to/",
       "family": [
         "inoltrare"
       ]
@@ -12993,9 +13040,10 @@
       ],
       "pos": "noun",
       "example": "Il leggero mormorio del vento tra le foglie, il ronzio delle api, il profumo dei fiori, tutto sembrava un'armonia celeste.",
-      "ipa": "/morˈmorjo/",
+      "ipa": "/morˈmo.rjo/",
       "family": [
-        "mormorare"
+        "mormorare",
+        "mormorante"
       ]
     },
     {
@@ -13010,7 +13058,7 @@
       "ipa": "/mattiˈnjɛro/",
       "family": [
         "mattino",
-        "mattinata"
+        "mattutino"
       ]
     },
     {
@@ -13064,7 +13112,7 @@
       ],
       "pos": "verb",
       "example": "Per evitare il magazzino pieno, decisero di svendere i vestiti a metà prezzo.",
-      "ipa": "/zvenˈdere/",
+      "ipa": "/zvenˈdeːre/",
       "family": [
         "imbroglio",
         "onestà",
@@ -13109,7 +13157,7 @@
         "fondamentale"
       ],
       "pos": "noun",
-      "ipa": "/karˈdinal/",
+      "ipa": "/karˈdiːnal/",
       "family": [
         "cardinale",
         "cardinalato"
@@ -13246,6 +13294,210 @@
       "pos": "noun",
       "example": "Lei crede nella cicogna.",
       "ipa": "/t͡ʃiˈkoɲɲa/"
+    },
+    {
+      "word": "FIGARO",
+      "gloss": "parrucca incipriata del XVIII secolo.",
+      "synonyms": [
+        "barbiere",
+        "parrucchiere"
+      ],
+      "pos": "noun",
+      "example": "Il nobile indossava una parrucca incipriata, un vero *Figaro* dell'epoca.",
+      "ipa": "/ˈfiɡaro/"
+    },
+    {
+      "word": "GIRONE",
+      "gloss": "fase di un torneo in cui si affrontano più squadre.",
+      "synonyms": [
+        "fase",
+        "turno"
+      ],
+      "example": "Ti sei qualificato al prossimo girone?",
+      "ipa": "/ʤiˈrone/",
+      "family": [
+        "girare"
+      ],
+      "pos": "noun"
+    },
+    {
+      "word": "GIUNTURA",
+      "gloss": "punto di unione tra due parti del corpo o di un oggetto.",
+      "synonyms": [
+        "articolazione"
+      ],
+      "pos": "noun",
+      "example": "Il gomito è la giuntura tra il braccio e l'avambraccio.",
+      "ipa": "/d͡ʒunˈtura/",
+      "family": [
+        "giuntare",
+        "giunto"
+      ]
+    },
+    {
+      "word": "ABBORDARE",
+      "gloss": "avvicinarsi a qualcuno per chiedere qualcosa.",
+      "synonyms": [
+        "avvicinare"
+      ],
+      "pos": "verb",
+      "example": "Un giornalista ha osato abbordare l'attore dopo la conferenza stampa per chiedere un'opinione.",
+      "ipa": "/abborˈdare/",
+      "family": [
+        "abbordabile",
+        "abbordo",
+        "abbordaggio"
+      ]
+    },
+    {
+      "word": "ZOOMARE",
+      "gloss": "avvicinare o allontanare l'inquadratura di una telecamera.",
+      "synonyms": [
+        "avvicinare",
+        "stringere"
+      ],
+      "pos": "verb",
+      "example": "Il regista ordinò di zoomare sulla scena per mostrare i dettagli più interessanti.",
+      "ipa": "/dzooˈmaːre/",
+      "family": [
+        "zoom",
+        "zoomata"
+      ]
+    },
+    {
+      "word": "INTUITIVO",
+      "gloss": "facile da capire senza bisogno di spiegazioni.",
+      "synonyms": [
+        "naturale",
+        "immediato"
+      ],
+      "pos": "adjective",
+      "example": "È semplice e intuitivo.",
+      "ipa": "/intuiˈtiːvo/",
+      "family": [
+        "intuire"
+      ]
+    },
+    {
+      "word": "INDENNITÀ",
+      "gloss": "compenso per un danno o un disagio subito.",
+      "synonyms": [
+        "compenso",
+        "risarcimento"
+      ],
+      "pos": "noun",
+      "example": "Poiché non ho un lavoro, ricevo l'indennità di disoccupazione.",
+      "ipa": "/indenniˈta/",
+      "family": [
+        "indennizzare",
+        "indennizzo"
+      ]
+    },
+    {
+      "word": "AGGRADARE",
+      "gloss": "piacere o soddisfare qualcuno.",
+      "synonyms": [
+        "piacere",
+        "gradire"
+      ],
+      "pos": "verb",
+      "ipa": "/aɡɡraˈdaːre/",
+      "family": [
+        "gradire",
+        "gradimento"
+      ]
+    },
+    {
+      "word": "PROZIA",
+      "gloss": "quantità piccola o scarsa di qualcosa.",
+      "synonyms": [
+        "quantità",
+        "dose"
+      ],
+      "pos": "noun",
+      "example": "Ho aggiunto solo una prozia di zucchero al caffè per non rovinarne il sapore.",
+      "ipa": "/ˈprɔtsja/",
+      "family": [
+        "prozio"
+      ]
+    },
+    {
+      "word": "BENSERVITO",
+      "gloss": "chi ha ricevuto un favore o un aiuto.",
+      "pos": "noun",
+      "example": "Il benservito ricevuto dal vicino per aver prestato l'attrezzo è stato molto gradito.",
+      "ipa": "/benserˈviːto/",
+      "family": [
+        "servire",
+        "servitore"
+      ]
+    },
+    {
+      "word": "PETRELLO",
+      "gloss": "piccolo carrello usato per trasportare materiali",
+      "synonyms": [
+        "cavalletto",
+        "supporto"
+      ],
+      "pos": "noun",
+      "example": "Usa il petrello per spostare i materiali in cantiere.",
+      "ipa": "/peˈtrello/",
+      "family": [
+        "carrello",
+        "portare"
+      ]
+    },
+    {
+      "word": "CANAPA",
+      "gloss": "pianta da cui si ricavano fibre tessili",
+      "synonyms": [
+        "fibra"
+      ],
+      "pos": "noun",
+      "example": "Dov'è la canapa?",
+      "ipa": "/ˈkanapa/",
+      "family": [
+        "canape"
+      ]
+    },
+    {
+      "word": "PUS",
+      "gloss": "liquido giallastro prodotto da infezioni o infiammazioni",
+      "synonyms": [
+        "marciume",
+        "infiammazione"
+      ],
+      "pos": "noun",
+      "example": "La ferita rilasciò del pus.",
+      "ipa": "/pus/"
+    },
+    {
+      "word": "IRRIGATORE",
+      "gloss": "dispositivo che serve a distribuire acqua per innaffiare piante o terreni",
+      "synonyms": [
+        "spruzzatore",
+        "innaffiatoio"
+      ],
+      "pos": "noun",
+      "example": "L'irrigatore automatico è essenziale per mantenere il giardino verde anche quando sei in vacanza.",
+      "ipa": "/irrigaˈtore/",
+      "family": [
+        "irrigare",
+        "irrigazione"
+      ]
+    },
+    {
+      "word": "TESSITURA",
+      "gloss": "attività di creare stoffe intrecciando fili",
+      "synonyms": [
+        "intreccio"
+      ],
+      "pos": "noun",
+      "example": "La tessitura dell'arazzo richiede abilità e pazienza da parte dell'artigiano.",
+      "ipa": "/tessiˈtura/",
+      "family": [
+        "intessitura"
+      ]
     }
   ]
 }

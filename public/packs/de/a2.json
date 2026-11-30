@@ -1,5 +1,5 @@
 {
-  "version": 53,
+  "version": 70,
   "lang": "de",
   "cefr": "a2",
   "license": "CC-BY-SA-4.0 (lemmas from wordhoard v0.1.0 samples; glosses original to Hiato); example sentences from Tatoeba, CC-BY 2.0 FR",
@@ -800,7 +800,11 @@
       ],
       "example": "Ich führte den Angriff an.",
       "pos": "noun",
-      "ipa": "/ˈanˌɡʁɪf/"
+      "ipa": "/ˈanˌɡʁɪf/",
+      "family": [
+        "angreifen",
+        "Angreifer"
+      ]
     },
     {
       "word": "ENGEL",
@@ -1296,7 +1300,8 @@
       "family": [
         "Recht",
         "Rechts"
-      ]
+      ],
+      "example": "Der Politiker ist ein Rechter und spricht oft über traditionelle Werte."
     },
     {
       "word": "RACHE",
@@ -1364,7 +1369,7 @@
       "pos": "noun",
       "ipa": "/ˈmɪstɐ/",
       "family": [
-        "Sir"
+        "Mistral"
       ]
     },
     {
@@ -1606,7 +1611,7 @@
       "pos": "noun",
       "ipa": "/ˈtaːtzaxən/",
       "family": [
-        "Tatsache",
+        "Tat",
         "tatsächlich"
       ]
     },
@@ -1715,7 +1720,8 @@
       "ipa": "/ˈʃɪkə/",
       "family": [
         "schick"
-      ]
+      ],
+      "example": "Dieses schicke Kleid passt perfekt zu deiner Hochzeit!"
     },
     {
       "word": "HEXE",
@@ -1751,7 +1757,10 @@
       ],
       "example": "Er ist ein Gentleman.",
       "pos": "noun",
-      "ipa": "/ˈd͡ʒɛntl̩mɛn/"
+      "ipa": "/ˈd͡ʒɛntl̩mɛn/",
+      "family": [
+        "Herr"
+      ]
     },
     {
       "word": "SÜNDE",
@@ -2028,8 +2037,8 @@
       "pos": "noun",
       "ipa": "/ˈanˌfyːʁɐ/",
       "family": [
-        "anführen",
-        "Führer"
+        "führen",
+        "Anführerin"
       ]
     },
     {
@@ -2405,8 +2414,7 @@
       "pos": "adverb",
       "ipa": "/ɡɛʁn/",
       "family": [
-        "gerne",
-        "ungern"
+        "gerne"
       ]
     },
     {
@@ -2557,7 +2565,8 @@
       "pos": "adverb",
       "ipa": "/fast/",
       "family": [
-        "fasten"
+        "fasten",
+        "Fastnacht"
       ]
     },
     {
@@ -2597,7 +2606,11 @@
       ],
       "example": "Wir sind sogar früh.",
       "pos": "adverb",
-      "ipa": "/zoˈɡaːɐ̯/"
+      "ipa": "/zoˈɡaːɐ̯/",
+      "family": [
+        "gar",
+        "garstig"
+      ]
     },
     {
       "word": "WAGEN",
@@ -2654,7 +2667,7 @@
       "pos": "adverb",
       "ipa": "/ˈdɛshalp/",
       "family": [
-        "halb"
+        "deswegen"
       ]
     },
     {
@@ -2695,7 +2708,8 @@
       "pos": "adverb",
       "ipa": "/ˈmançmaːl/",
       "family": [
-        "manch"
+        "manch",
+        "mancher"
       ]
     },
     {
@@ -2806,7 +2820,7 @@
       "pos": "adverb",
       "ipa": "/t͡suˈʔeːɐ̯st/",
       "family": [
-        "Erst"
+        "erste"
       ]
     },
     {
@@ -3230,7 +3244,10 @@
       ],
       "example": "Plötzlich regnete es.",
       "pos": "adjective",
-      "ipa": "/ˈplœt͡slɪç/"
+      "ipa": "/ˈplœt͡slɪç/",
+      "family": [
+        "plötzliche"
+      ]
     },
     {
       "word": "VERPASSEN",
@@ -3647,8 +3664,7 @@
       "pos": "adverb",
       "ipa": "/ˈdʁɪnən/",
       "family": [
-        "drinnenbleiben",
-        "drinnenhalten"
+        "innen"
       ]
     },
     {
@@ -3970,7 +3986,7 @@
       "ipa": "/vaːɐ̯t/",
       "family": [
         "Wärter",
-        "Wartung"
+        "warten"
       ]
     },
     {
@@ -4021,8 +4037,7 @@
       "ipa": "/ˈt͡svaɪ̯tɐ/",
       "family": [
         "zwei",
-        "zweitens",
-        "Zweitgeborene"
+        "zweitens"
       ]
     },
     {
@@ -4101,8 +4116,7 @@
       "ipa": "/ˈɪmɐˌhɪn/",
       "family": [
         "immer",
-        "immerdar",
-        "immerfort"
+        "hin"
       ]
     },
     {
@@ -4241,8 +4255,7 @@
       "ipa": "/ˈʁaʊ̯sˌfɪndn̩/",
       "family": [
         "finden",
-        "herausfinden",
-        "erfinden"
+        "herausfinden"
       ]
     },
     {
@@ -4255,8 +4268,8 @@
       "pos": "adverb",
       "ipa": "/daˈʁaʊ̯s/",
       "family": [
-        "darausfolgend",
-        "darausmachen"
+        "dar",
+        "aus"
       ]
     },
     {
@@ -4269,8 +4282,7 @@
       "pos": "verb",
       "ipa": "/ˈanˌfasn̩/",
       "family": [
-        "fassen",
-        "umfassen"
+        "fassen"
       ]
     },
     {
@@ -4314,8 +4326,7 @@
       "ipa": "/ˈdʁɪŋənt/",
       "family": [
         "drängen",
-        "bedrängen",
-        "Drang"
+        "bedrängen"
       ]
     },
     {
@@ -4341,7 +4352,6 @@
       "pos": "verb",
       "ipa": "/ɡəˈvɪs/",
       "family": [
-        "Gewissheit",
         "ungewiss"
       ]
     },
@@ -4383,8 +4393,7 @@
       "ipa": "/ˈʃɛːmən/",
       "family": [
         "Scham",
-        "beschämen",
-        "Schamgefühl"
+        "beschämen"
       ]
     },
     {
@@ -4407,7 +4416,7 @@
       "gloss": "kurze Bestätigung einer Nachricht.",
       "example": "Roger, ich höre dich laut und klar!",
       "pos": "adjective",
-      "ipa": "/ˈʁoːʒeː/"
+      "ipa": "/ˈʁɔʒeː/"
     },
     {
       "word": "VERTRAUT",
@@ -4432,8 +4441,7 @@
       "ipa": "/ˈkʏsə/",
       "family": [
         "Kuss",
-        "küssen",
-        "Küsschen"
+        "küssen"
       ]
     },
     {
@@ -4447,8 +4455,7 @@
       "ipa": "/ʃpʁɪç/",
       "family": [
         "sprechen",
-        "Spruch",
-        "Aussprache"
+        "ansprechen"
       ]
     },
     {
@@ -4461,8 +4468,8 @@
       "pos": "adverb",
       "ipa": "/ˈdʁyːbɐ/",
       "family": [
-        "drüberlegen",
-        "drüberhinweg"
+        "über",
+        "darüber"
       ]
     },
     {
@@ -4475,8 +4482,7 @@
       "pos": "verb",
       "ipa": "/ˈloːsˌveːɐ̯dn̩/",
       "family": [
-        "werden",
-        "loslassen"
+        "werden"
       ]
     },
     {
@@ -4501,9 +4507,7 @@
       "pos": "verb",
       "ipa": "/ˈʃvaʁt͡sn̩/",
       "family": [
-        "schwarz",
-        "Schwarze",
-        "schwarzmalen"
+        "schwarz"
       ]
     },
     {
@@ -4514,8 +4518,7 @@
       "ipa": "/ˈhalbə/",
       "family": [
         "halb",
-        "halbieren",
-        "Halbzeit"
+        "Hälfte"
       ]
     },
     {
@@ -4581,8 +4584,7 @@
       "ipa": "/ˈʃveːʁən/",
       "family": [
         "schwer",
-        "Schwere",
-        "erschweren"
+        "Schwere"
       ]
     },
     {
@@ -4610,8 +4612,7 @@
       "ipa": "/ˈʃpanənt/",
       "family": [
         "spannen",
-        "Spannung",
-        "aufspannen"
+        "Spannung"
       ]
     },
     {
@@ -4623,7 +4624,8 @@
         "abstoßen",
         "anstoßen",
         "aufstoßen"
-      ]
+      ],
+      "example": "Ich muss mich heute nicht an der Tür stoßen."
     },
     {
       "word": "MINDESTENS",
@@ -4647,8 +4649,7 @@
       "pos": "verb",
       "ipa": "/ˈblaʊ̯ən/",
       "family": [
-        "blau",
-        "bläulich"
+        "blau"
       ]
     },
     {
@@ -4689,8 +4690,7 @@
       "ipa": "/laːk/",
       "family": [
         "liegen",
-        "Lage",
-        "gelagert"
+        "Lage"
       ]
     },
     {
@@ -4816,8 +4816,7 @@
       "pos": "adverb",
       "ipa": "/voˈmɪt/",
       "family": [
-        "mit",
-        "damit"
+        "mit"
       ]
     },
     {
@@ -4871,8 +4870,7 @@
       "pos": "adverb",
       "ipa": "/voˈʁan/",
       "family": [
-        "woraufhin",
-        "woraus"
+        "an"
       ]
     },
     {
@@ -4897,8 +4895,7 @@
       "pos": "adverb",
       "ipa": "/daˈdʊʁç/",
       "family": [
-        "dadurchbedingt",
-        "dadurchverursacht"
+        "durch"
       ]
     },
     {
@@ -4927,8 +4924,7 @@
       "pos": "verb",
       "ipa": "/ˈt͡suːˌzeːən/",
       "family": [
-        "sehen",
-        "Zuseher"
+        "sehen"
       ]
     },
     {
@@ -4980,7 +4976,7 @@
       "pos": "verb",
       "ipa": "/ˈbʁaːvo/",
       "family": [
-        "Beifall"
+        "Bravour"
       ]
     },
     {
@@ -5045,9 +5041,7 @@
       "pos": "adverb",
       "ipa": "/t͡suˈlɛt͡st/",
       "family": [
-        "letzte",
-        "letzter",
-        "letztere"
+        "letzt"
       ]
     },
     {
@@ -5282,8 +5276,8 @@
       "pos": "verb",
       "ipa": "/ˈbløːdə/",
       "family": [
-        "Blödheit",
-        "blöd"
+        "blöd",
+        "Blödheit"
       ]
     },
     {
@@ -5404,9 +5398,7 @@
       "pos": "adjective",
       "ipa": "/ˈbɛstəs/",
       "family": [
-        "gut",
-        "besser",
-        "Beste"
+        "besser"
       ]
     },
     {
@@ -5460,8 +5452,7 @@
       "pos": "adverb",
       "ipa": "/ˈdɛnɔx/",
       "family": [
-        "doch",
-        "trotzdem"
+        "doch"
       ]
     },
     {
@@ -5937,8 +5928,7 @@
       "example": "Ordentlich!",
       "ipa": "/ˈɔʁdn̩tlɪç/",
       "family": [
-        "Ordnung",
-        "ordnen"
+        "Ordnung"
       ]
     },
     {
@@ -6357,7 +6347,8 @@
       "ipa": "/ˈʁʊsn̩/",
       "family": [
         "russig"
-      ]
+      ],
+      "example": "Die Autofahrer russen durch die enge Straße."
     },
     {
       "word": "POSEN",
@@ -6704,8 +6695,8 @@
       "pos": "adverb",
       "ipa": "/ˈnɔxmaːl/",
       "family": [
-        "nochmals",
-        "nochmalig"
+        "noch",
+        "mal"
       ],
       "example": "Schau nochmal!"
     },
@@ -6734,7 +6725,8 @@
       "ipa": "/fɛɐ̯ˈʁʏktn̩/",
       "family": [
         "verrückt",
-        "Verrücktheit"
+        "Verrücktheit",
+        "Verrückter"
       ]
     },
     {
@@ -6791,7 +6783,10 @@
       ],
       "pos": "adjective",
       "example": "Er ist sexuell gehemmt.",
-      "ipa": "/sɛksuˈɛl/"
+      "ipa": "/sɛksuˈɛl/",
+      "family": [
+        "Sexualität"
+      ]
     },
     {
       "word": "ERSPAREN",
@@ -6862,7 +6857,8 @@
       "example": "Stets zu Diensten.",
       "ipa": "/ʃteːt͡s/",
       "family": [
-        "Stetigkeit"
+        "stetig",
+        "beständig"
       ]
     },
     {
@@ -7095,7 +7091,8 @@
       "ipa": "/ˈtaːtˌʔɔʁt/",
       "family": [
         "Tat",
-        "Täter"
+        "Täter",
+        "Tatwaffe"
       ],
       "example": "Sie war am Tatort."
     },
@@ -7179,7 +7176,8 @@
       "ipa": "/ˈoːbəʁɐ/",
       "family": [
         "oben",
-        "Ober"
+        "Ober",
+        "Oberfläche"
       ]
     },
     {
@@ -7358,8 +7356,10 @@
       "ipa": "/duːʃ/",
       "family": [
         "Dusche",
-        "duschen"
-      ]
+        "duschen",
+        "Duschgel"
+      ],
+      "example": "Nach dem Sport gehe ich schnell unter die DUSCH."
     },
     {
       "word": "ANKLAGEN",
@@ -7438,7 +7438,8 @@
       "ipa": "/ˈɪʁɡn̩t/",
       "family": [
         "irgendwer",
-        "irgendwie"
+        "irgendwas",
+        "irgendwann"
       ]
     },
     {
@@ -7477,7 +7478,9 @@
       "example": "Ich muss dort hinfahren.",
       "ipa": "/ˈhɪnˌfaːʁən/",
       "family": [
-        "Fahrt"
+        "fahren",
+        "Hinfahrt",
+        "hinfahrend"
       ]
     },
     {
@@ -7550,7 +7553,8 @@
       "ipa": "/neːbn̩ˈʔan/",
       "family": [
         "neben",
-        "Nachbar"
+        "Nebenanwohner",
+        "nebenanliegend"
       ]
     },
     {
@@ -7688,7 +7692,8 @@
       "example": "Wir hatten eine Abmachung.",
       "ipa": "/ˈapˌmaxʊŋ/",
       "family": [
-        "machen"
+        "machen",
+        "abmachen"
       ]
     },
     {
@@ -7878,7 +7883,8 @@
       "ipa": "/foˈʁan/",
       "family": [
         "vor",
-        "vorne"
+        "vorne",
+        "voranbringen"
       ]
     },
     {
@@ -7921,7 +7927,8 @@
       "example": "Das ist ein seltener Vorfall.",
       "ipa": "/ˈfoːɐ̯ˌfal/",
       "family": [
-        "fallen"
+        "fallen",
+        "vorfallen"
       ]
     },
     {
@@ -8125,7 +8132,8 @@
       "example": "Gibt es eine Belohnung?",
       "ipa": "/bəˈloːnʊŋ/",
       "family": [
-        "lohnen"
+        "lohnen",
+        "belohnen"
       ]
     },
     {
@@ -8334,7 +8342,8 @@
       "ipa": "/ˈbløːdn̩/",
       "family": [
         "blöd",
-        "Blödheit"
+        "Blödheit",
+        "Blödmann"
       ]
     },
     {
@@ -8363,8 +8372,8 @@
       "example": "Der Mandant sprach mit seinem Anwalt.",
       "ipa": "/manˈdant/",
       "family": [
-        "Mandat",
-        "Mandantin"
+        "Mandantin",
+        "Mandat"
       ]
     },
     {
@@ -8421,7 +8430,8 @@
       "ipa": "/çiˈneːzə/",
       "family": [
         "China",
-        "Chinesisch"
+        "chinesisch",
+        "Chinesin"
       ]
     },
     {
@@ -8560,7 +8570,8 @@
       "example": "Scheinbar weiß er alles.",
       "ipa": "/ˈʃaɪ̯nbaːɐ̯/",
       "family": [
-        "Schein"
+        "Schein",
+        "Scheinwerfer"
       ]
     },
     {
@@ -8659,9 +8670,8 @@
       "example": "Er hustete erneut.",
       "ipa": "/ɛɐ̯ˈnɔɪ̯t/",
       "family": [
-        "erneuern",
-        "erneuerbar",
-        "Erneuerung"
+        "neu",
+        "erneuern"
       ]
     },
     {
@@ -8721,7 +8731,8 @@
       "family": [
         "Ausrichter",
         "Ausrichtung"
-      ]
+      ],
+      "example": "Ich möchte ein Fest ausrichten."
     },
     {
       "word": "BESUCHER",
@@ -8900,8 +8911,8 @@
       "example": "Und weswegen?",
       "ipa": "/vɛsˈveːɡn̩/",
       "family": [
-        "weshalb",
-        "Wesenszug"
+        "wegen",
+        "weshalb"
       ]
     },
     {
@@ -8911,9 +8922,8 @@
       "example": "Wunschlosigkeit führt zu innerer Ruhe.",
       "ipa": "/ˈɪnəʁɐ/",
       "family": [
-        "innen",
         "Innere",
-        "innerlich"
+        "Innigkeit"
       ]
     },
     {
@@ -8937,7 +8947,6 @@
       "ipa": "/ˈdʊŋklə/",
       "family": [
         "dunkel",
-        "Dunkelheit",
         "verdunkeln"
       ]
     },
@@ -8951,8 +8960,7 @@
       "example": "Sie wird in Kürze hier eintreffen.",
       "ipa": "/ˈaɪ̯nˌtʁɛfn̩/",
       "family": [
-        "eintreffend",
-        "Ankunft"
+        "eintreffend"
       ]
     },
     {
@@ -9047,8 +9055,7 @@
       "ipa": "/ˈlaʊ̯fn̩t/",
       "family": [
         "laufen",
-        "Läufer",
-        "Lauf"
+        "Läufer"
       ]
     },
     {
@@ -9138,9 +9145,8 @@
       "example": "Kauft Spielzeug.",
       "ipa": "/ˈʃpiːlˌt͡sɔɪ̯k/",
       "family": [
-        "spielen",
         "Spiel",
-        "Spieler"
+        "spielen"
       ]
     },
     {
@@ -9155,8 +9161,7 @@
       "ipa": "/ˈʊntɐlaːɡn̩/",
       "family": [
         "unterlegen",
-        "Unterlage",
-        "Unterlegung"
+        "Unterlage"
       ]
     },
     {
@@ -9171,8 +9176,7 @@
       "ipa": "/voːˈfoːɐ̯/",
       "family": [
         "woran",
-        "woraus",
-        "wovon"
+        "worüber"
       ]
     },
     {
@@ -9609,8 +9613,7 @@
       "ipa": "/ˈeːɐ̯stmaːl/",
       "family": [
         "erst",
-        "Erstlingswerk",
-        "Erstaufführung"
+        "mal"
       ]
     },
     {
@@ -9686,8 +9689,8 @@
       "example": "Dieser Wind ist Anzeichen eines Sturms.",
       "ipa": "/ˈanˌt͡saɪ̯çn̩/",
       "family": [
-        "anzeigen",
-        "Anzeige"
+        "Zeichen",
+        "anzeigen"
       ]
     },
     {
@@ -9729,8 +9732,7 @@
       "example": "Das ist fabelhaft!",
       "ipa": "/ˈfaːbl̩haft/",
       "family": [
-        "Fabel",
-        "fabeln"
+        "Fabel"
       ]
     },
     {
@@ -9759,8 +9761,8 @@
       "example": "Er ist nutzlos.",
       "ipa": "/ˈnʊt͡sloːs/",
       "family": [
-        "nutzen",
-        "nutzbar"
+        "nützen",
+        "Nutzen"
       ]
     },
     {
@@ -9774,9 +9776,7 @@
       "example": "Zunächst ging er zum Bahnhof.",
       "ipa": "/t͡suˈnɛːçst/",
       "family": [
-        "nahe",
-        "Nähe",
-        "nahezu"
+        "nahe"
       ]
     },
     {
@@ -9818,7 +9818,7 @@
       "example": "Wie konnte dir das entgehen?",
       "ipa": "/ɛntˈɡeːən/",
       "family": [
-        "Entgegnung"
+        "Entkommen"
       ]
     },
     {
@@ -9841,7 +9841,7 @@
       "example": "Hast du ein Alibi?",
       "ipa": "/ˈaːlibi/",
       "family": [
-        "Alibifunktion"
+        "Alibibeweis"
       ]
     },
     {
@@ -9900,8 +9900,7 @@
       "ipa": "/ˈeːəˌfʁaʊ̯/",
       "family": [
         "Ehe",
-        "Ehemann",
-        "ehelich"
+        "Frau"
       ]
     },
     {
@@ -9928,7 +9927,10 @@
       ],
       "pos": "noun",
       "example": "Das ist ein Kompliment.",
-      "ipa": "/ˌkɔmpliˈmɛnt/"
+      "ipa": "/ˌkɔmpliˈmɛnt/",
+      "family": [
+        "KOMPLIMENTE"
+      ]
     },
     {
       "word": "BADEZIMMER",
@@ -9942,7 +9944,7 @@
       "ipa": "/ˈbaːdəˌt͡sɪmɐ/",
       "family": [
         "baden",
-        "Badewanne"
+        "Zimmer"
       ]
     },
     {
@@ -10262,8 +10264,7 @@
       "ipa": "/ˈklasɪʃ/",
       "family": [
         "Klasse",
-        "Klassiker",
-        "klassifizieren"
+        "Klassiker"
       ]
     },
     {
@@ -10377,7 +10378,10 @@
       ],
       "pos": "verb",
       "example": "Meine Schuhe quietschen.",
-      "ipa": "/ˈkviːt͡ʃn̩/"
+      "ipa": "/ˈkviːt͡ʃn̩/",
+      "family": [
+        "QUIETSCHENDES"
+      ]
     },
     {
       "word": "NOTIZ",
@@ -10568,7 +10572,7 @@
       "ipa": "/ˈdʊŋkl̩n/",
       "family": [
         "dunkel",
-        "Dunkelheit"
+        "verdunkeln"
       ]
     },
     {
@@ -10626,7 +10630,10 @@
       ],
       "pos": "noun",
       "example": "Im Zirkus war ein Clown, der immer als Freak galt.",
-      "ipa": "/fʁiːk/"
+      "ipa": "/fʁiːk/",
+      "family": [
+        "Freakshow"
+      ]
     },
     {
       "word": "KÜSTE",
@@ -10699,7 +10706,7 @@
       "ipa": "/ˈlampn̩/",
       "family": [
         "Lampe",
-        "Lampenschirm"
+        "Lampenfieber"
       ]
     },
     {
@@ -10711,7 +10718,12 @@
       ],
       "pos": "noun",
       "example": "Gene bestehen aus DNA.",
-      "ipa": "/ˌdeːʔɛnˈʔaː/"
+      "ipa": "/ˌdeːʔɛnˈʔaː/",
+      "family": [
+        "Desoxyribonukleinsäure",
+        "Gen",
+        "Chromosom"
+      ]
     },
     {
       "word": "ENGLÄNDER",
@@ -10783,8 +10795,8 @@
       "example": "Sie ist reizend.",
       "ipa": "/ˈʁaɪ̯t͡sn̩t/",
       "family": [
-        "reizen",
-        "Reiz"
+        "Reiz",
+        "reizen"
       ]
     },
     {
@@ -10797,8 +10809,7 @@
       "example": "Sie ist Ärztin.",
       "ipa": "/ˈɛːɐ̯t͡stɪn/",
       "family": [
-        "Arzt",
-        "Ärzte"
+        "Arzt"
       ]
     },
     {
@@ -11313,7 +11324,12 @@
       "gloss": "an keinem Ort vorhanden.",
       "pos": "adverb",
       "example": "Er ist nirgends.",
-      "ipa": "/ˈnɪʁɡn̩t͡s/"
+      "ipa": "/ˈnɪʁɡn̩t͡s/",
+      "family": [
+        "nirgendwo",
+        "irgendwo",
+        "irgend"
+      ]
     },
     {
       "word": "BEUTE",
@@ -11534,6 +11550,2657 @@
         "Stiefelabdruck",
         "Stiefelknecht",
         "Stiefelmacher"
+      ]
+    },
+    {
+      "word": "SUMME",
+      "gloss": "Gesamtergebnis einer Rechnung",
+      "synonyms": [
+        "Gesamtbetrag"
+      ],
+      "pos": "noun",
+      "example": "Das ist eine hohe Summe.",
+      "ipa": "/ˈzʊmə/",
+      "family": [
+        "Nullsummenspiel",
+        "Summenbilanz",
+        "Summenformel"
+      ]
+    },
+    {
+      "word": "LADE",
+      "gloss": "Abteil zum Verstauen oder Transportieren",
+      "synonyms": [
+        "ein"
+      ],
+      "pos": "noun",
+      "example": "Ich packe meinen Koffer in die Lade des Reisebusses.",
+      "ipa": "/ˈlaːdə/",
+      "family": [
+        "Bettlade",
+        "Kinnlade",
+        "Windlade"
+      ]
+    },
+    {
+      "word": "ANDAUERN",
+      "gloss": "ohne Unterbrechung weitergehen",
+      "synonyms": [
+        "fortdauern"
+      ],
+      "pos": "verb",
+      "example": "Die Kälte wird nicht andauern.",
+      "ipa": "/ˈanˌdaʊ̯ɐn/",
+      "family": [
+        "andauernd"
+      ]
+    },
+    {
+      "word": "MYSTERIÖS",
+      "gloss": "von unklarer oder geheimnisvoller Art",
+      "synonyms": [
+        "rätselhaft"
+      ],
+      "pos": "adjective",
+      "example": "Die Schachwelt ist faszinierend, mysteriös, lustig, tiefgründig.",
+      "ipa": "/mʏsteˈʁi̯øːs/",
+      "family": [
+        "Mysterium",
+        "Mystik"
+      ]
+    },
+    {
+      "word": "KNALL",
+      "gloss": "ein lautes, kurzes Geräusch wie ein Schuss",
+      "synonyms": [
+        "Explosion"
+      ],
+      "pos": "noun",
+      "example": "Du hast wohl einen Knall?",
+      "ipa": "/knal/",
+      "family": [
+        "knallartig",
+        "knallig",
+        "Knallbonbon"
+      ]
+    },
+    {
+      "word": "KARDINAL",
+      "gloss": "hoher kirchlicher Würdenträger in der katholischen Kirche",
+      "synonyms": [
+        "wichtig"
+      ],
+      "pos": "noun",
+      "example": "Kardinal Bergoglio wurde vom Konklave zum Papst gewählt.",
+      "ipa": "/ˌkaʁdiˈnaːl/",
+      "family": [
+        "Kardinalbischof",
+        "Kardinaldekan",
+        "Kardinaldiakon"
+      ]
+    },
+    {
+      "word": "FRONT",
+      "gloss": "vorderste Linie oder Bereich eines Konflikts",
+      "synonyms": [
+        "Vorderseite"
+      ],
+      "pos": "noun",
+      "example": "Er blieb drei Monate an der Front.",
+      "ipa": "/fʁoːnt/",
+      "family": [
+        "frontal",
+        "frontdiensttauglich",
+        "Frontbogen"
+      ]
+    },
+    {
+      "word": "RELIGIÖS",
+      "gloss": "mit starkem Bezug zu einer Glaubensrichtung",
+      "synonyms": [
+        "gläubig"
+      ],
+      "pos": "adjective",
+      "example": "Er ist religiös.",
+      "ipa": "/ʁeliˈɡi̯øːs/",
+      "family": [
+        "pseudoreligiös",
+        "tiefreligiös",
+        "Religiosität"
+      ]
+    },
+    {
+      "word": "VERKLEIDEN",
+      "gloss": "sich anders aussehen lassen als normal",
+      "synonyms": [
+        "tarnen"
+      ],
+      "pos": "verb",
+      "example": "Weißt du schon, als was du dich zu Halloween verkleiden willst?",
+      "ipa": "/fɛɐ̯ˈklaɪ̯dn̩/",
+      "family": [
+        "verkleidend",
+        "verkleidet",
+        "Verkleidung"
+      ]
+    },
+    {
+      "word": "SOFA",
+      "gloss": "ein gepolstertes Sitzmöbel für mehrere Personen",
+      "synonyms": [
+        "Couch"
+      ],
+      "pos": "noun",
+      "example": "Das ist mein Sofa.",
+      "ipa": "/ˈzoːfa/",
+      "family": [
+        "Sofaecke",
+        "Sofakante",
+        "Sofakissen"
+      ]
+    },
+    {
+      "word": "AUTOR",
+      "gloss": "jemand, der ein Werk schreibt oder schafft",
+      "synonyms": [
+        "Schriftsteller"
+      ],
+      "pos": "noun",
+      "example": "Er ist Autor.",
+      "ipa": "/ˈaʊ̯toːɐ̯/",
+      "family": [
+        "Autorenangabe",
+        "Autorenbild",
+        "Autorenfilm"
+      ]
+    },
+    {
+      "word": "MELDUNG",
+      "gloss": "eine kurze Information oder Nachricht",
+      "synonyms": [
+        "Nachricht"
+      ],
+      "pos": "noun",
+      "example": "Leider ist die Meldung wahr.",
+      "ipa": "/ˈmɛldʊŋ/",
+      "family": [
+        "melden"
+      ]
+    },
+    {
+      "word": "PSYCHIATER",
+      "gloss": "ein Arzt für seelische Erkrankungen",
+      "synonyms": [
+        "Seelenarzt"
+      ],
+      "pos": "noun",
+      "example": "Du musst zum Psychiater.",
+      "ipa": "/ˌpsyˈçi̯aːtɐ/",
+      "family": [
+        "Psychologie",
+        "psychisch"
+      ]
+    },
+    {
+      "word": "AKTUELL",
+      "gloss": "derzeitig oder auf dem neuesten Stand",
+      "synonyms": [
+        "gegenwärtig"
+      ],
+      "pos": "adjective",
+      "example": "Ist dieses Photo aktuell?",
+      "ipa": "/aktuˈɛl/",
+      "family": [
+        "aktualisieren",
+        "Aktualität"
+      ]
+    },
+    {
+      "word": "UNGUT",
+      "gloss": "nicht gut oder problematisch",
+      "synonyms": [
+        "schlecht"
+      ],
+      "pos": "adjective",
+      "example": "Nichts für ungut!",
+      "ipa": "/ˈʊnˌɡuːt/",
+      "family": [
+        "gut",
+        "Güte"
+      ]
+    },
+    {
+      "word": "TATTOO",
+      "gloss": "ein Bild oder Muster, das in die Haut gestochen wird",
+      "synonyms": [
+        "Tätowierung"
+      ],
+      "pos": "noun",
+      "example": "Hast du ein Tattoo?",
+      "ipa": "/tɛˈtuː/",
+      "family": [
+        "Tattooärmel",
+        "Tattooeffekt",
+        "Tattoospitze"
+      ]
+    },
+    {
+      "word": "DUMME",
+      "gloss": "jemand, der wenig Verstand zeigt",
+      "synonyms": [
+        "albern"
+      ],
+      "pos": "adverb",
+      "example": "Er war der Dumme.",
+      "ipa": "/ˈdʊmə/",
+      "family": [
+        "dumm",
+        "Dummheit"
+      ]
+    },
+    {
+      "word": "VIELMALS",
+      "gloss": "häufig oder wiederholt",
+      "synonyms": [
+        "oft"
+      ],
+      "pos": "adverb",
+      "example": "Danke vielmals!",
+      "ipa": "/ˈfiːlmaːls/",
+      "family": [
+        "viel",
+        "oft",
+        "häufig"
+      ]
+    },
+    {
+      "word": "STRATEGIE",
+      "gloss": "ein Plan zur Erreichung eines Ziels",
+      "synonyms": [
+        "Plan"
+      ],
+      "pos": "noun",
+      "example": "Das ist ihre Strategie.",
+      "ipa": "/ʃtʁateˈɡiː/",
+      "family": [
+        "strategisch",
+        "Stratege",
+        "Strategiediskussion"
+      ]
+    },
+    {
+      "word": "FRISUR",
+      "gloss": "die Art und Weise, wie Haare getragen oder geschnitten werden",
+      "synonyms": [
+        "Haarschnitt"
+      ],
+      "pos": "noun",
+      "example": "Die Frisur sitzt.",
+      "ipa": "/ˌfʁiˈzuːɐ̯/",
+      "family": [
+        "Friseur",
+        "frisieren",
+        "Frisurenhaube"
+      ]
+    },
+    {
+      "word": "AGGRESSIV",
+      "gloss": "feindselig oder angreifend",
+      "synonyms": [
+        "feindselig"
+      ],
+      "pos": "adjective",
+      "example": "Er ist aggressiv.",
+      "ipa": "/aɡʁɛˈsiːf/",
+      "family": [
+        "Aggression",
+        "Aggressivität",
+        "Aggressor"
+      ]
+    },
+    {
+      "word": "VIEH",
+      "gloss": "Nutztiere wie Kühe oder Schweine",
+      "synonyms": [
+        "Tiere",
+        "Nutztiere"
+      ],
+      "pos": "noun",
+      "example": "Ich züchte Vieh.",
+      "ipa": "/fiː/",
+      "family": [
+        "Viehabtrieb",
+        "Viehanhänger",
+        "Viehauftrieb"
+      ]
+    },
+    {
+      "word": "NONNE",
+      "gloss": "eine Frau, die ein religiöses Gelübde abgelegt hat",
+      "pos": "noun",
+      "example": "Sie ist Nonne.",
+      "ipa": "/ˈnɔnə/",
+      "family": [
+        "nonnenhaft",
+        "Nonnenchor",
+        "Nonnenfurz"
+      ]
+    },
+    {
+      "word": "FLIRTEN",
+      "gloss": "spielerisch Interesse an jemandem zeigen",
+      "synonyms": [
+        "anmachen"
+      ],
+      "pos": "verb",
+      "example": "Verkaufen ist wie Flirten!",
+      "ipa": "/ˈflœːɐ̯tn̩/",
+      "family": [
+        "Flirt"
+      ]
+    },
+    {
+      "word": "LKW",
+      "gloss": "ein großes Fahrzeug zum Transport von Gütern",
+      "synonyms": [
+        "Lastwagen",
+        "Transporter"
+      ],
+      "pos": "noun",
+      "example": "Ich habe einen LKW.",
+      "ipa": "/ˈɛlkaveː/",
+      "family": [
+        "Lastwagen",
+        "Transporter",
+        "Fracht"
+      ]
+    },
+    {
+      "word": "SOCKEN",
+      "gloss": "Kleidungsstücke für die Füße, meist aus Stoff",
+      "synonyms": [
+        "Strümpfe",
+        "Fußbekleidung"
+      ],
+      "pos": "verb",
+      "example": "Ich hasse Socken.",
+      "ipa": "/ˈzɔkn̩/",
+      "family": [
+        "Damensocken",
+        "Herrensocken",
+        "Kindersocken"
+      ]
+    },
+    {
+      "word": "RATSCHLAG",
+      "gloss": "Ein Vorschlag, was jemand tun sollte.",
+      "synonyms": [
+        "Tipp"
+      ],
+      "pos": "noun",
+      "example": "Gib ihm einen Ratschlag.",
+      "ipa": "/ˈʁaːtˌʃlaːk/",
+      "family": [
+        "Rat",
+        "ratschlagen"
+      ]
+    },
+    {
+      "word": "JÜDISCH",
+      "gloss": "die Religion oder Kultur der Juden betreffend",
+      "synonyms": [
+        "hebräisch",
+        "israelitisch"
+      ],
+      "pos": "adjective",
+      "example": "Bin ich jüdisch?",
+      "ipa": "/ˈjyːdɪʃ/",
+      "family": [
+        "außerjüdisch"
+      ]
+    },
+    {
+      "word": "SERVICE",
+      "gloss": "die Dienstleistung oder der Kundendienst",
+      "synonyms": [
+        "Dienstleistung",
+        "Kundendienst"
+      ],
+      "pos": "noun",
+      "example": "Der Service war ausgezeichnet.",
+      "ipa": "/ˈsœːɐ̯vɪs/",
+      "family": [
+        "Serviceabteilung",
+        "Serviceannahme",
+        "Servicebüro"
+      ]
+    },
+    {
+      "word": "BESCHWERDE",
+      "gloss": "ein Ausdruck von Unzufriedenheit oder Ärger",
+      "synonyms": [
+        "Reklamation",
+        "Beanstandung"
+      ],
+      "pos": "noun",
+      "example": "Ist das eine Beschwerde?",
+      "ipa": "/bəˈʃveːɐ̯də/",
+      "family": [
+        "beschwerdefrei",
+        "beschwerdelos",
+        "Beschwerdeausschuss"
+      ]
+    },
+    {
+      "word": "BELÄSTIGEN",
+      "gloss": "jemanden durch wiederholtes, unangenehmes Verhalten stören",
+      "synonyms": [
+        "stören",
+        "nerven"
+      ],
+      "pos": "verb",
+      "example": "Hör auf mich zu belästigen!",
+      "ipa": "/bəˈlɛstɪɡn̩/",
+      "family": [
+        "belästigend",
+        "belästigt",
+        "Belästigung"
+      ]
+    },
+    {
+      "word": "VOLLIDIOT",
+      "gloss": "eine abwertende Bezeichnung für eine sehr dumme Person",
+      "synonyms": [
+        "Dummkopf"
+      ],
+      "pos": "noun",
+      "ipa": "/ˈfɔlʔiˌdi̯oːt/",
+      "family": [
+        "dumm",
+        "Volltrottel"
+      ],
+      "example": "Der Typ da ist ein Vollidiot!"
+    },
+    {
+      "word": "KOMPLIZE",
+      "gloss": "jemand, der bei einer Tat mitwirkt oder hilft",
+      "synonyms": [
+        "Helfershelfer"
+      ],
+      "pos": "noun",
+      "example": "Der Junge war ein Komplize, als sie gemeinsam den Kuchen für die Party backten.",
+      "ipa": "/kɔmˈpliːt͡sə/",
+      "family": [
+        "komplizenhaft",
+        "Komplizenschaft"
+      ]
+    },
+    {
+      "word": "VERHAFTUNG",
+      "gloss": "die Festnahme durch die Polizei",
+      "synonyms": [
+        "Inhaftierung"
+      ],
+      "pos": "noun",
+      "example": "Ich verließ Australien, um einer Verhaftung zu entgehen.",
+      "ipa": "/fɛɐ̯ˈhaftʊŋ/",
+      "family": [
+        "Verhaftungswelle"
+      ]
+    },
+    {
+      "word": "EREIGNIS",
+      "gloss": "ein Vorfall oder eine Begebenheit",
+      "synonyms": [
+        "Vorfall"
+      ],
+      "pos": "noun",
+      "example": "Welches Ereignis lag vor?",
+      "ipa": "/ɛɐ̯ˈʔaɪ̯ɡnɪs/",
+      "family": [
+        "ereignisarm",
+        "ereignislos",
+        "ereignisreich"
+      ]
+    },
+    {
+      "word": "REINZIEHEN",
+      "gloss": "jemanden in eine Sache hineinziehen oder verwickeln",
+      "synonyms": [
+        "einbeziehen",
+        "hineinziehen"
+      ],
+      "pos": "verb",
+      "example": "Ich will dich nicht in meine Probleme reinziehen.",
+      "ipa": "/ˈʁaɪ̯nˌt͡siːən/",
+      "family": [
+        "hineinziehen"
+      ]
+    },
+    {
+      "word": "GÜRTEL",
+      "gloss": "ein Band oder eine Schlinge, die um die Taille getragen wird",
+      "pos": "noun",
+      "example": "Wo ist mein Gürtel?",
+      "ipa": "/ˈɡʏʁtl̩/",
+      "family": [
+        "gürtelförmig",
+        "gürtellos",
+        "Gürtelreifen"
+      ]
+    },
+    {
+      "word": "DATA",
+      "gloss": "gesammelte Informationen oder Fakten",
+      "synonyms": [
+        "Informationen"
+      ],
+      "pos": "noun",
+      "ipa": "/ˈdaːta/",
+      "family": [
+        "Daten",
+        "Datenbank",
+        "digital"
+      ]
+    },
+    {
+      "word": "SAFT",
+      "gloss": "die Flüssigkeit in Früchten oder Pflanzen",
+      "synonyms": [
+        "Flüssigkeit"
+      ],
+      "pos": "noun",
+      "example": "Saft, bitte.",
+      "ipa": "/zaft/",
+      "family": [
+        "saftig",
+        "saftlos",
+        "saftreich"
+      ]
+    },
+    {
+      "word": "WERKSTATT",
+      "gloss": "ein Ort, an dem handwerkliche oder technische Arbeiten ausgeführt werden",
+      "synonyms": [
+        "Atelier"
+      ],
+      "pos": "noun",
+      "example": "Es ist in der Werkstatt.",
+      "ipa": "/ˈvɛʁkˌʃtat/",
+      "family": [
+        "Werkstattgebäude",
+        "Werkstattleistung",
+        "Werkstattleiter"
+      ]
+    },
+    {
+      "word": "NAIV",
+      "gloss": "unbefangen und ohne Argwohn",
+      "synonyms": [
+        "unbefangen",
+        "unverdorben"
+      ],
+      "pos": "adjective",
+      "example": "Er war naiv.",
+      "ipa": "/naˈiːf/",
+      "family": [
+        "Naivität",
+        "Naivling"
+      ]
+    },
+    {
+      "word": "GEMÜSE",
+      "gloss": "essbare Pflanzen oder Pflanzenteile",
+      "pos": "noun",
+      "example": "Du isst Gemüse.",
+      "ipa": "/ɡəˈmyːzə/",
+      "family": [
+        "gemüseartig",
+        "Gemüseanbau",
+        "Gemüseauto"
+      ]
+    },
+    {
+      "word": "VERFASSUNG",
+      "gloss": "die grundlegende rechtliche Ordnung eines Staates",
+      "synonyms": [
+        "Grundgesetz",
+        "Konstitution"
+      ],
+      "pos": "noun",
+      "example": "Lest die Verfassung!",
+      "ipa": "/fɛɐ̯ˈfasʊŋ/",
+      "family": [
+        "verfassunggebend",
+        "verfassungsfeindlich",
+        "verfassungsgemäß"
+      ]
+    },
+    {
+      "word": "BRUNNEN",
+      "gloss": "eine künstliche oder natürliche Wasserquelle",
+      "synonyms": [
+        "Quelle",
+        "Schacht"
+      ],
+      "pos": "noun",
+      "example": "Er ist im Brunnen.",
+      "ipa": "/ˈbʁʊnən/",
+      "family": [
+        "brunnenartig",
+        "Brunnenbau",
+        "Brunnenbauer"
+      ]
+    },
+    {
+      "word": "BOHNE",
+      "gloss": "kleine, oft längliche Pflanzensamen oder -früchte.",
+      "pos": "noun",
+      "example": "Ich esse eine Bohne.",
+      "ipa": "/ˈboːnə/",
+      "family": [
+        "Bohnenanbau",
+        "Bohnenfeld",
+        "bohnenförmig"
+      ]
+    },
+    {
+      "word": "EPISODE",
+      "gloss": "einzelner Teil einer Serie oder Handlung.",
+      "synonyms": [
+        "Abschnitt"
+      ],
+      "pos": "noun",
+      "example": "Ich mag diese Episode nicht.",
+      "ipa": "/epiˈzoːdə/",
+      "family": [
+        "episodenhaft",
+        "Episodenfilm",
+        "Episodenliste"
+      ]
+    },
+    {
+      "word": "QUATSCHEN",
+      "gloss": "unsinniges oder leeres Gerede von sich geben.",
+      "synonyms": [
+        "plaudern",
+        "schwatzen"
+      ],
+      "pos": "verb",
+      "example": "Hör auf zu quatschen!",
+      "ipa": "/ˈkvat͡ʃn̩/",
+      "family": [
+        "quatschig",
+        "quatschnass",
+        "quatschend"
+      ]
+    },
+    {
+      "word": "PREDIGEN",
+      "gloss": "eine religiöse oder moralische Rede halten.",
+      "synonyms": [
+        "lehren",
+        "verkünden"
+      ],
+      "pos": "verb",
+      "example": "Es bringt nichts, in der Wüste zu predigen.",
+      "ipa": "/ˈpʁeːdɪɡn̩/",
+      "family": [
+        "Predigt"
+      ]
+    },
+    {
+      "word": "MINE",
+      "gloss": "unterirdischer Hohlraum zum Abbau von Rohstoffen.",
+      "synonyms": [
+        "Bergwerk"
+      ],
+      "pos": "adverb",
+      "example": "Es war sehr dunkel in der Mine.",
+      "ipa": "/ˈmiːnə/",
+      "family": [
+        "Minenarbeiter",
+        "Mineneingang",
+        "Minengesellschaft"
+      ]
+    },
+    {
+      "word": "STIRN",
+      "gloss": "vorderer Teil des Kopfes über den Augen.",
+      "pos": "noun",
+      "example": "Deine Stirn blutet.",
+      "ipa": "/ʃtɪʁn/",
+      "family": [
+        "engstirnig",
+        "Stirnansicht",
+        "Stirnband"
+      ]
+    },
+    {
+      "word": "SCHULTERN",
+      "gloss": "obere Körperpartie zwischen Hals und Armen.",
+      "synonyms": [
+        "ACHSELN"
+      ],
+      "pos": "verb",
+      "example": "Er hat breite Schultern.",
+      "ipa": "/ˈʃʊltɐn/",
+      "family": [
+        "Schulter"
+      ]
+    },
+    {
+      "word": "KLAGE",
+      "gloss": "formeller Ausdruck von Unzufriedenheit oder Beschwerde.",
+      "synonyms": [
+        "Beschwerde"
+      ],
+      "pos": "noun",
+      "example": "Das ist meine Klage.",
+      "ipa": "/ˈklaːɡə/",
+      "family": [
+        "klaglos",
+        "Klagegeschrei",
+        "Klagelaut"
+      ]
+    },
+    {
+      "word": "KANZLEI",
+      "gloss": "Büro für administrative oder rechtliche Aufgaben.",
+      "synonyms": [
+        "Büro",
+        "Amt"
+      ],
+      "pos": "noun",
+      "example": "Ich gehe morgen zur Kanzlei, um meinen Vertrag zu unterschreiben.",
+      "ipa": "/kant͡sˈlaɪ̯/",
+      "family": [
+        "Kanzleiausdruck",
+        "Kanzleibeamte",
+        "Kanzleibote"
+      ]
+    },
+    {
+      "word": "KÜNSTLICH",
+      "gloss": "vom Menschen gemacht, nicht natürlich.",
+      "synonyms": [
+        "nachgebaut"
+      ],
+      "pos": "adjective",
+      "example": "Es ist künstlich.",
+      "ipa": "/ˈkʏnstlɪç/",
+      "family": [
+        "Kunst"
+      ]
+    },
+    {
+      "word": "MÜTZE",
+      "gloss": "kopfbedeckendes Kleidungsstück, oft aus Stoff.",
+      "pos": "noun",
+      "example": "Wo ist eure Mütze?",
+      "ipa": "/ˈmʏt͡sə/",
+      "family": [
+        "Mützenschirm",
+        "mützenlos"
+      ]
+    },
+    {
+      "word": "ERFINDUNG",
+      "gloss": "neue technische oder kreative Lösung.",
+      "synonyms": [
+        "Neuerung"
+      ],
+      "pos": "noun",
+      "example": "Das ist keine Erfindung.",
+      "ipa": "/ɛɐ̯ˈfɪndʊŋ/",
+      "family": [
+        "Erfindungsgabe",
+        "Erfindungsgeist",
+        "Erfindungskraft"
+      ]
+    },
+    {
+      "word": "ALTMODISCH",
+      "gloss": "veraltet oder nicht mehr modern.",
+      "synonyms": [
+        "altbacken",
+        "veraltet"
+      ],
+      "pos": "adjective",
+      "example": "Ich bin altmodisch.",
+      "ipa": "/ˈaltˌmoːdɪʃ/",
+      "family": [
+        "modisch",
+        "alt"
+      ]
+    },
+    {
+      "word": "INSTRUMENT",
+      "gloss": "Werkzeug oder Gerät zur Ausführung von Aufgaben.",
+      "synonyms": [
+        "Werkzeug",
+        "Gerät"
+      ],
+      "pos": "noun",
+      "example": "Spielst du ein Instrument?",
+      "ipa": "/ˌɪnstʁuˈmɛnt/",
+      "family": [
+        "instrumental",
+        "Instrumentalist",
+        "Instrumentalmusik"
+      ]
+    },
+    {
+      "word": "KASSE",
+      "gloss": "Geldbehälter oder Registriergerät für Zahlungen.",
+      "synonyms": [
+        "Geldkasten"
+      ],
+      "pos": "noun",
+      "example": "Wo ist die Kasse?",
+      "ipa": "/ˈkasə/",
+      "family": [
+        "Kassenabrechnung",
+        "Kassenanweisung",
+        "Kassenbeamter"
+      ]
+    },
+    {
+      "word": "FRIEREN",
+      "gloss": "Kälte empfinden und zittern.",
+      "synonyms": [
+        "erstarren"
+      ],
+      "pos": "verb",
+      "example": "Sie frieren.",
+      "ipa": "/ˈfʁiːʁən/",
+      "family": [
+        "anfrieren",
+        "auffrieren",
+        "ausfrieren"
+      ]
+    },
+    {
+      "word": "BASEBALL",
+      "gloss": "amerikanischer Schlagballsport",
+      "pos": "noun",
+      "example": "Ich mag Baseball.",
+      "ipa": "/ˈbɛɪ̯sbɔːl/",
+      "family": [
+        "Baseballergebnis",
+        "Baseballfan",
+        "Baseballfeld"
+      ]
+    },
+    {
+      "word": "DEPP",
+      "gloss": "umgangssprachlich für eine dumme Person.",
+      "synonyms": [
+        "Trottel",
+        "Dummkopf"
+      ],
+      "pos": "noun",
+      "example": "Mein Bruder ist ein Depp.",
+      "ipa": "/dɛp/",
+      "family": [
+        "deppert",
+        "Deppenapostroph"
+      ]
+    },
+    {
+      "word": "KRANKEN",
+      "gloss": "jemanden gesundheitlich schwächen oder verletzen.",
+      "synonyms": [
+        "pflegen"
+      ],
+      "pos": "verb",
+      "example": "Der Arzt heilt den Kranken.",
+      "ipa": "/ˈkʁaŋkn̩/",
+      "family": [
+        "erkranken"
+      ]
+    },
+    {
+      "word": "NACHNAME",
+      "gloss": "Familien- oder Zuname einer Person.",
+      "synonyms": [
+        "Familienname",
+        "Zuname"
+      ],
+      "pos": "noun",
+      "example": "Was ist dein Nachname?",
+      "ipa": "/ˈnaːxˌnaːmə/",
+      "family": [
+        "Name"
+      ]
+    },
+    {
+      "word": "NOTRUF",
+      "gloss": "dringender Hilferuf in Gefahrensituationen.",
+      "synonyms": [
+        "Hilferuf"
+      ],
+      "pos": "noun",
+      "example": "Wie lautet der Notruf?",
+      "ipa": "/ˈnoːtˌʁuːf/",
+      "family": [
+        "Not",
+        "rufen"
+      ]
+    },
+    {
+      "word": "BUCHSTABE",
+      "gloss": "einzelnes Schriftzeichen des Alphabets.",
+      "synonyms": [
+        "LETTER"
+      ],
+      "pos": "noun",
+      "example": "Hier fehlt ein Buchstabe.",
+      "ipa": "/ˈbuːxˌʃtaːbə/",
+      "family": [
+        "Buchstabenfolge",
+        "Buchstabenform",
+        "Buchstabenkombination"
+      ]
+    },
+    {
+      "word": "UNFASSBAR",
+      "gloss": "so außergewöhnlich, dass es schwer zu glauben ist.",
+      "synonyms": [
+        "UNGLAUBLICH",
+        "UNVORSTELLBAR"
+      ],
+      "pos": "adjective",
+      "example": "Es ist unfassbar, einfach unfassbar!",
+      "ipa": "/ʊnˈfasbaːɐ̯/",
+      "family": [
+        "fassen",
+        "fassbar"
+      ]
+    },
+    {
+      "word": "HERUNTER",
+      "gloss": "von einer höheren zu einer tieferen Position.",
+      "synonyms": [
+        "NACHUNTEN",
+        "HINAB"
+      ],
+      "pos": "adverb",
+      "example": "Komm herunter!",
+      "ipa": "/hɛˈʁʊntɐ/",
+      "family": [
+        "her",
+        "unter"
+      ]
+    },
+    {
+      "word": "PRODUZENT",
+      "gloss": "Person oder Firma, die Waren herstellt.",
+      "synonyms": [
+        "HERSTELLER",
+        "ERZEUGER"
+      ],
+      "pos": "noun",
+      "example": "Der neue PRODUZENT stellt umweltfreundliche Spielzeuge her.",
+      "ipa": "/pʁoduˈt͡sɛnt/",
+      "family": [
+        "Produzentenduo",
+        "Produzentengalerie",
+        "Produzentenhaftung"
+      ]
+    },
+    {
+      "word": "ZEICHNUNG",
+      "gloss": "grafische Darstellung oder Skizze.",
+      "synonyms": [
+        "SKIZZE"
+      ],
+      "pos": "noun",
+      "example": "Ich mag diese Zeichnung.",
+      "ipa": "/ˈt͡saɪ̯çnʊŋ/",
+      "family": [
+        "Zeichenstift",
+        "Zeichnungsfrist",
+        "Zeichnungswert"
+      ]
+    },
+    {
+      "word": "UMSCHLAG",
+      "gloss": "äußere Hülle oder Schutzhülle für Briefe oder Dokumente",
+      "synonyms": [
+        "DECKEL",
+        "HÜLLE"
+      ],
+      "pos": "noun",
+      "example": "Einen Umschlag bitte.",
+      "ipa": "/ˈʊmʃlaːk/",
+      "family": [
+        "Umschlaghafen",
+        "Umschlagplatz",
+        "Umschlagshäufigkeit"
+      ]
+    },
+    {
+      "word": "TRANK",
+      "gloss": "ein flüssiges Heilmittel trinken",
+      "synonyms": [
+        "Gebräu"
+      ],
+      "pos": "noun",
+      "example": "Ich trank.",
+      "ipa": "/tʁaŋk/",
+      "family": [
+        "trinken"
+      ]
+    },
+    {
+      "word": "BEILEID",
+      "gloss": "Ausdruck des Mitgefühls",
+      "synonyms": [
+        "Mitgefühl"
+      ],
+      "pos": "noun",
+      "example": "Mein Beileid.",
+      "ipa": "/ˈbaɪ̯laɪ̯t/",
+      "family": [
+        "Beileidsbekundung",
+        "Beileidsbesuch",
+        "Beileidsbezeugung"
+      ]
+    },
+    {
+      "word": "PANZER",
+      "gloss": "ein schweres Militärfahrzeug",
+      "synonyms": [
+        "Kampfwagen"
+      ],
+      "pos": "noun",
+      "example": "Feindliche Panzer gesichtet!",
+      "ipa": "/ˈpant͡sɐ/",
+      "family": [
+        "gepanzert",
+        "panzerartig",
+        "panzerbrechend"
+      ]
+    },
+    {
+      "word": "SALAT",
+      "gloss": "ein Gericht aus verschiedenen Gemüsestücken",
+      "synonyms": [
+        "Durcheinander"
+      ],
+      "pos": "noun",
+      "example": "Ich mag Salat.",
+      "ipa": "/zaˈlaːt/",
+      "family": [
+        "Salatbeet",
+        "Salatblatt",
+        "Salatgurke"
+      ]
+    },
+    {
+      "word": "GERISSEN",
+      "gloss": "kaputt oder zerrissen sein",
+      "synonyms": [
+        "zerrissen"
+      ],
+      "pos": "adjective",
+      "example": "Ihr Kleid war gerissen.",
+      "ipa": "/ɡəˈʁɪsn̩/",
+      "family": [
+        "Gerissenheit"
+      ]
+    },
+    {
+      "word": "DRECKSKERL",
+      "gloss": "ein sehr böser Mensch",
+      "synonyms": [
+        "Schurke"
+      ],
+      "pos": "noun",
+      "ipa": "/ˈdʁɛksˌkɛʁl/",
+      "family": [
+        "Dreck",
+        "Kerl"
+      ]
+    },
+    {
+      "word": "KLAGEN",
+      "gloss": "sagen, dass man unzufrieden ist",
+      "synonyms": [
+        "jammern"
+      ],
+      "pos": "verb",
+      "example": "Sie klagen immer.",
+      "ipa": "/ˈklaːɡn̩/",
+      "family": [
+        "klagbar",
+        "Klageton",
+        "Klageweib"
+      ]
+    },
+    {
+      "word": "NEBENBEI",
+      "gloss": "zusätzlich oder beiläufig",
+      "synonyms": [
+        "beiläufig"
+      ],
+      "pos": "adverb",
+      "example": "Ich habe, nebenbei bemerkt, auch Geld.",
+      "ipa": "/neːbm̩ˈbaɪ̯/",
+      "family": [
+        "neben",
+        "bei"
+      ]
+    },
+    {
+      "word": "REBELL",
+      "gloss": "ein Mensch, der sich gegen die Ordnung stellt",
+      "synonyms": [
+        "Aufrührer"
+      ],
+      "pos": "noun",
+      "example": "Er ist ein kleiner Rebell.",
+      "ipa": "/ʁeˈbɛl/",
+      "family": [
+        "Rebellenbasis",
+        "Rebellenführer",
+        "Rebellengebiet"
+      ]
+    },
+    {
+      "word": "PRAXIS",
+      "gloss": "das, was man wirklich macht und übt",
+      "synonyms": [
+        "Übung"
+      ],
+      "pos": "noun",
+      "example": "Mir fehlt die Praxis.",
+      "ipa": "/ˈpʁaksɪs/",
+      "family": [
+        "praxisfern",
+        "praxisfremd",
+        "praxisnah"
+      ]
+    },
+    {
+      "word": "RÄUSPERN",
+      "gloss": "ein Geräusch machen, um Aufmerksamkeit zu bekommen",
+      "synonyms": [
+        "Hüsteln"
+      ],
+      "pos": "verb",
+      "example": "Ich muss mich oft räuspern.",
+      "ipa": "/ˈʁɔɪ̯spɐn/"
+    },
+    {
+      "word": "BEHINDERN",
+      "gloss": "jemandem oder einer Sache im Weg sein",
+      "synonyms": [
+        "stören"
+      ],
+      "pos": "verb",
+      "example": "Langsamfahrer behindern den Verkehr.",
+      "ipa": "/bəˈhɪndɐn/",
+      "family": [
+        "Behinderung"
+      ]
+    },
+    {
+      "word": "KORB",
+      "gloss": "ein Ding aus geflochtenem Material, oft mit Henkel",
+      "pos": "noun",
+      "example": "Was ist im Korb?",
+      "ipa": "/kɔʁp/",
+      "family": [
+        "korbweise",
+        "körbeweise",
+        "Korbball"
+      ]
+    },
+    {
+      "word": "BLUTUNG",
+      "gloss": "wenn Körperflüssigkeit aus dem Körper kommt",
+      "synonyms": [
+        "Aderlass"
+      ],
+      "pos": "noun",
+      "example": "Die Blutung hört nicht auf.",
+      "ipa": "/ˈbluːtʊŋ/",
+      "family": [
+        "Durchblutung",
+        "Einblutung",
+        "Hirnblutung"
+      ]
+    },
+    {
+      "word": "PRIORITÄT",
+      "gloss": "das, was am wichtigsten ist",
+      "synonyms": [
+        "Vorrang"
+      ],
+      "pos": "noun",
+      "example": "Das hat oberste Priorität.",
+      "ipa": "/pʁioʁiˈtɛːt/",
+      "family": [
+        "priorisieren",
+        "Prioritätenliste"
+      ]
+    },
+    {
+      "word": "ENTWERFEN",
+      "gloss": "einen Plan oder ein Bild machen",
+      "pos": "verb",
+      "example": "Die Frauen entwerfen Kleidung.",
+      "ipa": "/ɛntˈvɛʁfn̩/",
+      "family": [
+        "Entwerfung",
+        "Entwurf"
+      ]
+    },
+    {
+      "word": "CHINESISCH",
+      "gloss": "die Sprache aus einem großen Land",
+      "synonyms": [
+        "Mandarin"
+      ],
+      "pos": "adjective",
+      "example": "Es ist chinesisch.",
+      "ipa": "/çiˈneːzɪʃ/",
+      "family": [
+        "Chinesischunterricht"
+      ]
+    },
+    {
+      "word": "TEMPERATUR",
+      "gloss": "wie warm oder kalt es ist",
+      "pos": "noun",
+      "example": "Die Temperatur fällt.",
+      "ipa": "/tɛmpəʁaˈtuːɐ̯/",
+      "family": [
+        "temperaturabhängig",
+        "temperaturunabhängig",
+        "Temperaturabfall"
+      ]
+    },
+    {
+      "word": "SCHEUNE",
+      "gloss": "ein großes Haus auf einem Bauernhof",
+      "synonyms": [
+        "Stall"
+      ],
+      "pos": "noun",
+      "example": "Die Scheune brennt.",
+      "ipa": "/ˈʃɔɪ̯nə/",
+      "family": [
+        "Scheunenboden",
+        "Scheunendach",
+        "Scheunentor"
+      ]
+    },
+    {
+      "word": "PARTEI",
+      "gloss": "eine Gruppe von Menschen mit gleichen Zielen",
+      "pos": "noun",
+      "example": "Wir sind keine Partei!",
+      "ipa": "/paʁˈtaɪ̯/",
+      "family": [
+        "parteiabhängig",
+        "parteiamtlich",
+        "parteiergreifend"
+      ]
+    },
+    {
+      "word": "ZENTRUM",
+      "gloss": "der mittlere Teil von einem Ort",
+      "synonyms": [
+        "Mitte"
+      ],
+      "pos": "noun",
+      "example": "Wir gehen ins Zentrum.",
+      "ipa": "/ˈt͡sɛntʁʊm/",
+      "family": [
+        "egozentrisch",
+        "zentral",
+        "zentrisch"
+      ]
+    },
+    {
+      "word": "TROST",
+      "gloss": "das, was traurigen Menschen weniger traurig macht",
+      "pos": "noun",
+      "example": "Ich brauche jetzt Trost.",
+      "ipa": "/tʁoːst/",
+      "family": [
+        "trostbedürftig",
+        "trostbringend",
+        "tröstlich"
+      ]
+    },
+    {
+      "word": "BEDROHLICH",
+      "gloss": "so, dass man Angst bekommen kann",
+      "synonyms": [
+        "gefährlich"
+      ],
+      "pos": "adjective",
+      "example": "Der Himmel sieht bedrohlich aus.",
+      "ipa": "/bəˈdʁoːlɪç/",
+      "family": [
+        "bedrohen",
+        "Bedrohung",
+        "lebensbedrohlich"
+      ]
+    },
+    {
+      "word": "ERBE",
+      "gloss": "das, was man von jemandem bekommt",
+      "synonyms": [
+        "Nachlass"
+      ],
+      "pos": "noun",
+      "example": "Ich erbe nichts.",
+      "ipa": "/ˈɛʁbə/",
+      "family": [
+        "Erbadel",
+        "Erbänderung",
+        "Erbanlage"
+      ]
+    },
+    {
+      "word": "DSCHUNGEL",
+      "gloss": "ein Wald, in dem viele Tiere leben",
+      "synonyms": [
+        "Urwald"
+      ],
+      "pos": "noun",
+      "example": "Willkommen im Dschungel.",
+      "ipa": "/ˈd͡ʒʊŋl̩/",
+      "family": [
+        "dschungelartig",
+        "Dschungelbewohner",
+        "Dschungelbuch"
+      ]
+    },
+    {
+      "word": "ZIVILIST",
+      "gloss": "eine Person, die nicht für das Militär arbeitet",
+      "synonyms": [
+        "Bürger"
+      ],
+      "pos": "noun",
+      "ipa": "/ˌt͡siviˈlɪst/",
+      "family": [
+        "zivil"
+      ],
+      "example": "Der Zivilist arbeitet nicht beim Militär."
+    },
+    {
+      "word": "VERGRABEN",
+      "gloss": "in die Erde legen und mit Erde bedecken",
+      "synonyms": [
+        "begraben"
+      ],
+      "pos": "verb",
+      "example": "Hunde vergraben oft Knochen.",
+      "ipa": "/fɛɐ̯ˈɡʁaːbn̩/",
+      "family": [
+        "graben"
+      ]
+    },
+    {
+      "word": "JAPANER",
+      "gloss": "eine Person aus einem Land in Asien",
+      "synonyms": [
+        "OSTASIAT"
+      ],
+      "pos": "noun",
+      "example": "Ist er Japaner?",
+      "ipa": "/jaˈpaːnɐ/",
+      "family": [
+        "Japan",
+        "Japanerin"
+      ]
+    },
+    {
+      "word": "BARGELD",
+      "gloss": "Geldstücke oder Scheine zum Bezahlen",
+      "synonyms": [
+        "Münzgeld"
+      ],
+      "pos": "noun",
+      "example": "Benutze Bargeld.",
+      "ipa": "/ˈbaːɐ̯ˌɡɛlt/",
+      "family": [
+        "bargeldlos"
+      ]
+    },
+    {
+      "word": "MUSKEL",
+      "gloss": "Teil im Körper, der sich spannt",
+      "synonyms": [
+        "Fleisch"
+      ],
+      "pos": "noun",
+      "example": "Das Herz ist ein Muskel.",
+      "ipa": "/ˈmʊskl̩/",
+      "family": [
+        "Muskelbiopsie",
+        "Muskelentspannung",
+        "Muskelerkrankung"
+      ]
+    },
+    {
+      "word": "KISSEN",
+      "gloss": "weiches Ding, auf das man den Kopf legt",
+      "pos": "noun",
+      "example": "Ein Kissen, bitte.",
+      "ipa": "/ˈkɪsn̩/",
+      "family": [
+        "Kissenaster",
+        "Kissenbezug",
+        "Kissenburg"
+      ]
+    },
+    {
+      "word": "GERECHT",
+      "gloss": "so, dass es für alle gleich ist",
+      "pos": "adjective",
+      "example": "Handle gerecht!",
+      "ipa": "/ɡəˈʁɛçt/",
+      "family": [
+        "Gerechter",
+        "Gerechtigkeit"
+      ]
+    },
+    {
+      "word": "GEHASST",
+      "gloss": "so, dass viele Menschen jemanden nicht mögen",
+      "synonyms": [
+        "verhasst"
+      ],
+      "pos": "verb",
+      "example": "Er wird gehasst.",
+      "ipa": "/ɡəˈhast/",
+      "family": [
+        "hassen"
+      ]
+    },
+    {
+      "word": "FEINDLICH",
+      "gloss": "so, dass man gegen jemanden ist",
+      "synonyms": [
+        "aggressiv"
+      ],
+      "pos": "adjective",
+      "example": "Sie ist mir feindlich gesinnt.",
+      "ipa": "/ˈfaɪ̯ntlɪç/",
+      "family": [
+        "Feindlichkeit"
+      ]
+    },
+    {
+      "word": "ABSTELLEN",
+      "gloss": "nicht mehr laufen oder arbeiten lassen",
+      "synonyms": [
+        "parken"
+      ],
+      "pos": "verb",
+      "example": "Wie kann man das abstellen?",
+      "ipa": "/ˈapˌʃtɛlən/",
+      "family": [
+        "abstellbar",
+        "abgestellt",
+        "abstellend"
+      ]
+    },
+    {
+      "word": "VERGEBUNG",
+      "gloss": "wenn man jemandem einen Fehler nicht nachträgt",
+      "synonyms": [
+        "Nachsicht"
+      ],
+      "pos": "noun",
+      "example": "Er bat um Vergebung.",
+      "ipa": "/fɛɐ̯ˈɡeːbʊŋ/",
+      "family": [
+        "geben",
+        "vergeben"
+      ]
+    },
+    {
+      "word": "LAUTES",
+      "gloss": "so sein, dass man es gut hören kann",
+      "synonyms": [
+        "geräuschvoll"
+      ],
+      "pos": "noun",
+      "example": "Er hörte ein lautes Wehgeschrei.",
+      "ipa": "/ˈlaʊ̯təs/",
+      "family": [
+        "laut",
+        "Lautstärke"
+      ]
+    },
+    {
+      "word": "BOXEN",
+      "gloss": "ein Sport mit Schlägen der Fäuste",
+      "pos": "verb",
+      "example": "Ich mag Boxen.",
+      "ipa": "/ˈbɔksn̩/",
+      "family": [
+        "Boxer",
+        "Boxball",
+        "Boxbirne"
+      ]
+    },
+    {
+      "word": "GENOSSE",
+      "gloss": "ein Mann in einer Gruppe oder Partei",
+      "synonyms": [
+        "Kamerad",
+        "Kollege"
+      ],
+      "pos": "noun",
+      "example": "Hat Genosse Maksimov genau dies gesagt?",
+      "ipa": "/ɡəˈnɔsə/",
+      "family": [
+        "genießen",
+        "Genossenschaft"
+      ]
+    },
+    {
+      "word": "VERHÄLTNIS",
+      "gloss": "wie Personen oder Dinge zusammenpassen",
+      "pos": "noun",
+      "example": "Ich habe ein gutes Verhältnis zu ihm.",
+      "ipa": "/fɛɐ̯ˈhɛltnɪs/",
+      "family": [
+        "verhältnisgleich",
+        "verhältnismäßig",
+        "Verhältnisgleichung"
+      ]
+    },
+    {
+      "word": "EVENTUELL",
+      "gloss": "möglich, aber nicht sicher",
+      "synonyms": [
+        "möglicherweise",
+        "vielleicht"
+      ],
+      "pos": "adjective",
+      "example": "Eventuell komme ich zurück.",
+      "ipa": "/evɛntuˈɛl/",
+      "family": [
+        "Eventualität"
+      ]
+    },
+    {
+      "word": "GITARRE",
+      "gloss": "ein Musikgerät mit Saiten, das man mit den Händen spielt",
+      "pos": "noun",
+      "example": "Er spielt Gitarre.",
+      "ipa": "/ɡiˈtaʁə/",
+      "family": [
+        "Gitarrenbauer",
+        "Gitarrenbegleitung",
+        "Gitarrenhals"
+      ]
+    },
+    {
+      "word": "VERNUNFT",
+      "gloss": "klug zu handeln und das Richtige zu tun",
+      "synonyms": [
+        "Verstand"
+      ],
+      "pos": "noun",
+      "example": "Es widerspricht der Vernunft.",
+      "ipa": "/fɛɐ̯ˈnʊnft/",
+      "family": [
+        "vernunftbegabt",
+        "vernünftig",
+        "vernunftgemäß"
+      ]
+    },
+    {
+      "word": "NIERE",
+      "gloss": "ein Körperteil, das Flüssigkeit aus dem Blut entfernt",
+      "pos": "noun",
+      "example": "Ich brauche eine neue Niere.",
+      "ipa": "/ˈniːʁə/",
+      "family": [
+        "nierenförmig",
+        "nierenkrank",
+        "Nierenabszess"
+      ]
+    },
+    {
+      "word": "GITTER",
+      "gloss": "eine Konstruktion aus sich kreuzenden Stäben oder Drähten",
+      "synonyms": [
+        "Stabwerk"
+      ],
+      "pos": "noun",
+      "example": "Die Fenster im Erdgeschoss haben Gitter.",
+      "ipa": "/ˈɡɪtɐ/",
+      "family": [
+        "gitterartig",
+        "gitterförmig",
+        "gittern"
+      ]
+    },
+    {
+      "word": "ANZÜNDEN",
+      "gloss": "Feuer oder Licht machen",
+      "synonyms": [
+        "entfachen"
+      ],
+      "pos": "verb",
+      "example": "Nicht die Kerze anzünden!",
+      "ipa": "/ˈanˌt͡sʏndn̩/",
+      "family": [
+        "angezündet",
+        "anzündend",
+        "Anzünder"
+      ]
+    },
+    {
+      "word": "WODKA",
+      "gloss": "ein klares Getränk aus Kartoffeln oder Getreide",
+      "pos": "noun",
+      "example": "Wo ist der Wodka?",
+      "ipa": "/ˈvɔtka/",
+      "family": [
+        "wodkaselig",
+        "Wodkaflasche",
+        "Wodkaglas"
+      ]
+    },
+    {
+      "word": "PLAUDERN",
+      "gloss": "sich entspannt und ohne bestimmtes Thema unterhalten",
+      "synonyms": [
+        "quatschen",
+        "schwatzen"
+      ],
+      "pos": "verb",
+      "example": "Sie plaudern.",
+      "ipa": "/ˈplaʊ̯dɐn/",
+      "family": [
+        "Geplauder",
+        "Plauderecke",
+        "Plauderei"
+      ]
+    },
+    {
+      "word": "TURM",
+      "gloss": "ein hoher Bau mit vielen Stockwerken",
+      "pos": "noun",
+      "example": "Das ist ein Turm.",
+      "ipa": "/tʊʁm/",
+      "family": [
+        "turmhoch",
+        "Turmäußeres",
+        "Turmbau"
+      ]
+    },
+    {
+      "word": "VERSAGER",
+      "gloss": "eine Person, die bei einer Aufgabe nicht weiterkommt",
+      "synonyms": [
+        "Durchfallender"
+      ],
+      "pos": "noun",
+      "example": "Ich fühle mich wie ein Versager.",
+      "ipa": "/fɛɐ̯ˈzaːɡɐ/",
+      "family": [
+        "versagen"
+      ]
+    },
+    {
+      "word": "AKT",
+      "gloss": "ein Stück von einem größeren Ding",
+      "synonyms": [
+        "Handlung"
+      ],
+      "pos": "noun",
+      "example": "Der dritte Akt fängt gleich an.",
+      "ipa": "/akt/",
+      "family": [
+        "Aktbild",
+        "Aktdarstellung",
+        "Aktfoto"
+      ]
+    },
+    {
+      "word": "SCHNAPS",
+      "gloss": "ein starkes alkoholisches Getränk",
+      "pos": "noun",
+      "example": "Haben wir noch Schnaps?",
+      "ipa": "/ʃnaps/",
+      "family": [
+        "Schnapsatem",
+        "Schnapsbrenner",
+        "Schnapsbrennerei"
+      ]
+    },
+    {
+      "word": "STUFE",
+      "gloss": "ein Ort, der höher oder tiefer ist als ein anderer",
+      "synonyms": [
+        "Phase"
+      ],
+      "pos": "noun",
+      "example": "Vorsicht, Stufe!",
+      "ipa": "/ˈʃtuːfə/",
+      "family": [
+        "stufenartig",
+        "stufenförmig",
+        "stufenlos"
+      ]
+    },
+    {
+      "word": "GEFÄHRDEN",
+      "gloss": "unsicher machen",
+      "synonyms": [
+        "riskieren",
+        "bedrohen"
+      ],
+      "pos": "verb",
+      "example": "Impfgegner gefährden Menschenleben.",
+      "ipa": "/ɡəˈfɛːɐ̯dn̩/",
+      "family": [
+        "gefährdend",
+        "gefährdet",
+        "Gefährder"
+      ]
+    },
+    {
+      "word": "WEICHEN",
+      "gloss": "langsam oder plötzlich weggehen oder verschwinden",
+      "synonyms": [
+        "STELLEN",
+        "LENKEN"
+      ],
+      "pos": "verb",
+      "example": "Sie weichen meiner Frage aus.",
+      "ipa": "/ˈvaɪ̯çn̩/",
+      "family": [
+        "Weiche",
+        "abweichen",
+        "auseinanderweichen"
+      ]
+    },
+    {
+      "word": "FRÜHLING",
+      "gloss": "die Zeit nach dem kalten Winter",
+      "pos": "noun",
+      "example": "Es ist Frühling.",
+      "ipa": "/ˈfʁyːlɪŋ/",
+      "family": [
+        "Frühlingsabend",
+        "Frühlingsanfang",
+        "Frühlingsbeginn"
+      ]
+    },
+    {
+      "word": "MEDIUM",
+      "gloss": "eine mittlere Größe oder Stärke",
+      "synonyms": [
+        "Mittel"
+      ],
+      "pos": "noun",
+      "example": "Das Steak medium, und eine Kartoffel bitte.",
+      "ipa": "/ˈmeːdi̯ʊm/",
+      "family": [
+        "medial",
+        "medienbekannt",
+        "medienbewusst"
+      ]
+    },
+    {
+      "word": "VERFÜHREN",
+      "gloss": "jemanden zu einer Tat überreden",
+      "pos": "noun",
+      "example": "Sie wird ihn verführen.",
+      "ipa": "/fɛɐ̯ˈfyːʁən/",
+      "family": [
+        "verführbar",
+        "verführerisch",
+        "Verführer"
+      ]
+    },
+    {
+      "word": "FAUL",
+      "gloss": "so, dass man nicht gern arbeitet",
+      "synonyms": [
+        "träge",
+        "unlustig"
+      ],
+      "pos": "adjective",
+      "example": "Er ist faul.",
+      "ipa": "/faʊ̯l/",
+      "family": [
+        "Fäule",
+        "Fäulnis",
+        "faulen"
+      ]
+    },
+    {
+      "word": "UNSCHULD",
+      "gloss": "wenn man nichts Falsches gemacht hat",
+      "synonyms": [
+        "Reinheit"
+      ],
+      "pos": "noun",
+      "example": "Er beteuerte seine Unschuld.",
+      "ipa": "/ˈʊnˌʃʊlt/",
+      "family": [
+        "unschuldig",
+        "Unschuldslamm",
+        "Unschuldsmiene"
+      ]
+    },
+    {
+      "word": "GENÜGEND",
+      "gloss": "so viel, wie man braucht",
+      "synonyms": [
+        "hinreichend"
+      ],
+      "pos": "adverb",
+      "example": "Er hat genügend Zeit.",
+      "ipa": "/ɡəˈnyːɡn̩t/",
+      "family": [
+        "genug",
+        "genügen"
+      ]
+    },
+    {
+      "word": "SENSOR",
+      "gloss": "ein Teil, das Dinge wahrnimmt",
+      "synonyms": [
+        "Fühler",
+        "Messfühler"
+      ],
+      "pos": "noun",
+      "example": "Die Linksabbiegeampel wird nur aktiv, wenn ein Fahrzeug in der Linksabbiegespur den in die Fahrbahn eingelassenen Sensor auslöst.",
+      "ipa": "/ˈzɛnzoːɐ̯/",
+      "family": [
+        "sensorisch",
+        "Sensoranordnung",
+        "Sensorknoten"
+      ]
+    },
+    {
+      "word": "VERARSCHT",
+      "gloss": "wenn jemand lügt oder trickst",
+      "synonyms": [
+        "übertölpelt"
+      ],
+      "pos": "noun",
+      "ipa": "/fɛɐ̯ˈʔaʁʃt/",
+      "example": "Der Typ hat uns verarscht und gesagt, es gibt kostenlose Pizza."
+    },
+    {
+      "word": "ELEMENT",
+      "gloss": "ein Teil von einer größeren Sache",
+      "synonyms": [
+        "Bestandteil",
+        "Komponente"
+      ],
+      "pos": "noun",
+      "example": "Magnesium ist ein chemisches Element.",
+      "ipa": "/eləˈmɛnt/",
+      "family": [
+        "elementar",
+        "Elementdefinition",
+        "Elementinhalt"
+      ]
+    },
+    {
+      "word": "QUELLEN",
+      "gloss": "Informationen aus Büchern oder Personen sammeln",
+      "synonyms": [
+        "entspringen",
+        "entscheiden"
+      ],
+      "pos": "verb",
+      "example": "Ich habe meine Quellen.",
+      "ipa": "/ˈkvɛlən/",
+      "family": [
+        "quellfähig",
+        "aufquellen",
+        "hervorquellen"
+      ]
+    },
+    {
+      "word": "KRIECHEN",
+      "gloss": "sich langsam fortbewegen",
+      "synonyms": [
+        "schleichen",
+        "robben"
+      ],
+      "pos": "verb",
+      "example": "Schnecken kriechen, Käfer krabbeln ...",
+      "ipa": "/ˈkʁiːçn̩/",
+      "family": [
+        "Kriechspur",
+        "Kriechstrom"
+      ]
+    },
+    {
+      "word": "WEHEN",
+      "gloss": "sich sanft hin- und herwiegen",
+      "synonyms": [
+        "blasen"
+      ],
+      "pos": "verb",
+      "example": "Kirschblüten wehen von den Bäumen.",
+      "ipa": "/ˈveːən/",
+      "family": [
+        "geweht",
+        "Wehe",
+        "wehend"
+      ]
+    },
+    {
+      "word": "LEBER",
+      "gloss": "ein Körperteil, das Giftstoffe aus dem Körper nimmt",
+      "pos": "noun",
+      "example": "Magst du Leber?",
+      "ipa": "/ˈleːbɐ/",
+      "family": [
+        "Alkoholleber",
+        "Entenleber",
+        "Fettleber"
+      ]
+    },
+    {
+      "word": "OBERFLÄCHE",
+      "gloss": "die äußere Seite von einem Ding",
+      "synonyms": [
+        "Außenfläche",
+        "Deckschicht"
+      ],
+      "pos": "noun",
+      "example": "Die Oberfläche ist zerkratzt.",
+      "ipa": "/ˈoːbɐˌflɛçə/",
+      "family": [
+        "oberflächig",
+        "oberflächlich"
+      ]
+    },
+    {
+      "word": "SCHLÄGER",
+      "gloss": "ein langer Gegenstand, mit dem man beim Sport einen Ball weit weg macht",
+      "pos": "noun",
+      "example": "Ist das ein Schläger?",
+      "ipa": "/ˈʃlɛːɡɐ/",
+      "family": [
+        "Baseballschläger",
+        "Golfschläger",
+        "Schlägermütze"
+      ]
+    },
+    {
+      "word": "ZOO",
+      "gloss": "ein Ort, an dem Tiere leben und gezeigt werden",
+      "synonyms": [
+        "Tiergarten"
+      ],
+      "pos": "noun",
+      "example": "Wo ist der Zoo?",
+      "ipa": "/t͡soː/",
+      "family": [
+        "Zooarchitektur",
+        "Zooarzt",
+        "Zoobesuch"
+      ]
+    },
+    {
+      "word": "FÜGEN",
+      "gloss": "Teile zusammenbringen",
+      "pos": "verb",
+      "example": "Wir fügen lange Beispiele hinzu.",
+      "ipa": "/ˈfyːɡn̩/",
+      "family": [
+        "füglich",
+        "fügsam",
+        "Fuge"
+      ]
+    },
+    {
+      "word": "ERSTELLEN",
+      "gloss": "neu machen oder bilden",
+      "synonyms": [
+        "erzeugen",
+        "anfertigen"
+      ],
+      "pos": "verb",
+      "example": "Kannst du ein Diagramm erstellen?",
+      "ipa": "/ɛɐ̯ˈʃtɛlən/",
+      "family": [
+        "erstellbar",
+        "Ersteller",
+        "Erstellung"
+      ]
+    },
+    {
+      "word": "ATMOSPHÄRE",
+      "gloss": "die Stimmung in einem Raum",
+      "synonyms": [
+        "Stimmung"
+      ],
+      "pos": "noun",
+      "example": "Ich mag diese Atmosphäre.",
+      "ipa": "/atmoˈsfɛːʁə/",
+      "family": [
+        "Atmosphärenbremsung",
+        "Atmosphärenchemie",
+        "Atmosphärendruck"
+      ]
+    },
+    {
+      "word": "FUßBALL",
+      "gloss": "ballspiel mit den Füßen",
+      "pos": "noun",
+      "example": "Er mag Fußball.",
+      "ipa": "/ˈfuːsˌbal/",
+      "family": [
+        "fußballbegeistert",
+        "fußballerisch",
+        "Fußballer"
+      ]
+    },
+    {
+      "word": "WEGKOMMEN",
+      "gloss": "von einem Ort gehen, ohne gefangen zu werden",
+      "synonyms": [
+        "entkommen"
+      ],
+      "pos": "verb",
+      "example": "Wir müssen von den fossilen Brennstoffen wegkommen.",
+      "ipa": "/ˈvɛkˌkɔmən/",
+      "family": [
+        "weggekommen",
+        "wegkommend"
+      ]
+    },
+    {
+      "word": "SCHRECKEN",
+      "gloss": "plötzlich große Angst bekommen",
+      "synonyms": [
+        "ängstigen"
+      ],
+      "pos": "noun",
+      "example": "Sie ist bleich vor Schrecken.",
+      "ipa": "/ˈʃʁɛkn̩/",
+      "family": [
+        "Schreckensbericht",
+        "Schreckensbild",
+        "Schreckensbote"
+      ]
+    },
+    {
+      "word": "LEINE",
+      "gloss": "ein langes Band, um Tiere daran zu binden",
+      "synonyms": [
+        "Seil",
+        "Strick"
+      ],
+      "pos": "noun",
+      "example": "Halte die Leine!",
+      "ipa": "/ˈlaɪ̯nə/",
+      "family": [
+        "Leinenpflicht",
+        "Leinenzwang"
+      ]
+    },
+    {
+      "word": "AUSBILDEN",
+      "gloss": "jemandem zeigen, wie man eine Arbeit macht",
+      "synonyms": [
+        "schulen",
+        "trainieren"
+      ],
+      "pos": "verb",
+      "example": "Du hättest mich früher ausbilden können.",
+      "ipa": "/ˈaʊ̯sˌbɪldn̩/",
+      "family": [
+        "ausbildend",
+        "ausgebildet",
+        "Ausbildender"
+      ]
+    },
+    {
+      "word": "ABREIßEN",
+      "gloss": "mit der Hand oder einem Werkzeug von einem Ort wegnehmen",
+      "synonyms": [
+        "abbauen"
+      ],
+      "pos": "verb",
+      "example": "Ich muss eine Wand abreißen.",
+      "ipa": "/ˈapˌʁaɪ̯sn̩/",
+      "family": [
+        "abgerissen",
+        "abreißend",
+        "Abreißkalender"
+      ]
+    },
+    {
+      "word": "PASSEND",
+      "gloss": "richtig für einen Zweck",
+      "pos": "adjective",
+      "example": "Es ist für alle passend.",
+      "ipa": "/ˈpasn̩t/",
+      "family": [
+        "passen"
+      ]
+    },
+    {
+      "word": "SAUERSTOFF",
+      "gloss": "ein Gas, das zum Atmen wichtig ist",
+      "pos": "noun",
+      "example": "Du brauchst Sauerstoff.",
+      "ipa": "/ˈzaʊ̯ɐˌʃtɔf/",
+      "family": [
+        "sauerstoffhaltig",
+        "sauerstoffreich",
+        "Sauerstoffzelt"
+      ]
+    },
+    {
+      "word": "HELM",
+      "gloss": "hartes Ding für den Kopf",
+      "pos": "noun",
+      "example": "Hol deinen Helm!",
+      "ipa": "/hɛlm/",
+      "family": [
+        "Helmholz",
+        "Blauhelm",
+        "Helmkamera"
+      ]
+    },
+    {
+      "word": "WEISHEIT",
+      "gloss": "viel Wissen und gute Urteile über das Leben",
+      "synonyms": [
+        "Klugheit",
+        "Einsicht"
+      ],
+      "pos": "noun",
+      "example": "Was ist Weisheit?",
+      "ipa": "/ˈvaɪ̯shaɪ̯t/",
+      "family": [
+        "Weisheitszahn"
+      ]
+    },
+    {
+      "word": "EINMALIG",
+      "gloss": "so, dass es nur ein Mal passiert",
+      "synonyms": [
+        "einzigartig"
+      ],
+      "pos": "adjective",
+      "example": "Es war einmalig!",
+      "ipa": "/ˈaɪ̯nˌmaːlɪç/",
+      "family": [
+        "Einmaligkeit"
+      ]
+    },
+    {
+      "word": "UNSICHER",
+      "gloss": "so, dass man nicht weiß, was richtig oder falsch ist",
+      "synonyms": [
+        "zweifelnd"
+      ],
+      "pos": "adjective",
+      "example": "Ich bin mir unsicher.",
+      "ipa": "/ˈʊnˌzɪçɐ/",
+      "family": [
+        "Unsicherheit",
+        "verunsichern"
+      ]
+    },
+    {
+      "word": "ALPTRAUM",
+      "gloss": "sehr starke Angst im Schlaf",
+      "synonyms": [
+        "Angsttraum",
+        "Schreckensbild"
+      ],
+      "pos": "noun",
+      "example": "Es war ein Alptraum.",
+      "ipa": "/ˈalpˌtʁaʊ̯m/",
+      "family": [
+        "Alp",
+        "Traum"
+      ]
+    },
+    {
+      "word": "VERKÜNDEN",
+      "gloss": "eine Nachricht laut sagen",
+      "synonyms": [
+        "bekanntgeben"
+      ],
+      "pos": "verb",
+      "example": "Ich habe eine Nachricht, die ich euch verkünden muss.",
+      "ipa": "/fɛɐ̯ˈkʏndn̩/",
+      "family": [
+        "verkündend",
+        "verkündet",
+        "Verkündung"
+      ]
+    },
+    {
+      "word": "RANGEHEN",
+      "gloss": "viel tun für eine Sache",
+      "synonyms": [
+        "sich bemühen"
+      ],
+      "pos": "verb",
+      "example": "Ich werde für mein Projekt richtig rangehen und viel arbeiten.",
+      "ipa": "/ˈʁaŋəˌheːn/",
+      "family": [
+        "Rangelei",
+        "rangen"
+      ]
+    },
+    {
+      "word": "STALL",
+      "gloss": "ein Haus für Tiere",
+      "synonyms": [
+        "Scheune"
+      ],
+      "pos": "noun",
+      "example": "Der Stall stinkt.",
+      "ipa": "/ʃtal/",
+      "family": [
+        "Stallanlage",
+        "Stallarbeit",
+        "Stallbau"
+      ]
+    },
+    {
+      "word": "SAU",
+      "gloss": "ein weibliches Schwein",
+      "pos": "noun",
+      "example": "Gestern haben wir die Sau rausgelassen.",
+      "ipa": "/zaʊ̯/",
+      "family": [
+        "Saumagen",
+        "Sauschwanz",
+        "sauen"
+      ]
+    },
+    {
+      "word": "NÖRDLICH",
+      "gloss": "nach oben gerichtet",
+      "synonyms": [
+        "POLAR"
+      ],
+      "pos": "adjective",
+      "ipa": "/ˈnœʁtlɪç/",
+      "family": [
+        "nördliche Breite"
+      ]
+    },
+    {
+      "word": "SCHACHTEL",
+      "gloss": "ein Ding aus festem Material zum Aufbewahren von Dingen",
+      "pos": "noun",
+      "example": "Öffne die Schachtel.",
+      "ipa": "/ˈʃaxtl̩/",
+      "family": [
+        "Schachtelbeteiligung",
+        "Schachtelboden",
+        "Schachteldividende"
+      ]
+    },
+    {
+      "word": "LOBEN",
+      "gloss": "jemandem sagen, dass er gut war",
+      "synonyms": [
+        "preisen"
+      ],
+      "pos": "verb",
+      "example": "Loben ist nicht lieben.",
+      "ipa": "/ˈloːbn̩/",
+      "family": [
+        "gelobt",
+        "lobend",
+        "lobpreisen"
+      ]
+    },
+    {
+      "word": "ARGUMENT",
+      "gloss": "eine Meinung, die man sagt, um eine Idee zu erklären",
+      "synonyms": [
+        "Begründung"
+      ],
+      "pos": "noun",
+      "example": "Das ist kein Argument.",
+      "ipa": "/aʁɡuˈmɛnt/",
+      "family": [
+        "argumentieren",
+        "Scheinargument",
+        "Argumentposition"
+      ]
+    },
+    {
+      "word": "AUSLAND",
+      "gloss": "Länder, die nicht das Heimatland sind",
+      "synonyms": [
+        "Fremde",
+        "Übersee"
+      ],
+      "pos": "noun",
+      "example": "Er ist im Ausland.",
+      "ipa": "/ˈaʊ̯slant/",
+      "family": [
+        "ausländisch",
+        "Ausländer",
+        "Auslandsaufenthalt"
+      ]
+    },
+    {
+      "word": "GERADEAUS",
+      "gloss": "ohne Abzweigung gehen",
+      "synonyms": [
+        "direkt"
+      ],
+      "pos": "adverb",
+      "example": "Geh geradeaus.",
+      "ipa": "/ɡəʁaːdəˈʔaʊ̯s/",
+      "family": [
+        "Geradeausfahrt"
+      ]
+    },
+    {
+      "word": "FETTE",
+      "gloss": "dickflüssige Sachen aus Tieren oder Pflanzen",
+      "synonyms": [
+        "Öle"
+      ],
+      "pos": "noun",
+      "example": "Die fette Kuh hat gute Milch.",
+      "ipa": "/ˈfɛtə/",
+      "family": [
+        "Fett"
+      ]
+    },
+    {
+      "word": "BÜßEN",
+      "gloss": "für einen Fehler eine Strafe bekommen",
+      "synonyms": [
+        "sühnen"
+      ],
+      "pos": "verb",
+      "example": "Ich musste büßen.",
+      "ipa": "/ˈbyːsn̩/",
+      "family": [
+        "ausbüßen",
+        "einbüßen",
+        "verbüßen"
+      ]
+    },
+    {
+      "word": "GENEHMIGEN",
+      "gloss": "Ja sagen zu einem Plan",
+      "synonyms": [
+        "bewilligen",
+        "zustimmen"
+      ],
+      "pos": "verb",
+      "example": "Ich kann den Plan nicht genehmigen.",
+      "ipa": "/ɡəˈneːmɪɡn̩/",
+      "family": [
+        "Genehmigung"
+      ]
+    },
+    {
+      "word": "JAMMERN",
+      "gloss": "laut und oft mit Unzufriedenheit reden",
+      "synonyms": [
+        "klagen"
+      ],
+      "pos": "verb",
+      "example": "Hör auf zu jammern!",
+      "ipa": "/ˈjamɐn/",
+      "family": [
+        "Gejammer",
+        "Gejammere",
+        "Jammer"
+      ]
+    },
+    {
+      "word": "POLITIKER",
+      "gloss": "eine Person, die für das Land arbeitet",
+      "synonyms": [
+        "Staatsmann",
+        "Abgeordneter"
+      ],
+      "pos": "noun",
+      "example": "Ich bin Politiker.",
+      "ipa": "/poˈliːtɪkɐ/",
+      "family": [
+        "Politikerberatung",
+        "Politikerfamilie",
+        "Politikergarde"
+      ]
+    },
+    {
+      "word": "SCHLEIFEN",
+      "gloss": "mit einem Werkzeug eine raue Oberfläche glatt machen",
+      "synonyms": [
+        "schärfen"
+      ],
+      "pos": "verb",
+      "example": "Ich werde meine Heckenschere schleifen lassen müssen.",
+      "ipa": "/ˈʃlaɪ̯fn̩/",
+      "family": [
+        "Schleifkontakt",
+        "Schleifspur",
+        "Schleifmaschine"
+      ]
+    },
+    {
+      "word": "VERMUTUNG",
+      "gloss": "eine Idee, die man hat, ohne sicher zu sein",
+      "pos": "noun",
+      "example": "Ihre Vermutung ist richtig.",
+      "ipa": "/fɛɐ̯ˈmuːtʊŋ/",
+      "family": [
+        "vermuten",
+        "Mutmaßung",
+        "mutmaßlich"
+      ]
+    },
+    {
+      "word": "FLÜCHTIG",
+      "gloss": "so, dass man schnell weggeht oder verschwindet",
+      "synonyms": [
+        "KURZLEBIG",
+        "VORÜBERGEHEND"
+      ],
+      "pos": "adjective",
+      "example": "Glück ist flüchtig.",
+      "ipa": "/ˈflʏçtɪç/",
+      "family": [
+        "Flüchtigkeit",
+        "verflüchtigen"
+      ]
+    },
+    {
+      "word": "QUALITÄT",
+      "gloss": "wie gut oder schlecht ein Ding ist",
+      "synonyms": [
+        "GÜTE",
+        "BESCHAFFENHEIT"
+      ],
+      "pos": "noun",
+      "example": "Qualität über Quantität.",
+      "ipa": "/ˌkvaliˈtɛːt/",
+      "family": [
+        "qualitativ",
+        "qualitätsbewusst",
+        "qualitätsvoll"
+      ]
+    },
+    {
+      "word": "NÜCHTERN",
+      "gloss": "ohne vorher zu essen oder zu trinken",
+      "synonyms": [
+        "LEER"
+      ],
+      "pos": "adjective",
+      "example": "Er war nüchtern.",
+      "ipa": "/ˈnʏçtɐn/",
+      "family": [
+        "ausnüchtern",
+        "ernüchternd",
+        "Nüchternheit"
+      ]
+    },
+    {
+      "word": "ZERSTÖRUNG",
+      "gloss": "das kaputt machen",
+      "synonyms": [
+        "Vernichtung"
+      ],
+      "pos": "noun",
+      "example": "Keiner kann die Zerstörung stoppen.",
+      "ipa": "/t͡sɛɐ̯ˈʃtøːʁʊŋ/",
+      "family": [
+        "Zerstörungskraft",
+        "Zerstörungsorgie",
+        "Zerstörungswille"
+      ]
+    },
+    {
+      "word": "BLUTDRUCK",
+      "gloss": "was im Körper, das zu hoch oder zu niedrig sein kann und Ärzte messen",
+      "synonyms": [
+        "Hochdruck"
+      ],
+      "pos": "noun",
+      "example": "Ich habe hohen Blutdruck.",
+      "ipa": "/ˈbluːtˌdʁʊk/",
+      "family": [
+        "drucken",
+        "Blutgefäß"
+      ]
+    },
+    {
+      "word": "ILLUSION",
+      "gloss": "eine falsche Vorstellung oder Täuschung",
+      "synonyms": [
+        "Täuschung",
+        "Schein"
+      ],
+      "pos": "noun",
+      "example": "Das ist eine Illusion.",
+      "ipa": "/ɪluˈzi̯oːn/",
+      "family": [
+        "Illusionist",
+        "illusionslos",
+        "illusorisch"
+      ]
+    },
+    {
+      "word": "ZUGRIFF",
+      "gloss": "Möglichkeit, zu einer Sache zu kommen oder sie zu benutzen",
+      "pos": "noun",
+      "example": "Die Schüler haben Zugriff auf diese Computer.",
+      "ipa": "/ˈt͡suːˌɡʁɪf/",
+      "family": [
+        "Zugriffsrecht"
+      ]
+    },
+    {
+      "word": "VERSTÄRKEN",
+      "gloss": "noch mehr machen oder größer werden lassen",
+      "synonyms": [
+        "erhöhen"
+      ],
+      "pos": "verb",
+      "example": "Urlaub kann Stressfaktoren verstärken.",
+      "ipa": "/fɛɐ̯ˈʃtɛʁkn̩/",
+      "family": [
+        "verstärkend",
+        "Verstärker",
+        "verstärkt"
+      ]
+    },
+    {
+      "word": "BEARBEITEN",
+      "gloss": "mit den Händen oder Werkzeug verändern",
+      "synonyms": [
+        "verarbeiten"
+      ],
+      "pos": "verb",
+      "example": "Klicke um zu bearbeiten!",
+      "ipa": "/bəˈʔaʁbaɪ̯tn̩/",
+      "family": [
+        "bearbeitbar",
+        "Bearbeiter",
+        "Bearbeitung"
+      ]
+    },
+    {
+      "word": "ANLASS",
+      "gloss": "ein besonderer Moment für eine Feier",
+      "pos": "noun",
+      "example": "Dies ist ein froher Anlass.",
+      "ipa": "/ˈanˌlas/",
+      "family": [
+        "anlassbezogen",
+        "anlässlich",
+        "veranlassen"
+      ]
+    },
+    {
+      "word": "VERRATE",
+      "gloss": "jemandem von einer Sache erzählen, die man wissen sollte",
+      "synonyms": [
+        "verpetze"
+      ],
+      "pos": "adjective",
+      "example": "Ich verrate euch nicht.",
+      "ipa": "/fɛɐ̯ˈʁaːtə/",
+      "family": [
+        "verraten",
+        "Verräter",
+        "Verrat"
+      ]
+    },
+    {
+      "word": "NEBEL",
+      "gloss": "ist weiß und macht die Sicht schlecht.",
+      "synonyms": [
+        "Dunst"
+      ],
+      "pos": "adverb",
+      "example": "Es ist Nebel.",
+      "ipa": "/ˈneːbl̩/",
+      "family": [
+        "nebelfeucht",
+        "nebelfrei",
+        "nebelhaft"
+      ]
+    },
+    {
+      "word": "MARKIEREN",
+      "gloss": "mit einem Stift farbig machen oder hervorheben.",
+      "synonyms": [
+        "kennzeichnen",
+        "bezeichnen"
+      ],
+      "pos": "verb",
+      "example": "Wirst du deine Wege markieren?",
+      "ipa": "/maʁˈkiːʁən/",
+      "family": [
+        "Markierung"
       ]
     }
   ]

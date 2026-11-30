@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import {
+  appendBreakIndex,
+  appendBreaksCeiling,
   buildLemmaEasiestBand,
   cefrAbove,
   hintCeilingViolations,
@@ -195,5 +197,48 @@ describe('hint ceiling helper', () => {
     const c = computeHintCeilingStamp({ size: 2, sha256: 'abc' })
     expect(a).toBe(b)
     expect(a).not.toBe(c)
+  })
+})
+
+describe('#410 appendBreakIndex / appendBreaksCeiling (grow-time ceiling guard)', () => {
+  // de packs: a2 holds STÜCK with synonym "Abschnitt"; no pack lemma is
+  // ABSCHNITT yet, so the token is unresolved and indexed under ABSCHNITT→[a2].
+  const snapshots = [
+    { cefr: 'a1', lemmas: [{ word: 'HAUS', gloss: 'Haus zum Wohnen' }] },
+    {
+      cefr: 'a2',
+      lemmas: [{ word: 'STÜCK', gloss: 'Teil eines Ganzen', synonyms: ['Teil', 'Abschnitt'] }],
+    },
+    { cefr: 'c2', lemmas: [{ word: 'ZEITLUPE', gloss: 'Zeitlupe zeigt etwas langsam' }] },
+  ]
+  const stemCache = new Map<string, string[]>([['ABSCHNITT', ['Abschnitts']]])
+
+  test('index records unresolved tokens by candidate fold-key with their pack band', () => {
+    const index = appendBreakIndex('de', snapshots, stemCache)
+    expect(index.get('ABSCHNITT')).toEqual(['a2'])
+    // stem direction is indexed too
+    expect(index.get('ABSCHNITTS')).toEqual(['a2'])
+    // resolved tokens are not indexed: HAUS is an a1 lemma and the a1 gloss
+    // contains the token Haus, so HAUS resolves and stays out of the index
+    expect(index.get('HAUS')).toBeUndefined()
+    // ...while unresolved tokens are indexed with their pack band
+    expect(index.get('WOHNEN')).toEqual(['a1'])
+  })
+
+  test('appending at a higher band than the token pack breaks; same/lower band does not', () => {
+    const index = appendBreakIndex('de', snapshots, stemCache)
+    expect(appendBreaksCeiling('de', 'Abschnitt', 'c2', index)).toBe(true)
+    expect(appendBreaksCeiling('de', 'Abschnitt', 'b2', index)).toBe(true)
+    expect(appendBreaksCeiling('de', 'Abschnitt', 'a2', index)).toBe(false)
+    expect(appendBreaksCeiling('de', 'Abschnitt', 'a1', index)).toBe(false)
+    // a word no unresolved token maps to never breaks
+    expect(appendBreaksCeiling('de', 'ZEITLUPE', 'c2', index)).toBe(false)
+  })
+
+  test('once the word is a pack lemma the token is resolved and the index entry is gone', () => {
+    const index = appendBreakIndex('de', snapshots, stemCache)
+    index.delete('ABSCHNITT')
+    index.delete('ABSCHNITTS')
+    expect(appendBreaksCeiling('de', 'Abschnitt', 'c2', index)).toBe(false)
   })
 })

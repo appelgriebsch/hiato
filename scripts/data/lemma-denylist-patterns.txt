@@ -197,7 +197,12 @@ fr TERROR(ISME|ISTE|ISTES|ISER|ISERAI)
 # IT slice (#386):
 it MORD(ERE|ENDO|ERÒ|ERAI)
 it TORTUR(ARE|ATO|ANDO|ATA|ATI)
-it TERROR(E|I|ISMO)
+# bare "terrore"/"terrori" are exact-list entries (lemma-denylist.txt), not a
+# pattern: ADR 0066 allows the single concept word in glosses.
+it TERROR(ISMO)
+# #423 review: dagger/stabbing compounds; the bare verb PUGNALARE is an
+# exact-list entry (lemma-denylist.txt).
+it PUGNAL(E|ATA|ARE|ATORE|ATRICE)
 # EN slice (#387):
 en TORTUR(OUS|E|ES|ING|ED|ER)
 en MURD(ER|ERS|EROUS)
@@ -236,6 +241,7 @@ it#prefix MORD
 it#prefix BOMB
 it#prefix TORTUR
 it#prefix TERROR
+it#prefix PUGNAL
 en#prefix TORTUR
 en#prefix MURD
 en#prefix TERROR

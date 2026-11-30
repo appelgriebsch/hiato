@@ -13,6 +13,7 @@
  * the same rule.
  */
 import { spoilerContains } from '../src/packs/spoilers'
+import { familyLeakTokens, stemSpoilerTokens } from './gloss-quality'
 import type { MembershipLang } from './lang-membership'
 import { isDeniedTextToken, letterTokens, spellingKey } from './lemma-denylist'
 
@@ -112,6 +113,11 @@ export function filterSynonymChips(
     if (typeof raw !== 'string') continue
     const chip = raw.normalize('NFC').trim()
     if (invalidSynonymChipReason(lemma, chip, denylist, lang, isWordOfLang)) continue
+    // #179/#193: packs:check scans chips for stem/family leaks too
+    // (stemSpoilerErrors/familyLeakErrors cover gloss AND synonyms), so
+    // generation drops a leaking chip instead of caching it.
+    if (stemSpoilerTokens(chip, lemma).length > 0) continue
+    if (lang && familyLeakTokens(chip, lemma, lang).length > 0) continue
     const key = spellingKey(chip)
     if (seen.has(key)) continue
     seen.add(key)

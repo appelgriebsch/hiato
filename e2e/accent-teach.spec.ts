@@ -4,10 +4,14 @@ import { expect, test, type Page } from '@playwright/test'
 /**
  * ADR 0053 / #75 AT-3: accent-miss teaching e2e.
  * The clock is pinned per test so the seeded daily word is deterministic:
- * - 2026-11-27 es/a1 = ATENCIÓN → press O (base of hidden Ó): forgiven, life kept
- * - 2026-11-20 es/b1 = CAMPAÑA  → press N (base of hidden Ñ): counted, life lost
+ * - 2027-02-17 es/a1 = VERSIÓN → press O (base of hidden Ó): forgiven, life kept
+ * - 2026-10-03 es/b1 = CAMPAÑA  → press N (base of hidden Ñ): counted, life lost
  * - 2026-11-27 en/a1 = NICE     → press Q: plain miss, no teach line (EN unchanged)
- * (ADR 0058: growing es packs shifts the hash%n daily pick per date — #331.)
+ * (ADR 0058: growing es packs shifts the hash%n daily pick per date — #331;
+ *  re-pinned to 2026-10-03 after the #410 es/b1 grow made 2026-11-20 pick
+ *  CHAQUETA, which has no hidden accent; re-pinned to 2027-02-17 after the
+ *  #423 gap-closing es/a1 grow (992→999) made 2026-11-27 pick RESPETAR,
+ *  which has no hidden accent.)
  */
 
 type Lang = 'en' | 'es'
@@ -59,9 +63,9 @@ const lives = (page: Page) =>
   page.locator('[role="status"][aria-label$="lives remaining"]')
 
 test('ES A1: accent miss explains the accent and keeps the life', async ({ page }) => {
-  const iso = '2026-11-27T12:00:00'
+  const iso = '2027-02-17T12:00:00'
   await seed(page, 'es', 'a1', iso)
-  expect(dailyWord('es', 'a1', iso)).toBe('ATENCIÓN')
+  expect(dailyWord('es', 'a1', iso)).toBe('VERSIÓN')
 
   await pressKey(page, 'O') // base of the hidden Ó
 
@@ -73,7 +77,7 @@ test('ES A1: accent miss explains the accent and keeps the life', async ({ page 
 })
 
 test('ES B1: accent miss explains the accent and costs a life', async ({ page }) => {
-  const iso = '2026-11-20T12:00:00'
+  const iso = '2026-10-03T12:00:00'
   await seed(page, 'es', 'b1', iso)
   expect(dailyWord('es', 'b1', iso)).toBe('CAMPAÑA')
 
@@ -97,7 +101,7 @@ test('EN A1: plain miss shows no teach line and costs a life (English packs unch
 test('ES B1 short-landscape: a final losing accent miss keeps the teach line perceivable in the EndCard (#295)', async ({ page }) => {
   // short-land = landscape with max-height 500px; 844x390 qualifies (#209)
   await page.setViewportSize({ width: 844, height: 390 })
-  const iso = '2026-11-20T12:00:00'
+  const iso = '2026-10-03T12:00:00'
   await seed(page, 'es', 'b1', iso)
   expect(dailyWord('es', 'b1', iso)).toBe('CAMPAÑA')
 

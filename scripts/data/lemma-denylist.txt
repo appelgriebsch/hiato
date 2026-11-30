@@ -825,6 +825,8 @@ it LANKA
 it LUCIA
 it MAGDA
 it MANCHESTER
+# #423 review: Maremma (Tuscany) is a place name — replaced in-slot in it/c2; blocked for it.
+it MAREMMA
 it NAVARRO
 it PETRA
 it PIPINO
@@ -846,6 +848,8 @@ fr OUVRAI
 # Tessa 69a77e4: ES/PT/DE proper nouns (people, places) dropped from packs; blocked whatever the gloss says.
 de WESTEROS
 de REDFERN
+# #410 grow: DE place name — its gloss fails isNameOrPlaceGloss; blocked for de (fr keeps its shipped homograph).
+de BRABANT
 es INDIA
 es RAMÓN
 es AGUSTÍN
@@ -973,3 +977,16 @@ it CHIAPPA
 it POMICIARE
 it PIRLA
 it DITALINO
+# ADR 0065/0066 (#386): the IT bare concept word "terrore" and its plural stay
+# on the exact list — denied as a pack item/chip/family member, allowed as a
+# single word in glosses (ADR 0066). The it TERROR(…) pattern keeps only ISMO.
+# category: violence
+it TERRORE
+it TERRORI
+# #423 review: bare violence concept verbs that shipped via --grow — denied as
+# pack items/chips/family members, allowed as single words in glosses (ADR 0066).
+it PUGNALARE
+it INCENDIARE
+# #423 review: vulgar term for adultery; replaced in-slot in de/c2.
+# category: profanity
+de HUREREI

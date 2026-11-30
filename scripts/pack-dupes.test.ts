@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import {
+  accentPairAllowed,
   loadAccentAllowlist,
   packDupeErrors,
   parseAccentAllowlist,
@@ -120,6 +121,16 @@ describe('pack dupes', () => {
     expect(() =>
       parseAccentAllowlist({ es: [{ words: ['SOLO', 'SOLA'], reason: 'first line\nsecond line' }] }),
     ).toThrow(/one-line reason/)
+  })
+
+  test('accentPairAllowed covers only allowlisted homograph pairs, not same-word twins', () => {
+    const allow = loadAccentAllowlist()
+    // MARCHE/MARCHÉ are genuine homographs (allowlisted) — grow may append either.
+    expect(accentPairAllowed(allow, 'fr', 'MARCHE', 'MARCHÉ')).toBe(true)
+    // BOITE/BOÎTE are the same word — never allowlisted, grow must skip the twin.
+    expect(accentPairAllowed(allow, 'fr', 'BOITE', 'BOÎTE')).toBe(false)
+    // No entry at all → not allowed.
+    expect(accentPairAllowed({}, 'fr', 'MARCHE', 'MARCHÉ')).toBe(false)
   })
 
   test('shipped packs have no fold-key or accent-only violations', () => {
