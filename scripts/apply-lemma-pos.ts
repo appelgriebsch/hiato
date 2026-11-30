@@ -126,18 +126,34 @@ function batchPrompt(lang: PackLang, items: { word: string; gloss: string }[]): 
   return `Language: ${LANG_NAME[lang]}. Tag each word below (word + learner gloss) with its part of speech. Reply JSON only, one key per word. Words: ${itemsJson(items)}`
 }
 
-type ExemptLine = { lang: PackLang; word: string }
+export type ExemptLine = { lang: PackLang; word: string }
+
+/** Parse one pos-exempt.txt line ("lang|WORD\treason"); null for blanks/comments/bad lines. */
+export function parseExemptLine(line: string): ExemptLine | null {
+  const t = line.trim()
+  if (!t || t.startsWith('#')) return null
+  const key = t.split('\t')[0]!.trim()
+  const [lang, word] = key.split('|')
+  if (!lang || !word || !isPackLang(lang)) return null
+  return { lang, word }
+}
 
 function readExemptLines(): ExemptLine[] {
   const out: ExemptLine[] = []
   for (const line of readFileSync(EXEMPT_PATH, 'utf8').split('\n')) {
-    const t = line.trim()
-    if (!t || t.startsWith('#')) continue
-    const key = t.split('\t')[0]!.trim()
-    const [lang, word] = key.split('|')
-    if (lang && word) out.push({ lang: lang as PackLang, word })
+    const e = parseExemptLine(line)
+    if (e) out.push(e)
   }
   return out
+}
+
+/** #410: --lang= scoping for --fill-exempt — only exempt lines of the selected languages are recomputed. */
+export function filterExemptByLang(
+  exempt: readonly ExemptLine[],
+  langs: readonly PackLang[],
+): ExemptLine[] {
+  const set = new Set(langs)
+  return exempt.filter((e) => set.has(e.lang))
 }
 
 /** gloss per nfcUpper(word) per lang, indexed from the shipped packs. */
@@ -172,11 +188,10 @@ async function fillExemptPos(): Promise<void> {
     return
   }
   // Exempt lines carry no CEFR band, so --levels= cannot scope this repair mode.
-  const scopeLangs = new Set(parseScope().langs)
-  const glosses = glossIndex([...scopeLangs])
+  const scopeLangs = parseScope().langs
+  const glosses = glossIndex(scopeLangs)
   const byLang = new Map<PackLang, ExemptLine[]>()
-  for (const e of exempt) {
-    if (!scopeLangs.has(e.lang)) continue
+  for (const e of filterExemptByLang(exempt, scopeLangs)) {
     const arr = byLang.get(e.lang) ?? []
     arr.push(e)
     byLang.set(e.lang, arr)
@@ -278,10 +293,12 @@ async function fillExemptPos(): Promise<void> {
  * rewritten (and their pin entries refreshed); all other packs keep their
  * committed pin entries untouched. Defaults: all languages, all bands.
  */
-function parseScope(): { langs: PackLang[]; levels: PackCefr[] } {
+export function parseScope(
+  argv: readonly string[] = process.argv.slice(2),
+): { langs: PackLang[]; levels: PackCefr[] } {
   const langs: PackLang[] = []
   const levels: PackCefr[] = []
-  for (const a of process.argv.slice(2)) {
+  for (const a of argv) {
     if (a.startsWith('--lang=')) {
       for (const v of a.slice('--lang='.length).split(',')) {
         const id = v.trim().toLowerCase()
@@ -302,6 +319,40 @@ function parseScope(): { langs: PackLang[]; levels: PackCefr[] } {
   }
 }
 
+/**
+ * Apply the pos map to one pack (#410: pure and exported, so the scoped rewrite
+ * is unit-testable). Hand-reviewed overrides win over the source map, same
+ * precedence as checkLemmaPos/posSourceInfo; a Mistral-filled tag (#339) stays
+ * only while its pos gate entry is current and passing. Returns a copy of the
+ * pack with `pos` applied plus the change count; `version` is left untouched.
+ */
+export function applyPosToPack(
+  pack: PackFile,
+  words: Record<string, PackPos>,
+  overrides: ReadonlyMap<string, PackPos>,
+  posGate: PosGateLog,
+): { pack: PackFile; changed: number } {
+  const lang = pack.lang as PackLang
+  const out = JSON.parse(JSON.stringify(pack)) as PackFile
+  let changed = 0
+  for (const L of out.lemmas) {
+    // #357/#358: hand-reviewed overrides win over the raw source map, so a
+    // re-apply cannot clobber a reviewed tag.
+    const want = overrides.get(`${lang}|${nfcUpper(L.word)}`) ?? words[nfcUpper(L.word)] ?? null
+    if (want && L.pos !== want) {
+      L.pos = want
+      changed += 1
+    } else if (!want && L.pos !== undefined) {
+      // Keep a Mistral-filled tag (#339) that still has a current passing gate entry.
+      const entry = posGate[posGateKey(lang, L.word)]
+      if (entry && isCurrentPosPass(entry) && entry.value === L.pos) continue
+      delete L.pos
+      changed += 1
+    }
+  }
+  return { pack: out, changed }
+}
+
 async function main() {
   const dryRun = process.argv.includes('--dry-run')
   const fillExempt = process.argv.includes('--fill-exempt')
@@ -317,26 +368,10 @@ async function main() {
       const rel = `${lang}/${cefr}.json`
       const file = path.join(PACKS, rel)
       const before = readFileSync(file, 'utf8')
-      const pack = JSON.parse(before) as PackFile
+      const parsed = JSON.parse(before) as PackFile
       const words = posMap[lang] ?? {}
       const overrides = posOverrideMap()
-      let changed = 0
-      for (const L of pack.lemmas) {
-        // #357/#358: hand-reviewed overrides win over the raw source map, same
-        // precedence as checkLemmaPos/posSourceInfo, so a re-apply cannot
-        // clobber a reviewed tag.
-        const want = overrides.get(`${lang}|${nfcUpper(L.word)}`) ?? words[nfcUpper(L.word)] ?? null
-        if (want && L.pos !== want) {
-          L.pos = want
-          changed += 1
-        } else if (!want && L.pos !== undefined) {
-          // Keep a Mistral-filled tag (#339) that still has a current passing gate entry.
-          const entry = posGate[posGateKey(lang, L.word)]
-          if (entry && isCurrentPosPass(entry) && entry.value === L.pos) continue
-          delete L.pos
-          changed += 1
-        }
-      }
+      const { pack, changed } = applyPosToPack(parsed, words, overrides, posGate)
       if (!changed) {
         pin[rel] = packPinEntry(pack)
         continue

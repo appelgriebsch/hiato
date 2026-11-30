@@ -1255,7 +1255,8 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
       // with the band-aware, stem-safe prompt and re-queue only when another
       // pass follows; on the last pass the dropped words stay out of keptByBand
       // and are never written.
-      for (const w of opts.levels.flatMap((c) => retryByBand[c] ?? [])) delete glossCache[w]
+      const retryWords = opts.levels.flatMap((c) => retryByBand[c] ?? [])
+      for (const w of retryWords) delete glossCache[w]
       if (pass + 1 < 8) {
         for (const cefr of opts.levels) {
           const ws = retryByBand[cefr] ?? []
@@ -1264,8 +1265,12 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
             keptByBand[cefr] = [...keptByBand[cefr]!, ...ws]
           }
         }
-        saveGlossCache(lang, glossCache)
       }
+      // ADR 0067: save whenever a pass deleted gloss entries — also on the
+      // literal last pass, where the old `pass + 1 < 8` guard left the stale
+      // over-ceiling gloss on disk (the post-fixpoint save only fires when the
+      // fixpoint itself dropped something).
+      if (retryWords.length) saveGlossCache(lang, glossCache)
     }
     // Final parity fixpoint: re-gate the kept set against the easiest-band map
     // of exactly the kept appends until stable. A lemma can pass a gate pass

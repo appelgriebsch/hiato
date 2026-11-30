@@ -202745,25 +202745,8 @@
     "at": "2026-11-23",
     "gate": 2
   },
-  "fr/a1.json|ALLAI": {
-    "sentence": "Hier, j'allai au parc avec mon chien.",
-    "source": "mistral",
-    "verdict": "reject",
-    "level": "a1",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The verb \"allai\" (past simple of \"aller\") is not typically taught at A1 level in French; the passé composé (\"je suis allé\") is the standard past tense introduced at this level."
-  },
   "fr/a1.json|EFFET": {
     "sentence": "Ça n'aura pas d'effet.",
-    "source": "tatoeba",
-    "verdict": "pass",
-    "level": "a1",
-    "at": "2026-11-23",
-    "gate": 2
-  },
-  "fr/a1.json|MLLE": {
-    "sentence": "Mlle Sato est la nouvelle secrétaire du président.",
     "source": "tatoeba",
     "verdict": "pass",
     "level": "a1",
@@ -279788,15 +279771,6 @@
     "at": "2026-11-29",
     "gate": 2
   },
-  "fr/a1.json|STREET": {
-    "sentence": "Il déverse des torrents de saletés calomniatrices sur les Noirs, les Chinois, les Indiens et sur d'autres peuples qui n'ont pas l'heur de plaire à Wall Street.",
-    "source": "tatoeba",
-    "verdict": "reject",
-    "level": "a1",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The sentence contains complex vocabulary (\"déverse\", \"torrents\", \"saletés calomniatrices\"), structures, and sensitive themes, far beyond A1 level and unsuitable for a general-audience app."
-  },
   "it/a1.json|SCENDERE": {
     "sentence": "Fatemi scendere.",
     "source": "tatoeba",
@@ -280970,14 +280944,6 @@
   "it/c2.json|ARIETE": {
     "sentence": "L’ariete, con le sue corna ricurve, pascolava tranquillo nel prato primaverile.",
     "source": "mistral",
-    "verdict": "pass",
-    "level": "c2",
-    "at": "2026-11-29",
-    "gate": 2
-  },
-  "it/c2.json|MAREMMA": {
-    "sentence": "Calano a mille dagli ermi colli della Maremma i merli folli per fare merenda coi vermi molli.",
-    "source": "tatoeba",
     "verdict": "pass",
     "level": "c2",
     "at": "2026-11-29",
@@ -283934,14 +283900,6 @@
     "source": "mistral",
     "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-29",
-    "gate": 2
-  },
-  "fr/a1.json|VERREZ": {
-    "sentence": "Vous le verrez.",
-    "source": "tatoeba",
-    "verdict": "pass",
-    "level": "a1",
     "at": "2026-11-29",
     "gate": 2
   },
@@ -289770,6 +289728,46 @@
     "source": "tatoeba",
     "verdict": "pass",
     "level": "a2",
+    "at": "2026-11-30",
+    "gate": 2
+  },
+  "it/c2.json|CANDIRE": {
+    "sentence": "Per conservare la frutta, decidemmo di candire le albicocche nello sciroppo di zucchero.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2026-11-30",
+    "gate": 2
+  },
+  "fr/a1.json|GOÛTER": {
+    "sentence": "Venez goûter !",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-30",
+    "gate": 2
+  },
+  "fr/a1.json|COMMERCE": {
+    "sentence": "Le commerce a ses limites.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-30",
+    "gate": 2
+  },
+  "fr/a1.json|BLAGUE": {
+    "sentence": "Je blague !",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-30",
+    "gate": 2
+  },
+  "fr/a1.json|DÉFAUT": {
+    "sentence": "Il a un défaut.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
     "at": "2026-11-30",
     "gate": 2
   }

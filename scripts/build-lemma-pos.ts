@@ -73,10 +73,12 @@ async function ensureSources(): Promise<void> {
  * unscoped languages and words are preserved); an unscoped run rebuilds both
  * files from scratch exactly as before.
  */
-function parseScope(): { langs: PackLang[]; levels: PackCefr[]; scoped: boolean } {
+export function parseScope(
+  argv: readonly string[] = process.argv.slice(2),
+): { langs: PackLang[]; levels: PackCefr[]; scoped: boolean } {
   const langs: PackLang[] = []
   const levels: PackCefr[] = []
-  for (const a of process.argv.slice(2)) {
+  for (const a of argv) {
     if (a.startsWith('--lang=')) {
       for (const v of a.slice('--lang='.length).split(',')) {
         const id = v.trim().toLowerCase()
@@ -100,6 +102,38 @@ function parseScope(): { langs: PackLang[]; levels: PackCefr[]; scoped: boolean 
   }
 }
 
+export const EXEMPT_HEADER =
+  '# lang|WORD\treason — shipped lemmas with no licensed pos source (ADR 0055 / #315).'
+
+/**
+ * Pure scoped merge for pos-exempt.txt (#410): the freshly computed lines plus
+ * the committed lines of every word this run did NOT recompute (`scopedWords`
+ * maps lang → words seen in the scoped packs). The header survives exactly
+ * once and the result is deduped and sorted. An unscoped run passes
+ * `prevLines = []` and rebuilds the file from scratch.
+ */
+export function mergeExemptLines(
+  prevLines: readonly string[],
+  freshLines: readonly string[],
+  scopedWords: ReadonlyMap<string, ReadonlySet<string>>,
+): string[] {
+  const kept = prevLines.filter((line) => {
+    const t = line.trim()
+    if (!t) return false
+    if (t.startsWith('#')) return true
+    const key = t.split('\t')[0]!.trim()
+    const [lang, word] = key.split('|')
+    return !(scopedWords.has(lang ?? '') && scopedWords.get(lang!)!.has(word ?? ''))
+  })
+  const all = [...freshLines, ...kept]
+  if (!all.some((l) => l.startsWith('#'))) all.unshift(EXEMPT_HEADER)
+  // Dedupe: a scoped merge appends the committed lines (header included) to the
+  // freshly computed ones; the header must survive exactly once, first ('#' < 'p').
+  const uniq = [...new Set(all.filter((l) => l.trim()))]
+  uniq.sort((a, b) => a.localeCompare(b))
+  return uniq
+}
+
 function main() {
   const { langs, levels, scoped } = parseScope()
   const prevMap: LemmaPosMap =
@@ -110,11 +144,7 @@ function main() {
     scoped && existsSync(POS_EXEMPT_PATH) ? readFileSync(POS_EXEMPT_PATH, 'utf8').split('\n') : []
   // Scoped runs merge into the committed map; unscoped runs rebuild it fully.
   const map: LemmaPosMap = scoped ? { ...prevMap } : {}
-  const EXEMPT_HEADER =
-    '# lang|WORD\\treason — shipped lemmas with no licensed pos source (ADR 0055 / #315).'
-  const exemptLines: string[] = [
-    '# lang|WORD\treason — shipped lemmas with no licensed pos source (ADR 0055 / #315).',
-  ]
+  const exemptLines: string[] = [EXEMPT_HEADER]
   const perLang: Record<string, { pos: number; exempt: number; total: number }> = {}
   // #339/#362: a lemma filled by the gated Mistral fallback has a current
   // passing pos gate entry — it is not exempt, so filled lemmas leave this list.
@@ -154,24 +184,10 @@ function main() {
   }
 
   writeFileSync(LEMMA_POS_PATH, JSON.stringify(map, null, 2) + '\n')
-  if (scoped) {
-    // Keep committed exempt lines for everything this run did not recompute.
-    const kept = prevExemptLines.filter((line) => {
-      const t = line.trim()
-      if (!t) return false
-      if (t.startsWith('#')) return true
-      const key = t.split('\t')[0]!.trim()
-      const [lang, word] = key.split('|')
-      return !(scopedWords.has(lang ?? '') && scopedWords.get(lang!)!.has(word ?? ''))
-    })
-    exemptLines.push(...kept)
-    if (!exemptLines.some((l) => l.startsWith('#'))) exemptLines.unshift(EXEMPT_HEADER)
-  }
-  // Dedupe: a scoped merge appends the committed lines (header included) to the
-  // freshly computed ones; the header must survive exactly once, first ('#' < 'p').
-  const uniqExempt = [...new Set(exemptLines.filter((l) => l.trim()))]
-  uniqExempt.sort((a, b) => a.localeCompare(b))
-  writeFileSync(POS_EXEMPT_PATH, uniqExempt.join('\n') + '\n')
+  // Scoped runs keep the committed exempt lines of everything they did not
+  // recompute; unscoped runs pass no previous lines and rebuild from scratch.
+  const mergedExempt = mergeExemptLines(scoped ? prevExemptLines : [], exemptLines, scopedWords)
+  writeFileSync(POS_EXEMPT_PATH, mergedExempt.join('\n') + '\n')
 
   for (const lang of langs) {
     const s = perLang[lang]!
@@ -182,5 +198,7 @@ function main() {
   console.log(`wrote ${LEMMA_POS_PATH} and ${POS_EXEMPT_PATH}${scoped ? ' (scoped merge)' : ''}`)
 }
 
-await ensureSources()
-main()
+if (import.meta.main) {
+  await ensureSources()
+  main()
+}

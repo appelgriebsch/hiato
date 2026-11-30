@@ -490957,24 +490957,6 @@
     "gate": 1,
     "at": "2026-11-29"
   },
-  "fr|ALLAI|ipa": {
-    "value": "/ale/",
-    "source": "mistral",
-    "verdict": "pass",
-    "gate": 1,
-    "at": "2026-11-29"
-  },
-  "fr|ALLAI|family": {
-    "value": [
-      "aller",
-      "allée",
-      "allant"
-    ],
-    "source": "mistral",
-    "verdict": "pass",
-    "gate": 1,
-    "at": "2026-11-29"
-  },
   "fr|EFFET|ipa": {
     "value": "/ɛ̃‿ne.fɛ/",
     "source": "wiktextract",
@@ -490985,16 +490967,6 @@
   "fr|EFFET|family": {
     "value": [
       "MET"
-    ],
-    "source": "wiktextract",
-    "verdict": "pass",
-    "gate": 1,
-    "at": "2026-11-29"
-  },
-  "fr|MLLE|family": {
-    "value": [
-      "Mʳ",
-      "Mᵐᵉ"
     ],
     "source": "wiktextract",
     "verdict": "pass",
@@ -497924,13 +497896,6 @@
     "gate": 1,
     "at": "2026-11-29"
   },
-  "fr|STREET|ipa": {
-    "value": "/stʁit/",
-    "source": "mistral",
-    "verdict": "pass",
-    "gate": 1,
-    "at": "2026-11-29"
-  },
   "fr|NÉGATIF|ipa": {
     "value": "/ne.ɡa.tif/",
     "source": "mistral",
@@ -500172,24 +500137,6 @@
       "matériellement"
     ],
     "source": "wiktextract",
-    "verdict": "pass",
-    "gate": 1,
-    "at": "2026-11-29"
-  },
-  "fr|VERREZ|ipa": {
-    "value": "/vɛʁe/",
-    "source": "mistral",
-    "verdict": "pass",
-    "gate": 1,
-    "at": "2026-11-29"
-  },
-  "fr|VERREZ|family": {
-    "value": [
-      "voir",
-      "vision",
-      "visible"
-    ],
-    "source": "mistral",
     "verdict": "pass",
     "gate": 1,
     "at": "2026-11-29"
@@ -604542,13 +604489,6 @@
     "gate": 1,
     "at": "2026-11-29"
   },
-  "fr|MLLE|ipa": {
-    "value": "/mɑ.dam.wa.zɛl/",
-    "source": "mistral",
-    "verdict": "pass",
-    "gate": 1,
-    "at": "2026-11-29"
-  },
   "it|SCENDERE|ipa": {
     "value": "/ˈʃʃendere/",
     "source": "wiktextract",
@@ -607090,22 +607030,6 @@
   },
   "it|STRAMONIO|ipa": {
     "value": "/straˈmɔnjo/",
-    "source": "wiktextract",
-    "verdict": "pass",
-    "gate": 1,
-    "at": "2026-11-29"
-  },
-  "it|MAREMMA|ipa": {
-    "value": "/maˈremma/",
-    "source": "wiktextract",
-    "verdict": "pass",
-    "gate": 1,
-    "at": "2026-11-29"
-  },
-  "it|MAREMMA|family": {
-    "value": [
-      "maremmano"
-    ],
     "source": "wiktextract",
     "verdict": "pass",
     "gate": 1,
@@ -613818,17 +613742,6 @@
   "fr|AILLEURS|family": {
     "value": [
       "là-bas"
-    ],
-    "source": "mistral",
-    "verdict": "pass",
-    "gate": 1,
-    "at": "2026-11-29"
-  },
-  "fr|STREET|family": {
-    "value": [
-      "rue",
-      "ruelle",
-      "ruisseau"
     ],
     "source": "mistral",
     "verdict": "pass",
@@ -628126,6 +628039,94 @@
   "de|MARKIEREN|family": {
     "value": [
       "Markierung"
+    ],
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-30"
+  },
+  "it|CANDIRE|ipa": {
+    "value": "/kanˈdire/",
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-30"
+  },
+  "it|CANDIRE|family": {
+    "value": [
+      "candito"
+    ],
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-30"
+  },
+  "fr|GOÛTER|ipa": {
+    "value": "/gu.te/",
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-30"
+  },
+  "fr|GOÛTER|family": {
+    "value": [
+      "goûteur",
+      "dégoûter",
+      "déjeuner"
+    ],
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-30"
+  },
+  "fr|COMMERCE|ipa": {
+    "value": "/kɔ.mɛʁs/",
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-30"
+  },
+  "fr|COMMERCE|family": {
+    "value": [
+      "commerçable",
+      "commerçant",
+      "commercer"
+    ],
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-30"
+  },
+  "fr|BLAGUE|ipa": {
+    "value": "/blaɡ/",
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-30"
+  },
+  "fr|BLAGUE|family": {
+    "value": [
+      "blaguer",
+      "blagueur",
+      "blagueuse"
+    ],
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-30"
+  },
+  "fr|DÉFAUT|ipa": {
+    "value": "/de.fɔ/",
+    "source": "wiktextract",
+    "verdict": "pass",
+    "gate": 1,
+    "at": "2026-11-30"
+  },
+  "fr|DÉFAUT|family": {
+    "value": [
+      "défaillant",
+      "défaillance",
+      "défectueux"
     ],
     "source": "wiktextract",
     "verdict": "pass",

@@ -65,3 +65,14 @@ next pass. Two gaps let a pack that `packs:check` would fail slip through:
   dry-run `append` flag stays > 0 there and is reported, not hidden.
 - Revisit if: the forbidden-token prompt still yields deterministic failures,
   or a band stalls above its bandTarget after several runs.
+
+## Amendment: #423 review — last-pass cache save (2026-11-30)
+
+The "always deleted" rule above had one hole: `saveGlossCache` sat inside the
+`if (pass + 1 < 8)` guard, so gloss entries deleted on the literal last gate
+pass (`pass === 7`) were dropped in memory but never written — and the
+post-fixpoint save only fires when the fixpoint itself dropped something. In
+the 8-passes-exhausted edge the stale over-ceiling gloss stayed on disk, the
+exact cross-run stall this ADR claims to have closed. `scripts/expand-packs.ts`
+now saves the gloss cache whenever a pass deleted any entry
+(`if (retryWords.length) saveGlossCache(...)`), independent of the pass guard.
