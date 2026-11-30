@@ -1,9 +1,11 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import path from 'node:path'
+import { readdirSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import type { WordPack } from '../src/packs/schema'
 import {
   C2_MIN,
+  canonicalPackBytes,
   GATE_VERSION,
   PACK_LANG_MAX_BYTES,
   PACK_MIN,
@@ -163,6 +165,41 @@ describe('packs:check budget guard (ADR 0058)', () => {
   test('exactly at the per-language limit passes', () => {
     const perPack = Math.floor(PACK_LANG_MAX_BYTES / 6)
     expect(checkPackBudget(filesOf({ en: perPack }))).toEqual([])
+  })
+})
+
+describe('pack file format (#412/#424)', () => {
+  const PACKS_DIR = path.join(import.meta.dir, '..', 'public', 'packs')
+
+  test('canonicalPackBytes is the minified JSON byte length', () => {
+    const p = pack({ lang: 'en', cefr: 'a1' })
+    expect(canonicalPackBytes(p)).toBe(Buffer.byteLength(JSON.stringify(p), 'utf8'))
+  })
+
+  test('every shipped pack file is minified (canonical JSON + one newline)', () => {
+    let count = 0
+    for (const lang of readdirSync(PACKS_DIR)) {
+      for (const name of readdirSync(path.join(PACKS_DIR, lang))) {
+        if (!name.endsWith('.json')) continue
+        const text = readFileSync(path.join(PACKS_DIR, lang, name), 'utf8')
+        expect(text).toBe(`${JSON.stringify(JSON.parse(text))}\n`)
+        count++
+      }
+    }
+    expect(count).toBe(36)
+  })
+
+  test('shipped packs fit the ADR 0058 budget in canonical bytes', () => {
+    const snaps: { rel: string; bytes: number }[] = []
+    for (const lang of readdirSync(PACKS_DIR)) {
+      for (const name of readdirSync(path.join(PACKS_DIR, lang))) {
+        if (!name.endsWith('.json')) continue
+        const raw = JSON.parse(readFileSync(path.join(PACKS_DIR, lang, name), 'utf8'))
+        snaps.push({ rel: `${lang}/${name}`, bytes: canonicalPackBytes(raw) })
+      }
+    }
+    expect(snaps.length).toBe(36)
+    expect(checkPackBudget(snaps)).toEqual([])
   })
 })
 

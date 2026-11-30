@@ -509,7 +509,7 @@ async function main() {
         }
         if (changed) {
           pack.version = nextPackVersion(rel, pack.version)
-          writeFileSync(file, JSON.stringify(pack, null, 2) + '\n')
+          writeFileSync(file, JSON.stringify(pack) + '\n')
           pin[rel] = packPinEntry(pack)
         }
       }
