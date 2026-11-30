@@ -5,7 +5,13 @@
  * fails the checker. Pure — no I/O.
  */
 import { familyLeakTokens, stemSpoilerTokens } from './gloss-quality'
-import { hintCeilingViolations, type HintCeilingInputs } from './hint-ceiling'
+import {
+  buildLemmaEasiestBand,
+  hintCeilingViolations,
+  type HintCeilingHit,
+  type HintCeilingInputs,
+  type PackCefr,
+} from './hint-ceiling'
 import { nfcUpper } from './lemma-denylist'
 import {
   isFrPersonGloss,
@@ -41,6 +47,10 @@ export type GrowGateResult = {
   synonyms: string[]
   /** Human-readable gate findings, for the grow log. */
   reasons: string[]
+  /** Gloss tokens that leak the lemma stem/family — fed back as forbidden words on regeneration. */
+  leaks: string[]
+  /** Gloss tokens above the pack's hint ceiling — fed back as forbidden words on regeneration. */
+  hits: HintCeilingHit[]
 }
 
 /**
@@ -125,5 +135,77 @@ export function gateGrownLemma(
     ok: glossLeaks.length === 0 && glossHits.length === 0 && !nameGlossHit,
     synonyms,
     reasons,
+    leaks: glossLeaks,
+    hits: glossHits,
   }
+}
+
+export type GateKeptFixpointResult = {
+  /** The stable kept set per band: every survivor passes the gate against the map of exactly the survivors. */
+  keptByBand: Record<string, string[]>
+  /** Words dropped by the fixpoint (with the pass they dropped on). */
+  dropped: { word: string; band: string; reasons: string[] }[]
+  /** Words whose chips were trimmed, mapped to the surviving chips. */
+  trimmed: Record<string, string[]>
+}
+
+/**
+ * Final parity fixpoint for a --grow run (#410, checker parity): re-gate the
+ * kept appends against the easiest-band map of exactly the kept set, iterating
+ * until stable. A lemma can pass a gate pass only because another lemma that
+ * drops in that same pass still resolves one of its gloss tokens at a lower
+ * band (de/a1 UNIFORM shipped with "Kleidung" while KLEIDUNG was dropped in
+ * the final pass); without this fixpoint such a lemma is written and
+ * packs:check then fails. Gate-only — pure, no regeneration, no I/O.
+ */
+export function gateKeptFixpoint(
+  lang: SelectLang,
+  levels: readonly PackCefr[],
+  keptByBand: Record<string, string[]>,
+  shipped: readonly { cefr: string; lemmas: { word: string }[] }[],
+  glossOf: (word: string) => string | undefined,
+  chipsOf: (word: string) => readonly string[],
+  ctx: Omit<GrowGateContext, 'lemmaEasiestBand'>,
+  maxPasses = 8,
+): GateKeptFixpointResult {
+  const kept: Record<string, string[]> = {}
+  for (const cefr of levels) kept[cefr] = [...(keptByBand[cefr] ?? [])]
+  const dropped: GateKeptFixpointResult['dropped'] = []
+  const trimmed: Record<string, string[]> = {}
+  for (let pass = 0; pass < maxPasses; pass++) {
+    const projected = shipped.map((p) => ({
+      cefr: p.cefr,
+      lemmas: [
+        ...p.lemmas.map((l) => ({ word: l.word })),
+        ...(kept[p.cefr] ?? []).map((w) => ({ word: w })),
+      ],
+    }))
+    const gateCtx: GrowGateContext = {
+      ...ctx,
+      lemmaEasiestBand: buildLemmaEasiestBand(lang, projected),
+    }
+    let droppedThisPass = 0
+    for (const cefr of levels) {
+      const survivors: string[] = []
+      for (const w of kept[cefr] ?? []) {
+        const chips = [...chipsOf(w)]
+        const gate = gateGrownLemma(
+          lang,
+          cefr,
+          { word: w, gloss: glossOf(w), synonyms: chips },
+          gateCtx,
+        )
+        if (gate.synonyms.length !== chips.length) trimmed[w] = gate.synonyms
+        if (!gate.ok) {
+          dropped.push({ word: w, band: cefr, reasons: gate.reasons })
+          droppedThisPass++
+          continue
+        }
+        survivors.push(w)
+      }
+      kept[cefr] = survivors
+    }
+    if (!droppedThisPass) break
+  }
+  return { keptByBand: kept, dropped, trimmed }
 }

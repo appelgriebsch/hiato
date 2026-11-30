@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { gateGrownLemma, type GrowGateContext } from './grow-gate'
+import { gateGrownLemma, gateKeptFixpoint, type GrowGateContext } from './grow-gate'
 
 const ctx = (over: Partial<GrowGateContext> = {}): GrowGateContext => ({
   lemmaEasiestBand: new Map([
@@ -52,7 +52,7 @@ describe('gateGrownLemma (#410 grow gate)', () => {
       { word: 'CHISELLED', gloss: 'having a sharply defined edge', synonyms: ['carved'] },
       ctx(),
     )
-    expect(r).toEqual({ ok: true, synonyms: ['carved'], reasons: [] })
+    expect(r).toEqual({ ok: true, synonyms: ['carved'], reasons: [], leaks: [], hits: [] })
   })
 
   test('chip leaking the lemma stem is trimmed', () => {
@@ -152,5 +152,53 @@ describe('gateGrownLemma (#410 grow gate)', () => {
       },
     )
     expect(clean.ok).toBe(true)
+  })
+})
+
+describe('gateKeptFixpoint (final --grow parity pass, packs:check parity)', () => {
+  test('a lemma kept only because a same-pass drop still resolved its gloss token is dropped', () => {
+    // de/a1 UNIFORM shipped with gloss "gleiche Kleidung für eine Gruppe" while
+    // KLEIDUNG (fold KLEIDUNG, stem KLEID@a2) was dropped in the same final pass:
+    // pass 1 resolves "Kleidung" via the kept KLEIDUNG, pass 2 must drop UNIFORM.
+    const shipped = [
+      { cefr: 'a1', lemmas: [{ word: 'HAUS' }] },
+      { cefr: 'a2', lemmas: [{ word: 'KLEID' }, { word: 'KÖRPER' }] },
+    ]
+    const glosses: Record<string, string> = {
+      UNIFORM: 'gleiche Kleidung für eine Gruppe',
+      KLEIDUNG: 'etwas am Körper tragen',
+      HUSTEN: 'laut atmen wenn man krank ist',
+    }
+    const r = gateKeptFixpoint(
+      'de',
+      ['a1'],
+      { a1: ['UNIFORM', 'KLEIDUNG', 'HUSTEN'] },
+      shipped,
+      (w) => glosses[w],
+      () => [],
+      {
+        stemCache: new Map([['KLEIDUNG', ['KLEID']]]),
+        enEasiestTag: null,
+      },
+    )
+    expect(r.keptByBand.a1).toEqual(['HUSTEN'])
+    expect(r.dropped.map((d) => d.word).sort()).toEqual(['KLEIDUNG', 'UNIFORM'])
+    const uniform = r.dropped.find((d) => d.word === 'UNIFORM')!
+    expect(uniform.reasons.join(' ')).toContain('Kleidung')
+  })
+
+  test('a stable kept set passes unchanged', () => {
+    const shipped = [{ cefr: 'a1', lemmas: [{ word: 'HAUS' }] }]
+    const r = gateKeptFixpoint(
+      'de',
+      ['a1'],
+      { a1: ['HUSTEN'] },
+      shipped,
+      () => 'laut atmen wenn man krank ist',
+      () => [],
+      { stemCache: new Map(), enEasiestTag: null },
+    )
+    expect(r.keptByBand.a1).toEqual(['HUSTEN'])
+    expect(r.dropped).toEqual([])
   })
 })

@@ -22,7 +22,7 @@ import {
   isWrongLanguageGloss,
   stemSpoilerTokens,
 } from './gloss-quality'
-import { gateGrownLemma } from './grow-gate'
+import { gateGrownLemma, gateKeptFixpoint } from './grow-gate'
 import { dictsReady, ensureDicts, isWordOfLang } from './lang-membership'
 import { filterSynonymChips } from './synonym-chips'
 import { generateSynonyms } from './synonym-generate'
@@ -439,6 +439,8 @@ async function generateGlosses(
   cefr?: PackCefr,
   /** #423: allowed vocabulary (pack lemmas at or below `cefr`), embedded in the prompt. */
   allowedWords?: string[],
+  /** lemma → gloss tokens the grow gate rejected (above ceiling / stem leak); the prompt forbids them for that lemma. */
+  forbiddenByWord?: Record<string, readonly string[]>,
 ): Promise<void> {
   const missing = words.filter((w) => glossRejected(lang, w, cache[w]))
   if (missing.length === 0) return
@@ -464,14 +466,21 @@ async function generateGlosses(
   console.log(`Generating ${missing.length} ${lang} glosses in batches of ${BATCH}…`)
   for (let i = 0; i < missing.length; i += BATCH) {
     const batch = missing.slice(i, i + BATCH)
+    const lemmaLines = batch.map((w) => {
+      const fb = forbiddenByWord?.[w]
+      return fb?.length ? `${w} (do NOT use: ${fb.join(', ')})` : w
+    })
+    const forbiddenRule = batch.some((w) => (forbiddenByWord?.[w] ?? []).length)
+      ? `A lemma annotated "(do NOT use: …)" lists words that are above the ${cefr?.toUpperCase() ?? ''} level or leak the lemma — never use them in that lemma's gloss.\n`
+      : ''
     const prompt =
       `Language: ${LANG_NAME[lang]} (${lang}).\n` +
       `Write a short learner dictionary gloss for each lemma in ${LANG_NAME[lang]} only (one simple sentence or clause).\n` +
-      `Rules: ${bandRules}` +
+      `Rules: ${bandRules}${forbiddenRule}` +
       `never include the lemma itself as a whole word in its gloss (do not start with the lemma); ` +
       `no letter-count or classroom-template fluff; no NSFW; never define a lemma as a given name, surname, or person. ${GLOSS_STYLE[lang]}\n` +
       `Return JSON object mapping each UPPERCASE lemma to its gloss string.\n` +
-      `Lemmas:\n${batch.join('\n')}`
+      `Lemmas:\n${lemmaLines.join('\n')}`
 
     const content = await mistralChat(
       key,
@@ -514,7 +523,12 @@ async function generateGlosses(
             '\n'
           : '') +
         `${GLOSS_STYLE[lang]} Define the meaning using other ${LANG_NAME[lang]} words only. JSON object mapping UPPERCASE lemma → gloss.\n` +
-        batch.map((w) => `- ${w}`).join('\n')
+        batch
+          .map((w) => {
+            const fb = forbiddenByWord?.[w]
+            return fb?.length ? `- ${w} (do NOT use: ${fb.join(', ')})` : `- ${w}`
+          })
+          .join('\n')
       try {
         const content = await mistralChat(
           key,
@@ -1170,6 +1184,10 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
     const keptByBand: Record<string, string[]> = {}
     for (const cefr of opts.levels) keptByBand[cefr] = [...bands[cefr]!.appended]
     let synDirty = false
+    // Tokens the gate rejected per lemma (above ceiling / stem leak) — fed back
+    // as explicit "(do NOT use: …)" annotations on the regeneration prompt, so a
+    // retry does not deterministically repeat the same over-ceiling gloss.
+    const forbiddenByWord: Record<string, string[]> = {}
     for (let pass = 0; pass < 8; pass++) {
       const projected = PACK_CEFR_LEVELS.map((c) => ({
         cefr: c,
@@ -1192,6 +1210,14 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
           if (glossRejected(lang, w, glossCache[w])) {
             console.warn(`${lang}/${cefr}: grow gate dropped ${w} — no clean gloss`)
             dropped++
+            const g = glossCache[w] ?? ''
+            forbiddenByWord[w] = [
+              ...new Set([
+                ...(forbiddenByWord[w] ?? []),
+                ...stemSpoilerTokens(g, w),
+                ...familyLeakTokens(g, w, lang),
+              ]),
+            ]
             ;(retryByBand[cefr] ??= []).push(w)
             continue
           }
@@ -1209,6 +1235,9 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
           if (!gate.ok) {
             console.warn(`${lang}/${cefr}: grow gate dropped ${w} — ${gate.reasons.join('; ')}`)
             dropped++
+            forbiddenByWord[w] = [
+              ...new Set([...(forbiddenByWord[w] ?? []), ...gate.leaks, ...gate.hits.map((h) => h.token)]),
+            ]
             ;(retryByBand[cefr] ??= []).push(w)
             continue
           }
@@ -1220,24 +1249,58 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
         keptByBand[cefr] = kept
       }
       if (!dropped) break
-      // #423: regenerate glosses for the dropped lemmas with the band-aware,
-      // stem-safe prompt and re-queue them, so a ceiling/spoiler failure is
-      // retried in-run instead of sticking on the next run via a stale cache
-      // entry (a cached gloss that fails only the ceiling was never re-made).
-      // Only when another pass follows — on the last pass the dropped words
-      // stay out of keptByBand and are never written.
+      // #423: always delete the dropped lemmas' gloss-cache entries — a cached
+      // gloss that fails only the ceiling must never stick across runs (the
+      // next run would not regenerate it and re-drop it forever). Regenerate
+      // with the band-aware, stem-safe prompt and re-queue only when another
+      // pass follows; on the last pass the dropped words stay out of keptByBand
+      // and are never written.
+      for (const w of opts.levels.flatMap((c) => retryByBand[c] ?? [])) delete glossCache[w]
       if (pass + 1 < 8) {
-        for (const w of opts.levels.flatMap((c) => retryByBand[c] ?? [])) delete glossCache[w]
         for (const cefr of opts.levels) {
           const ws = retryByBand[cefr] ?? []
           if (ws.length) {
-            await generateGlosses(lang, ws, glossCache, cefr, allowedByBand[cefr])
+            await generateGlosses(lang, ws, glossCache, cefr, allowedByBand[cefr], forbiddenByWord)
             keptByBand[cefr] = [...keptByBand[cefr]!, ...ws]
           }
         }
         saveGlossCache(lang, glossCache)
       }
     }
+    // Final parity fixpoint: re-gate the kept set against the easiest-band map
+    // of exactly the kept appends until stable. A lemma can pass a gate pass
+    // only because another lemma dropped in that same pass still resolved one
+    // of its gloss tokens at a lower band (de/a1 UNIFORM shipped with
+    // "Kleidung" while KLEIDUNG was dropped in the final pass) — without this
+    // pass it is written and packs:check fails. Gate-only, no regeneration.
+    const fixpoint = gateKeptFixpoint(
+      lang,
+      opts.levels,
+      keptByBand,
+      PACK_CEFR_LEVELS.map((c) => ({
+        cefr: c,
+        lemmas: packs[c]!.lemmas.map((l) => ({ word: l.word })),
+      })),
+      (w) => glossCache[w],
+      (w) => cleanSynonyms(lang, w, synCache[w]),
+      {
+        stemCache: stemCacheByLang[lang] ?? new Map<string, string[]>(),
+        enEasiestTag: enTags,
+        names: NAMES,
+      },
+    )
+    for (const d of fixpoint.dropped) {
+      console.warn(`${lang}/${d.band}: final parity gate dropped ${d.word} — ${d.reasons.join('; ')}`)
+      delete glossCache[d.word]
+    }
+    if (fixpoint.dropped.length) saveGlossCache(lang, glossCache)
+    for (const [w, chips] of Object.entries(fixpoint.trimmed)) {
+      if ((synCache[w] ?? []).length !== chips.length) {
+        synCache[w] = chips
+        synDirty = true
+      }
+    }
+    for (const cefr of opts.levels) keptByBand[cefr] = fixpoint.keptByBand[cefr] ?? []
     if (synDirty) saveSynonymCache(lang, synCache)
 
     for (const cefr of opts.levels) {
