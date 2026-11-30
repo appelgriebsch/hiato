@@ -257,7 +257,7 @@ async function fillExemptPos(): Promise<void> {
           }
           if (changed) {
             pack.version = nextPackVersion(rel, pack.version)
-            writeFileSync(file, JSON.stringify(pack, null, 2) + '\n')
+            writeFileSync(file, JSON.stringify(pack) + '\n')
             pin[rel] = packPinEntry(pack)
           }
         }
@@ -378,7 +378,7 @@ async function main() {
       }
       const prevVersion = pack.version
       pack.version = nextPackVersion(rel, pack.version)
-      const after = JSON.stringify(pack, null, 2) + '\n'
+      const after = JSON.stringify(pack) + '\n'
       totalBefore += Buffer.byteLength(before, 'utf8')
       totalAfter += Buffer.byteLength(after, 'utf8')
       pin[rel] = packPinEntry(pack)

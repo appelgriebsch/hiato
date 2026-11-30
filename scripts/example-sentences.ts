@@ -667,12 +667,12 @@ async function main() {
       }
 
       applyTatoebaCredit(pack, tatoebaCount)
-      let out = JSON.stringify(pack, null, 2) + '\n'
+      let out = JSON.stringify(pack) + '\n'
       if (out === original) {
         console.log(`${rel}: pack already up to date, no changes (${skipped} skipped)`)
       } else {
         pack.version = nextPackVersion(rel, pack.version)
-        out = JSON.stringify(pack, null, 2) + '\n'
+        out = JSON.stringify(pack) + '\n'
         writeFileSync(file, out)
         pin[rel] = packPinEntry(pack)
         console.log(

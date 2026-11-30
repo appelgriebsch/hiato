@@ -163,8 +163,19 @@ export type PackByteSnapshot = {
 }
 
 /**
+ * Canonical on-device bytes of a pack: `JSON.stringify` of the parsed pack —
+ * byte-for-byte what the localStorage mirror (`writeLocal`) and the SW cache
+ * (decoded body, verified in Chromium) hold, not the pretty on-disk bytes
+ * (#412/#424). Pack writers emit this minified form plus one trailing newline.
+ */
+export function canonicalPackBytes(pack: unknown): number {
+  return Buffer.byteLength(JSON.stringify(pack), 'utf8')
+}
+
+/**
  * ADR 0058 budget guard, pure so bun:test can cover it: ≤ PACK_LANG_MAX_BYTES
- * per language and ≤ PACK_TOTAL_MAX_BYTES across all packs. Returns errors.
+ * per language and ≤ PACK_TOTAL_MAX_BYTES across all packs, measured in
+ * canonical bytes (#412/#424). Returns errors.
  */
 export function checkPackBudget(files: readonly PackByteSnapshot[]): string[] {
   const errors: string[] = []

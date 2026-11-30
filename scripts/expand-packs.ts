@@ -60,7 +60,7 @@ import {
   CEFR_RANK,
 } from './hint-ceiling'
 import { loadEnEasiestCefr, loadHintStemCache } from './hint-ceiling-data'
-import { checkPackBudget, type PackByteSnapshot } from './packs-check-lib'
+import { canonicalPackBytes, checkPackBudget, type PackByteSnapshot } from './packs-check-lib'
 import { loadPackPin, packPinEntry } from './pack-pin'
 import { nextPackVersion } from './pack-version'
 import { accentKey, accentPairAllowed, loadAccentAllowlist } from './pack-dupes'
@@ -733,7 +733,7 @@ function writePack(
     attribution: meta.attribution,
     lemmas,
   }
-  writeFileSync(outFile, JSON.stringify(pack, null, 2) + '\n')
+  writeFileSync(outFile, JSON.stringify(pack) + '\n')
   console.log(`${lang}/${cefr}: wrote ${lemmas.length} lemmas`)
 }
 
@@ -777,7 +777,7 @@ async function repairGlossLanguage(langs: Lang[]): Promise<void> {
       if (!changed) continue
       if (!isExistingCefr(cefr)) assertPackWriteAllowed(file, cefr)
       pack.version = nextPackVersion(`${lang}/${cefr}.json`, pack.version)
-      writeFileSync(file, JSON.stringify(pack, null, 2) + '\n')
+      writeFileSync(file, JSON.stringify(pack) + '\n')
       console.log(`${lang}/${cefr}: repaired ${changed} glosses`)
     }
   }
@@ -1002,7 +1002,7 @@ function projectPackBudget(grown: readonly GrownPack[]): string[] {
   const byRel = new Map(
     grown.map((g) => [
       g.rel,
-      Buffer.byteLength(JSON.stringify(g.after, null, 2) + '\n', 'utf8'),
+      canonicalPackBytes(g.after),
     ]),
   )
   const root = path.join(ROOT, 'public', 'packs')
@@ -1336,7 +1336,7 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
   for (const g of grown) {
     const outFile = path.join(ROOT, 'public/packs', g.lang, `${g.cefr}.json`)
     assertPackWriteAllowed(outFile, g.cefr, { grow: true })
-    writeFileSync(outFile, JSON.stringify(g.after, null, 2) + '\n')
+    writeFileSync(outFile, JSON.stringify(g.after) + '\n')
     pin[g.rel] = packPinEntry(g.after)
     console.log(
       `${g.rel}: wrote ${g.after.lemmas.length} lemmas (version ${g.after.version}, +${g.after.lemmas.length - g.before.lemmas.length} appended)`,

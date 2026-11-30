@@ -23,6 +23,7 @@ import {
   checkExtrasGate,
   checkHintCeiling,
   checkLemmaFloor,
+  canonicalPackBytes,
   checkPackBudget,
   checkPackLicense,
   checkSynonymCoverage,
@@ -166,7 +167,7 @@ async function checkAll(files: string[], lines: Line[] = []): Promise<boolean> {
     snapshots.push({ rel, pack })
     const floor = lemmaFloor(pack.cefr)
     const extra = pack.cefr === 'c2' ? ` (C2_MIN=${C2_MIN})` : ''
-    const bytes = Buffer.byteLength(text, 'utf8')
+    const bytes = canonicalPackBytes(raw)
     const kb = (bytes / 1024).toFixed(1)
     totalBytes += bytes
     byteSnapshots.push({ rel, bytes })
