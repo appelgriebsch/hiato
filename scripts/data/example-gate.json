@@ -94,7 +94,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence uses \"Mann\" in an exclamatory sense (\"Wow, it's so cold!\"), not in the given meaning of \"Ein Mensch, aber keine Frau und kein Kind.\""
+    "reason": "The sentence uses \"Mann\" in an exclamatory way (\"Wow, it's so cold!\"), not in the given meaning (\"Ein Mensch, aber keine Frau und kein Kind.\")."
   },
   "de/a1.json|JAHR": {
     "sentence": "Frohes neues Jahr!",
@@ -105,13 +105,13 @@
     "gate": 2
   },
   "de/a1.json|LEID": {
-    "sentence": "Oh, tut mir leid.",
-    "source": "tatoeba",
+    "sentence": "Er hat großes Leid.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence does not use \"LEID\" in the meaning \"ein Mann hat ein Problem\" (a man has a problem)."
+    "reason": "The word \"Leid\" does not mean \"a man has a problem\" in German; it means \"sorrow\" or \"grief.\""
   },
   "de/a1.json|KIND": {
     "sentence": "Kind, greife nicht nach den Sternen.",
@@ -120,7 +120,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence uses the imperative \"greife\" and the prepositional phrase \"nach den Sternen,\" which are beyond A1 level."
+    "reason": "The sentence uses the imperative \"greife\" and the prepositional phrase \"nach den Sternen,\" which are beyond CEFR A1 level."
   },
   "de/a1.json|VATER": {
     "sentence": "Wo ist Vater?",
@@ -514,7 +514,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence uses \"auslachen\" (to laugh at someone), which is not an A1-level word, and the context does not match the given meaning of \"JACK\" (a short outer garment)."
+    "reason": "The sentence uses \"auslachen\" (to laugh at someone), which is beyond A1 level, and the context does not clearly match the given meaning of \"JACK\" (a short outer garment)."
   },
   "de/a1.json|NUMMER": {
     "sentence": "Falsche Nummer!",
@@ -875,7 +875,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence \"Zieh dich um.\" uses \"zieh\" in the context of changing clothes (\"sich umziehen\"), not in the given meaning of \"taking something with the hand.\""
+    "reason": "The sentence \"Zieh dich um.\" uses \"zieh\" in the context of changing clothes (\"sich umziehen\"), not in the meaning \"to pull\" as given in the gloss."
   },
   "de/a1.json|GEIST": {
     "sentence": "Bist du ein Geist?",
@@ -1517,7 +1517,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence contains archaic/poetic vocabulary (\"Weib\") and a culturally loaded proverb that is inappropriate for a general-audience learning app."
+    "reason": "The sentence contains archaic/poetic language (\"Weib\") and a culturally loaded, negative proverb that may not suit a general-audience app."
   },
   "de/a1.json|FARBE": {
     "sentence": "Ich brauche Farbe.",
@@ -1606,7 +1606,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence contains complex vocabulary (\"Dissertation\", \"Computersimulation\", \"genetische Aspekte\", \"Entstehung des Lebens\") and structures beyond A1 level."
+    "reason": "The sentence is too complex for CEFR A1 learners (e.g., \"Dissertation,\" \"Computersimulation,\" \"genetische Aspekte,\" \"Entstehung des Lebens\")."
   },
   "de/a1.json|OMA": {
     "sentence": "Oma lässt grüßen.",
@@ -1799,7 +1799,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence uses complex structures (\"ein Vorwand, sein eigenes Leben ein paar Stunden lang zu verlassen\") beyond A1 level and metaphorical language not suitable for beginners."
+    "reason": "The sentence uses complex structures (\"ein Vorwand, sein eigenes Leben ein paar Stunden lang zu verlassen\") beyond A1 level and expresses a metaphorical idea not directly tied to the given meaning of \"KINO.\""
   },
   "de/a1.json|GRÖßE": {
     "sentence": "Welche Größe hast du?",
@@ -2207,7 +2207,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence does not use \"HALTEN\" in the meaning \"ein Mensch nimmt ein Buch in die Hand\" (a person picks up a book)."
+    "reason": "The sentence uses \"halten\" in the sense of \"last\" or \"endure,\" not \"hold\" as in \"take a book in hand.\""
   },
   "de/a1.json|ZURÜCK": {
     "sentence": "Gib es zurück!",
@@ -2720,7 +2720,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence uses \"legen\" in the idiomatic expression \"legen wir los\" (let's start), not in the literal sense of placing a book on a table."
+    "reason": "The sentence uses \"legen\" in the idiomatic expression \"loslegen\" (to start), not in the literal sense of placing something."
   },
   "de/a1.json|DRAUßEN": {
     "sentence": "Warte draußen.",
@@ -2769,7 +2769,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence uses \"scheinen\" in the sense of \"to seem,\" not \"to give off light,\" which does not match the given meaning."
+    "reason": "The sentence uses \"scheinen\" in the sense of \"to seem,\" not in the given meaning \"Licht abgeben\" (to emit light)."
   },
   "de/a1.json|BESTIMMEN": {
     "sentence": "Was bestimmen Adverbien näher?",
@@ -2852,13 +2852,13 @@
     "gate": 2
   },
   "de/a1.json|UMBRINGEN": {
-    "sentence": "Er würde die Spinne nicht umbringen, sondern nach draußen tragen.",
+    "sentence": "Ein mutiger Held würde niemals einen anderen Menschen umbringen.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The word \"umbringen\" (to kill) and the concept of killing a spider are too intense for a general-audience A1-level app."
+    "reason": "The sentence includes the concept of killing, which violates the suitability criteria for a general-audience learning app."
   },
   "de/a1.json|KURZ": {
     "sentence": "Warte kurz!",
@@ -3149,13 +3149,13 @@
     "gate": 2
   },
   "de/a2.json|ANGST": {
-    "sentence": "Ich habe Angst vor Spinnen, weil ich sie ekelig finde.",
+    "sentence": "Ich habe Angst vor Spinnen, weil sie so schnell laufen.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The word \"Angst\" in German means \"fear,\" not \"a thing someone dislikes,\" so it does not match the given gloss."
+    "reason": "The sentence uses \"Angst\" in the standard meaning of \"fear,\" not the glossed meaning of \"something a person dislikes and doesn’t want.\""
   },
   "de/a2.json|IDEE": {
     "sentence": "Ich habe eine Idee.",
@@ -3172,7 +3172,7 @@
     "level": "a2",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The word \"DING\" is not used in the meaning \"Gegenstand oder Sache\" (object or thing), but rather as a colloquial term for a person (\"Ding\" as slang for \"Person\")."
+    "reason": "The word \"DING\" is not appropriate for A2 learners as it is too vague and informal; a clearer noun like \"Mann\" or \"Spieler\" should be used."
   },
   "de/a2.json|AHNUNG": {
     "sentence": "Er hat Null Ahnung.",
@@ -3597,7 +3597,7 @@
     "level": "a2",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence does not use \"Luke\" in the meaning of \"eine kleine Tür nach oben oder unten\" and contains advanced structures (\"macht von sich reden\") beyond A2."
+    "reason": "The sentence does not use \"Luke\" in the meaning of \"eine kleine Tür nach oben oder unten\" and contains advanced vocabulary (\"Amerikaner\", \"fließend Latein spricht\", \"von sich reden\")."
   },
   "de/a2.json|FEIND": {
     "sentence": "Er ist mein Feind.",
@@ -3880,7 +3880,7 @@
     "level": "a2",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence uses \"Töpfern\" (pottery), which is beyond A2 level vocabulary."
+    "reason": "The sentence uses \"Töpfern\" (pottery), which is beyond A2 level, and \"wesentliche Bestandteil\" is also too advanced."
   },
   "de/a2.json|OFFIZIER": {
     "sentence": "Ich bin ein Offizier.",
@@ -252068,7 +252068,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The word \"New\" in the sentence does not match the given meaning \"noch nicht benutzt sein\" (unused/brand new)."
+    "reason": "The word \"New\" in \"New Yorker\" is not used in the meaning \"noch nicht benutzt sein\" (brand new), and \"New Yorker Börse\" is a proper noun that is not typically taught at A1 level."
   },
   "de/a1.json|FEHLEN": {
     "sentence": "Drei fehlen.",
@@ -253056,13 +253056,12 @@
     "gate": 2
   },
   "de/a1.json|PACK": {
-    "sentence": "Ein PACK von Kindern spielt auf dem Schulhof.",
+    "sentence": "Ein buntes Pack spielt auf dem Spielplatz.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "a1",
     "at": "2026-11-30",
-    "gate": 2,
-    "reason": "\"PACK\" in the sense of \"Gruppe von Menschen\" is not a standard A1-level word in German; it is colloquial and potentially negative."
+    "gate": 2
   },
   "de/a1.json|GRAS": {
     "sentence": "Gras ist grün.",
@@ -253337,13 +253336,13 @@
     "gate": 2
   },
   "de/a1.json|AFFÄRE": {
-    "sentence": "Das war eine seltsame Affäre mit dem fehlenden Geld.",
+    "sentence": "Die Politikerin hat eine peinliche Affäre verursacht.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The word \"Affäre\" is too advanced for A1 learners, and the sentence implies a questionable act (missing money) which may be unsuitable for a general-audience app."
+    "reason": "The sentence implies a scandalous or improper relationship (\"Affäre\"), which is inappropriate for a general-audience app."
   },
   "de/a1.json|STIL": {
     "sentence": "Er hat Stil.",
@@ -253378,13 +253377,13 @@
     "gate": 2
   },
   "de/a1.json|KOTZEN": {
-    "sentence": "Nach dem Essen ist ihm so schlecht, dass er fast kotzen muss.",
+    "sentence": "Ich muss kotzen, das Essen ist zu scharf!",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The word \"kotzen\" is too vulgar for a general-audience learning app at A1 level."
+    "reason": "The word \"kotzen\" is too vulgar and inappropriate for a general-audience learning app, despite being A1-level vocabulary."
   },
   "de/a1.json|WUT": {
     "sentence": "Wut ist giftig.",
@@ -253449,7 +253448,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The verb \"flehen\" is too advanced for CEFR A1 learners."
+    "reason": "\"flehen\" is too advanced for A1; \"Überschuss\" and \"sich impfen lassen\" are also above A1 level."
   },
   "de/a1.json|ANGEBLICH": {
     "sentence": "Angeblich lebt sie noch.",
@@ -254108,7 +254107,7 @@
     "level": "a2",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence uses \"umlegen\" in the sense of \"to switch\" (a lever), not in the given meaning of \"to kill.\""
+    "reason": "The sentence does not use \"UMLEGEN\" in the meaning \"eine Person oder einen Gegenstand töten.\""
   },
   "de/a2.json|KÄSE": {
     "sentence": "Er mag Käse.",
@@ -254294,7 +254293,7 @@
     "level": "a2",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence uses \"betragen\" in the sense of \"behave\" (sich betragen), not in the sense of \"amount to\" as given in the gloss."
+    "reason": "The sentence uses \"betragen\" in the sense of \"to behave\" (sich betragen), not in the given meaning of \"to amount to a certain sum or quantity.\""
   },
   "de/a2.json|HEILEN": {
     "sentence": "Wird er heilen?",
@@ -254656,7 +254655,7 @@
     "level": "a2",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence uses \"oberer\" in a spatial sense (\"upper\"), not in the given meaning of \"someone with higher position or authority.\""
+    "reason": "The sentence uses \"oberer\" in a spatial sense (\"upper\"), not in the meaning \"someone with higher position or authority\" as given in the gloss."
   },
   "de/a2.json|ÜBERSEHEN": {
     "sentence": "Das hat er übersehen.",
@@ -256841,7 +256840,7 @@
     "level": "a2",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence contains an insult (\"Ihr seid doch pervers!\") which may not suit a general-audience learning app due to its potentially offensive and negative connotation."
+    "reason": "The sentence uses an insult (\"pervers\") that is inappropriate for a general-audience learning app."
   },
   "de/a2.json|ZUSCHAUER": {
     "sentence": "Die Zuschauer kommen.",
@@ -281111,7 +281110,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The word \"verdammten\" is not A1 level, and the sentence implies strong anger which may not suit a general-audience app."
+    "reason": "The word \"verdammten\" is too strong for A1 learners and may imply blasphemy or strong anger, which is not suitable for a general-audience app."
   },
   "de/a1.json|GRÜNDE": {
     "sentence": "Sie hat ihre Gründe.",
@@ -281538,13 +281537,13 @@
     "gate": 2
   },
   "de/a2.json|DATA": {
-    "sentence": "Die gesammelten DATA helfen uns, das Problem besser zu verstehen.",
-    "source": "mistral",
+    "sentence": "Big Data ist eine große Anhäufung organischen Materials.",
+    "source": "tatoeba",
     "verdict": "reject",
     "level": "a2",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The word \"DATA\" is not a German word and is not appropriate for A2 learners."
+    "reason": "The sentence uses \"organischen Materials\" which is not a standard or appropriate translation of \"data\" and is too advanced for A2 learners."
   },
   "de/a2.json|GÜRTEL": {
     "sentence": "Wo ist mein Gürtel?",
@@ -286005,13 +286004,13 @@
     "gate": 2
   },
   "de/a1.json|SCHÖNEN": {
-    "sentence": "Der neue Anstrich soll das Haus schönen.",
+    "sentence": "Wir können die Stadt mit Blumen schönen.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The word \"schönen\" is not within CEFR A1 for German learners; it is a less common verb."
+    "reason": "\"schönen\" is not a standard A1 word; it's a less common verb (meaning \"to beautify\") and the sentence structure is too advanced for A1."
   },
   "de/a1.json|ENDEN": {
     "sentence": "Das wird nie enden.",
@@ -286436,7 +286435,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The sentence is not in German and \"Dingen\" is not used in the meaning \"für Zeit nehmen.\""
+    "reason": "The sentence is not in German and \"Dingen\" is not used in the given meaning."
   },
   "de/a1.json|SPERREN": {
     "sentence": "Sie mussten die Straße sperren.",
@@ -286623,13 +286622,13 @@
     "gate": 2
   },
   "de/a1.json|DÄMLICH": {
-    "sentence": "Du siehst dämlich aus.",
-    "source": "tatoeba",
+    "sentence": "Das ist aber dämlich von dir!",
+    "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "\"Dämlich\" is not an A1-level word, and the sentence may imply insulting someone."
+    "reason": "The word \"dämlich\" is too informal and not typically introduced at A1 level in standard CEFR curricula for German learners."
   },
   "de/a1.json|SCHALTEN": {
     "sentence": "Schalten wir den Fernseher ab.",
@@ -286889,13 +286888,13 @@
     "gate": 2
   },
   "de/a1.json|BESCHEUERT": {
-    "sentence": "Du bist aber bescheuert!",
-    "source": "mistral",
+    "sentence": "Ich finde das bescheuert.",
+    "source": "tatoeba",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "\"BESCHEUERT\" is not a CEFR A1 word; it's colloquial and inappropriate for a general-audience app."
+    "reason": "\"BESCHEUERT\" is not an A1-level word; it's colloquial and inappropriate for a general-audience app."
   },
   "de/a1.json|BÜRGER": {
     "sentence": "Ich bin US-Bürger.",
@@ -287028,11 +287027,10 @@
   "de/a1.json|ERGREIFEN": {
     "sentence": "Welchen Beruf willst du nach der Schule ergreifen?",
     "source": "tatoeba",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "a1",
     "at": "2026-11-30",
-    "gate": 2,
-    "reason": "The word \"ergreifen\" in the context of choosing a profession is more abstract and not typically introduced at A1 level; it's better suited for A2/B1."
+    "gate": 2
   },
   "de/a1.json|EINZIEHEN": {
     "sentence": "Wir werden einziehen.",
@@ -287059,13 +287057,13 @@
     "gate": 2
   },
   "de/a1.json|ANKLAGE": {
-    "sentence": "Die ANKLAGE gegen sie war nicht fair.",
+    "sentence": "Die Nachbarin macht eine Anklage über die laute Musik am Abend.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The word \"ANKLAGE\" (charge/accusation) does not align with the given meaning \"schlechtes über jemanden sagen\" (speaking badly about someone), and the topic may be too advanced for A1 learners."
+    "reason": "The word \"Anklage\" is too advanced for A1 learners (typically learned at B2/C1) and carries legal connotations (\"accusation\") rather than the simple \"saying bad things\" meaning provided."
   },
   "de/a1.json|AUSSETZEN": {
     "sentence": "Man darf seine Haut nicht zu lange der Sonne aussetzen.",
@@ -287556,13 +287554,13 @@
     "gate": 2
   },
   "de/a1.json|WOMÖGLICH": {
-    "sentence": "Kommt ihr womöglich heute Abend vorbei?",
+    "sentence": "Kommst du womöglich heute Abend zum Essen?",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The word \"womöglich\" is not within CEFR A1 for learners of German."
+    "reason": "\"womöglich\" is not an A1 word; it's more advanced (B2/C1)."
   },
   "de/a1.json|NOTE": {
     "sentence": "Welche Note hast du im Test?",
@@ -287637,7 +287635,7 @@
     "gate": 2
   },
   "de/a1.json|SCHEIßEGAL": {
-    "sentence": "Ob wir heute Pizza oder Pasta essen, ist mir scheißegal!",
+    "sentence": "Ob das Wetter schön ist, das ist mir total scheißegal!",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
@@ -287684,7 +287682,7 @@
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The word \"keinerlei\" is not within CEFR A1 for German learners."
+    "reason": "\"keinerlei\" is not an A1 word; it's more advanced."
   },
   "de/a1.json|VERHÖREN": {
     "sentence": "Die Lehrerin will den Schüler verhören.",
@@ -287912,13 +287910,13 @@
     "gate": 2
   },
   "de/a1.json|WALTEN": {
-    "sentence": "In diesem Land soll die Gerechtigkeit walten.",
+    "sentence": "In diesem Land walten klare Regeln.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "\"walten\" is not an A1 word; \"herrschen\" or \"gelten\" would be more appropriate."
+    "reason": "\"walten\" is not an A1-level word; it is too advanced for this CEFR level."
   },
   "de/a1.json|IDENTITÄT": {
     "sentence": "Ich habe meine Identität verloren.",
@@ -287937,13 +287935,12 @@
     "gate": 2
   },
   "de/a1.json|AUFLEGEN": {
-    "sentence": "Leichte, bewegliche Pulte dienten beim Lesen zum Auflegen der Bücher.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Ich rufe später an, ich muss jetzt den Hörer auflegen.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "a1",
     "at": "2026-11-30",
-    "gate": 2,
-    "reason": "The sentence uses \"Pulte\" (desks) and \"Bücher\" (books), which are A1-level words, but the context of \"Auflegen der Bücher\" (laying books down) does not match the given meaning of \"Auflegen\" as \"putting down the telephone receiver.\""
+    "gate": 2
   },
   "de/a1.json|LANGWEILEN": {
     "sentence": "Wir langweilen uns.",
@@ -288010,13 +288007,13 @@
     "gate": 2
   },
   "de/a2.json|DRECKSKERL": {
-    "sentence": "Der Dreckskerl hat mein Fahrrad absichtlich kaputt gemacht!",
+    "sentence": "Der Typ ist so gemein – ein echter Dreckskerl!",
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "\"DRECKSKERL\" is too vulgar and context-specific for A2 learners and general-audience apps."
+    "reason": "\"Dreckskerl\" is too vulgar and contextually inappropriate for a general-audience learning app at A2 level."
   },
   "de/a2.json|KLAGEN": {
     "sentence": "Sie klagen immer.",
@@ -288691,13 +288688,13 @@
     "gate": 2
   },
   "de/a2.json|NÖRDLICH": {
-    "sentence": "Weiter nördlich führt eine Brücke über den Fluss.",
-    "source": "tatoeba",
+    "sentence": "Die Flagge weht in die nördlich gerichtete Richtung.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "a2",
     "at": "2026-11-30",
     "gate": 2,
-    "reason": "The word \"nördlich\" does not mean \"nach oben gerichtet\" (upward direction), but rather \"northern\" or \"to the north.\""
+    "reason": "The word \"nördlich\" means \"northern\" (direction), not \"pointing upwards,\" and \"nach oben gerichtet\" translates to \"pointing upwards,\" which is not the correct meaning of \"nördlich.\""
   },
   "de/a2.json|SCHACHTEL": {
     "sentence": "Öffne die Schachtel.",
@@ -289738,6 +289735,38 @@
   },
   "it/a2.json|TAPPETO": {
     "sentence": "Ecco il tappeto.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2026-11-30",
+    "gate": 2
+  },
+  "de/a1.json|BEMÜHEN": {
+    "sentence": "Wir bemühen uns.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-30",
+    "gate": 2
+  },
+  "de/a1.json|MITTE": {
+    "sentence": "Ich bin der in der Mitte.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-30",
+    "gate": 2
+  },
+  "de/a1.json|HINLEGEN": {
+    "sentence": "Ich muss mich hinlegen.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2026-11-30",
+    "gate": 2
+  },
+  "de/a2.json|MARKIEREN": {
+    "sentence": "Wirst du deine Wege markieren?",
     "source": "tatoeba",
     "verdict": "pass",
     "level": "a2",
