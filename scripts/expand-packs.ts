@@ -14,6 +14,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSy
 import path from 'node:path'
 import { gunzipSync } from 'node:zlib'
 import { isDeniedGlossToken, letterTokens, loadDenylist, nfcUpper } from './lemma-denylist'
+import { isReintroduceDenied, loadReintroduceDeny } from './lemma-reintroduce'
 import { listedNameRejected, loadNameList, onNameList } from './lemma-names'
 import { isPersonNameGloss } from './name-gloss'
 import {
@@ -75,6 +76,12 @@ type Lemma = { word: string; gloss?: string; synonyms?: string[]; pos?: PackPos 
 
 const DENY = loadDenylist()
 const NAMES = loadNameList()
+// #426: QA-removed lemmas (lemma-reintroduce-deny.txt) must never come back
+// through any expansion path. They join the candidate denylist (hangmanOk /
+// takeExclusive / filterFrRows all match `lang KEY` keys) but stay out of the
+// gloss/chip scans, which keep the profanity denylist only.
+const REINTRODUCE = loadReintroduceDeny()
+const GROW_DENY = new Set([...DENY, ...REINTRODUCE])
 
 const EXTRA_STOP = new Set(
   `
@@ -103,12 +110,15 @@ DANKE GRACIAS THANKS SIR HAUSE DESTA NESTE NESTA DESTES DESTAS TIVE SINTO ESPERO
 )
 
 function okLemma(lang: Lang, raw: string, skipNameList = true): string | null {
-  const word = hangmanOk(lang, raw, DENY)
+  const word = hangmanOk(lang, raw, GROW_DENY)
   if (!word || EXTRA_STOP.has(word)) return null
   if (!isWordOfLang(lang, word)) return null
   // #369 (S4): pt-scoped exclusion — BRA/PENCE/LAS are real words in en/fr
   // but proper nouns in PT and must not come back through expansion.
   if (lang === 'pt' && PT_EXPAND_EXCLUDE.has(word)) return null
+  // #426: a lemma QA already replaced in-slot (#404, ADR 0061 / #361) is not a
+  // valid candidate again — #423 re-appended FLEHEN/BOUGE/CESSO/… this way.
+  if (isReintroduceDenied(word, lang, REINTRODUCE)) return null
   // #366: every language, including fr and it. A listed name is out whatever
   // the gloss would say. Allowlisted homographs (WILL, MERVEILLE) stay.
   if (skipNameList && listedNameRejected(lang, word, NAMES)) return null
@@ -855,8 +865,10 @@ async function runFrequencyLang(
     accept: (word) =>
       !EXTRA_STOP.has(word) &&
       isWordOfLang(lang, word) &&
-      !listedNameRejected(lang, word, NAMES),
-    denylist: DENY,
+      !listedNameRejected(lang, word, NAMES) &&
+      // #426: reintroduce-deny words are not valid candidates (#423 re-appended them)
+      !isReintroduceDenied(word, lang, REINTRODUCE),
+    denylist: GROW_DENY,
     target: TARGET,
     surplus: 40,
   })
@@ -960,8 +972,10 @@ function growFrItFiltered(lang: 'fr' | 'it'): FrFiltered[] {
     (word) =>
       !EXTRA_STOP.has(word) &&
       isWordOfLang(lang, word) &&
-      !listedNameRejected(lang, word, NAMES),
-    DENY,
+      !listedNameRejected(lang, word, NAMES) &&
+      // #426: reintroduce-deny words are not valid grow candidates (#423 re-appended them)
+      !isReintroduceDenied(word, lang, REINTRODUCE),
+    GROW_DENY,
     lang,
   )
   growFrItCache.set(lang, filtered)
@@ -1098,7 +1112,7 @@ async function runGrow(opts: { dryRun: boolean; levels: PackCefr[]; langs: Lang[
         packs[cefr]!.lemmas.map((l) => l.word),
         candidates,
         taken,
-        DENY,
+        GROW_DENY,
       )
       for (const w of plan.appended) {
         breakIndex.delete(foldKey(lang, w))
@@ -1393,7 +1407,7 @@ async function main() {
     const candidates = sourceCandidates(lang, ptAll)
     const byBand: Record<NewCefr, string[]> = { b2: [], c1: [], c2: [] }
     for (const cefr of newLevels) byBand[cefr] = candidates[cefr]
-    const assigned = assignExclusiveBands(lang, frozen, byBand, TARGET, DENY)
+    const assigned = assignExclusiveBands(lang, frozen, byBand, TARGET, GROW_DENY)
     selections[lang] = assigned
 
     for (const cefr of newLevels) {

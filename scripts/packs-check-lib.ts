@@ -23,6 +23,7 @@ import {
 } from '../src/packs/schema'
 import { spoilerContains } from '../src/packs/spoilers'
 import { isDeniedGlossToken, isDeniedLemma, isDeniedTextToken, letterTokens, loadDenylist, nfcUpper, spellingKey } from './lemma-denylist'
+import { isReintroduceDenied, loadReintroduceDeny } from './lemma-reintroduce'
 import { listedNameRejected, loadNameList, onNameList } from './lemma-names'
 import { GATE_VERSION, isCurrentPass } from './example-gate'
 import { aunAsiMismatch, exampleSkipped } from './example-sentences'
@@ -131,6 +132,8 @@ export const SYNONYM_BROKEN = 0.05
 
 const DENY = loadDenylist()
 const NAMES = loadNameList()
+// #426: a lemma QA already replaced in-slot must not ship again (hard fail).
+const REINTRODUCE = loadReintroduceDeny()
 
 export type PackSnapshot = {
   rel: string
@@ -508,6 +511,13 @@ export function validatePack(raw: unknown, file: string): WordPack {
       if (!Array.isArray(e.synonyms)) {
         throw new Error(`${file}: lemmas[${i}].synonyms must be an array`)
       }
+      // #426: an empty chip array is a writer bug, not a unique referent —
+      // writers must omit the key instead of writing `[]` (same for blanks).
+      if (e.synonyms.length === 0) {
+        throw new Error(
+          `${file}: lemmas[${i}].synonyms is an empty array — omit the key for a unique referent`,
+        )
+      }
       if (e.synonyms.length > SYNONYM_CHIP_CAP) {
         throw new Error(
           `${file}: lemmas[${i}] synonyms length ${e.synonyms.length} exceeds cap ${SYNONYM_CHIP_CAP}`,
@@ -515,6 +525,9 @@ export function validatePack(raw: unknown, file: string): WordPack {
       }
       synonyms = e.synonyms.map((s, j) => {
         const raw = assertString(s, `${file}: lemmas[${i}].synonyms[${j}]`)
+        if (!raw.trim()) {
+          throw new Error(`${file}: lemmas[${i}].synonyms[${j}] is blank — omit empty chips (#426)`)
+        }
         // #362 / #366: every pack language is chip-gated — every chip token
         // must be a word of the pack language (Hunspell).
         const reason = invalidSynonymChipReason(
@@ -535,6 +548,11 @@ export function validatePack(raw: unknown, file: string): WordPack {
 
     if (isDeniedLemma(word, DENY, o.lang as string)) {
       throw new Error(`${file}: lemmas[${i}] denylist — lemma "${word}"`)
+    }
+    // #426: a QA-replaced lemma (lemma-reintroduce-deny.txt) must not ship —
+    // #423 grow re-appended several of these as new slots.
+    if (isReintroduceDenied(word, o.lang as string, REINTRODUCE)) {
+      throw new Error(`${file}: lemmas[${i}] reintroduce-deny — lemma "${word}"`)
     }
     for (const tok of letterTokens(gloss)) {
       if (isDeniedGlossToken(tok, o.lang as string, word, DENY)) {
@@ -738,6 +756,24 @@ export const DE_RELATIVE_CLAUSE_GLOSS_RE = /^(?:jemand|etwas)\s*,\s*(?:der|die|d
  */
 export const EN_INFINITIVE_GLOSS_RE = /^to\s/i
 
+/**
+ * #426: a FR Gloss that names a conjugated form of another verb ("forme du
+ * verbe savoir au futur pour 'je'" — the SAURAI shape) defines a verb form,
+ * never a citation-form lemma. High-precision on purpose: the tense/person
+ * word is required, so "forme du verbe loser"-style shipped rows without a
+ * tense marker do not match (already-shipped drifts are out of scope).
+ */
+export const FR_VERB_FORM_GLOSS_RE =
+  /\bforme\s+(?:du|d’un|d'un|d'une)\s+verbe\b[^.;]*\b(?:futur|présent|passé|imparfait|conditionnel|subjonctif|impératif|participe|infinitif)\b/i
+
+/**
+ * #426: the IT twin — "forma del passato remoto del verbo …" (the SCESE
+ * shape). Requires both a tense word and `verbo`, so noun glosses that merely
+ * contain "forma" ("forma d’arte …") do not match.
+ */
+export const IT_VERB_FORM_GLOSS_RE =
+  /\bforma\b[^.;]*\b(?:passato remoto|congiuntivo|imperfetto|presente|condizionale|gerundio|participio|infinito|futuro|imperativo)\b[^.;]*\bverbo\b/i
+
 export function posGlossMismatchErrors(
   rel: string,
   pack: WordPack,
@@ -755,6 +791,15 @@ export function posGlossMismatchErrors(
       if (!L.gloss || !EN_INFINITIVE_GLOSS_RE.test(L.gloss.trimStart())) continue
       errors.push(
         `${rel}: pos-vs-gloss — "${L.word}" is tagged ${L.pos ?? 'none'} but the gloss "${L.gloss}" starts with "to …": retag the POS as verb or reword the Gloss so both describe the same sense (#358)`,
+      )
+    } else if (pack.lang === 'fr' || pack.lang === 'it') {
+      // #426: a verb-form Gloss must not carry a non-verb POS — a conjugated
+      // form is not a citation-form lemma (#360/#361 policy).
+      if (L.pos === 'verb') continue
+      const re = pack.lang === 'fr' ? FR_VERB_FORM_GLOSS_RE : IT_VERB_FORM_GLOSS_RE
+      if (!L.gloss || !re.test(L.gloss)) continue
+      errors.push(
+        `${rel}: pos-vs-gloss — "${L.word}" is tagged ${L.pos ?? 'none'} but the gloss "${L.gloss}" names a verb form: replace the lemma in-slot or reword the Gloss (#426)`,
       )
     }
   }

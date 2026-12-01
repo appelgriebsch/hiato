@@ -1,0 +1,100 @@
+# lemma-reintroduce-deny.txt — QA-removed lemmas that must never come back (#426).
+#
+# --grow appends from the frequency/wordhoard window and consults the profanity
+# denylist (lemma-denylist.txt) and the person-name list, but it did NOT consult the
+# lemmas that pack QA already replaced in-slot (#404, ADR 0061 / #361, #360). Those words
+# were still valid grow candidates, so #423 re-appended them as new slots (FLEHEN, BOUGE,
+# CESSO, SAURAI, ZIEHST, the ADR 0061 IT replacements, …).
+#
+# Format: `lang WORD` (or a global `WORD`), matched on spellingKey (case + DE ß/SS fold),
+# exactly like the scoped lines of lemma-denylist.txt — but this is a SEPARATE file: these
+# words are not profanity/slur/violence content, they are words QA replaced for other
+# reasons (names, brands, clitics, conjugated forms, above-band nouns), so they must not
+# be folded into lemma-denylist.txt. Enforced in okLemma / growFrItFiltered / planGrowBand
+# (scripts/expand-packs.ts) and as a hard fail in packs:check on any shipped hit.
+# Precedent: PT_EXPAND_EXCLUDE (#369). Add a line whenever a QA replacement list lands.
+
+# #404 DE/FR A1 QA — replaced in-slot (de/a1 FLEHEN->TANZEN, fr/a1 BOUGE->NUAGE)
+de FLEHEN
+fr BOUGE
+
+# conjugated verb forms that grow re-appended (#426)
+de ZIEHST
+fr SAURAI
+
+# ADR 0061 / #361 — the 74 IT same-slot replacements (names/titles, brands, English
+# words, clitics/conjugated forms, vulgar items, N1 above-band nouns)
+it ALMA
+it BAMBOLONA
+it BANNER
+it BARBERA
+it BOSS
+it BOY
+it CARE
+it CASTORO
+it CAVALLO
+it CELIA
+it CESSO
+it CHANCE
+it CHIP
+it COGLILA
+it COLA
+it COMFORT
+it COSMO
+it CRICKET
+it DON
+it DORMIR
+it ECSTASY
+it FIFTY
+it FIGARO
+it GANG
+it GONNA
+it HALL
+it INCAZZOSO
+it ISP
+it JEEP
+it JUNIOR
+it KIT
+it LASCIATEMI
+it LEGGERMELO
+it LENE
+it LIX
+it LORD
+it MAGNUM
+it MAYA
+it NEWTON
+it NINO
+it PARCO
+it PARK
+it PENNY
+it PESTALO
+it PISCIONE
+it POLLO
+it PONTE
+it PREMETTA
+it PREMIER
+it PROVIAMOLO
+it REALITY
+it RECORD
+it RIECCOLA
+it RIPARALO
+it ROCK
+it ROLL
+it SAHIB
+it SALOTTO
+it SCESE
+it SET
+it SHERRY
+it SHIMMY
+it SOGNAR
+it STANDARD
+it STANDING
+it STAR
+it TAPPETO
+it TREMENS
+it VERE
+it VICE
+it YANKEE
+it ZARINA
+it ZIG
+it ZUPPA

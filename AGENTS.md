@@ -54,6 +54,16 @@ Exceptions require an explicit allowlist entry **with a reason**:
 aim), `lemma-denylist-gloss-exempt.txt` for gloss-language homographs. An
 entry no rule matches is stale and fails the tests — remove it.
 
+Separate from the content denylist, `scripts/data/lemma-reintroduce-deny.txt`
+(`lang WORD`, `spellingKey` match) lists lemmas that pack QA already replaced
+in-slot (#404, ADR 0061 / #361, #426). It is denied as a **lemma only** —
+`packs:check` fails a shipped hit and `packs:expand --grow` never appends it —
+but it is not content-denied, so gloss/chip/example scans do not see it. Append
+every QA replacement list to it. Related pipeline rules (#426): a shipped
+`synonyms: []` (or a blank chip) fails `packs:check` — omit the key for a
+unique referent — and `packs:extras` merges `family` (fill up to `FAMILY_MAX`,
+never shrink a passing shipped family).
+
 ## Working rules
 
 - Runtime: Bun 1.4.4 (`packageManager`); tests: `bun test`; lint: `bun run lint`

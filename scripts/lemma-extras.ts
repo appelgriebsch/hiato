@@ -214,7 +214,7 @@ function gateIpa(ipa: string): boolean {
   return IPA_FORM_RE.test(v) && v.length <= IPA_MAX
 }
 
-function gateFamilyEntry(lemma: string, entry: string, lang: PackLang): boolean {
+export function gateFamilyEntry(lemma: string, entry: string, lang: PackLang): boolean {
   const raw = entry.normalize('NFC')
   if (!raw || raw.length > 40) return false
   if (spellingKey(raw) === spellingKey(lemma)) return false
@@ -244,6 +244,39 @@ function pickFamily(lemma: string, candidates: readonly string[], lang: PackLang
     if (seen.has(key)) continue
     seen.add(key)
     out.push(c.normalize('NFC'))
+  }
+  return out
+}
+
+/**
+ * #426: merge, never shrink. A shipped `family` that still passes the gates
+ * keeps every member, in place; the freshly extracted `incoming` list only
+ * fills the remaining slots up to FAMILY_MAX. The old code overwrote the
+ * shipped family with the extract, which dropped still-valid members (e.g.
+ * Gewissheit from de/a2 GEWIß) whenever wiktextract returned a shorter list.
+ * Entries that no longer pass the gates are dropped; if nothing passes, the
+ * shipped value is left untouched (callers only write when `incoming` is
+ * non-empty, and `incoming` is itself gate-passed by pickFamily).
+ */
+export function mergeFamily(
+  lemma: string,
+  existing: readonly string[] | undefined,
+  incoming: readonly string[],
+  lang: PackLang,
+): string[] {
+  const seen = new Set<string>()
+  const out: string[] = []
+  for (const list of [existing ?? [], incoming]) {
+    for (const c of list) {
+      if (out.length >= FAMILY_MAX) return out
+      if (typeof c !== 'string') continue
+      if (!gateFamilyEntry(lemma, c, lang)) continue
+      const raw = c.normalize('NFC')
+      const key = nfcUpper(raw)
+      if (seen.has(key)) continue
+      seen.add(key)
+      out.push(raw)
+    }
   }
   return out
 }
@@ -457,6 +490,27 @@ async function main() {
       }
     }
 
+    // #426: the shipped family is merged with the extract (fill only, never
+    // shrink — see mergeFamily), so the gate log and the pack must both record
+    // the merged value (checkExtrasGate requires them to match exactly).
+    const shippedFamily = new Map<string, string[] | undefined>()
+    if (!dryRun) {
+      for (const cefr of levelFilter) {
+        const file = path.join(PACKS, lang, `${cefr}.json`)
+        if (!existsSync(file)) continue
+        const pack = JSON.parse(readFileSync(file, 'utf8')) as WordPack
+        for (const L of pack.lemmas) shippedFamily.set(nfcUpper(L.word), L.family)
+      }
+    }
+    const mergedFamily = new Map<string, string[]>()
+    for (const l of lemmas) {
+      const key = nfcUpper(l.word)
+      const r = result.get(key)
+      if (!r?.family?.length) continue
+      const merged = mergeFamily(l.word, shippedFamily.get(key), r.family, lang)
+      if (merged.length) mergedFamily.set(key, merged)
+    }
+
     // Gate log entries + pack rewrite.
     let ipaCount = 0
     let familyCount = 0
@@ -475,9 +529,10 @@ async function main() {
         }
         ipaCount += 1
       }
-      if (r.family?.length) {
+      const merged = mergedFamily.get(key)
+      if (merged) {
         log[extrasGateKey(lang, l.word, 'family')] = {
-          value: r.family,
+          value: merged,
           source: r.familySource ?? 'wiktextract',
           verdict: 'pass',
           gate: EXTRAS_GATE_VERSION,
@@ -502,8 +557,11 @@ async function main() {
             L.ipa = r.ipa
             changed += 1
           }
-          if (r.family?.length && JSON.stringify(L.family ?? null) !== JSON.stringify(r.family)) {
-            L.family = r.family
+          // #426: merge the extract into the shipped family (fill only) —
+          // never overwrite a passing family with a shorter extract list.
+          const merged = mergedFamily.get(nfcUpper(L.word))
+          if (merged && JSON.stringify(L.family ?? null) !== JSON.stringify(merged)) {
+            L.family = merged
             changed += 1
           }
         }

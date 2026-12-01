@@ -59,13 +59,75 @@ describe('packs:check pos-vs-gloss heuristic (#357)', () => {
     expect(errors[0]).toContain('TRIBUN')
   })
 
-  test('other languages are not scanned', () => {
+  test('fr glosses without a verb-form marker are not scanned (#426)', () => {
     const p = pack({
       lang: 'fr',
       cefr: 'c1',
       lemmas: [{ word: 'X', gloss: 'quelqu’un, qui fait des choses.', pos: 'verb' }],
     })
     expect(posGlossMismatchErrors('fr/c1.json', p)).toEqual([])
+  })
+})
+
+describe('packs:check pos-vs-gloss FR/IT verb-form Gloss (#426)', () => {
+  test('SAURAI-shaped FR row (verb-form gloss, non-verb POS) fails; verb POS passes', () => {
+    const p = pack({
+      lang: 'fr',
+      cefr: 'a2',
+      lemmas: [
+        { word: 'SAURAI', gloss: "forme du verbe savoir au futur pour 'je'", pos: 'adjective' },
+        { word: 'ALLER', gloss: "forme du verbe aller au futur pour 'je'", pos: 'verb' },
+      ],
+    })
+    const errors = posGlossMismatchErrors('fr/a2.json', p)
+    expect(errors.length).toBe(1)
+    expect(errors[0]).toContain('SAURAI')
+  })
+
+  test('SCESE-shaped IT row (passato remoto + verbo, noun POS) fails', () => {
+    const p = pack({
+      lang: 'it',
+      cefr: 'b2',
+      lemmas: [
+        {
+          word: 'SCESE',
+          gloss: 'forma del passato remoto del verbo che indica movimento verso il basso.',
+          pos: 'noun',
+        },
+      ],
+    })
+    const errors = posGlossMismatchErrors('it/b2.json', p)
+    expect(errors.length).toBe(1)
+    expect(errors[0]).toContain('SCESE')
+  })
+
+  test('a verb-form gloss without a tense word does not match; plain noun glosses pass', () => {
+    const p = pack({
+      lang: 'fr',
+      cefr: 'b1',
+      lemmas: [
+        { word: 'LOS', gloss: 'forme du verbe loser', pos: 'noun' },
+        { word: 'ROND', gloss: 'de forme circulaire.', pos: 'noun' },
+      ],
+    })
+    expect(posGlossMismatchErrors('fr/b1.json', p)).toEqual([])
+    const it = pack({
+      lang: 'it',
+      cefr: 'a2',
+      lemmas: [{ word: 'POESIA', gloss: 'forma d’arte che usa parole.', pos: 'noun' }],
+    })
+    expect(posGlossMismatchErrors('it/a2.json', it)).toEqual([])
+  })
+
+  test('missing pos on a verb-form gloss fails too', () => {
+    const p = pack({
+      lang: 'fr',
+      cefr: 'a2',
+      lemmas: [{ word: 'SAURAI', gloss: "forme du verbe savoir au futur pour 'je'" }],
+    })
+    const errors = posGlossMismatchErrors('fr/a2.json', p)
+    expect(errors.length).toBe(1)
+    expect(errors[0]).toContain('tagged none')
   })
 })
 
@@ -515,6 +577,76 @@ describe('packs:check text-field denylist (#363)', () => {
         'en/a1.json',
       ),
     ).toThrow(/denylist — gloss/)
+  })
+})
+
+describe('packs:check reintroduce-deny (#426)', () => {
+  test('a QA-replaced lemma fails the pack (de FLEHEN, fr BOUGE, it CESSO, fr SAURAI)', () => {
+    for (const [lang, word, gloss] of [
+      ['de', 'FLEHEN', 'inständig bitten.'],
+      ['fr', 'BOUGE', 'change de place.'],
+      ['it', 'CESSO', 'luogo per i bisogni.'],
+      ['fr', 'SAURAI', "forme du verbe savoir au futur pour 'je'"],
+    ] as const) {
+      expect(() =>
+        validatePack(
+          pack({ lang, cefr: 'a1', lemmas: [{ word, gloss, pos: 'verb' as const }] }),
+          `${lang}/a1.json`,
+        ),
+      ).toThrow(/reintroduce-deny/)
+    }
+  })
+
+  test('the same word in another language is not blocked (scoping)', () => {
+    const p = validatePack(
+      pack({
+        lang: 'es',
+        cefr: 'a1',
+        lemmas: [{ word: 'PONTE', gloss: 'un puente' }],
+      }),
+      'es/a1.json',
+    )
+    expect(p.lemmas[0]?.word).toBe('PONTE')
+  })
+})
+
+describe('packs:check empty Synonym chips (#426)', () => {
+  test('synonyms: [] fails — writers must omit the key for a unique referent', () => {
+    expect(() =>
+      validatePack(
+        pack({
+          lang: 'de',
+          cefr: 'a1',
+          lemmas: [{ word: 'WACHEN', gloss: 'nicht schlafen und aufmerksam sein.', synonyms: [] }],
+        }),
+        'de/a1.json',
+      ),
+    ).toThrow(/synonyms is an empty array/)
+  })
+
+  test('a blank chip string fails', () => {
+    expect(() =>
+      validatePack(
+        pack({
+          lang: 'de',
+          cefr: 'a1',
+          lemmas: [{ word: 'WACHEN', gloss: 'nicht schlafen und aufmerksam sein.', synonyms: ['  '] }],
+        }),
+        'de/a1.json',
+      ),
+    ).toThrow(/blank|empty/)
+  })
+
+  test('omitting the synonyms key still passes (unique referent allowed)', () => {
+    const p = validatePack(
+      pack({
+        lang: 'de',
+        cefr: 'a1',
+        lemmas: [{ word: 'WACHEN', gloss: 'nicht schlafen und aufmerksam sein.' }],
+      }),
+      'de/a1.json',
+    )
+    expect(p.lemmas[0]?.synonyms).toBeUndefined()
   })
 })
 

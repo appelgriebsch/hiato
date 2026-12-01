@@ -86,6 +86,36 @@ describe('expand-packs --grow --dry-run (fixture candidates, ADR 0058 / #328)', 
     expect(snapshotPacks()).toEqual(before)
   })
 
+  test('reintroduce-deny words are dropped from the grow plan (#426)', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'hiato-grow-deny-'))
+    // ALMA and TREMENS are on scripts/data/lemma-reintroduce-deny.txt (ADR 0061
+    // IT replacements) and are not shipped, so only the deny file can drop them;
+    // ZYXWVQ is a clean control candidate.
+    const candidates: Record<string, string[]> = {
+      'it/a1': ['ALMA', 'TREMENS', 'ZYXWVQ'],
+    }
+    const fixture = path.join(dir, 'candidates.json')
+    writeFileSync(fixture, JSON.stringify(candidates))
+
+    const before = snapshotPacks()
+    const res = spawnSync(
+      'bun',
+      ['scripts/expand-packs.ts', '--grow', '--dry-run', '--lang=it', '--levels=a1'],
+      {
+        cwd: REPO,
+        env: { ...process.env, HIATO_GROW_CANDIDATES: fixture },
+        encoding: 'utf8',
+        timeout: 180_000,
+      },
+    )
+    expect(res.status).toBe(0)
+    expect(res.stderr).not.toContain('Error')
+    // Only the control candidate survives into the capacity count.
+    expect(res.stdout).toMatch(/it\/a1: existing \d+, capacity 1,/)
+    expect(res.stdout).toMatch(/\| it\/a1 \| \d+ \| 1 \| \d+ \| \d+ \| 1 \|/)
+    expect(snapshotPacks()).toEqual(before)
+  })
+
   test('--levels=a1 scopes the run to one band and never counts higher-level items for it', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'hiato-grow-levels-'))
     // One candidate that is already shipped in en/a2 (a higher level): it must
