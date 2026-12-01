@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
-import { mistralFallback, toSlashIpa } from './lemma-extras'
+import { mergeFamily, mistralFallback, toSlashIpa } from './lemma-extras'
 import { installFixtureSpellersFromDir, resetDicts } from './lang-membership'
 import { nfcUpper } from './lemma-denylist'
+import { FAMILY_MAX } from '../src/packs/schema'
 
 describe('lemma-extras toSlashIpa (wiktextract broad [..] -> narrow /../, ADR 0055)', () => {
   test('rewrites brackets to slashes', () => {
@@ -30,6 +31,39 @@ function stubMistralReply(content: string): void {
       headers: { 'Content-Type': 'application/json' },
     })) as typeof fetch
 }
+
+describe('lemma-extras mergeFamily (#426 — never shrink a passing family)', () => {
+  beforeAll(() => installFixtureSpellersFromDir())
+  afterAll(() => resetDicts())
+
+  test('keeps every passing existing member and fills from the extract up to FAMILY_MAX', () => {
+    // fixture en words: hello world hotel computer email Dad
+    const merged = mergeFamily('HOTEL', ['world'], ['hello', 'world', 'computer'], 'en')
+    expect(merged).toEqual(['world', 'hello', 'computer'])
+  })
+
+  test('a longer passing existing family is never overwritten by a shorter extract', () => {
+    const merged = mergeFamily('HOTEL', ['world', 'hello', 'computer'], ['hello'], 'en')
+    expect(merged).toEqual(['world', 'hello', 'computer'])
+  })
+
+  test('existing members that no longer pass the gates are dropped, extract fills in', () => {
+    // 'zzz' is not a word of en; the lemma-equal 'hotel' entry is dropped too
+    const merged = mergeFamily('HOTEL', ['world', 'zzz', 'hotel'], ['hello'], 'en')
+    expect(merged).toEqual(['world', 'hello'])
+  })
+
+  test('the merge is capped at FAMILY_MAX', () => {
+    const merged = mergeFamily('HOTEL', ['world'], ['hello', 'computer', 'email', 'Dad'], 'en')
+    expect(merged.length).toBe(FAMILY_MAX)
+    expect(merged).toEqual(['world', 'hello', 'computer'])
+  })
+
+  test('undefined existing family behaves like the plain extract pick', () => {
+    const merged = mergeFamily('HOTEL', undefined, ['hello', 'world'], 'en')
+    expect(merged).toEqual(['hello', 'world'])
+  })
+})
 
 describe('lemma-extras mistralFallback', () => {
   beforeAll(() => installFixtureSpellersFromDir())
