@@ -49,3 +49,25 @@ describe('#369 W8: name-gate call sites in expand-packs.ts', () => {
     expect(bodyOf(/function okLemma\(/)).toContain('PT_EXPAND_EXCLUDE')
   })
 })
+
+describe('#426: reintroduce-deny call sites in expand-packs.ts', () => {
+  test('okLemma rejects a reintroduce-deny word via isReintroduceDenied', () => {
+    expect(bodyOf(/function okLemma\(/)).toContain('isReintroduceDenied(')
+  })
+
+  test('the --grow FR/IT filter (growFrItFiltered) rejects a reintroduce-deny word', () => {
+    expect(bodyOf(/function growFrItFiltered\(/)).toContain('isReintroduceDenied(')
+  })
+
+  test('the FR/IT selectFrBands accept predicate rejects a reintroduce-deny word', () => {
+    const m = /accept: \(word\) =>/.exec(SRC)
+    if (!m) throw new Error('accept predicate missing from expand-packs.ts')
+    const window = SRC.slice(m.index, m.index + 400)
+    expect(window).toContain('!isReintroduceDenied(')
+  })
+
+  test('grow candidates are planned against the merged GROW_DENY set', () => {
+    expect(SRC).toContain('const GROW_DENY = new Set([...DENY, ...REINTRODUCE])')
+    expect(bodyOf(/const plan = planGrowBand\(/, 400)).toContain('GROW_DENY')
+  })
+})

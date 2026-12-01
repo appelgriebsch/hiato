@@ -405,3 +405,426 @@ fr|AVOIR|verb	gloss "posséder quelque chose" is the verb; wordhoard noun (an as
 fr|NUAGE|noun	#401 in-slot replacement (was BOUGE): wordhoard lists adjective, the shipped gloss "eau en l’air, blanche ou grise" is the noun
 de|TANZEN|verb	#401 in-slot replacement (was FLEHEN): wordhoard noun (the dance) contradicts the shipped verb gloss
 fr|BLAGUE|noun	#423 review in-slot replacement (was STREET): wordhoard lists only ADJ; the gloss "chose qu.on dit pour faire rire" is the noun
+
+# lang|WORD|pos	reason — hand-reviewed POS corrections (#357): the licensed
+# source pos contradicts the shipped gloss meaning. posSourceInfo and
+# checkLemmaPos both honour these, so build-lemma-pos.ts keeps them.
+# wordhoard lists only ADV for the colour reading; the shipped gloss is the adjective "blue".
+de|BLAU|adjective	wordhoard has only ADV; pack gloss is the colour adjective
+# Plural noun "Flecken" (stains), gloss is the noun meaning; wordhoard row is the verb.
+de|FLECKEN|noun	gloss "unregelmäßige Verfärbungen" is the noun plural
+# Siegel = seal (noun); wordhoard picked the verb siegeln.
+de|SIEGEL|noun	gloss "amtliches Zeichen auf einem Dokument" is the noun
+# Tribun = public speaker/office holder (noun); wordhoard picked the verb.
+de|TRIBUN|noun	gloss "jemand, der in der Öffentlichkeit spricht" is the noun
+# Ansteuer = monetary contribution (noun).
+de|ANSTEUER|noun	gloss "Geldbetrag zur Unterstützung" is the noun
+# jugendlich is primarily an adjective; wordhoard's spurious NOUN won the priority pick.
+de|JUGENDLICH|adjective	primary reading is the adjective
+# kochen is the verb; the spurious wordhoard NOUN (the activity) won the priority pick.
+de|KOCHEN|verb	gloss "Speisen durch Hitze zubereiten" is the verb
+# stöhnen is the verb; spurious NOUN won the priority pick.
+de|STÖHNEN|verb	gloss "laut oder hörbar ausatmen" is the verb
+# glatt is primarily the adjective; wordhoard VERB won over ADJ.
+de|GLATT|adjective	gloss "ohne Unebenheiten" is the adjective
+# Wunden = wounds (noun plural); wordhoard ADJ/VERB won.
+de|WUNDEN|noun	gloss "Verletzungen der Haut" is the noun plural
+# vergeuden is the verb; spurious NOUN won the priority pick.
+de|VERGEUDEN|verb	gloss "etwas sinnlos verschwenden" is the verb
+# süchtig is the adjective; wordhoard ADV/ADJ pick went wrong in the map.
+de|SÜCHTIG|adjective	gloss "kann nicht mehr ohne etwas leben" is the adjective
+# andauernd is an adverb/participle, not a verb lemma.
+de|ANDAUERND|adverb	gloss "ohne Unterbrechung" is adverbial
+# Participles shipped as lemmas; the relative-clause glosses are adjective definitions.
+de|GEMACHT|adjective	"etwas, das … wurde" gloss is a participial adjective
+de|KOCHEND|adjective	"etwas, das gerade heiß wird" is a participial adjective
+de|VERBRANNT|adjective	"etwas, das durch Feuer zerstört wurde" is a participial adjective
+de|NÄHR|adjective	"etwas, das der Versorgung dient" is a participial adjective
+
+# en — #358 POS-vs-gloss QA: the CEFR-J/Octanove priority pick (noun first) contradicted
+# the shipped gloss; the shipped sense is the verb (or, for LIVING, the noun).
+en|ANNEX|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|ANSWER|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|BATTER|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|BLURT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|BOOST|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|BRAG|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|BRAKE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|BROOD|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|BURN|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|CARE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|CARPOOL|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|CATCH|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|CHANGE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|CHUCKLE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|CLIMB|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|COMPRESS|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|COOK|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|CORRELATE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|COVER|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|CRUSH|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|CRY|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DAYDREAM|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DAZZLE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DECREASE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DELAY|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DIGEST|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DIG|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DISLIKE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DISREGARD|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DIVE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DOZE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DRAIN|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DRIBBLE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DRIVE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|DROOP|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|END|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|ERECT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|ESCAPE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|EXAGGERATE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|EXTRACT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|FIDDLE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|FIGHT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|FINISH|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|FIX|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|FLOAT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|FLOW|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|FLUTTER|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|FLY|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|FOLD|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|FRY|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|FUME|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|GAIN|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|GASP|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|GLIDE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|GRASP|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|GROOM|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|GUSH|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|HACK|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|HANDLE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|HAUNT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|HIJACK|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|HOLD|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|HONE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|HONK|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|HOP|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|HURRY|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|IMPLEMENT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|INCENSE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|INSULT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|KICK|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|KISS|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|KNOCK|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|LEAD|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|LIFT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|LIVING|noun	#358 review: example "He earns a living." ships the noun sense, gloss rewritten to match
+en|LOOK|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|MEASURE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|MENTION|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|MIMIC|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|MISS|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|MOCK|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|MONITOR|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|MOOR|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|MOVE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|MUMBLE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|MUTTER|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|NEGLECT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|NOD|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|NOTICE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|PACK|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|PASS|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|PLAY|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|PLUNGE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|PRACTICE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|QUIVER|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|RATE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|REBOUND|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|RECALL|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|RELEASE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|REPAIR|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|REPLY|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|RETURN|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|REVIEW|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|RIDE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|RUN|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|RUSTLE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SACRIFICE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SAP|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SCRAMBLE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SCREAM|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SEARCH|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SHAKE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SHOUT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SINK|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SKATE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SLIDE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SMELL|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SMILE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SPELL|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SPLIT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SPREAD|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|STRAY|adjective	#358 review: example "stray dogs" and chips use the adjective sense; gloss rewritten to match
+en|SPROUT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|STAND|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|START|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|STOP|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SUPPORT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SURF|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SWAP|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|SWIM|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|THROW|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|TOUCH|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|TREAD|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|TRY|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|TURN|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|UNDERLINE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|VISIT|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|VOTE|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|WALK|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|WATCH|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|WEEP|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|WISH|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+en|WORRY|verb	#358 review: shipped gloss/example use the verb sense; source priority pick contradicted the gloss
+
+# fr (#360): pack POS corrected to match the shipped gloss, or reviewed pos for a replacement lemma.
+fr|JACK|noun	pack gloss defines the noun; wordhoard priority pick said verb (#360)
+fr|LEVER|verb	pack gloss defines the verb; wordhoard priority pick said noun (#360)
+fr|RANGER|verb	pack gloss defines the verb; wordhoard priority pick said noun (#360)
+fr|PAR|adverb	pack gloss defines the adverb; wordhoard priority pick said adjective (#360)
+fr|BRAVE|adjective	pack gloss defines the adjective; wordhoard priority pick said noun (#360)
+fr|CAVE|noun	pack gloss defines the noun; wordhoard priority pick said adjective (#360)
+fr|CLINIQUE|noun	pack gloss defines the noun; wordhoard priority pick said adjective (#360)
+fr|SABLE|noun	pack gloss defines the noun; wordhoard priority pick said adjective (#360)
+fr|AIDE|noun	pack gloss defines the noun; wordhoard priority pick said verb (#360)
+fr|ROMAN|noun	pack gloss defines the noun; wordhoard priority pick said verb (#360)
+fr|CRUE|adjective	pack gloss defines the adjective; wordhoard priority pick said noun (#360)
+fr|CHI|noun	pack gloss defines the noun; wordhoard priority pick said verb (#360)
+fr|NINJA|noun	pack gloss defines the noun; wordhoard priority pick said adverb (#360)
+fr|MARTINI|noun	pack gloss defines the noun; wordhoard priority pick said verb (#360)
+fr|DRIVER|noun	pack gloss defines the noun; wordhoard priority pick said verb (#360)
+fr|OLYMPE|noun	pack gloss defines the noun; wordhoard priority pick said adverb (#360)
+fr|KAISER|noun	pack gloss defines the noun; wordhoard priority pick said verb (#360)
+fr|CHARDONNAY|noun	pack gloss defines the noun; wordhoard priority pick said verb (#360)
+fr|JÉSUITE|noun	pack gloss defines the noun; wordhoard priority pick said adjective (#360)
+fr|AMPUTÉ|noun	pack gloss defines the noun; wordhoard priority pick said adjective (#360)
+fr|SKIPPER|noun	pack gloss defines the noun; wordhoard priority pick said verb (#360)
+fr|PECTORAL|adjective	pack gloss defines the adjective; wordhoard priority pick said noun (#360)
+fr|FUGU|noun	pack gloss defines the noun; wordhoard priority pick said verb (#360)
+fr|ALIM|noun	pack gloss defines the noun; wordhoard priority pick said verb (#360)
+fr|GABLE|noun	pack gloss defines the noun; wordhoard priority pick said adjective (#360)
+fr|SAMURAI|noun	pack gloss defines the noun; wordhoard priority pick said adjective (#360)
+fr|HAWAÏEN|adjective	pack gloss defines the adjective; wordhoard priority pick said noun (#360)
+fr|TERIYAKI|noun	pack gloss defines the noun; wordhoard priority pick said adjective (#360)
+fr|COUVERT|adjective	pack gloss is the adjective "couvert" (covered/protected); wordhoard pick said noun (#360)
+fr|FRANCHIR|verb	#360 replacement lemma in fr/a1; pos from the reviewed gloss (wordhoard row: none)
+fr|RASER|verb	#360 replacement lemma in fr/a1; pos from the reviewed gloss (wordhoard row: none)
+fr|REPOUSSER|verb	#360 replacement lemma in fr/a1; pos from the reviewed gloss (wordhoard row: none)
+fr|FORMATION|noun	#360 replacement lemma in fr/a1; pos from the reviewed gloss (wordhoard row: none)
+fr|GENTLEMAN|noun	#360 replacement lemma in fr/a1; pos from the reviewed gloss (wordhoard row: none)
+fr|TENDANCE|noun	#360 replacement lemma in fr/a1; pos from the reviewed gloss (wordhoard row: none)
+fr|SILENCIEUX|adjective	#360 replacement lemma in fr/a1; pos from the reviewed gloss (wordhoard row: none)
+fr|DISTRAIRE|verb	#360 replacement lemma in fr/a1; pos from the reviewed gloss (wordhoard row: none)
+fr|BLÂMER|verb	#360 replacement lemma in fr/a2; pos from the reviewed gloss (wordhoard row: none)
+fr|VÔTRE|noun	#360 replacement lemma in fr/a2; pos from the reviewed gloss (wordhoard row: none)
+fr|FROTTER|verb	#360 replacement lemma in fr/a2; pos from the reviewed gloss (wordhoard row: none)
+fr|LAID|adjective	#360 replacement lemma in fr/a2; pos from the reviewed gloss (wordhoard row: none)
+fr|PRÉSERVER|verb	#360 replacement lemma in fr/a2; pos from the reviewed gloss (wordhoard row: none)
+fr|ASPIRER|verb	#360 replacement lemma in fr/a2; pos from the reviewed gloss (wordhoard row: none)
+fr|CAMPUS|noun	#360 replacement lemma in fr/a2; pos from the reviewed gloss (wordhoard row: none)
+fr|GALERIE|noun	#360 replacement lemma in fr/a2; pos from the reviewed gloss (wordhoard row: none)
+fr|ÉLÉGANT|adjective	#360 replacement lemma in fr/a2; pos from the reviewed gloss (wordhoard row: none)
+fr|ANIMER|verb	#360 replacement lemma in fr/a2; pos from the reviewed gloss (wordhoard row: none)
+fr|CORRIGER|verb	#360 replacement lemma in fr/a2; pos from the reviewed gloss (wordhoard row: none)
+fr|ANÉANTIR|verb	#360 replacement lemma in fr/b1; pos from the reviewed gloss (wordhoard row: none)
+fr|FRINGUE|noun	#360 replacement lemma in fr/b1; pos from the reviewed gloss (wordhoard row: none)
+fr|BOUM|noun	#360 replacement lemma in fr/b1; pos from the reviewed gloss (wordhoard row: none)
+fr|RANCH|noun	#360 replacement lemma in fr/b1; pos from the reviewed gloss (wordhoard row: none)
+fr|ISOLÉ|adjective	#360 replacement lemma in fr/b1; pos from the reviewed gloss (wordhoard row: none)
+fr|GRAIN|noun	#360 replacement lemma in fr/b1; pos from the reviewed gloss (wordhoard row: none)
+fr|SOLITUDE|noun	#360 replacement lemma in fr/b1; pos from the reviewed gloss (wordhoard row: none)
+fr|DÉGUISER|verb	#360 replacement lemma in fr/b1; pos from the reviewed gloss (wordhoard row: none)
+fr|FIABLE|adjective	#360 replacement lemma in fr/b1; pos from the reviewed gloss (wordhoard row: none)
+fr|SOBRE|adjective	#360 replacement lemma in fr/b1; pos from the reviewed gloss (wordhoard row: none)
+fr|CONFESSER|verb	#360 replacement lemma in fr/b2; pos from the reviewed gloss (wordhoard row: none)
+fr|RÉSUMER|verb	#360 replacement lemma in fr/b2; pos from the reviewed gloss (wordhoard row: none)
+fr|FAUCHER|verb	#360 replacement lemma in fr/b2; pos from the reviewed gloss (wordhoard row: none)
+fr|CLEAN|adjective	#360 replacement lemma in fr/b2; pos from the reviewed gloss (wordhoard row: none)
+fr|CAROTTE|noun	#360 replacement lemma in fr/b2; pos from the reviewed gloss (wordhoard row: none)
+fr|ENDORMIE|adjective	#360 replacement lemma in fr/b2; pos from the reviewed gloss (wordhoard row: none)
+fr|GRENIER|noun	#360 replacement lemma in fr/b2; pos from the reviewed gloss (wordhoard row: none)
+fr|ALTERNATIF|adjective	#360 replacement lemma in fr/b2; pos from the reviewed gloss (wordhoard row: none)
+fr|DÉCORER|verb	#360 replacement lemma in fr/b2; pos from the reviewed gloss (wordhoard row: none)
+fr|GELÉE|noun	#360 replacement lemma in fr/b2; pos from the reviewed gloss (wordhoard row: none)
+fr|SAMOURAÏ|noun	#360 replacement lemma in fr/b2; pos from the reviewed gloss (wordhoard row: none)
+fr|CUILLÈRE|noun	#360 replacement lemma in fr/b2; pos from the reviewed gloss (wordhoard row: none)
+fr|POGNON|noun	#360 replacement lemma in fr/b2; pos from the reviewed gloss (wordhoard row: none)
+fr|INITIATION|noun	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|DÉFICIT|noun	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|AVALANCHE|noun	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|GOUTTIÈRE|noun	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|NÉGOCIABLE|adjective	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|MŒURS|noun	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|DÉPENS|noun	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|RÉGLAGE|noun	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|CÉSARIEN|adjective	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|POTIN|noun	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|EXTINCTEUR|noun	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|SOLIDAIRE|adjective	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|DANCING|noun	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|FAISEUR|noun	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|MIXTE|adjective	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|ENTRAVER|verb	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|CRYPTE|noun	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|TERMINUS|noun	#360 replacement lemma in fr/c1; pos from the reviewed gloss (wordhoard row: none)
+fr|SPLASH|noun	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|CROUPE|noun	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|GRISANT|adjective	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|FOUDROYANT|adjective	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|DÉLAISSER|verb	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|LINÉAIRE|adjective	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|OBLIGEANCE|noun	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|CLÉMENTINE|noun	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|ÉCORCHURE|noun	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|COMMUNIER|verb	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|MEUBLER|verb	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|RACCORDER|verb	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|EXPORTER|verb	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|INHÉRENT|adjective	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|CHALOUPE|noun	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|GIFLE|noun	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|LOYALEMENT|adverb	#360 replacement lemma in fr/c2; pos from the reviewed gloss (wordhoard row: none)
+fr|MISS|noun	pack gloss "appellation pour une jeune femme" is the noun title; wordhoard pick said verb (#360)
+# --- #361 IT pack QA ---
+it|CAPITE|adjective	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adjective); ships the adjective reading
+it|SCIOGLIERE|verb	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row verb); ships the verb reading
+it|IPPOPOTAMO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|NIPOTINO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|BARBONCINO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|INCALZARE|verb	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row verb); ships the verb reading
+it|RACCORDO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|CALVIZIE|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|CUTICOLA|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|ECONOMO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|TALMENTE|adverb	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adverb); ships the adverb reading
+it|SPINTA|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|SILENZIOSO|adjective	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adjective); ships the adjective reading
+it|AVVERSARIO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|CERTEZZA|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|GIALLO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|CALCOLO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|ASSALIRE|verb	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row verb); ships the verb reading
+it|TRILLO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|REPULSIONE|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|LIMBO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|RACIMOLARE|verb	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row verb); ships the verb reading
+it|VIGNETO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|STABILITÀ|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|ZITTIRE|verb	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row verb); ships the verb reading
+it|SCOMPIGLIO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|SCEGLINE|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|BIDELLO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|RISALTARE|verb	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row verb); ships the verb reading
+it|SAPUTELLO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|WURSTEL|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|SPUNTO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|LAMPADARIO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|FUTILE|adjective	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adjective); ships the adjective reading
+it|SFRATTARE|verb	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row verb); ships the verb reading
+it|INSULSO|adjective	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adjective); ships the adjective reading
+it|COALIZIONE|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|TRACHEA|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|TARANTOLA|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|LIBANESE|adjective	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adjective); ships the adjective reading
+it|VERSATILE|adjective	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adjective); ships the adjective reading
+it|FUSOLIERA|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|SOGGETTIVO|adjective	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adjective); ships the adjective reading
+it|TACITURNO|adjective	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adjective); ships the adjective reading
+it|REDIVIVO|adjective	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adjective); ships the adjective reading
+it|VERNICIARE|verb	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row verb); ships the verb reading
+it|LETAMAIO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|TROMBOSI|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|SUDARIO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|STOCCAGGIO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|PANTOMIMO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|AVARIARE|verb	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row verb); ships the verb reading
+it|PLEURA|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|SALNITRO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|SINODO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|COAUTORE|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|IMBONITORE|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|ALTIPIANO|noun	#361 replacement: gloss is the noun reading; wordhoard priority row is adjective
+it|LUMIERA|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|GIULIVO|adjective	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adjective); ships the adjective reading
+it|CONFETTURA|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|SOLARO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|TOLUENE|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|FUSILLO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|SUPPLÌ|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|INCLEMENTE|adjective	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adjective); ships the adjective reading
+it|TRAC|noun	#361 replacement: gloss is the noun reading; wordhoard priority row is adjective
+it|VASAIO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|BOMA|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|IMPERVIO|adjective	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adjective); ships the adjective reading
+it|PULZELLA|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row noun); ships the noun reading
+it|ZUAVO|adjective	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row adjective); ships the adjective reading
+it|CARINO|adjective	#361: gloss "che fa venir voglia di abbracciarlo" is the adjective
+it|SUBITO|adverb	#361: gloss "senza aspettare" is the adverb
+it|ASPETTATO|adjective	#361: participle used as adjective in the gloss
+it|ONESTO|adjective	#361: gloss "che non mente" is the adjective
+it|VESTITO|noun	#361: gloss "ciò che si mette addosso" is the noun
+it|CURIOSO|adjective	#361: gloss "che prova interesse" is the adjective
+it|ASSOLUTO|adjective	#361: gloss "che non ha limiti" is the adjective
+it|UNIFORME|noun	#361: gloss "abito uguale" is the noun
+it|EBBENE|adverb	#361: gloss "parola che introduce" is the adverb
+it|PRIVATO|adjective	#361: gloss "che appartiene a una persona" is the adjective
+it|DRITTO|adjective	#361: gloss "che procede senza curve" is the adjective
+it|INNAMORATO|adjective	#361: participle adjective in the gloss
+it|CONTRATTO|noun	#361: gloss "accordo scritto" is the noun
+it|MINORE|adjective	#361: gloss "che è più piccolo" is the adjective
+it|MANCATO|adjective	#361: participle adjective in the gloss
+it|SPENTO|adjective	#361: gloss "che non è acceso" is the adjective
+it|INFINITO|adjective	#361: gloss "senza limiti o fine" is the adjective
+it|INCLUSO|adjective	#361: participle adjective in the gloss
+it|APPARSO|adjective	#361: participle adjective in the gloss
+it|PESTATO|adjective	#361: participle adjective in the gloss
+it|CONTAGIOSO|adjective	#361: gloss "che si trasmette" is the adjective
+it|VAGO|adjective	#361: gloss "che non è chiaro" is the adjective
+it|OSTINATO|adjective	#361: participle adjective in the gloss
+it|TESO|adjective	#361: gloss "che è tirato con forza" is the adjective
+it|SCADENTE|adjective	#361: gloss "di qualità bassa" is the adjective
+it|TENERO|adjective	#361: gloss "morbido al tatto" is the adjective
+it|ABBASSATO|adjective	#361: participle adjective in the gloss
+it|TANGO|noun	#361: gloss "un ballo in coppia" is the noun
+it|MOCCIOSO|adjective	#361: gloss "bambino che ha il naso che cola" is the adjective
+it|CASCATO|adjective	#361: participle adjective in the gloss
+it|TESTATO|adjective	#361: participle adjective in the gloss
+it|SPOSTATO|adjective	#361: participle adjective in the gloss
+it|RISTRETTO|adjective	#361: gloss "limitato nello spazio" is the adjective
+it|COLE|noun	#361: gloss "pianta commestibile" is the noun
+it|ADORNO|adjective	#361: gloss "decorato con ornamenti" is the adjective
+it|FIERO|adjective	#361: gloss "che si sente soddisfatto" is the adjective
+it|ARDITO|adjective	#361: gloss "che mostra coraggio" is the adjective
+it|LEGANTE|noun	#361: gloss "sostanza che unisce" is the noun
+it|SBIANCANTE|noun	#361: gloss "una sostanza che rimuove le macchie" is the noun
+it|CROTALO|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row NOUN); ships the noun reading
+it|TOTEM|noun	#361 replacement: not in lemma-pos.json band map (wordhoard v0.1.0 row NOUN); ships the noun reading
+fr|AVOIR|verb	gloss "posséder quelque chose" is the verb; wordhoard noun (an asset) contradicts the shipped sense
+fr|NUAGE|noun	#401 in-slot replacement (was BOUGE): wordhoard lists adjective, the shipped gloss "eau en l’air, blanche ou grise" is the noun
+de|TANZEN|verb	#401 in-slot replacement (was FLEHEN): wordhoard noun (the dance) contradicts the shipped verb gloss
+fr|BLAGUE|noun	#423 review in-slot replacement (was STREET): wordhoard lists only ADJ; the gloss "chose qu.on dit pour faire rire" is the noun
+de|ZÜNDEN|verb	#426 in-slot replacement for FLEHEN; wordhoard pos (no licensed source row)
+de|ÜBERWEISEN|verb	#426 in-slot replacement for ZIEHST; wordhoard pos (no licensed source row)
+fr|DÉBOULER|verb	#426 in-slot replacement for BOUGE; wordhoard pos (no licensed source row)
+fr|HUER|verb	#426 in-slot replacement for SAURAI; wordhoard pos (no licensed source row)
+it|SUCCESSIVO|adjective	#426 in-slot replacement for CAVALLO; wordhoard pos (no licensed source row)
+it|AFFERRARE|verb	#426 in-slot replacement for PONTE; wordhoard pos (no licensed source row)
+it|DOMANDARE|verb	#426 in-slot replacement for POLLO; wordhoard pos (no licensed source row)
+it|DETESTARE|verb	#426 in-slot replacement for PARCO; wordhoard pos (no licensed source row)
+it|UDIRE|verb	#426 in-slot replacement for LASCIATEMI; wordhoard pos (no licensed source row)
+it|PERCA|noun	#426 in-slot replacement for CESSO; wordhoard pos (no licensed source row)
+it|MEDIATICO|adjective	#426 in-slot replacement for ZUPPA; wordhoard pos (no licensed source row)
+it|REPUBBLICA|noun	#426 in-slot replacement for SALOTTO; wordhoard pos (no licensed source row)
+it|INCAPACE|adjective	#426 in-slot replacement for TAPPETO; wordhoard pos (no licensed source row)
+it|INCALLITO|adjective	#426 in-slot replacement for SCESE; wordhoard pos (no licensed source row)
+it|SFINTERE|noun	#426 in-slot replacement for FIGARO; wordhoard pos (no licensed source row)
