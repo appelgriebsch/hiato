@@ -81,6 +81,24 @@ Wiktionary via wiktextract pre-extracted data (kaikki.org), CC-BY-SA 4.0:
   with Mistral AI — no external credit required. The per-entry source is
   recorded in scripts/data/lemma-extras-gate.json.
 
+Semantic vectors and inflection forms (#415)
+---------------------------------------------
+Committed under public/semantic/ and checked by `packs:check`. The two
+files stay apart so the licences do not mix. Spike note:
+docs/spikes/0306-semantic-embeddings.md.
+No Semantic ADR until that note records GO.
+
+  public/semantic/<lang>.bin — int8 vectors of the lemma plus its Gloss.
+  Model: intfloat/multilingual-e5-small (MIT).
+  https://huggingface.co/intfloat/multilingual-e5-small
+  PCA to 128 dimensions, quantised at build time. The model weights are
+  not in the PWA. The file header repeats the MIT notice and the line
+  "computed at build time".
+
+  public/semantic/<lang>.forms.json — front-coded inflection surfaces from
+  the same wiktextract dumps as above (CC-BY-SA-4.0, kaikki.org). The
+  forms JSON names that licence in its own attribution field.
+
 Derived source caches (not the PWA bundle)
 ------------------------------------------
 These committed files adapt third-party datasets and stay under those terms
