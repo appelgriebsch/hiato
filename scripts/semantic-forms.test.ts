@@ -121,6 +121,46 @@ describe('denylist drop without echo (#415)', () => {
     expect(built.droppedDenied).toBe(1)
     expect(de.droppedDenied).toBe(1)
   })
+
+  test('a trailing ! does not keep a denylisted stem', () => {
+    const deny = parseExactDenylist('# category: violence\nBLUT\nKILL\n')
+    expect(surfacesToIndex('de', 'blut!')).toEqual(['blut'])
+    expect(surfacesToIndex('de', 'kill!')).toEqual(['kill'])
+    expect(surfacesToIndex('de', 'dril!!')).toEqual(['dril'])
+    const built = buildFormsMap(
+      'de',
+      [{ word: 'BLUTEN' }, { word: 'KILLEN' }],
+      [
+        { word: 'BLUTEN', forms: [{ form: 'blut!' }] },
+        { word: 'KILLEN', forms: [{ form: 'kill!' }] },
+      ],
+      deny,
+    )
+    expect(built.map.has('BLUT')).toBe(false)
+    expect(built.map.has('BLUT!')).toBe(false)
+    expect(built.map.has('KILL')).toBe(false)
+    expect(built.map.has('KILL!')).toBe(false)
+    expect(built.droppedDenied).toBe(2)
+    const line = `${formsDropLine(built)} ${JSON.stringify([...built.map.keys()])}`
+    expect(line.includes('BLUT')).toBe(false)
+    expect(line.includes('KILL')).toBe(false)
+  })
+
+  test('FR È in an exact entry denies the folded É key', () => {
+    const deny = parseExactDenylist('# category: slur\nfr NÈGRE\n')
+    const built = buildFormsMap(
+      'fr',
+      [{ word: 'AUTRE' }],
+      [{ word: 'AUTRE', forms: [{ form: 'nègre' }] }],
+      deny,
+    )
+    expect(built.map.has('NÉGRE')).toBe(false)
+    expect(built.map.has('NÈGRE')).toBe(false)
+    expect(built.droppedDenied).toBe(1)
+    const line = `${formsDropLine(built)} ${JSON.stringify([...built.map.keys()])}`
+    expect(line.includes('NÉGRE')).toBe(false)
+    expect(line.includes('NÈGRE')).toBe(false)
+  })
 })
 
 describe('folds (#415)', () => {

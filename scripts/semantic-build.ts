@@ -128,12 +128,30 @@ async function writeForms(lang: PackLang, pin: PackPinFile): Promise<void> {
   )
 }
 
+/** Fail the assemble when the int8 rank drifts or the scale is empty. */
+export function assertAssembleGate(lang: string, overlap: number, scale: number): void {
+  if (!(overlap >= 0.8) || !(scale > 0)) {
+    throw new Error(`${lang}: assemble gate overlap ${overlap} scale ${scale}`)
+  }
+}
+
+/** The CLI model string has to be the model that wrote lang.json. */
+export function assertAssembleModel(lang: string, fromFile: string | undefined, cli: string): void {
+  if (fromFile !== cli) {
+    throw new Error(`${lang}: lang.json model ${fromFile ?? ''} != --model ${cli}`)
+  }
+}
+
 async function assemble(floatDir: string, model: string, dims: number, licence: string): Promise<void> {
   const pin = loadPackPin()
   mkdirSync(OUT, { recursive: true })
   for (const lang of selectedLangs()) {
     const lemmas = loadLemmas(lang)
-    const meta = JSON.parse(readFileSync(path.join(floatDir, `${lang}.json`), 'utf8')) as { dim: number }
+    const meta = JSON.parse(readFileSync(path.join(floatDir, `${lang}.json`), 'utf8')) as {
+      dim: number
+      model?: string
+    }
+    assertAssembleModel(lang, meta.model, model)
     const raw = readFileSync(path.join(floatDir, `${lang}.f32`))
     const srcDim = meta.dim
     if (raw.byteLength !== lemmas.length * srcDim * 4) {
@@ -148,6 +166,7 @@ async function assemble(floatDir: string, model: string, dims: number, licence: 
     const quant = quantizeGlobal(projected, lemmas.length, d)
     const queries = sampleIndexes(lemmas.length, 200, 415)
     const overlap = meanTopKOverlap(projected, quant, queries, 10)
+    assertAssembleGate(lang, overlap, quant.scale)
     const header = {
       version: 1 as const,
       lang,
@@ -195,32 +214,34 @@ function selectedLangs(): PackLang[] {
   return langs
 }
 
-const formsOnly = process.argv.includes('--forms-only')
-const doAssemble = process.argv.includes('--assemble')
-const skipSha = process.argv.includes('--skip-sha')
+if (import.meta.main) {
+  const formsOnly = process.argv.includes('--forms-only')
+  const doAssemble = process.argv.includes('--assemble')
+  const skipSha = process.argv.includes('--skip-sha')
 
-if (!formsOnly && !doAssemble) {
-  console.error('pass --forms-only and/or --assemble --float-dir=... --model=... [--dims=128]')
-  process.exit(1)
-}
-
-if (formsOnly) {
-  const pin = loadPackPin()
-  for (const lang of selectedLangs()) {
-    if (!skipSha) {
-      console.log(`${lang}: verifying wiktextract sha256`)
-      await assertSha(lang)
-    }
-    await writeForms(lang, pin)
+  if (!formsOnly && !doAssemble) {
+    console.error('pass --forms-only and/or --assemble --float-dir=... --model=... [--dims=128]')
+    process.exit(1)
   }
-}
 
-if (doAssemble) {
-  const floatDir = arg('float-dir')
-  const model = arg('model')
-  if (!floatDir || !model) throw new Error('--assemble needs --float-dir and --model')
-  if (!existsSync(floatDir)) throw new Error(`missing ${floatDir}`)
-  const dims = Number(arg('dims') ?? '128')
-  const licence = arg('licence') ?? 'MIT'
-  await assemble(floatDir, model, dims, licence)
+  if (formsOnly) {
+    const pin = loadPackPin()
+    for (const lang of selectedLangs()) {
+      if (!skipSha) {
+        console.log(`${lang}: verifying wiktextract sha256`)
+        await assertSha(lang)
+      }
+      await writeForms(lang, pin)
+    }
+  }
+
+  if (doAssemble) {
+    const floatDir = arg('float-dir')
+    const model = arg('model')
+    if (!floatDir || !model) throw new Error('--assemble needs --float-dir and --model')
+    if (!existsSync(floatDir)) throw new Error(`missing ${floatDir}`)
+    const dims = Number(arg('dims') ?? '128')
+    const licence = arg('licence') ?? 'MIT'
+    await assemble(floatDir, model, dims, licence)
+  }
 }

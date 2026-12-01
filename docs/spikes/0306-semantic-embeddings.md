@@ -11,7 +11,7 @@ S2 (#416) through S5 (#421) stay blocked. No Semantic ADR is written. ADR 0067 o
 
 Guess universe: every Pack lemma, A1 through C2, in slot order, fold keys as in ADR 0058.
 
-Vectors: lemma + Gloss (no IPA, no example sentences). Model `intfloat/multilingual-e5-small` (MIT, source dim 384), mean-pooled with the `query: ` prefix, PCA to 128, one global int8 scale. File `public/semantic/<lang>.bin`, magic `HIATOSEM`, version 1. Header fields: version, lang, dims, count, scale, model, licence `MIT`, note `computed at build time`, pin, then the words, then row-major int8. The pin is the SHA-256 of `cefr:version:order:body` for A1–C2 from `scripts/data/pack-pin.json`, so a Gloss change fails `packs:check`.
+Vectors: lemma + Gloss (no IPA, no example sentences). Model `intfloat/multilingual-e5-small` (MIT, source dim 384), mean-pooled with the `query: ` prefix from the pinned Xenova `onnx/model_quantized.onnx` (revision and sha256 in `scripts/semantic-embed.py`), PCA to 128, one global int8 scale. File `public/semantic/<lang>.bin`, magic `HIATOSEM`, version 1. Header fields: version, lang, dims, count, scale, model, licence `MIT`, note `computed at build time`, pin, then the words, then row-major int8. The pin is the SHA-256 of `cefr:version:order:body` for A1–C2 from `scripts/data/pack-pin.json`, so a Gloss change fails `packs:check`.
 
 Forms: `public/semantic/<lang>.forms.json`, front-coded, separate file so the CC-BY-SA surfaces stay out of the MIT blob. Source: the pinned wiktextract dumps in `scripts/data/wiktextract/sha256.json` (kaikki.org, CC-BY-SA 4.0). This worktree's copies match those SHA-256 values and byte sizes. Rules follow the #415 list: top-level `word` only, excluded tags, exact-lemma win, denylist drop without echoing the denied word, DE separable first token, FR subject-pronoun split, FR/IT elision. Front-coding is prefix length, suffix length, suffix bytes, comma-separated base36 indexes, then `;`. Lengths of 36 or more use `*` plus two base36 digits.
 
@@ -122,16 +122,18 @@ Coverage is the share of Pack lemmas that keep at least one form key. `exactLemm
 
 | Lang | Lemmas with a form | Coverage | Keys | Denied | Exact-lemma skips | Raw bytes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| en | 4306 / 4928 | 87.4% | 15340 | 19 | 3123 | 127483 |
-| pt | 539 / 6000 | 9.0% | 21407 | 6 | 1856 | 166590 |
-| de | 5284 / 5931 | 89.1% | 34148 | 227 | 22682 | 272714 |
+| en | 4306 / 4928 | 87.4% | 15331 | 19 | 3132 | 127427 |
+| pt | 538 / 6000 | 9.0% | 21406 | 6 | 1857 | 166583 |
+| de | 5284 / 5931 | 89.1% | 31823 | 241 | 23143 | 256225 |
 | es | 5390 / 5999 | 89.8% | 61026 | 38 | 1490 | 470901 |
 | fr | 5483 / 5816 | 94.3% | 32641 | 12 | 3067 | 269938 |
 | it | 4530 / 5678 | 79.8% | 44540 | 23 | 1864 | 346261 |
 
-EN keeps a form on 87.4% of lemmas (the #415 reference was about 86%) and writes 15340 form keys (the reference surface count was 10038). This note does not treat those two counts as the same unit.
+EN keeps a form on 87.4% of lemmas (the #415 reference was about 86%) and writes 15331 form keys (the reference surface count was 10038). This note does not treat those two counts as the same unit.
 
-Skip split for the files in this rebuild (surface occurrences): EN identity 2535, cross-lemma 588. PT identity 0, cross-lemma 1856. DE identity 18434, cross-lemma 2524, bare auxiliary 1724. ES identity 19, cross-lemma 1471. FR identity 2220, cross-lemma 847. IT identity 2, cross-lemma 1862. Every PT skip is a surface whose fold equals a different Pack lemma. The dump itself only contains form rows for 548 of the 6000 PT lemmas. #415 expected on the order of 1240 cross-lemma collisions and about 9% coverage. Coverage matches. The 1856 figure counts surface occurrences, so it is not the same unit as a unique-key collision count.
+Trailing `!` marks are stripped before the fold, so a DE imperative does not hide the stem from the denylist or the exact-lemma rule. An exact denylist entry is also matched after the FR `È`→`É` fold.
+
+Skip split for the files in this rebuild (surface occurrences): EN identity 2544, cross-lemma 588. PT identity 1, cross-lemma 1856. DE identity 18434, cross-lemma 2985, bare auxiliary 1724. ES identity 19, cross-lemma 1471. FR identity 2220, cross-lemma 847. IT identity 2, cross-lemma 1862. Every PT skip is a surface whose fold equals a different Pack lemma. The dump itself only contains form rows for 548 of the 6000 PT lemmas. #415 expected on the order of 1240 cross-lemma collisions and about 9% coverage. Coverage matches. The 1856 figure counts surface occurrences, so it is not the same unit as a unique-key collision count.
 
 PT stays out of the pilot. It needs a plural and finite-form source beyond this wiktextract `forms` list before coverage is in the band of the other five languages (about 80–94%). The exact-lemma rule stays: a form that fold-equals another Pack lemma is dropped.
 
@@ -139,9 +141,9 @@ PT stays out of the pilot. It needs a plural and finite-form source beyond this 
 
 | Artefact | Terms |
 | --- | --- |
-| `public/semantic/<lang>.bin` | MIT. Model `intfloat/multilingual-e5-small`. Vectors computed at build time. Weights are not shipped. |
+| `public/semantic/<lang>.bin` | MIT. Model `intfloat/multilingual-e5-small`, graph Xenova `onnx/model_quantized.onnx` revision `761b726dd34fb83930e26aab4e9ac3899aa1fa78`. Vectors computed at build time. Weights are not shipped. |
 | `public/semantic/<lang>.forms.json` | CC-BY-SA-4.0. Wiktextract forms, kaikki.org, Tatu Ylonen / wiktextract. Front-coded at build time. |
-| `scripts/semantic-embed.py` | One-off builder. `onnxruntime`, `transformers`, and `model2vec` stay outside `package.json`. |
+| `scripts/semantic-embed.py` | One-off builder. Wheel pins are in `scripts/semantic-embed.requirements.txt`. They stay outside `package.json`. |
 
 ## Tests
 

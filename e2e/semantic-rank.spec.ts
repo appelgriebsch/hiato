@@ -1,17 +1,14 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 /**
  * Mid-range phone proxy for one Semantic rank (#415): 6k × 128 int8 dots
  * plus a sort, under 4× CPU throttle. The matrix is synthetic and the same
  * shape as a shipped language file. No answer text is rendered.
+ *
+ * ponytail: Desktop Chromium at 4× is not a handset. Replace this when Semantic ranking is real UI.
  */
-test('one int8 rank stays within 50ms at 4× CPU', async ({ page }) => {
-  // Throttle after navigation. A 4× rate on the document load can burn the
-  // test timeout before the rank loop starts.
-  await page.goto('/')
-  const client = await page.context().newCDPSession(page)
-  await client.send('Emulation.setCPUThrottlingRate', { rate: 4 })
-  const ms = await page.evaluate(() => {
+async function timeRank(page: Page): Promise<{ ms: number; top: number }> {
+  return page.evaluate(() => {
     const rows = 6000
     const dims = 128
     const data = new Int8Array(rows * dims)
@@ -32,9 +29,22 @@ test('one int8 rank stays within 50ms at 4× CPU', async ({ page }) => {
     }
     const order = Array.from({ length: rows }, (_, i) => i)
     order.sort((a, b) => scores[b]! - scores[a]! || a - b)
-    return { ms: performance.now() - started, top: order[0] }
+    return { ms: performance.now() - started, top: order[0]! }
   })
-  console.log(`semantic rank ${ms.ms.toFixed(2)} ms at 4× CPU (16 ms budget decides the thread)`)
-  expect(ms.ms).toBeLessThanOrEqual(50)
-  expect(ms.top).toBeGreaterThanOrEqual(0)
+}
+
+test('one int8 rank stays within 50ms at 4× CPU', async ({ page }) => {
+  // Throttle after navigation. A 4× rate on the document load can burn the
+  // test timeout before the rank loop starts.
+  await page.goto('/')
+  const client = await page.context().newCDPSession(page)
+  await client.send('Emulation.setCPUThrottlingRate', { rate: 1 })
+  await timeRank(page)
+  const open = await timeRank(page)
+  await client.send('Emulation.setCPUThrottlingRate', { rate: 4 })
+  const slow = await timeRank(page)
+  console.log(`semantic rank ${slow.ms.toFixed(2)} ms at 4× CPU, ${open.ms.toFixed(2)} ms at 1×`)
+  expect(slow.ms).toBeLessThanOrEqual(50)
+  expect(slow.ms).toBeGreaterThan(open.ms * 1.5)
+  expect(slow.top).toBeGreaterThanOrEqual(0)
 })

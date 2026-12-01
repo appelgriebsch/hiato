@@ -1,9 +1,11 @@
 import { describe, expect, test } from 'bun:test'
 import { decodeSemanticBin, encodeSemanticBin, type SemanticHeader } from './semantic-bin'
+import { assertAssembleGate, assertAssembleModel } from './semantic-build'
 import {
   argsortDesc,
   l2NormalizeRows,
   meanTopKOverlap,
+  pcaProject,
   quantizeGlobal,
   ranksFromOrder,
 } from './semantic-quant'
@@ -41,6 +43,31 @@ describe('int8 rank (#415)', () => {
     expect(argsortDesc(scores)).toEqual(argsortDesc(scores))
     const ranks = ranksFromOrder(argsortDesc(scores))
     expect([...ranks]).toEqual([3, 1, 2, 4])
+  })
+})
+
+describe('pca and assemble gate (#415)', () => {
+  test('pcaProject is deterministic and keeps variance', () => {
+    const n = 8
+    const d = 4
+    const k = 2
+    const rows = new Float64Array(n * d)
+    for (let i = 0; i < rows.length; i++) rows[i] = ((i * 17) % 11) - 5
+    const a = pcaProject(rows, n, d, k)
+    const b = pcaProject(rows, n, d, k)
+    expect(a.length).toBe(n * k)
+    expect([...a]).toEqual([...b])
+    let sum = 0
+    for (let i = 0; i < a.length; i++) sum += a[i]! * a[i]!
+    expect(sum).toBeGreaterThan(0)
+  })
+
+  test('assemble refuses a low overlap, a zero scale, and a model mismatch', () => {
+    expect(() => assertAssembleGate('en', 0.79, 0.01)).toThrow(/assemble gate/)
+    expect(() => assertAssembleGate('en', 0.9, 0)).toThrow(/assemble gate/)
+    expect(() => assertAssembleGate('en', 0.8, 0.01)).not.toThrow()
+    expect(() => assertAssembleModel('en', 'other', 'intfloat/multilingual-e5-small')).toThrow(/--model/)
+    expect(() => assertAssembleModel('en', 'intfloat/multilingual-e5-small', 'intfloat/multilingual-e5-small')).not.toThrow()
   })
 })
 

@@ -9,6 +9,37 @@
 import { isDeniedLemma, nfcUpper } from './lemma-denylist'
 import { foldKey, type SelectLang } from './pack-select'
 
+/**
+ * Exact denylist entries folded the same way as a forms key.
+ * `spellingKey` keeps FR È, and the forms key has already folded it to É.
+ */
+export function foldedExactDeny(lang: SelectLang, denylist: Set<string> | undefined): Set<string> {
+  const out = new Set<string>()
+  if (!denylist) return out
+  for (const entry of denylist) {
+    const space = entry.indexOf(' ')
+    if (space === -1) {
+      out.add(foldKey(lang, entry))
+      continue
+    }
+    if (entry.slice(0, space) !== lang) continue
+    out.add(foldKey(lang, entry.slice(space + 1)))
+  }
+  return out
+}
+
+/** True when the folded key is an exact hit or a pattern hit. Does not return the stem. */
+export function formsKeyDenied(
+  lang: SelectLang,
+  key: string,
+  denylist: Set<string> | undefined,
+  foldedExact: Set<string>,
+): boolean {
+  const folded = foldKey(lang, key)
+  if (isDeniedLemma(folded, denylist, lang)) return true
+  return foldedExact.has(folded)
+}
+
 /** Tags that drop a form. Informal and slang stay. */
 export const EXCLUDED_FORM_TAGS: ReadonlySet<string> = new Set([
   'archaic',
@@ -147,6 +178,8 @@ export function surfacesToIndex(lang: SelectLang, raw: string): string[] {
     }
   }
   surface = stripElision(lang, surface)
+  // Trailing "!" is the DE imperative mark, sometimes doubled in the dump. Leaving it on hides the stem.
+  while (surface.endsWith('!')) surface = surface.slice(0, -1)
   if (isJunk(surface) || /\s/u.test(surface)) return []
   return [surface]
 }
@@ -184,6 +217,7 @@ export function buildFormsMap(
     if (!foldToIndex.has(key)) foldToIndex.set(key, i)
   }
   const aux = BARE_AUX[lang]
+  const deniedFolds = foldedExactDeny(lang, denylist)
   const map = new Map<string, Set<number>>()
   const lemmaHas = new Set<number>()
   let droppedDenied = 0
@@ -205,7 +239,7 @@ export function buildFormsMap(
           auxSkips++
           continue
         }
-        if (isDeniedLemma(key, denylist, lang)) {
+        if (formsKeyDenied(lang, key, denylist, deniedFolds)) {
           droppedDenied++
           continue
         }

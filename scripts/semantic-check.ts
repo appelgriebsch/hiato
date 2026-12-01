@@ -4,10 +4,9 @@
  */
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
-import { isDeniedLemma } from './lemma-denylist'
 import { foldKey } from './pack-select'
 import { decodeSemanticBin, type FormsFile } from './semantic-bin'
-import { decodeFront } from './semantic-forms'
+import { decodeFront, foldedExactDeny, formsKeyDenied } from './semantic-forms'
 import { PACK_LANGS, type PackLang } from '../src/packs/schema'
 
 export const SEMANTIC_VECTOR_MAX_BYTES = 1024 * 1024
@@ -85,9 +84,16 @@ export function checkSemanticLang(opts: {
     errors.push(`${lang}: forms body: ${e instanceof Error ? e.message : e}`)
     return errors
   }
+  const deniedFolds = foldedExactDeny(lang, opts.denylist)
   for (const [key, idxs] of map) {
-    if (folds.has(key)) errors.push(`${lang}: forms key ${key} fold-equals a Pack lemma`)
-    if (isDeniedLemma(key, opts.denylist, lang)) errors.push(`${lang}: forms key is denylisted`)
+    let surface = key
+    while (surface.endsWith('!')) surface = surface.slice(0, -1)
+    const folded = foldKey(lang, surface)
+    if (folded !== key) errors.push(`${lang}: forms key is not in fold form`)
+    if (folds.has(folded)) errors.push(`${lang}: forms key ${folded} fold-equals a Pack lemma`)
+    if (formsKeyDenied(lang, folded, opts.denylist, deniedFolds)) {
+      errors.push(`${lang}: forms key is denylisted`)
+    }
     for (const idx of idxs) {
       if (!Number.isInteger(idx) || idx < 0 || idx >= lemmas.length) {
         errors.push(`${lang}: forms index ${idx} out of range`)
