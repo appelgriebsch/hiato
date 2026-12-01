@@ -1,7 +1,7 @@
 # Spike: Semantic embeddings and forms (#415)
 
 - **Date**: 2026-12-01
-- **Base**: `4277e0c` (origin/main)
+- **Base**: `4dc5768` (origin/main, #427). Rebuilt after that merge so the files match the packs CI checks.
 - **Issue**: #415, gate for epic #414
 - **Verdict**: **NO-GO**
 
@@ -48,10 +48,10 @@ Overlap is int8 versus the float rows after PCA, the space that was quantised. M
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | en | 4928 | 128 | 0.00511 | 98.5% | 669844 | `88ac49e63312` |
 | pt | 6000 | 128 | 0.00548 | 97.9% | 817426 | `7f94f192d4a0` |
-| de | 5931 | 128 | 0.00586 | 98.3% | 810143 | `b7025a3493cb` |
+| de | 5931 | 128 | 0.00586 | 98.6% | 810149 | `35b92f45c50c` |
 | es | 5999 | 128 | 0.00523 | 98.4% | 818245 | `3b9982a3e4cf` |
-| fr | 5816 | 128 | 0.00502 | 98.3% | 792316 | `78bdc27c8375` |
-| it | 5678 | 128 | 0.00544 | 98.0% | 775101 | `7da7d4959af4` |
+| fr | 5816 | 128 | 0.00502 | 98.5% | 792318 | `1b2573d7d7c9` |
+| it | 5678 | 128 | 0.00544 | 98.6% | 775125 | `7312ece9c1b9` |
 
 Model string in every bin: `intfloat/multilingual-e5-small`. Licence: `MIT`. Note: `computed at build time`.
 
@@ -94,10 +94,10 @@ These ranks are the shipped matrix: one GEMM of the int8 rows, same tie-break as
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | en | 8323 | 4021 | 35.1% (1410) | 69.6% | 52.3% | 328 |
 | pt | 7681 | 2006 | 26.5% (532) | 55.7% | 36.1% | 766 |
-| de | 6944 | 2593 | 21.6% (561) | 48.9% | 43.0% | 392 |
+| de | 6943 | 2591 | 21.6% (560) | 49.0% | 43.0% | 392 |
 | es | 8091 | 3903 | 28.6% (1115) | 57.4% | 54.2% | 485 |
-| fr | 7329 | 3610 | 21.2% (767) | 49.7% | 54.4% | 379 |
-| it | 6439 | 2612 | 28.0% (732) | 58.8% | 45.6% | 322 |
+| fr | 7325 | 3607 | 21.3% (770) | 49.8% | 54.4% | 379 |
+| it | 6434 | 2619 | 28.1% (736) | 58.7% | 45.8% | 326 |
 
 Antonym rank of the second lemma given the first, on the shipped int8 matrix. "Absent" means that spelling is not a Pack lemma, so the pair was not scored.
 
@@ -105,12 +105,12 @@ Antonym rank of the second lemma given the first, on the shipped int8 matrix. "A
 | --- | --- |
 | en | HOT→COLD #21, BIG→SMALL #18, GOOD→BAD #886, OPEN→CLOSE #3, HAPPY→SAD #183, BEGIN→END #102 |
 | pt | QUENTE→FRIO #115. AMOR, ÓDIO's partner, GRANDE, BOM, DIA, NOITE are absent as a pair. |
-| de | LIEBE→HASS #28, ANFANG→ENDE #10, HEIß→KALT #142, GROß→KLEIN #134, GUT→BÖSE #2230, TAG→NACHT #3 |
+| de | LIEBE→HASS #30, ANFANG→ENDE #10, HEIß→KALT #136, GROß→KLEIN #134, GUT→BÖSE #2177, TAG→NACHT #3 |
 | es | AMOR→ODIO #114, CALIENTE→FRÍO #33, GRANDE→PEQUEÑO #2, DÍA→NOCHE #5. BUENO is absent. |
-| fr | AMOUR→HAINE #195, CHAUD→FROID #6, GRAND→PETIT #2, BON→MAUVAIS #315, JOUR→NUIT #135 |
-| it | CALDO→FREDDO #28, GRANDE→PICCOLO #18, BUONO→CATTIVO #392, GIORNO→NOTTE #17. ODIO is absent (ODI is a different lemma and was not substituted). |
+| fr | AMOUR→HAINE #218, CHAUD→FROID #8, GRAND→PETIT #2, BON→MAUVAIS #338, JOUR→NUIT #129 |
+| it | CALDO→FREDDO #28, GRANDE→PICCOLO #18, BUONO→CATTIVO #397, GIORNO→NOTTE #20. ODIO is absent (ODI is a different lemma and was not substituted). |
 
-Hot antonym leaks (rank 2–10): EN OPEN→CLOSE #3; DE ANFANG→ENDE #10 and TAG→NACHT #3; ES GRANDE→PEQUEÑO #2 and DÍA→NOCHE #5; FR CHAUD→FROID #6 and GRAND→PETIT #2. These are part of why the plausible-neighbour gate cannot be waved through on the automatic numbers.
+Hot antonym leaks (rank 2–10): EN OPEN→CLOSE #3; DE ANFANG→ENDE #10 and TAG→NACHT #3; ES GRANDE→PEQUEÑO #2 and DÍA→NOCHE #5; FR CHAUD→FROID #8 and GRAND→PETIT #2. These are part of why the plausible-neighbour gate cannot be waved through on the automatic numbers.
 
 ## Neighbour worksheet
 
@@ -124,14 +124,14 @@ Coverage is the share of Pack lemmas that keep at least one form key. `exactLemm
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | en | 4306 / 4928 | 87.4% | 15340 | 19 | 3123 | 127483 |
 | pt | 539 / 6000 | 9.0% | 21407 | 6 | 1856 | 166590 |
-| de | 5283 / 5931 | 89.1% | 34143 | 227 | 22691 | 272631 |
+| de | 5284 / 5931 | 89.1% | 34148 | 227 | 22682 | 272714 |
 | es | 5390 / 5999 | 89.8% | 61026 | 38 | 1490 | 470901 |
-| fr | 5482 / 5816 | 94.3% | 32598 | 12 | 3070 | 269621 |
-| it | 4528 / 5678 | 79.7% | 44369 | 23 | 1854 | 345063 |
+| fr | 5483 / 5816 | 94.3% | 32641 | 12 | 3067 | 269938 |
+| it | 4530 / 5678 | 79.8% | 44540 | 23 | 1864 | 346261 |
 
 EN keeps a form on 87.4% of lemmas (the #415 reference was about 86%) and writes 15340 form keys (the reference surface count was 10038). This note does not treat those two counts as the same unit.
 
-EN, DE, ES, FR, and IT skip counts are the combined total from the build that wrote the files. PT was re-counted with the split: identity 0, cross-lemma 1856, bare auxiliary 0. All 1856 PT skips are surfaces whose fold equals a different Pack lemma. The dump itself only contains form rows for 548 of the 6000 PT lemmas. #415 expected on the order of 1240 cross-lemma collisions and about 9% coverage. Coverage matches. The 1856 figure counts surface occurrences, so it is not the same unit as a unique-key collision count.
+Skip split for the files in this rebuild (surface occurrences): EN identity 2535, cross-lemma 588. PT identity 0, cross-lemma 1856. DE identity 18434, cross-lemma 2524, bare auxiliary 1724. ES identity 19, cross-lemma 1471. FR identity 2220, cross-lemma 847. IT identity 2, cross-lemma 1862. Every PT skip is a surface whose fold equals a different Pack lemma. The dump itself only contains form rows for 548 of the 6000 PT lemmas. #415 expected on the order of 1240 cross-lemma collisions and about 9% coverage. Coverage matches. The 1856 figure counts surface occurrences, so it is not the same unit as a unique-key collision count.
 
 PT stays out of the pilot. It needs a plural and finite-form source beyond this wiktextract `forms` list before coverage is in the band of the other five languages (about 80–94%). The exact-lemma rule stays: a form that fold-equals another Pack lemma is dropped.
 
