@@ -6,9 +6,11 @@ import { expect, test } from '@playwright/test'
  * shape as a shipped language file. No answer text is rendered.
  */
 test('one int8 rank stays within 50ms at 4× CPU', async ({ page }) => {
+  // Throttle after navigation. A 4× rate on the document load can burn the
+  // test timeout before the rank loop starts.
+  await page.goto('/')
   const client = await page.context().newCDPSession(page)
   await client.send('Emulation.setCPUThrottlingRate', { rate: 4 })
-  await page.goto('/')
   const ms = await page.evaluate(() => {
     const rows = 6000
     const dims = 128
