@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { BrandLockup } from '@/components/brand/BrandMark'
 import { useT } from '@/i18n/use-ui-locale'
 import { Layout, TopBar } from '@/components/Layout'
@@ -14,7 +14,7 @@ import { isPracticeAvailable } from '@/engine'
 import { isDailyComplete } from '@/lib/daily-record'
 import { historySlot, listHistory } from '@/lib/history'
 import { isDue, listPocketStored, pocketSlot, repairPocket } from '@/lib/pocket'
-import { pocketRetryHref } from '@/lib/pocket-save'
+import { pocketRetryHref, pocketSavedFromState } from '@/lib/pocket-save'
 import { getPrefs } from '@/lib/prefs'
 import { ensureStreakPersisted, getStreak, visibleStreak } from '@/lib/streaks'
 import { useLocalDateKey } from '@/lib/use-local-date-key'
@@ -24,6 +24,7 @@ import { isPackCachedLocally, loadPack } from '@/packs/load'
 
 export function Home() {
   const nav = useNavigate()
+  const location = useLocation()
   const t = useT()
   const prefs = getPrefs()
   const selectedLang = prefs?.lang
@@ -79,6 +80,28 @@ export function Home() {
     }
     clearedRef.current?.focus()
   }, [pocketCleared])
+
+  const [savedNote] = useState(() => pocketSavedFromState(location.state))
+  const savedRef = useRef<HTMLParagraphElement>(null)
+
+  // One-shot note from the EndCard save CTA. Replace drops it from history
+  // so reload and Back do not show it again (ADR 0068).
+  useEffect(() => {
+    if (!savedNote) return
+    nav(`${location.pathname}${location.search}`, { replace: true, state: null })
+  }, [savedNote, location.pathname, location.search, nav])
+
+  useLayoutEffect(() => {
+    if (!savedNote) return
+    const nodes = document.querySelectorAll<HTMLElement>('[data-pocket-saved]')
+    for (const n of nodes) {
+      if (n.getClientRects().length > 0) {
+        n.focus()
+        return
+      }
+    }
+    savedRef.current?.focus()
+  }, [savedNote])
 
   useEffect(() => {
     if (!selectedLang || !selectedCefr) return
@@ -147,26 +170,39 @@ export function Home() {
     if (!prefs) return null
     if (pocketCount > 0) {
       return (
-        <Button
-          variant="outline"
-          fullWidth
-          className="mt-2"
-          aria-label={
-            pocketDue > 0
-              ? t('home.pocketDueAria', {
-                  count: pocketCount,
-                  wordsWord: t(pocketCount === 1 ? 'common.wordOne' : 'common.wordMany'),
-                  due: pocketDue,
-                })
-              : undefined
-          }
-          onClick={() => setPocketOpen(true)}
-        >
-          <PixelIcon name="pocket" size={24} className="shrink-0" aria-hidden="true" />
-          {pocketDue > 0
-            ? t('home.pocketDue', { count: pocketCount, due: pocketDue })
-            : t('home.pocketCount', { count: pocketCount })}
-        </Button>
+        <>
+          <Button
+            variant="outline"
+            fullWidth
+            className="mt-2"
+            aria-label={
+              pocketDue > 0
+                ? t('home.pocketDueAria', {
+                    count: pocketCount,
+                    wordsWord: t(pocketCount === 1 ? 'common.wordOne' : 'common.wordMany'),
+                    due: pocketDue,
+                  })
+                : undefined
+            }
+            onClick={() => setPocketOpen(true)}
+          >
+            <PixelIcon name="pocket" size={24} className="shrink-0" aria-hidden="true" />
+            {pocketDue > 0
+              ? t('home.pocketDue', { count: pocketCount, due: pocketDue })
+              : t('home.pocketCount', { count: pocketCount })}
+          </Button>
+          {savedNote ? (
+            <p
+              ref={clearedRefTarget ? savedRef : undefined}
+              data-pocket-saved
+              tabIndex={-1}
+              role="status"
+              className="mt-2 text-center text-sm text-accent-fg"
+            >
+              {savedNote === 'already' ? t('home.pocketAlready') : t('home.pocketSaved')}
+            </p>
+          ) : null}
+        </>
       )
     }
     if (pocketCleared) {

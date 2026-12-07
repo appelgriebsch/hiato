@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { BrandMark } from '@/components/brand/BrandMark'
 import { Layout, TopBar } from '@/components/Layout'
 import { PixelIcon } from '@/components/PixelIcon'
@@ -77,7 +77,6 @@ import {
   decideConfirmReCheck,
   needsReplaceOldestConfirm,
   pocketListLabel,
-  pocketNoteFromState,
   pocketRetryHref,
   shouldShowPractice,
 } from '@/lib/pocket-save'
@@ -165,16 +164,11 @@ function PlayRound({
   cefr: PackCefr
 }) {
   const nav = useNavigate()
-  const location = useLocation()
   const t = useT()
   // Latest translator for the load effect (locale change must not reset the round).
   const tRef = useRef(t)
   // oxlint-disable-next-line react/refs -- latest t for the effect, not a render read
   tRef.current = t
-  const incomingNote =
-    mode === 'pocket' ? pocketNoteFromState(location.state) : null
-  const [pocketNote] = useState(incomingNote)
-  const pocketNoteRef = useRef<HTMLParagraphElement>(null)
   // Freeze local date for this remounted round (midnight cannot reseed).
   const [dateKey] = useState(() => localDateKey())
 
@@ -272,18 +266,6 @@ function PlayRound({
     setStreak(getStreakCount(lang, cefr, dateKey))
     setFreezes(next.freezes)
   }, [lang, cefr, dateKey])
-
-  // One-shot note from Practice this word. Replace drops it from history
-  // so reload and Back do not show it again (ADR 0043).
-  useEffect(() => {
-    if (!incomingNote) return
-    nav(`${location.pathname}${location.search}`, { replace: true, state: null })
-  }, [incomingNote, location.pathname, location.search, nav])
-
-  useLayoutEffect(() => {
-    if (!pocketNote) return
-    pocketNoteRef.current?.focus()
-  }, [pocketNote])
 
   useEffect(
     () => () => {
@@ -774,16 +756,6 @@ function PlayRound({
       />
 
       <div className="flex flex-col short-land:col-start-1 short-land:row-start-2 short-land:min-h-0 short-land:min-w-0 short-land:flex-1">
-      {pocketNote ? (
-        <p
-          ref={pocketNoteRef}
-          tabIndex={-1}
-          role="status"
-          className="mb-3 text-center text-sm text-accent-fg short-land:mb-2"
-        >
-          {pocketNote === 'already' ? t('play.noteAlready') : t('play.noteSaved')}
-        </p>
-      ) : null}
       {mode === 'pocket' ? (
         <p className="mb-3 text-center text-sm text-ink-muted short-land:mb-2">
           {t('play.practiceNote')}
@@ -1226,15 +1198,13 @@ function EndCard({
     return result.duplicate ? 'already' : 'saved'
   }, [lang, cefr, word, gloss])
 
-  const goPracticeWord = useCallback(
+  const goHome = useCallback(
     (note: 'saved' | 'already') => {
       if (leavingRef.current) return
       leavingRef.current = true
-      nav(pocketRetryHref(pocketEntryId(lang, cefr, word), Date.now()), {
-        state: { pocketNote: note },
-      })
+      nav('/', { state: { pocketSaved: note } })
     },
-    [nav, lang, cefr, word],
+    [nav],
   )
 
   const cancelConfirm = useCallback(() => {
@@ -1249,7 +1219,7 @@ function EndCard({
     const id = pocketEntryId(lang, cefr, word)
     const already = slot.some((e) => e.id === id)
     if (already) {
-      goPracticeWord('already')
+      goHome('already')
       return
     }
     if (needsReplaceOldestConfirm(slot.length, already)) {
@@ -1262,8 +1232,8 @@ function EndCard({
     }
     const stored = commitSave()
     if (!stored) setSaveError(t('play.couldNotSave'))
-    else goPracticeWord(stored)
-  }, [lang, cefr, word, commitSave, goPracticeWord, t])
+    else goHome(stored)
+  }, [lang, cefr, word, commitSave, goHome, t])
 
   const onConfirmReplace = useCallback(() => {
     if (leavingRef.current) return
@@ -1271,7 +1241,7 @@ function EndCard({
     const id = pocketEntryId(lang, cefr, word)
     const decision = decideConfirmReCheck(snapshotOldestId, slot, id)
     if (decision === 'duplicate') {
-      goPracticeWord('already')
+      goHome('already')
       return
     }
     if (decision === 'refresh') {
@@ -1285,8 +1255,8 @@ function EndCard({
     // A failed write stays on confirm with the same gloss so Confirm retries it.
     const stored = commitSave()
     if (!stored) return setSaveError(t('play.couldNotSave'))
-    goPracticeWord(stored)
-  }, [lang, cefr, word, snapshotOldestId, commitSave, goPracticeWord, t])
+    goHome(stored)
+  }, [lang, cefr, word, snapshotOldestId, commitSave, goHome, t])
 
   const onManualRemove = useCallback(() => {
     if (!pocketId) return
@@ -1306,7 +1276,7 @@ function EndCard({
       return
     }
     if (prev !== 'confirm') return
-    // Cancel returns to idle. Practice this word is still mounted, so focus it.
+    // Cancel returns to idle. The save button is still mounted, so focus it.
     if (savePhase === 'idle' && saveBtnRef.current) {
       saveBtnRef.current.focus()
     } else {
@@ -1577,7 +1547,7 @@ function EndCard({
               fullWidth
               onClick={onSavePress}
             >
-              {t('play.practiceThisWord')}
+              {t('play.saveToPocket')}
             </Button>
           ) : null}
           {mode === 'pocket' && !won && pocketId && !pocketRemoved ? (

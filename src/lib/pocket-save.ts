@@ -20,7 +20,7 @@ export function pocketSavedFromState(state: unknown): PocketSavedNote | null {
 /** The note copy itself is UI copy — Home renders it via t() (ADR 0062). */
 
 /**
- * Gate replace-oldest confirm when Practice this word is pressed.
+ * Gate replace-oldest confirm when Save to pocket is pressed.
  * Full slot + new word → confirm first. Duplicates are keep-first no-ops
  * and must not prompt (addToPocket is idempotent).
  */
