@@ -1,23 +1,23 @@
 import { POCKET_CAP } from './pocket'
 
 /**
- * EndCard "Practice this word" gate (ADR 0043 / #219, was Save in ADR 0034).
- * Daily lose only — never practice or pocket, never any win.
+ * EndCard "Save to pocket" gate (ADR 0043 / #219, amended by ADR 0068 / #436;
+ * was Save in ADR 0034). Daily lose only — never practice or pocket, never any win.
  */
 export function shouldShowPractice(mode: string, won: boolean): boolean {
   return mode === 'daily' && !won
 }
 
-export type PocketNote = 'saved' | 'already'
+export type PocketSavedNote = 'saved' | 'already'
 
-/** Router state from "Practice this word". Anything else is not a note. */
-export function pocketNoteFromState(state: unknown): PocketNote | null {
+/** Router state from the EndCard save CTA (ADR 0068). Anything else is not a note. */
+export function pocketSavedFromState(state: unknown): PocketSavedNote | null {
   if (!state || typeof state !== 'object') return null
-  const note = (state as { pocketNote?: unknown }).pocketNote
+  const note = (state as { pocketSaved?: unknown }).pocketSaved
   return note === 'saved' || note === 'already' ? note : null
 }
 
-/** The note copy itself is UI copy — Play renders it via t() (ADR 0062). */
+/** The note copy itself is UI copy — Home renders it via t() (ADR 0062). */
 
 /**
  * Gate replace-oldest confirm when Practice this word is pressed.
