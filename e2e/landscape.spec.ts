@@ -282,7 +282,7 @@ async function layoutScrollTop(page: Page) {
   })
 }
 
-const ENDCARD_ACTIONS = ['Practice this word', 'Share', 'Practice', 'Back home'] as const
+const ENDCARD_ACTIONS = ['Save to pocket', 'Share', 'Practice', 'Back home'] as const
 
 function targetNamed(targets: Box[], name: string) {
   return targets.find((t) => (name === 'Practice' ? t.t === name : t.t.includes(name)))
@@ -738,7 +738,7 @@ test.describe('short landscape viewports (#209)', () => {
       const beforeTop = (await page.locator('[data-endcard-actions]').boundingBox())?.y
       expect(before).not.toBeNull()
       expect(beforeTop).not.toBeUndefined()
-      await page.getByRole('button', { name: 'Practice this word' }).click()
+      await page.getByRole('button', { name: 'Save to pocket' }).click()
       const panel = page.getByRole('dialog', { name: 'Replace oldest word?' })
       await expect(panel).toBeVisible()
       const box = await panel.boundingBox()
