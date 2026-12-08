@@ -234,8 +234,8 @@ describe('Pocket sheet (gh-85)', () => {
   })
 })
 
-describe('Play EndCard Practice this word (gh-219 / ADR 0043)', () => {
-  test('gated on shouldShowPractice; saves then opens pocket play immediately; no Save', async () => {
+describe('Play EndCard Save to pocket (gh-436 / ADR 0068)', () => {
+  test('gated on shouldShowPractice; saves then navigates Home; no pocket round', async () => {
     const src = await pageSrc('Play.tsx')
     expect(src).toContain("from '@/lib/pocket-save'")
     expect(src).toContain('shouldShowPractice(mode, won)')
@@ -252,9 +252,9 @@ describe('Play EndCard Practice this word (gh-219 / ADR 0043)', () => {
     expect(src).toContain("t('play.replaceTitle')")
     expect(src).toContain("t('play.replaceConfirm')")
     expect(UI_COPY.en['play.replaceTitle']).toBe('Replace oldest word?')
-    expect(UI_COPY.en['play.replaceConfirm']).toBe('Replace and practice')
+    expect(UI_COPY.en['play.replaceConfirm']).toBe('Replace and save')
     expect(src).toContain('onClick={onSavePress}')
-    expect(src).toMatch(/onClick=\{onSavePress\}[\s\S]*?>\s*\{t\('play\.practiceThisWord'\)\}\s*<\/Button>/)
+    expect(src).toMatch(/onClick=\{onSavePress\}[\s\S]*?>\s*\{t\('play\.saveToPocket'\)\}\s*<\/Button>/)
     expect(src).toContain('pocketListLabel(oldest)')
     expect(src).toContain('pocketListLabel({ gloss })')
     expect(src).not.toContain('pocketConfirmLabel')
@@ -265,9 +265,11 @@ describe('Play EndCard Practice this word (gh-219 / ADR 0043)', () => {
     expect(UI_COPY.en['play.replaceBody']).toContain('Pocket is full ({cap})')
     expect(src).toContain('oldest: oldestLabel ??')
     expect(src).toContain('word: pocketListLabel({ gloss }) ??')
-    expect(UI_COPY.en['play.replaceBody']).toBe('Pocket is full ({cap}). “{oldest}” will be removed so you can practice “{word}”.')
-    expect(src).toContain("state: { pocketNote: note }")
-    expect(src).toContain('pocketRetryHref(pocketEntryId(lang, cefr, word), Date.now())')
+    expect(UI_COPY.en['play.replaceBody']).toBe('Pocket is full ({cap}). “{oldest}” will be removed so you can save “{word}”.')
+    expect(src).toContain("nav('/', { state: { pocketSaved: note } })")
+    expect(src).not.toContain('goPracticeWord')
+    expect(src).not.toContain('pocketNoteFromState')
+    expect(src).not.toContain('pocketRetryHref(pocketEntryId(lang, cefr, word), Date.now())')
     const endAt = src.indexOf('function EndCard(')
     expect(endAt).toBeGreaterThan(0)
     const endCard = src.slice(endAt)
@@ -287,21 +289,21 @@ describe('Play EndCard Practice this word (gh-219 / ADR 0043)', () => {
     expect(commitBody).not.toMatch(/setDailyRecord\s*\(/)
     const pressAt = src.indexOf('const onSavePress = useCallback')
     const pressEnd = src.indexOf(
-      '}, [lang, cefr, word, commitSave, goPracticeWord, t])',
+      '}, [lang, cefr, word, commitSave, goHome, t])',
       pressAt,
     )
     expect(pressAt).toBeGreaterThan(commitEnd)
     expect(pressEnd).toBeGreaterThan(pressAt)
     const pressBody = src.slice(pressAt, pressEnd)
-    const alreadyAt = pressBody.indexOf("goPracticeWord('already')")
-    const saveAt = pressBody.indexOf('goPracticeWord(stored)')
+    const alreadyAt = pressBody.indexOf("goHome('already')")
+    const saveAt = pressBody.indexOf('goHome(stored)')
     expect(alreadyAt).toBeGreaterThan(0)
     expect(saveAt).toBeGreaterThan(alreadyAt)
     expect(pressBody.slice(0, alreadyAt)).not.toContain('commitSave')
     expect(pressBody.slice(0, alreadyAt)).not.toContain('addToPocket')
     const confirmAt = src.indexOf('const onConfirmReplace = useCallback')
     const confirmEnd = src.indexOf(
-      '}, [lang, cefr, word, snapshotOldestId, commitSave, goPracticeWord, t])',
+      '}, [lang, cefr, word, snapshotOldestId, commitSave, goHome, t])',
       confirmAt,
     )
     expect(confirmAt).toBeGreaterThan(pressEnd)
@@ -312,48 +314,50 @@ describe('Play EndCard Practice this word (gh-219 / ADR 0043)', () => {
     expect(dupAt).toBeGreaterThan(0)
     expect(refreshAt).toBeGreaterThan(dupAt)
     const dupSlice = confirmBody.slice(dupAt, refreshAt)
-    expect(dupSlice).toContain("goPracticeWord('already')")
+    expect(dupSlice).toContain("goHome('already')")
     expect(dupSlice).not.toContain('commitSave')
     expect(dupSlice).not.toContain('addToPocket')
     const storedAt = confirmBody.indexOf('const stored = commitSave()')
     const bailAt = confirmBody.indexOf('if (!stored) return', storedAt)
-    const openAt = confirmBody.indexOf('goPracticeWord(stored)', bailAt)
+    const openAt = confirmBody.indexOf('goHome(stored)', bailAt)
     expect(storedAt).toBeGreaterThan(refreshAt)
     expect(bailAt).toBeGreaterThan(storedAt)
     expect(openAt).toBeGreaterThan(bailAt)
-    const playAt = src.indexOf('const goPracticeWord = useCallback')
-    const playEnd = src.indexOf('[nav, lang, cefr, word],', playAt)
-    expect(playAt).toBeGreaterThan(commitEnd)
-    expect(playEnd).toBeGreaterThan(playAt)
-    const playBody = src.slice(playAt, playEnd)
-    expect(playBody).toContain('pocketRetryHref')
-    expect(playBody).not.toContain('setTimeout')
-    expect(playBody).not.toMatch(/recordDailyWin\s*\(/)
+    const homeAt = src.indexOf('const goHome = useCallback')
+    const homeEnd = src.indexOf('[nav],', homeAt)
+    expect(homeAt).toBeGreaterThan(commitEnd)
+    expect(homeEnd).toBeGreaterThan(homeAt)
+    const homeBody = src.slice(homeAt, homeEnd)
+    expect(homeBody).toContain("nav('/'")
+    expect(homeBody).toContain('pocketSaved: note')
+    expect(homeBody).not.toContain('pocketRetryHref')
+    expect(homeBody).not.toContain('setTimeout')
+    expect(homeBody).not.toMatch(/recordDailyWin\s*\(/)
   })
 
-  test('a second Practice tap does not navigate or save again', async () => {
+  test('a second Save tap does not navigate or save again', async () => {
     const src = await pageSrc('Play.tsx')
     const endAt = src.indexOf('function EndCard(')
     expect(endAt).toBeGreaterThan(0)
     const endCard = src.slice(endAt)
     expect(endCard).toContain('const leavingRef = useRef(false)')
-    const playAt = endCard.indexOf('const goPracticeWord = useCallback')
-    const playEnd = endCard.indexOf('[nav, lang, cefr, word],', playAt)
-    const playBody = endCard.slice(playAt, playEnd)
-    const guardAt = playBody.indexOf('if (leavingRef.current) return')
-    const setAt = playBody.indexOf('leavingRef.current = true')
-    const navAt = playBody.indexOf('nav(')
+    const homeAt = endCard.indexOf('const goHome = useCallback')
+    const homeEnd = endCard.indexOf('[nav],', homeAt)
+    const homeBody = endCard.slice(homeAt, homeEnd)
+    const guardAt = homeBody.indexOf('if (leavingRef.current) return')
+    const setAt = homeBody.indexOf('leavingRef.current = true')
+    const navAt = homeBody.indexOf('nav(')
     expect(guardAt).toBeGreaterThan(0)
     expect(setAt).toBeGreaterThan(guardAt)
     expect(navAt).toBeGreaterThan(setAt)
     const handlers = [
       [
         'const onSavePress = useCallback',
-        '}, [lang, cefr, word, commitSave, goPracticeWord, t])',
+        '}, [lang, cefr, word, commitSave, goHome, t])',
       ],
       [
         'const onConfirmReplace = useCallback',
-        '}, [lang, cefr, word, snapshotOldestId, commitSave, goPracticeWord, t])',
+        '}, [lang, cefr, word, snapshotOldestId, commitSave, goHome, t])',
       ],
     ] as const
     for (const [start, end] of handlers) {
@@ -371,45 +375,43 @@ describe('Play EndCard Practice this word (gh-219 / ADR 0043)', () => {
         'setSavePhase',
         'setOldestLabel',
         'setSnapshotOldestId',
-        'goPracticeWord',
+        'goHome',
       ]) {
         expect(before).not.toContain(write)
       }
-      // First tap still saves, then navigates. addToPocket lives in commitSave.
+      // First tap still saves, then navigates Home. addToPocket lives in commitSave.
       expect(body.indexOf('commitSave', bailAt)).toBeGreaterThan(bailAt)
-      expect(body.indexOf('goPracticeWord', bailAt)).toBeGreaterThan(bailAt)
+      expect(body.indexOf('goHome', bailAt)).toBeGreaterThan(bailAt)
     }
   })
 
-  test('pocket play shows the router note once, then clears it', async () => {
+  test('Play no longer renders the router pocket note; the note moved to Home (ADR 0068)', async () => {
     const src = await pageSrc('Play.tsx')
-    expect(src).toContain('pocketNoteFromState(location.state)')
-    expect(src).toContain("mode === 'pocket'")
+    expect(src).not.toContain('pocketNoteFromState')
+    expect(src).not.toContain('incomingNote')
+    expect(src).not.toContain('pocketNoteRef')
+    expect(src).not.toContain("t('play.noteAlready')")
+    expect(src).not.toContain("t('play.noteSaved')")
+    expect(src).not.toContain('replace: true, state: null')
+  })
+
+  test('Home shows the one-shot saved note once, then clears it (ADR 0068 / #436)', async () => {
+    const src = await pageSrc('Home.tsx')
+    expect(src).toContain('pocketSavedFromState(location.state)')
     expect(src).toContain('replace: true, state: null')
-    expect(src).toContain('pocketNoteRef.current?.focus()')
+    expect(src).toContain('data-pocket-saved')
+    expect(src).toContain('savedRef.current?.focus()')
     expect(src).toContain('tabIndex={-1}')
-    expect(src).toContain("t('play.noteAlready')")
-    expect(UI_COPY.en['play.noteAlready']).toBe('Already saved')
-    expect(UI_COPY.en['play.noteSaved']).toBe('Saved to pocket')
-    const noteAt = src.indexOf("t('play.noteAlready')")
-    const livesAt = src.indexOf('<Lives remaining={lives}', noteAt)
+    expect(src).toContain('role="status"')
+    expect(src).toContain("t('home.pocketAlready')")
+    expect(src).toContain("t('home.pocketSaved')")
+    expect(UI_COPY.en['home.pocketSaved']).toBe('Saved to pocket — find it under Pocket')
+    expect(UI_COPY.en['home.pocketAlready']).toBe('Already in your pocket — find it under Pocket')
+    const noteAt = src.indexOf("t('home.pocketAlready')")
+    const pocketAt = src.indexOf("t('home.pocketCount', { count: pocketCount })")
     expect(noteAt).toBeGreaterThan(0)
-    expect(livesAt).toBeGreaterThan(noteAt)
-    const roundAt = src.indexOf('function PlayRound(')
-    const endAt = src.indexOf('function EndCard(', roundAt)
-    const round = src.slice(roundAt, endAt)
-    expect(round).toContain("t('play.noteSaved')")
-    expect(round).toContain('role="status"')
-    expect(round).not.toContain('Already saved')
-    expect(round).not.toContain('Saved to pocket')
-    const clearAt = round.indexOf('if (!incomingNote) return')
-    const clearEnd = round.indexOf(
-      '}, [incomingNote, location.pathname, location.search, nav])',
-      clearAt,
-    )
-    expect(clearAt).toBeGreaterThan(0)
-    expect(clearEnd).toBeGreaterThan(clearAt)
-    expect(round.slice(clearAt, clearEnd)).not.toMatch(/recordDailyWin\s*\(/)
+    expect(pocketAt).toBeGreaterThan(0)
+    expect(noteAt).toBeGreaterThan(pocketAt)
   })
 
   test('pocket play says the streak is unaffected', async () => {
@@ -429,10 +431,7 @@ describe('Play EndCard Practice this word (gh-219 / ADR 0043)', () => {
     expect(gate).not.toContain("mode === 'daily'")
     expect(gate).not.toContain("mode === 'practice'")
     expect(src.slice(endAt)).not.toContain("t('play.practiceNote')")
-    const noteAt = round.indexOf("t('play.noteAlready')")
     const livesAt = round.indexOf('<Lives remaining={lives}', lineAt)
-    expect(noteAt).toBeGreaterThan(0)
-    expect(noteAt).toBeLessThan(lineAt)
     expect(livesAt).toBeGreaterThan(lineAt)
   })
 })
@@ -638,11 +637,13 @@ describe('Play pocket mode (gh-84 / ADR 0034)', () => {
     const confirmingSlice = src.slice(start, end)
     expect(confirmingSlice).not.toContain('View pocket')
     expect(confirmingSlice).not.toContain('PocketSheet')
+    expect(confirmingSlice).not.toContain('goHome')
     expect(confirmingSlice).not.toContain('goPracticeWord')
     expect(src).not.toContain('View pocket')
     expect(src).not.toContain('<PocketSheet')
     expect(src).toContain("mode !== 'pocket'")
-    expect(src).toContain('pocketRetryHref(pocketEntryId(lang, cefr, word), Date.now())')
+    expect(src).toContain("nav('/', { state: { pocketSaved: note } })")
+    expect(src).not.toContain('pocketRetryHref(pocketEntryId(lang, cefr, word), Date.now())')
   })
 })
 
@@ -714,12 +715,12 @@ describe('Pocket spaced review copy (gh-220 / ADR 0044)', () => {
     expect(dueSet).toBeGreaterThan(practicePick)
   })
 
-  test('#402 EndCard CTA hierarchy per mode/outcome (ADR 0043 aligned)', async () => {
+  test('#402 EndCard CTA hierarchy per mode/outcome (ADR 0068 aligned)', async () => {
     const src = await pageSrc('Play.tsx')
     const actionsAt = src.indexOf('data-endcard-actions')
     const buttonBefore = (labelAt: number) => src.slice(src.lastIndexOf('<Button', labelAt), labelAt)
-    // Daily loss: Pocket save (Practice this word) is the primary button.
-    const saveLabel = src.indexOf("t('play.practiceThisWord')", actionsAt)
+    // Daily loss: Pocket save ("Save to pocket") is the primary button.
+    const saveLabel = src.indexOf("t('play.saveToPocket')", actionsAt)
     expect(saveLabel).toBeGreaterThan(actionsAt)
     expect(buttonBefore(saveLabel)).not.toContain('variant=')
     // Share is primary only on a Daily/Pocket win; secondary on losses and in Practice.
@@ -1858,7 +1859,7 @@ describe('UI i18n catalog (ADR 0062-0064 / #379)', () => {
         /preview|vorschau|aper\u00e7u|anteprim|vistas previas|pr\u00e9-visual/i,
       )
     }
-    expect(UI_COPY.pt['play.replaceConfirm']).toBe('Substituir e ' + 'praticar')
+    expect(UI_COPY.pt['play.replaceConfirm']).toBe('Substituir e ' + 'salvar')
     expect(UI_COPY.pt['play.practiceUnavailableBody']).toContain('então ' + 'praticar' + ' a revelaria.')
     // TopBar badges stay compact; running text uses the natural Daily phrase.
     expect(UI_COPY.fr['play.badgeDaily']).toBe('Quotidien')

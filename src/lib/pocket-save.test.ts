@@ -5,7 +5,7 @@ import {
   decideConfirmReCheck,
   needsReplaceOldestConfirm,
   pocketListLabel,
-  pocketNoteFromState,
+  pocketSavedFromState,
   pocketRetryHref,
   shouldShowPractice,
 } from './pocket-save'
@@ -30,26 +30,27 @@ describe('shouldShowPractice (ADR 0043 / #219)', () => {
   })
 })
 
-describe('pocketNoteFromState (ADR 0043)', () => {
+describe('pocketSavedFromState (ADR 0068 / #436)', () => {
   test('saved and already only', () => {
-    expect(pocketNoteFromState({ pocketNote: 'saved' })).toBe('saved')
-    expect(pocketNoteFromState({ pocketNote: 'already' })).toBe('already')
-    expect(pocketNoteFromState({ pocketNote: 'saved', extra: 1 })).toBe('saved')
+    expect(pocketSavedFromState({ pocketSaved: 'saved' })).toBe('saved')
+    expect(pocketSavedFromState({ pocketSaved: 'already' })).toBe('already')
+    expect(pocketSavedFromState({ pocketSaved: 'saved', extra: 1 })).toBe('saved')
   })
 
   test('ignores missing, foreign, and junk state', () => {
-    expect(pocketNoteFromState(null)).toBe(null)
-    expect(pocketNoteFromState(undefined)).toBe(null)
-    expect(pocketNoteFromState('saved')).toBe(null)
-    expect(pocketNoteFromState({ pocketNote: 'nope' })).toBe(null)
-    expect(pocketNoteFromState({})).toBe(null)
+    expect(pocketSavedFromState(null)).toBe(null)
+    expect(pocketSavedFromState(undefined)).toBe(null)
+    expect(pocketSavedFromState('saved')).toBe(null)
+    expect(pocketSavedFromState({ pocketSaved: 'nope' })).toBe(null)
+    expect(pocketSavedFromState({})).toBe(null)
+    expect(pocketSavedFromState({ pocketNote: 'saved' })).toBe(null)
   })
 })
 
-describe('pocket note copy (ADR 0043 / ADR 0062)', () => {
+describe('pocket saved note copy (ADR 0068 / ADR 0062)', () => {
   test('status lines live in the UI catalog, rendered via t()', () => {
-    expect(UI_COPY.en['play.noteAlready']).toBe('Already saved')
-    expect(UI_COPY.en['play.noteSaved']).toBe('Saved to pocket')
+    expect(UI_COPY.en['home.pocketSaved']).toBe('Saved to pocket — find it under Pocket')
+    expect(UI_COPY.en['home.pocketAlready']).toBe('Already in your pocket — find it under Pocket')
   })
 })
 
