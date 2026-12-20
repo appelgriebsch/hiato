@@ -87,6 +87,143 @@ describe('isPackCachedLocally (#103)', () => {
   })
 })
 
+describe('assertPack lemma-field validation (#438 Warning 1)', () => {
+  let mem: Map<string, string>
+
+  beforeEach(() => {
+    mem = installLocalStorageMock()
+  })
+
+  afterEach(() => {
+    mem.clear()
+  })
+
+  const validPack = () => ({
+    version: 1,
+    lang: 'en',
+    cefr: 'a1',
+    license: 'CC0',
+    attribution: [],
+    lemmas: [{ word: 'CAT', gloss: 'a small pet', synonyms: ['kitty'], example: 'The cat sat.', pos: 'noun', ipa: '/kæt/', family: ['catlike'] }],
+  })
+
+  test('accepts a pack with all valid lemma fields', () => {
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(validPack()))
+    expect(isPackCachedLocally('en', 'a1')).toBe(true)
+  })
+
+  test('accepts a pack where optional lemma fields are absent', () => {
+    const pack = validPack()
+    pack.lemmas = [{ word: 'CAT' }]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(true)
+  })
+
+  test('rejects a lemma with a missing word field', () => {
+    const pack = validPack()
+    pack.lemmas = [{ gloss: 'a small pet' } as { word: string }]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(false)
+    expect(localStorage.getItem(localPackCacheKey('en', 'a1'))).toBeNull()
+  })
+
+  test('rejects a lemma with an empty word string', () => {
+    const pack = validPack()
+    pack.lemmas = [{ word: '' }]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(false)
+    expect(localStorage.getItem(localPackCacheKey('en', 'a1'))).toBeNull()
+  })
+
+  test('rejects a lemma with a non-string word field', () => {
+    const pack = validPack()
+    pack.lemmas = [{ word: 42 } as unknown as { word: string }]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(false)
+    expect(localStorage.getItem(localPackCacheKey('en', 'a1'))).toBeNull()
+  })
+
+  test('rejects a lemma with a non-string gloss field', () => {
+    const pack = validPack()
+    pack.lemmas = [{ word: 'CAT', gloss: 123 } as unknown as { word: string }]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(false)
+    expect(localStorage.getItem(localPackCacheKey('en', 'a1'))).toBeNull()
+  })
+
+  test('rejects a lemma with a non-array synonyms field', () => {
+    const pack = validPack()
+    pack.lemmas = [{ word: 'CAT', synonyms: 'kitty' } as unknown as { word: string }]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(false)
+    expect(localStorage.getItem(localPackCacheKey('en', 'a1'))).toBeNull()
+  })
+
+  test('rejects a lemma with a non-string entry in synonyms array', () => {
+    const pack = validPack()
+    pack.lemmas = [{ word: 'CAT', synonyms: ['kitty', 42] } as unknown as { word: string }]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(false)
+    expect(localStorage.getItem(localPackCacheKey('en', 'a1'))).toBeNull()
+  })
+
+  test('rejects a lemma with a non-string example field', () => {
+    const pack = validPack()
+    pack.lemmas = [{ word: 'CAT', example: true } as unknown as { word: string }]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(false)
+    expect(localStorage.getItem(localPackCacheKey('en', 'a1'))).toBeNull()
+  })
+
+  test('rejects a lemma with an invalid pos value', () => {
+    const pack = validPack()
+    pack.lemmas = [{ word: 'CAT', pos: 'invalid_pos' } as unknown as { word: string }]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(false)
+    expect(localStorage.getItem(localPackCacheKey('en', 'a1'))).toBeNull()
+  })
+
+  test('rejects a lemma with a non-string ipa field', () => {
+    const pack = validPack()
+    pack.lemmas = [{ word: 'CAT', ipa: 123 } as unknown as { word: string }]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(false)
+    expect(localStorage.getItem(localPackCacheKey('en', 'a1'))).toBeNull()
+  })
+
+  test('rejects a lemma with a non-array family field', () => {
+    const pack = validPack()
+    pack.lemmas = [{ word: 'CAT', family: 'catlike' } as unknown as { word: string }]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(false)
+    expect(localStorage.getItem(localPackCacheKey('en', 'a1'))).toBeNull()
+  })
+
+  test('rejects a lemma with a non-string entry in family array', () => {
+    const pack = validPack()
+    pack.lemmas = [{ word: 'CAT', family: ['catlike', null] } as unknown as { word: string }]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(false)
+    expect(localStorage.getItem(localPackCacheKey('en', 'a1'))).toBeNull()
+  })
+
+  test('rejects a lemma that is not an object', () => {
+    const pack = validPack()
+    pack.lemmas = ['CAT'] as unknown as { word: string }[]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(false)
+    expect(localStorage.getItem(localPackCacheKey('en', 'a1'))).toBeNull()
+  })
+
+  test('rejects an empty-object lemma (lemmas: [{}])', () => {
+    const pack = validPack()
+    pack.lemmas = [{}] as { word: string }[]
+    localStorage.setItem(localPackCacheKey('en', 'a1'), JSON.stringify(pack))
+    expect(isPackCachedLocally('en', 'a1')).toBe(false)
+    expect(localStorage.getItem(localPackCacheKey('en', 'a1'))).toBeNull()
+  })
+})
+
 describe('loadPack stale-cache handling (ADR 0055 rollout / #319)', () => {
   let mem: Map<string, string>
   let origFetch: typeof fetch

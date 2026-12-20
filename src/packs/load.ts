@@ -1,9 +1,10 @@
-import type { PackCefr, PackLang, WordPack } from './schema'
+import type { PackCefr, PackLang, PackLemma, WordPack } from './schema'
 import {
   PACK_CEFR_LEVELS,
   PACK_LANGS,
   isPackCefr,
   isPackLang,
+  isPackPos,
   packUrl,
 } from './schema'
 
@@ -41,6 +42,41 @@ function writeLocal(pack: WordPack): void {
   }
 }
 
+function assertLemma(raw: unknown): PackLemma {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('invalid lemma')
+  }
+  const o = raw as Record<string, unknown>
+  if (typeof o.word !== 'string' || o.word.length === 0) {
+    throw new Error('lemma missing word')
+  }
+  if (o.gloss !== undefined && typeof o.gloss !== 'string') {
+    throw new Error('lemma bad gloss')
+  }
+  if (o.synonyms !== undefined) {
+    if (!Array.isArray(o.synonyms)) throw new Error('lemma bad synonyms')
+    for (const s of o.synonyms) {
+      if (typeof s !== 'string') throw new Error('lemma bad synonym entry')
+    }
+  }
+  if (o.example !== undefined && typeof o.example !== 'string') {
+    throw new Error('lemma bad example')
+  }
+  if (o.pos !== undefined && !isPackPos(o.pos)) {
+    throw new Error('lemma bad pos')
+  }
+  if (o.ipa !== undefined && typeof o.ipa !== 'string') {
+    throw new Error('lemma bad ipa')
+  }
+  if (o.family !== undefined) {
+    if (!Array.isArray(o.family)) throw new Error('lemma bad family')
+    for (const f of o.family) {
+      if (typeof f !== 'string') throw new Error('lemma bad family entry')
+    }
+  }
+  return raw as PackLemma
+}
+
 function assertPack(raw: unknown): WordPack {
   if (!raw || typeof raw !== 'object') throw new Error('invalid pack')
   const o = raw as WordPack
@@ -50,6 +86,9 @@ function assertPack(raw: unknown): WordPack {
   if (!isPackLang(o.lang) || !isPackCefr(o.cefr)) throw new Error('bad lang/cefr')
   if (!Array.isArray(o.lemmas) || o.lemmas.length === 0) {
     throw new Error('empty lemmas')
+  }
+  for (const lemma of o.lemmas) {
+    assertLemma(lemma)
   }
   return o
 }
