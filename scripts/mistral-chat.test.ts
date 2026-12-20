@@ -26,7 +26,6 @@ function stubSleep(): void {
 function restoreGlobals(): void {
   globalThis.fetch = originalFetch
   ;(Bun as unknown as { sleep: unknown }).sleep = originalSleep
-  delete process.env.MISTRAL_API_KEY
 }
 
 const OK = {
@@ -36,11 +35,18 @@ const OK = {
 
 describe('readMistralKey', () => {
   test('returns MISTRAL_API_KEY when set, null otherwise', () => {
+    const originalKey = process.env.MISTRAL_API_KEY
+    delete process.env.MISTRAL_API_KEY
     try {
       expect(readMistralKey()).toBeNull()
       process.env.MISTRAL_API_KEY = 'test-key'
       expect(readMistralKey()).toBe('test-key')
     } finally {
+      if (originalKey !== undefined) {
+        process.env.MISTRAL_API_KEY = originalKey
+      } else {
+        delete process.env.MISTRAL_API_KEY
+      }
       restoreGlobals()
     }
   })
