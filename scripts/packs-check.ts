@@ -47,6 +47,9 @@ import {
   writeMembershipCache,
 } from './lang-membership'
 import { loadEnEasiestCefr, loadHintStemCache } from './hint-ceiling-data'
+import { loadDenylist } from './lemma-denylist'
+import { semanticPin } from './semantic-bin'
+import { checkSemanticDir, semanticSizeReport } from './semantic-check'
 import { boilerplateGlossErrors, familyLeakErrors, stemSpoilerErrors, type StemBaseline } from './gloss-quality'
 import { loadAccentAllowlist, packDupeErrors } from './pack-dupes'
 import { collectPackPinErrors, loadPackPin, type PinPack } from './pack-pin'
@@ -216,6 +219,26 @@ async function checkAll(files: string[], lines: Line[] = []): Promise<boolean> {
       ...checkHintCeiling(rel, pack, lemmaEasiestByLang, stemCache, enTags),
     )
   }
+
+  // Semantic artefacts must follow the same slot order (#415).
+  const bandsByLang = new Map<PackLang, { cefr: PackCefr; words: { word: string }[] }[]>()
+  for (const { pack } of snapshots) {
+    const bands = bandsByLang.get(pack.lang) ?? []
+    bands.push({ cefr: pack.cefr, words: pack.lemmas.map((lemma) => ({ word: lemma.word })) })
+    bandsByLang.set(pack.lang, bands)
+  }
+  const lemmasByLang = new Map<PackLang, { word: string }[]>()
+  const pinByLang = new Map<PackLang, string>()
+  const pinFile = loadPackPin()
+  for (const lang of PACK_LANGS) {
+    const bands = bandsByLang.get(lang) ?? []
+    bands.sort((a, b) => PACK_CEFR_LEVELS.indexOf(a.cefr) - PACK_CEFR_LEVELS.indexOf(b.cefr))
+    lemmasByLang.set(lang, bands.flatMap((band) => band.words))
+    pinByLang.set(lang, semanticPin(pinFile, lang))
+  }
+  const semanticRoot = path.join(import.meta.dir, '..', 'public', 'semantic')
+  errors.push(...checkSemanticDir({ root: semanticRoot, lemmasByLang, pinByLang, denylist: loadDenylist() }))
+  for (const line of semanticSizeReport(semanticRoot)) out.log(line)
 
   if (errors.length) {
     for (const e of errors) out.error(e)

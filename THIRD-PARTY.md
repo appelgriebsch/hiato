@@ -31,6 +31,8 @@ Direct dependencies declared by this repository. Rows returned by the PR #40 rev
 | tailwindcss | 4.3.3 | MIT | | none found |
 | Tatoeba sentences (per-language dumps, data not a package) | downloaded dump | CC-BY 2.0 FR — https://tatoeba.org | | n/a — data, not a package; used under CC-BY 2.0 FR attribution (ADR 0048) |
 | Wiktionary via wiktextract (kaikki.org per-language extracts, data not a package) | downloaded dump | CC-BY-SA-4.0 — https://creativecommons.org/licenses/by-sa/4.0/ | | n/a — data, not a package; aggregate attribution in NOTICE/About (ADR 0055, #316) |
+| Semantic inflection forms (`public/semantic/<lang>.forms.json`, derived from the wiktextract dumps above) | build-time extract | CC-BY-SA-4.0 — same dumps | | n/a — data, not a package; separate from the MIT vector file (#415) |
+| multilingual-e5-small vectors (`public/semantic/<lang>.bin`, intfloat) | build-time PCA-128 int8 via Xenova onnx/model_quantized.onnx revision 761b726dd34fb83930e26aab4e9ac3899aa1fa78 | MIT — https://huggingface.co/intfloat/multilingual-e5-small | | n/a — vectors computed at build time; weights are not shipped (#415) |
 | Jersey 10 font (self-hosted woff2 in public/fonts, not an npm package) | v5.3.0 files from @fontsource/jersey-10 | OFL-1.1 — https://openfontlicense.org | | n/a — font files, not a package; © 2023 The Soft Type Project Authors, https://github.com/scfried/soft-type-jersey (ADR 0052) |
 | typescript | 6.0.3 | unknown | | not checked |
 | vite | 8.3.8 | MIT | | GHSA-p4f5-76q4-ffq7, fixed in 8.3.7+ |
