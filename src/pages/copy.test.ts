@@ -13,6 +13,36 @@ async function pageSrc(name: string): Promise<string> {
   return Bun.file(new URL(`./${name}`, import.meta.url)).text()
 }
 
+async function endcardSrc(name: string): Promise<string> {
+  return Bun.file(new URL(`./endcard/${name}`, import.meta.url)).text()
+}
+
+async function hookSrc(name: string): Promise<string> {
+  return Bun.file(new URL(`./hooks/${name}`, import.meta.url)).text()
+}
+
+/**
+ * Combined source of Play.tsx + all extracted files.
+ * Used by source-assertion tests that search across the refactoring boundary.
+ */
+async function combinedSrc(): Promise<string> {
+  const parts = await Promise.all([
+    pageSrc('Play.tsx'),
+    pageSrc('DoneDaily.tsx'),
+    endcardSrc('EndCard.tsx'),
+    endcardSrc('EndCardTeach.tsx'),
+    endcardSrc('EndCardActions.tsx'),
+    endcardSrc('EndCardConfirm.tsx'),
+    endcardSrc('EndCardStreak.tsx'),
+    hookSrc('useRoundState.ts'),
+    hookSrc('useStreakCues.ts'),
+    hookSrc('usePocketActions.ts'),
+    hookSrc('useFocusTrap.ts'),
+    hookSrc('useSpeechPrime.ts'),
+  ])
+  return parts.join('\n')
+}
+
 describe('Language picker (gh-30)', () => {
   test('mechanic helper replaced by selected-level line; 3-column grids (#182)', async () => {
     const src = await pageSrc('Language.tsx')
