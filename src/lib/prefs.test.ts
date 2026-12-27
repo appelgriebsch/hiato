@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
-import { getPrefs, setPrefs } from './prefs'
+import { getPrefs, resetPrefsForTest, setPrefs } from './prefs'
 
 function installLocalStorageMock() {
   const mem = new Map<string, string>()
@@ -22,15 +22,32 @@ function installLocalStorageMock() {
   return mem
 }
 
+function installFailingLocalStorageMock() {
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    writable: true,
+    value: {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error('QuotaExceededError')
+      },
+      removeItem: () => {},
+      clear: () => {},
+    },
+  })
+}
+
 describe('prefs (localStorage)', () => {
   let mem: Map<string, string>
 
   beforeEach(() => {
+    resetPrefsForTest()
     mem = installLocalStorageMock()
   })
 
   afterEach(() => {
     mem.clear()
+    resetPrefsForTest()
   })
 
   test('returns null when unset', () => {
@@ -68,5 +85,27 @@ describe('prefs (localStorage)', () => {
       JSON.stringify({ lang: 'de', cefr: 'b2', theme: 'dark' }),
     )
     expect(getPrefs()).toEqual({ lang: 'de', cefr: 'b2' })
+  })
+
+  test('setPrefs does not throw when localStorage.setItem fails', () => {
+    installFailingLocalStorageMock()
+    expect(() => setPrefs({ lang: 'en', cefr: 'a1' })).not.toThrow()
+  })
+
+  test('getPrefs returns in-memory value when persistence failed', () => {
+    installFailingLocalStorageMock()
+    setPrefs({ lang: 'fr', cefr: 'b2' })
+    expect(getPrefs()).toEqual({ lang: 'fr', cefr: 'b2' })
+  })
+
+  test('getPrefs reads from localStorage after a successful write following a failure', () => {
+    installFailingLocalStorageMock()
+    setPrefs({ lang: 'de', cefr: 'c1' })
+    expect(getPrefs()).toEqual({ lang: 'de', cefr: 'c1' })
+    // Storage recovers — next write succeeds and reads from localStorage.
+    mem = installLocalStorageMock()
+    setPrefs({ lang: 'es', cefr: 'a2' })
+    expect(getPrefs()).toEqual({ lang: 'es', cefr: 'a2' })
+    expect(mem.get('hiato.prefs')).toBe(JSON.stringify({ lang: 'es', cefr: 'a2' }))
   })
 })
