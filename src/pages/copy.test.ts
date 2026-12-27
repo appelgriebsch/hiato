@@ -591,9 +591,12 @@ describe('Play EndCard teach headline (gh-94 / ADR 0035)', () => {
 describe('Play pocket mode (gh-84 / ADR 0034)', () => {
   test('mode=pocket wires canPlay gate, win remove, manual Remove; no recordDailyWin', async () => {
     const src = await pageSrc('Play.tsx')
+    const roundSrc = await Bun.file(
+      new URL('./hooks/useRoundState.ts', import.meta.url),
+    ).text()
     expect(src).toContain("from '@/lib/pocket-play'")
     expect(src).toContain("raw === 'pocket'")
-    expect(src).toContain('canPlayPocketEntry')
+    expect(roundSrc).toContain('canPlayPocketEntry')
     expect(src).toContain('findPocketEntryById')
     expect(src).toContain('parsePocketEntryId')
     expect(src).toContain('pocketOutcomeOnFinish')
@@ -603,22 +606,22 @@ describe('Play pocket mode (gh-84 / ADR 0034)', () => {
     expect(src).toContain(
       '/play?mode=pocket&id=${encodeURIComponent(pocketId)}&seed=${Date.now()}',
     )
-    expect(src).toContain("t('play.pocketLinkInvalid')")
+    expect(roundSrc).toContain("tRef.current('play.pocketLinkInvalid')")
     expect(UI_COPY.en['play.pocketLinkInvalid']).toBe('This pocket link isn’t valid.')
-    expect(src).toContain("t('play.pocketDailyWon')")
+    expect(roundSrc).toContain("tRef.current('play.pocketDailyWon')")
     expect(UI_COPY.en['play.pocketDailyWon']).toContain('already won — pocket retry waits until tomorrow')
     expect(src).toContain("t('play.pocketNote')")
     expect(UI_COPY.en['play.pocketNote']).toBe('Pocket doesn’t affect your streak')
     expect(src).toContain('setActivePocketId(null)')
-    const pocketBranch = src.indexOf("if (mode === 'pocket') {")
-    const repairAt = src.indexOf('repairPocket()', pocketBranch)
-    const listAt = src.indexOf('listPocketStored(lang, cefr)', pocketBranch)
+    const pocketBranch = roundSrc.indexOf("if (mode === 'pocket') {")
+    const repairAt = roundSrc.indexOf('repairPocket()', pocketBranch)
+    const listAt = roundSrc.indexOf('listPocketStored(lang, cefr)', pocketBranch)
     expect(pocketBranch).toBeGreaterThan(0)
     expect(repairAt).toBeGreaterThan(pocketBranch)
     expect(listAt).toBeGreaterThan(repairAt)
     const endAt = src.indexOf('const endGame = useCallback')
     const endDeps = src.indexOf(
-      '[mode, persistDaily, recordRound, activePocketId, pocketWasDue, pocketStage, lang, cefr]',
+      '[mode, persistDaily, recordRound, activePocketId, pocketWasDue, pocketStage, lang, cefr, setFinished, setActivePocketId, roundRef]',
       endAt,
     )
     expect(endAt).toBeGreaterThan(0)
@@ -693,13 +696,16 @@ describe('Pocket spaced review copy (gh-220 / ADR 0044)', () => {
 
   test('Practice offer is opt-in and a pocket loss names the next review', async () => {
     const src = await pageSrc('Play.tsx')
+    const roundSrc = await Bun.file(
+      new URL('./hooks/useRoundState.ts', import.meta.url),
+    ).text()
     expect(src).toContain("t('play.reviewDueOne')")
     expect(src).toContain("t('play.reviewDueMany', { count: dueReview.count })")
     expect(UI_COPY.en['play.reviewDueOne']).toBe('Review 1 due pocket word')
     expect(UI_COPY.en['play.reviewDueMany']).toBe('Review {count} due pocket words')
     expect(src).toContain("mode === 'practice' && dueReview")
     expect(src).toContain("mode === 'practice' ? t('play.nextWord') : t('common.practice')")
-    expect(src).toContain('pickPracticeLemma')
+    expect(roundSrc).toContain('pickPracticeLemma')
     const offerAt = src.indexOf("t('play.reviewDueOne')")
     const nextAt = src.indexOf("mode === 'practice' ? t('play.nextWord')")
     expect(offerAt).toBeGreaterThan(0)
@@ -715,8 +721,8 @@ describe('Pocket spaced review copy (gh-220 / ADR 0044)', () => {
     expect(src).toContain("t('play.practiceNote')")
     expect(src).toContain("t('play.pocketClearedSuffix')")
     expect(UI_COPY.en['play.pocketClearedSuffix']).toContain('cleared from pocket')
-    const practicePick = src.indexOf('pickPracticeLemma(')
-    const dueSet = src.indexOf('setDueReview(', practicePick)
+    const practicePick = roundSrc.indexOf('pickPracticeLemma(')
+    const dueSet = roundSrc.indexOf('setDueReview(', practicePick)
     expect(dueSet).toBeGreaterThan(practicePick)
   })
 
@@ -1685,11 +1691,14 @@ describe('About Sound effects switch + Jersey 10 credit (ADR 0052 #271 / #269)',
 describe('Play accent teach line (ADR 0053 / #75 / #293 / #295)', () => {
   test('teach line slot renders under the grid as role=status, AA-safe, with a stable slot and short-land margin', async () => {
     const src = await pageSrc('Play.tsx')
+    const roundSrc = await Bun.file(
+      new URL('./hooks/useRoundState.ts', import.meta.url),
+    ).text()
     const roundAt = src.indexOf('function PlayRound(')
     const endAt = src.indexOf('function EndCard(', roundAt)
     expect(roundAt).toBeGreaterThan(0)
     const round = src.slice(roundAt, endAt)
-    expect(round).toContain(
+    expect(roundSrc).toContain(
       'const [teachLine, setTeachLine] = useState<AccentTeachLine | null>(null)',
     )
     const lineAt = round.indexOf(
