@@ -44,20 +44,17 @@ import {
   type AccentTeachLine,
   type CellState,
 } from '@/engine'
-import { getDailyRecord, setDailyRecord, type DailyRecord } from '@/lib/daily-record'
+import { getDailyRecord, type DailyRecord } from '@/lib/daily-record'
 import {
   hasPrefillRecorded,
   historySlot,
   markPrefillRecorded,
-  recordRoundFor,
 } from '@/lib/history'
 import { recordLearned } from '@/lib/learned'
 import {
-  addToPocket,
   isDue,
   listPocketStored,
   nextReviewWhen,
-  pocketEntryId,
   removeFromPocket,
   repairPocket,
   reschedulePocketEntry,
@@ -74,8 +71,6 @@ import {
   pocketOutcomeOnFinish,
 } from '@/lib/pocket-play'
 import {
-  decideConfirmReCheck,
-  needsReplaceOldestConfirm,
   pocketListLabel,
   pocketRetryHref,
   shouldShowPractice,
@@ -85,17 +80,13 @@ import { useT, type TFn } from '@/i18n/use-ui-locale'
 import { buildShareCardPayload } from '@/lib/share-card'
 import { sharePathWithToken } from '@/lib/share-url'
 import { playCue } from '@/lib/sound'
-import {
-  ensureStreakPersisted,
-  getStreak,
-  getStreakCount,
-  recordDailyWin,
-} from '@/lib/streaks'
 import { CEFR_CODES, LANG_CODES } from '@/packs/labels'
 import { primeSpeechVoices, subscribeSpeechAvailability } from '@/lib/speech'
 import { useLocalDateKey } from '@/lib/use-local-date-key'
 import { useFocusTrap } from './hooks/useFocusTrap'
+import { usePocketActions } from './hooks/usePocketActions'
 import { useSpeechPrime } from './hooks/useSpeechPrime'
+import { useStreakCues } from './hooks/useStreakCues'
 import { loadPack } from '@/packs/load'
 import { FAMILY_MAX, type PackCefr, type PackLang, type PackLemma, type PackPos } from '@/packs/schema'
 
@@ -189,20 +180,22 @@ function PlayRound({
   /** Practice Reveal lose — EndCard says "Word revealed", not "Out of lives". */
   const [revealedWord, setRevealedWord] = useState(false)
   const [alreadyPlayed, setAlreadyPlayed] = useState(false)
-  const [streak, setStreak] = useState(0)
-  const [freezes, setFreezes] = useState(0)
   const [practiceOk, setPracticeOk] = useState(true)
   const [shakeKey, setShakeKey] = useState<string | null>(null)
-  const [streakPulse, setStreakPulse] = useState(false)
   const [activePocketId, setActivePocketId] = useState<string | null>(null)
   const [pocketWasDue, setPocketWasDue] = useState(false)
   const [pocketStage, setPocketStage] = useState<PocketStage>(0)
   const [dueReview, setDueReview] = useState<{ id: string; count: number } | null>(
     null,
   )
-  const streakTimers = useRef<number[]>([])
   const shakeTimer = useRef(0)
   useSpeechPrime(mode)
+  const { streak, freezes, streakPulse, persistDaily, recordRound } = useStreakCues({
+    lang,
+    cefr,
+    dateKey,
+    mode,
+  })
 
   const roundRef = useRef({
     cells,
@@ -229,79 +222,6 @@ function PlayRound({
     loading,
     alreadyPlayed,
   }
-
-  useEffect(() => {
-    const next = ensureStreakPersisted(lang, cefr, dateKey)
-    setStreak(getStreakCount(lang, cefr, dateKey))
-    setFreezes(next.freezes)
-  }, [lang, cefr, dateKey])
-
-  useEffect(
-    () => () => {
-      for (const id of streakTimers.current) window.clearTimeout(id)
-    },
-    [],
-  )
-
-  const persistDaily = useCallback(
-    (result: 'win' | 'lose', entry: PackLemma) => {
-      if (!lang || !cefr) return
-      if (result === 'win') {
-        const prev = getStreak(lang, cefr, dateKey)
-        const next = recordDailyWin(lang, cefr, dateKey)
-        recordLearned(historySlot(lang, cefr), entry.word)
-        setStreak(next.count)
-        setFreezes(next.freezes)
-        // Cues only when this win raised the count. The chip starts at 0, so a
-        // mount effect would bling every visit. Streak waits out the 450ms win
-        // arpeggio; a freeze earned on that same win waits out the streak bling,
-        // because a new cue cuts the one that is playing.
-        for (const id of streakTimers.current) window.clearTimeout(id)
-        const timers: number[] = []
-        if (next.count > prev.count) {
-          setStreakPulse(true)
-          timers.push(
-            window.setTimeout(() => setStreakPulse(false), 440),
-            window.setTimeout(() => playCue('streak'), 460),
-          )
-        }
-        if (next.freezes > prev.freezes) {
-          const afterStreak = next.count > prev.count ? 590 : 0
-          timers.push(window.setTimeout(() => playCue('freeze'), afterStreak))
-        }
-        streakTimers.current = timers
-      } else {
-        setStreak(getStreakCount(lang, cefr, dateKey))
-        setFreezes(getStreak(lang, cefr, dateKey).freezes)
-      }
-      setDailyRecord({
-        dateKey,
-        lang,
-        cefr,
-        word: entry.word,
-        gloss: entry.gloss,
-        synonyms: entry.synonyms,
-        example: entry.example,
-        pos: entry.pos,
-        ipa: entry.ipa,
-        family: entry.family,
-        won: result === 'win',
-        completed: true,
-      })
-    },
-    [lang, cefr, dateKey],
-  )
-
-  const recordRound = useCallback(
-    (result: 'win' | 'lose', livesLeft: number) => {
-      recordRoundFor(historySlot(lang, cefr), mode, {
-        dateKey,
-        won: result === 'win',
-        livesLeft,
-      })
-    },
-    [mode, lang, cefr, dateKey],
-  )
 
   useEffect(() => {
     let cancelled = false
@@ -1142,97 +1062,28 @@ function EndCard({
   // This line is the schedule the learner sees now, so it uses the live day.
   const reviewDay = useLocalDateKey()
   const showPractice = shouldShowPractice(mode, won)
-  const [savePhase, setSavePhase] = useState<'idle' | 'confirm'>('idle')
-  const [oldestLabel, setOldestLabel] = useState<string | null>(null)
-  const [snapshotOldestId, setSnapshotOldestId] = useState('')
-  const [pocketRemoved, setPocketRemoved] = useState(false)
-  const [saveError, setSaveError] = useState<string | null>(null)
   const [shareError, setShareError] = useState<string | null>(null)
   const confirmBtnRef = useRef<HTMLButtonElement>(null)
   const saveBtnRef = useRef<HTMLButtonElement>(null)
   const confirmPanelRef = useRef<HTMLDivElement>(null)
-  // Latch before nav: a second tap can land before the route paints.
-  const leavingRef = useRef(false)
   const confirmHeadingId = 'pocket-replace-confirm-heading'
-
-  const commitSave = useCallback(() => {
-    // Pocket only — never touches streaks, Clerk, or D1.
-    const result = addToPocket({ lang, cefr, word, gloss })
-    // Quota / private mode: nothing was stored. Stay on the current phase
-    // so a replace confirm keeps its gloss and Confirm can retry.
-    if (!result.added && !result.duplicate) return false
-    setSaveError(null)
-    // Another tab may have saved this lemma between the already-check and
-    // this write. addToPocket is then a keep-first no-op (addedAt unchanged).
-    return result.duplicate ? 'already' : 'saved'
-  }, [lang, cefr, word, gloss])
-
-  const goHome = useCallback(
-    (note: 'saved' | 'already') => {
-      if (leavingRef.current) return
-      leavingRef.current = true
-      nav('/', { state: { pocketSaved: note } })
-    },
-    [nav],
-  )
-
-  const cancelConfirm = useCallback(() => {
-    setSavePhase('idle')
-    setOldestLabel(null)
-    setSnapshotOldestId('')
-  }, [])
-
-  const onSavePress = useCallback(() => {
-    if (leavingRef.current) return
-    const slot = listPocketStored(lang, cefr)
-    const id = pocketEntryId(lang, cefr, word)
-    const already = slot.some((e) => e.id === id)
-    if (already) {
-      goHome('already')
-      return
-    }
-    if (needsReplaceOldestConfirm(slot.length, already)) {
-      const oldest = slot[0]!
-      setOldestLabel(pocketListLabel(oldest))
-      setSnapshotOldestId(oldest.id)
-      setSaveError(null)
-      setSavePhase('confirm')
-      return
-    }
-    const stored = commitSave()
-    if (!stored) setSaveError(t('play.couldNotSave'))
-    else goHome(stored)
-  }, [lang, cefr, word, commitSave, goHome, t])
-
-  const onConfirmReplace = useCallback(() => {
-    if (leavingRef.current) return
-    const slot = listPocketStored(lang, cefr)
-    const id = pocketEntryId(lang, cefr, word)
-    const decision = decideConfirmReCheck(snapshotOldestId, slot, id)
-    if (decision === 'duplicate') {
-      goHome('already')
-      return
-    }
-    if (decision === 'refresh') {
-      const oldest = slot[0]!
-      setOldestLabel(pocketListLabel(oldest))
-      setSnapshotOldestId(oldest.id)
-      // stay in confirm so the user sees the refreshed gloss-only label
-      return
-    }
-    // commit — either still replace-oldest or slot no longer full.
-    // A failed write stays on confirm with the same gloss so Confirm retries it.
-    const stored = commitSave()
-    if (!stored) return setSaveError(t('play.couldNotSave'))
-    goHome(stored)
-  }, [lang, cefr, word, snapshotOldestId, commitSave, goHome, t])
-
-  const onManualRemove = useCallback(() => {
-    if (!pocketId) return
-    removeFromPocket(pocketId)
-    setPocketRemoved(true)
-    onPocketCleared()
-  }, [pocketId, onPocketCleared])
+  const {
+    savePhase,
+    oldestLabel,
+    pocketRemoved,
+    saveError,
+    cancelConfirm,
+    onSavePress,
+    onConfirmReplace,
+    onManualRemove,
+  } = usePocketActions({
+    lang,
+    cefr,
+    word,
+    gloss,
+    pocketId,
+    onPocketCleared,
+  })
 
   useFocusTrap({
     savePhase,

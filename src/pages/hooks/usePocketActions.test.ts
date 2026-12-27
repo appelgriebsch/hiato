@@ -1,0 +1,94 @@
+import { describe, expect, test } from 'bun:test'
+
+async function hookSrc(name: string): Promise<string> {
+  return Bun.file(new URL(`./${name}`, import.meta.url)).text()
+}
+
+async function playSrc(): Promise<string> {
+  return Bun.file(new URL('../Play.tsx', import.meta.url)).text()
+}
+
+describe('usePocketActions hook (#444)', () => {
+  test('hook file exists and exports usePocketActions', async () => {
+    const src = await hookSrc('usePocketActions.ts')
+    expect(src).toContain('export function usePocketActions')
+  })
+
+  test('owns confirm dialog state (savePhase, oldestLabel, snapshotOldestId)', async () => {
+    const src = await hookSrc('usePocketActions.ts')
+    expect(src).toContain('savePhase')
+    expect(src).toContain('oldestLabel')
+    expect(src).toContain('snapshotOldestId')
+  })
+
+  test('owns pocket state (pocketRemoved, saveError)', async () => {
+    const src = await hookSrc('usePocketActions.ts')
+    expect(src).toContain('pocketRemoved')
+    expect(src).toContain('saveError')
+  })
+
+  test('owns leavingRef latch for double-tap prevention', async () => {
+    const src = await hookSrc('usePocketActions.ts')
+    expect(src).toContain('leavingRef')
+    expect(src).toContain('if (leavingRef.current) return')
+  })
+
+  test('exports commitSave callback with addToPocket', async () => {
+    const src = await hookSrc('usePocketActions.ts')
+    expect(src).toContain('commitSave')
+    expect(src).toContain('addToPocket')
+    expect(src).toContain("result.duplicate ? 'already' : 'saved'")
+  })
+
+  test('exports goHome callback with navigation state', async () => {
+    const src = await hookSrc('usePocketActions.ts')
+    expect(src).toContain('goHome')
+    expect(src).toContain("nav('/', { state: { pocketSaved: note } })")
+  })
+
+  test('exports cancelConfirm callback', async () => {
+    const src = await hookSrc('usePocketActions.ts')
+    expect(src).toContain('cancelConfirm')
+    expect(src).toContain("setSavePhase('idle')")
+  })
+
+  test('exports onSavePress with needsReplaceOldestConfirm check', async () => {
+    const src = await hookSrc('usePocketActions.ts')
+    expect(src).toContain('onSavePress')
+    expect(src).toContain('needsReplaceOldestConfirm')
+    expect(src).toContain('listPocketStored')
+    expect(src).toContain('pocketEntryId')
+  })
+
+  test('exports onConfirmReplace with decideConfirmReCheck TOCTOU guard', async () => {
+    const src = await hookSrc('usePocketActions.ts')
+    expect(src).toContain('onConfirmReplace')
+    expect(src).toContain('decideConfirmReCheck')
+    expect(src).toContain("decision === 'duplicate'")
+    expect(src).toContain("decision === 'refresh'")
+  })
+
+  test('exports onManualRemove callback', async () => {
+    const src = await hookSrc('usePocketActions.ts')
+    expect(src).toContain('onManualRemove')
+    expect(src).toContain('removeFromPocket')
+  })
+
+  test('Play.tsx imports and uses usePocketActions', async () => {
+    const src = await playSrc()
+    expect(src).toContain("from './hooks/usePocketActions'")
+    expect(src).toContain('usePocketActions(')
+  })
+
+  test('EndCard no longer contains inline pocket action callbacks', async () => {
+    const src = await playSrc()
+    const endAt = src.indexOf('function EndCard(')
+    const endCard = src.slice(endAt)
+    expect(endCard).not.toContain('const commitSave = useCallback')
+    expect(endCard).not.toContain('const onSavePress = useCallback')
+    expect(endCard).not.toContain('const onConfirmReplace = useCallback')
+    expect(endCard).not.toContain('const onManualRemove = useCallback')
+    expect(endCard).not.toContain('const goHome = useCallback')
+    expect(endCard).not.toContain('leavingRef = useRef')
+  })
+})
