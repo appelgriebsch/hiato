@@ -33,6 +33,10 @@ bun run preview
 bun test             # optional smoke
 ```
 
+The dev and preview servers bind to `localhost` by default. To expose them
+on all interfaces (e.g. testing on a phone over the local network), set
+`HIATO_DEV_HOST=0.0.0.0`.
+
 Production-parity install / build:
 
 ```bash

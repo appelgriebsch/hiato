@@ -7,6 +7,9 @@ export interface Prefs {
   cefr: PackCefr
 }
 
+let sessionPrefs: Prefs | null = null
+let persistFailed = false
+
 function readRaw(): unknown {
   try {
     const raw = localStorage.getItem(PREFS_KEY)
@@ -18,6 +21,7 @@ function readRaw(): unknown {
 }
 
 export function getPrefs(): Prefs | null {
+  if (persistFailed) return sessionPrefs
   const o = readRaw()
   if (!o || typeof o !== 'object') return null
   const rec = o as Record<string, unknown>
@@ -26,5 +30,17 @@ export function getPrefs(): Prefs | null {
 }
 
 export function setPrefs(prefs: Prefs): void {
-  localStorage.setItem(PREFS_KEY, JSON.stringify(prefs))
+  sessionPrefs = prefs
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify(prefs))
+    persistFailed = false
+  } catch {
+    persistFailed = true
+  }
+}
+
+/** Test seam: reset the in-memory fallback state. */
+export function resetPrefsForTest(): void {
+  sessionPrefs = null
+  persistFailed = false
 }
