@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 describe('daily win cues (ADR 0052 §6)', () => {
   test('streak and freeze cues fire only when a Daily win raises the count', async () => {
-    const src = await Bun.file(new URL('./Play.tsx', import.meta.url)).text()
+    const src = await Bun.file(new URL('./hooks/useStreakCues.ts', import.meta.url)).text()
     const start = src.indexOf('const persistDaily')
     const end = src.indexOf('const recordRound')
     const persist = src.slice(start, end)

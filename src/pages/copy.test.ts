@@ -237,6 +237,9 @@ describe('Pocket sheet (gh-85)', () => {
 describe('Play EndCard Save to pocket (gh-436 / ADR 0068)', () => {
   test('gated on shouldShowPractice; saves then navigates Home; no pocket round', async () => {
     const src = await pageSrc('Play.tsx')
+    const pocketSrc = await Bun.file(
+      new URL('./hooks/usePocketActions.ts', import.meta.url),
+    ).text()
     expect(src).toContain("from '@/lib/pocket-save'")
     expect(src).toContain('shouldShowPractice(mode, won)')
     expect(src).not.toContain('shouldShowPocketSave')
@@ -246,19 +249,19 @@ describe('Play EndCard Save to pocket (gh-436 / ADR 0068)', () => {
     expect(src).not.toContain('practiceNoteDelayMs')
     expect(src).not.toContain('pocketNewLabel')
     expect(src).not.toContain('View pocket')
-    expect(src).toContain('needsReplaceOldestConfirm')
-    expect(src).toContain('addToPocket({ lang, cefr, word, gloss })')
-    expect(src).toContain('listPocketStored(lang, cefr)')
+    expect(pocketSrc).toContain('needsReplaceOldestConfirm')
+    expect(pocketSrc).toContain('addToPocket({ lang, cefr, word, gloss })')
+    expect(pocketSrc).toContain('listPocketStored(lang, cefr)')
     expect(src).toContain("t('play.replaceTitle')")
     expect(src).toContain("t('play.replaceConfirm')")
     expect(UI_COPY.en['play.replaceTitle']).toBe('Replace oldest word?')
     expect(UI_COPY.en['play.replaceConfirm']).toBe('Replace and save')
     expect(src).toContain('onClick={onSavePress}')
     expect(src).toMatch(/onClick=\{onSavePress\}[\s\S]*?>\s*\{t\('play\.saveToPocket'\)\}\s*<\/Button>/)
-    expect(src).toContain('pocketListLabel(oldest)')
+    expect(pocketSrc).toContain('pocketListLabel(oldest)')
     expect(src).toContain('pocketListLabel({ gloss })')
     expect(src).not.toContain('pocketConfirmLabel')
-    expect(src).toContain('decideConfirmReCheck')
+    expect(pocketSrc).toContain('decideConfirmReCheck')
     expect(src).toContain('role="dialog"')
     expect(src).toContain('aria-modal="true"')
     expect(src).toContain("t('play.replaceBody'")
@@ -266,7 +269,7 @@ describe('Play EndCard Save to pocket (gh-436 / ADR 0068)', () => {
     expect(src).toContain('oldest: oldestLabel ??')
     expect(src).toContain('word: pocketListLabel({ gloss }) ??')
     expect(UI_COPY.en['play.replaceBody']).toBe('Pocket is full ({cap}). “{oldest}” will be removed so you can save “{word}”.')
-    expect(src).toContain("nav('/', { state: { pocketSaved: note } })")
+    expect(pocketSrc).toContain("nav('/', { state: { pocketSaved: note } })")
     expect(src).not.toContain('goPracticeWord')
     expect(src).not.toContain('pocketNoteFromState')
     expect(src).not.toContain('pocketRetryHref(pocketEntryId(lang, cefr, word), Date.now())')
@@ -277,38 +280,38 @@ describe('Play EndCard Save to pocket (gh-436 / ADR 0068)', () => {
     expect(endCard).not.toContain('matchMedia')
     expect(endCard).not.toContain('Already saved')
     expect(endCard).not.toContain('Saved to pocket')
-    const commitAt = src.indexOf('const commitSave = useCallback')
-    const commitEnd = src.indexOf('}, [lang, cefr, word, gloss])', commitAt)
+    const commitAt = pocketSrc.indexOf('const commitSave = useCallback')
+    const commitEnd = pocketSrc.indexOf('}, [lang, cefr, word, gloss])', commitAt)
     expect(commitAt).toBeGreaterThan(0)
     expect(commitEnd).toBeGreaterThan(commitAt)
-    const commitBody = src.slice(commitAt, commitEnd)
+    const commitBody = pocketSrc.slice(commitAt, commitEnd)
     expect(commitBody).toContain('addToPocket')
     expect(commitBody).toContain('if (!result.added && !result.duplicate) return false')
     expect(commitBody).toContain("return result.duplicate ? 'already' : 'saved'")
     expect(commitBody).not.toMatch(/recordDailyWin\s*\(/)
     expect(commitBody).not.toMatch(/setDailyRecord\s*\(/)
-    const pressAt = src.indexOf('const onSavePress = useCallback')
-    const pressEnd = src.indexOf(
+    const pressAt = pocketSrc.indexOf('const onSavePress = useCallback')
+    const pressEnd = pocketSrc.indexOf(
       '}, [lang, cefr, word, commitSave, goHome, t])',
       pressAt,
     )
     expect(pressAt).toBeGreaterThan(commitEnd)
     expect(pressEnd).toBeGreaterThan(pressAt)
-    const pressBody = src.slice(pressAt, pressEnd)
+    const pressBody = pocketSrc.slice(pressAt, pressEnd)
     const alreadyAt = pressBody.indexOf("goHome('already')")
     const saveAt = pressBody.indexOf('goHome(stored)')
     expect(alreadyAt).toBeGreaterThan(0)
     expect(saveAt).toBeGreaterThan(alreadyAt)
     expect(pressBody.slice(0, alreadyAt)).not.toContain('commitSave')
     expect(pressBody.slice(0, alreadyAt)).not.toContain('addToPocket')
-    const confirmAt = src.indexOf('const onConfirmReplace = useCallback')
-    const confirmEnd = src.indexOf(
+    const confirmAt = pocketSrc.indexOf('const onConfirmReplace = useCallback')
+    const confirmEnd = pocketSrc.indexOf(
       '}, [lang, cefr, word, snapshotOldestId, commitSave, goHome, t])',
       confirmAt,
     )
     expect(confirmAt).toBeGreaterThan(pressEnd)
     expect(confirmEnd).toBeGreaterThan(confirmAt)
-    const confirmBody = src.slice(confirmAt, confirmEnd)
+    const confirmBody = pocketSrc.slice(confirmAt, confirmEnd)
     const dupAt = confirmBody.indexOf("decision === 'duplicate'")
     const refreshAt = confirmBody.indexOf("decision === 'refresh'")
     expect(dupAt).toBeGreaterThan(0)
@@ -323,11 +326,11 @@ describe('Play EndCard Save to pocket (gh-436 / ADR 0068)', () => {
     expect(storedAt).toBeGreaterThan(refreshAt)
     expect(bailAt).toBeGreaterThan(storedAt)
     expect(openAt).toBeGreaterThan(bailAt)
-    const homeAt = src.indexOf('const goHome = useCallback')
-    const homeEnd = src.indexOf('[nav],', homeAt)
+    const homeAt = pocketSrc.indexOf('const goHome = useCallback')
+    const homeEnd = pocketSrc.indexOf('[nav],', homeAt)
     expect(homeAt).toBeGreaterThan(commitEnd)
     expect(homeEnd).toBeGreaterThan(homeAt)
-    const homeBody = src.slice(homeAt, homeEnd)
+    const homeBody = pocketSrc.slice(homeAt, homeEnd)
     expect(homeBody).toContain("nav('/'")
     expect(homeBody).toContain('pocketSaved: note')
     expect(homeBody).not.toContain('pocketRetryHref')
@@ -336,14 +339,13 @@ describe('Play EndCard Save to pocket (gh-436 / ADR 0068)', () => {
   })
 
   test('a second Save tap does not navigate or save again', async () => {
-    const src = await pageSrc('Play.tsx')
-    const endAt = src.indexOf('function EndCard(')
-    expect(endAt).toBeGreaterThan(0)
-    const endCard = src.slice(endAt)
-    expect(endCard).toContain('const leavingRef = useRef(false)')
-    const homeAt = endCard.indexOf('const goHome = useCallback')
-    const homeEnd = endCard.indexOf('[nav],', homeAt)
-    const homeBody = endCard.slice(homeAt, homeEnd)
+    const pocketSrc = await Bun.file(
+      new URL('./hooks/usePocketActions.ts', import.meta.url),
+    ).text()
+    expect(pocketSrc).toContain('const leavingRef = useRef(false)')
+    const homeAt = pocketSrc.indexOf('const goHome = useCallback')
+    const homeEnd = pocketSrc.indexOf('[nav],', homeAt)
+    const homeBody = pocketSrc.slice(homeAt, homeEnd)
     const guardAt = homeBody.indexOf('if (leavingRef.current) return')
     const setAt = homeBody.indexOf('leavingRef.current = true')
     const navAt = homeBody.indexOf('nav(')
@@ -361,11 +363,11 @@ describe('Play EndCard Save to pocket (gh-436 / ADR 0068)', () => {
       ],
     ] as const
     for (const [start, end] of handlers) {
-      const at = endCard.indexOf(start)
-      const stop = endCard.indexOf(end, at)
+      const at = pocketSrc.indexOf(start)
+      const stop = pocketSrc.indexOf(end, at)
       expect(at).toBeGreaterThan(0)
       expect(stop).toBeGreaterThan(at)
-      const body = endCard.slice(at, stop)
+      const body = pocketSrc.slice(at, stop)
       const bailAt = body.indexOf('if (leavingRef.current) return')
       expect(bailAt).toBeGreaterThan(0)
       const before = body.slice(0, bailAt)
@@ -630,6 +632,9 @@ describe('Play pocket mode (gh-84 / ADR 0034)', () => {
 
   test('replace confirm does not open pocket play or the pocket sheet', async () => {
     const src = await pageSrc('Play.tsx')
+    const pocketSrc = await Bun.file(
+      new URL('./hooks/usePocketActions.ts', import.meta.url),
+    ).text()
     const start = src.indexOf('confirming ? (')
     const end = src.indexOf(') : (', start)
     expect(start).toBeGreaterThan(0)
@@ -642,7 +647,7 @@ describe('Play pocket mode (gh-84 / ADR 0034)', () => {
     expect(src).not.toContain('View pocket')
     expect(src).not.toContain('<PocketSheet')
     expect(src).toContain("mode !== 'pocket'")
-    expect(src).toContain("nav('/', { state: { pocketSaved: note } })")
+    expect(pocketSrc).toContain("nav('/', { state: { pocketSaved: note } })")
     expect(src).not.toContain('pocketRetryHref(pocketEntryId(lang, cefr, word), Date.now())')
   })
 })
