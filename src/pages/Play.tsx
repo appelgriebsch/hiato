@@ -92,8 +92,10 @@ import {
   recordDailyWin,
 } from '@/lib/streaks'
 import { CEFR_CODES, LANG_CODES } from '@/packs/labels'
-import { primeSpeechVoices, subscribeSpeechAvailability, unlockSpeechGesture } from '@/lib/speech'
+import { primeSpeechVoices, subscribeSpeechAvailability } from '@/lib/speech'
 import { useLocalDateKey } from '@/lib/use-local-date-key'
+import { useFocusTrap } from './hooks/useFocusTrap'
+import { useSpeechPrime } from './hooks/useSpeechPrime'
 import { loadPack } from '@/packs/load'
 import { FAMILY_MAX, type PackCefr, type PackLang, type PackLemma, type PackPos } from '@/packs/schema'
 
@@ -200,40 +202,7 @@ function PlayRound({
   )
   const streakTimers = useRef<number[]>([])
   const shakeTimer = useRef(0)
-  /** Latched after unlockSpeechGesture returns true (prime succeeded). */
-  const speechGestureRef = useRef(false)
-
-  // Daily + practice only. Prime on mount (getVoices + voiceschanged) and
-  // again on an earlier play gesture (card/reveal taps). The EndCard speak
-  // control must not touch speechSynthesis until its click calls
-  // speakLemma. Unlock is prime-only (no platform speak). Pocket
-  // never speaks. No timer and no promise before speak().
-  useEffect(() => {
-    if (mode === 'pocket') return
-    primeSpeechVoices()
-    const onPointerDown = (event: PointerEvent) => {
-      if (speechGestureRef.current) return
-      const raw = event.target
-      const el =
-        raw instanceof Element
-          ? raw
-          : raw instanceof Node
-            ? raw.parentElement
-            : null
-      // Speak tap: do not prime. speak() has to be first in this gesture.
-      if (el?.closest('[data-endcard-speak]')) return
-      // Latch only when prime unlock succeeds (synth present). Failed
-      // unlock leaves the ref false so a later tap retries.
-      if (unlockSpeechGesture()) {
-        speechGestureRef.current = true
-      }
-      primeSpeechVoices()
-    }
-    document.addEventListener('pointerdown', onPointerDown, true)
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown, true)
-    }
-  }, [mode])
+  useSpeechPrime(mode)
 
   const roundRef = useRef({
     cells,
@@ -1265,56 +1234,13 @@ function EndCard({
     onPocketCleared()
   }, [pocketId, onPocketCleared])
 
-  const prevSavePhase = useRef(savePhase)
-
-  // W2: focus Confirm on enter; restore Save (or blur) on leave
-  useEffect(() => {
-    const prev = prevSavePhase.current
-    prevSavePhase.current = savePhase
-    if (savePhase === 'confirm') {
-      confirmBtnRef.current?.focus()
-      return
-    }
-    if (prev !== 'confirm') return
-    // Cancel returns to idle. The save button is still mounted, so focus it.
-    if (savePhase === 'idle' && saveBtnRef.current) {
-      saveBtnRef.current.focus()
-    } else {
-      ;(document.activeElement as HTMLElement | null)?.blur?.()
-    }
-  }, [savePhase])
-
-  // W2: Escape cancels confirm (same as Cancel)
-  useEffect(() => {
-    if (savePhase !== 'confirm') return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault()
-        cancelConfirm()
-        return
-      }
-      if (e.key !== 'Tab') return
-      const root = confirmPanelRef.current
-      if (!root) return
-      const items = [
-        ...root.querySelectorAll<HTMLElement>('button:not([disabled])'),
-      ]
-      if (items.length === 0) return
-      const first = items[0]!
-      const last = items[items.length - 1]!
-      const active = document.activeElement
-      const outside = !root.contains(active)
-      if (e.shiftKey && (active === first || outside)) {
-        e.preventDefault()
-        last.focus()
-      } else if (!e.shiftKey && (active === last || outside)) {
-        e.preventDefault()
-        first.focus()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [savePhase, cancelConfirm])
+  useFocusTrap({
+    savePhase,
+    cancelConfirm,
+    confirmBtnRef,
+    saveBtnRef,
+    confirmPanelRef,
+  })
 
   const actionsRef = useRef<HTMLDivElement>(null)
   /** scrollTop this card last left the scroller at. A mismatch means the reader moved. */
