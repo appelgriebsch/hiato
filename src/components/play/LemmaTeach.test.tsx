@@ -141,6 +141,7 @@ describe('LemmaTeach screen-reader lang (#401)', () => {
 describe('EndCard structural gate (ADR 0049, #246; ADR 0055, #314)', () => {
   test('Play.tsx mounts EndCard only when finished and never feeds the fields in-round', async () => {
     const src = await Bun.file(new URL('../../pages/Play.tsx', import.meta.url)).text()
+    const roundSrc = await Bun.file(new URL('../../pages/hooks/useRoundState.ts', import.meta.url)).text()
     const streakSrc = await Bun.file(new URL('../../pages/hooks/useStreakCues.ts', import.meta.url)).text()
     const hint = await Bun.file(new URL('./LearnerHint.tsx', import.meta.url)).text()
 
@@ -164,15 +165,16 @@ describe('EndCard structural gate (ADR 0049, #246; ADR 0055, #314)', () => {
     expect(endCard).toContain('pos={teachPos}')
     expect(endCard).toContain('ipa={teachIpa}')
     expect(endCard).toContain('family={teachFamily}')
-    // Already-played daily replay carries the stored example + extras; the
-    // finished round persists them from the pack entry (via useStreakCues).
-    expect(src).toContain('example: rec.example')
+    // Already-played daily replay carries the stored example + extras (via
+    // useRoundState load effect); the finished round persists them from the
+    // pack entry (via useStreakCues persistDaily).
+    expect(roundSrc).toContain('example: rec.example')
     expect(streakSrc).toContain('example: entry.example')
-    expect(src).toContain('pos: rec.pos')
+    expect(roundSrc).toContain('pos: rec.pos')
     expect(streakSrc).toContain('pos: entry.pos')
-    expect(src).toContain('ipa: rec.ipa')
+    expect(roundSrc).toContain('ipa: rec.ipa')
     expect(streakSrc).toContain('ipa: entry.ipa')
-    expect(src).toContain('family: rec.family')
+    expect(roundSrc).toContain('family: rec.family')
     expect(streakSrc).toContain('family: entry.family')
     // In-round UI never receives example or the ADR 0055 fields.
     expect(hint).not.toContain('example')
