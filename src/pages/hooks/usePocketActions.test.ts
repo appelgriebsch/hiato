@@ -4,10 +4,6 @@ async function hookSrc(name: string): Promise<string> {
   return Bun.file(new URL(`./${name}`, import.meta.url)).text()
 }
 
-async function playSrc(): Promise<string> {
-  return Bun.file(new URL('../Play.tsx', import.meta.url)).text()
-}
-
 describe('usePocketActions hook (#444)', () => {
   test('hook file exists and exports usePocketActions', async () => {
     const src = await hookSrc('usePocketActions.ts')
