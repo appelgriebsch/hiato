@@ -4,8 +4,8 @@ import { useT } from '@/i18n/use-ui-locale'
 import { CEFR_CODES, LANG_CODES } from '@/packs/labels'
 import type { NextReviewWhen } from '@/lib/pocket'
 import type { PackCefr, PackLang } from '@/packs/schema'
+import { type PlayMode } from '../types'
 
-type PlayMode = 'daily' | 'practice' | 'pocket'
 
 /**
  * Streak display card: language + CEFR label, StreakChip, streak/pocket notes.
