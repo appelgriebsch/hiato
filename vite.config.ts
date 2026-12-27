@@ -153,12 +153,14 @@ export default defineConfig({
     },
   },
   server: {
-    host: '0.0.0.0',
+    // Default to localhost. Set HIATO_DEV_HOST=0.0.0.0 to expose on all
+    // interfaces (e.g. mobile testing on a local network). (#440)
+    host: process.env.HIATO_DEV_HOST ?? 'localhost',
     port: 5173,
     strictPort: true,
   },
   preview: {
-    host: '0.0.0.0',
+    host: process.env.HIATO_DEV_HOST ?? 'localhost',
     port: 5173,
     strictPort: true,
   },
