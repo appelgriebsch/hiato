@@ -219,7 +219,7 @@ jobs:
           # 4.166.0 appends type pages-deploy-detailed when WRANGLER_OUTPUT_FILE_PATH is set.
           # Write outcome and url before later checks exit, so a failed check
           # does not look like Wrangler never uploaded.
-          EXPECTED_ENVIRONMENT=preview node scripts/verify-deploy-output.mjs
+          EXPECTED_ENVIRONMENT=preview bun scripts/verify-deploy-output.ts
       - name: Probe the deployment URL
         env:
           DEPLOYMENT_URL: ${{ steps.deploy.outputs.url }}
@@ -448,7 +448,7 @@ jobs:
           # 4.166.0 appends type pages-deploy-detailed when WRANGLER_OUTPUT_FILE_PATH is set.
           # Write outcome and url before later checks exit, so a failed check
           # does not look like Wrangler never uploaded.
-          EXPECTED_ENVIRONMENT=production node scripts/verify-deploy-output.mjs
+          EXPECTED_ENVIRONMENT=production bun scripts/verify-deploy-output.ts
       - name: Probe the deployment URL
         id: probe
         env:

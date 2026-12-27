@@ -194,45 +194,6 @@ function runTip(script: string, aligned: boolean) {
   }
 }
 
-function pagesDeployCheck(script: string): string {
-  const marker = "node <<'EOF'\n"
-  const start = script.indexOf(marker)
-  const end = script.indexOf('\nEOF', start)
-  if (start < 0 || end < 0) throw new Error('missing pages-deploy-detailed check')
-  return script.slice(start + marker.length, end)
-}
-
-function runPagesDeployCheck(js: string, ndjson: string, shaValue: string) {
-  const dir = mkdtempSync(join(tmpdir(), 'hiato-ndjson-'))
-  try {
-    const file = join(dir, 'out.ndjson')
-    writeFileSync(file, ndjson)
-    writeFileSync(join(dir, 'github_output'), '')
-    return spawnSync('node', ['-e', js], {
-      env: {
-        ...process.env,
-        WRANGLER_OUTPUT_FILE_PATH: file,
-        SHA: shaValue,
-        GITHUB_OUTPUT: join(dir, 'github_output'),
-      },
-      encoding: 'utf8',
-    }).status
-  } finally {
-    rmSync(dir, { recursive: true, force: true })
-  }
-}
-
-function detailedRecord(environment: string, commit: string): string {
-  return `${JSON.stringify({
-    type: 'pages-deploy-detailed',
-    environment,
-    version: 1,
-    url: 'https://hiato.pages.dev',
-    deployment_id: '1',
-    deployment_trigger: { metadata: { commit_hash: commit } },
-  })}\n`
-}
-
 function runGuard(lockVersion: string, printed: string) {
   const dir = mkdtempSync(join(tmpdir(), 'hiato-wrangler-'))
   try {
@@ -553,17 +514,16 @@ describe('deploy.yml', () => {
     }
   })
 
-  test('pages-deploy-detailed record must match the environment and sha', () => {
-    for (const name of ['staging', 'production'] as const) {
-      const title = name === 'staging' ? 'Publish preview branch staging' : 'Publish production branch main'
-      const js = pagesDeployCheck(runBody(step(job(deploy, name), title)))
-      const environment = name === 'staging' ? 'preview' : 'production'
-      const other = environment === 'preview' ? 'production' : 'preview'
-      expect(runPagesDeployCheck(js, detailedRecord(environment, sha), sha)).toBe(0)
-      expect(runPagesDeployCheck(js, detailedRecord(other, sha), sha)).not.toBe(0)
-      expect(runPagesDeployCheck(js, detailedRecord(environment, 'b'.repeat(40)), sha)).not.toBe(0)
-      expect(runPagesDeployCheck(js, '{"type":"pages-deploy"}\n', sha)).not.toBe(0)
-    }
+  test('pages-deploy-detailed verification uses the shared script (#440)', () => {
+    // The inline heredoc was extracted to scripts/verify-deploy-output.mjs.
+    // Behavior is tested in verify-deploy-output.test.ts; here we verify
+    // both deploy jobs reference the script with the correct environment.
+    const staging = job(deploy, 'staging')
+    const production = job(deploy, 'production')
+    expect(staging).toContain('EXPECTED_ENVIRONMENT=preview bun scripts/verify-deploy-output.ts')
+    expect(production).toContain('EXPECTED_ENVIRONMENT=production bun scripts/verify-deploy-output.ts')
+    // The old inline heredoc must be gone.
+    expect(deploy).not.toContain("node <<'EOF'")
   })
 
   test('build stamps the validated sha and packs functions/_generated', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { formatGitHubOutput, verifyDeployOutput } from './verify-deploy-output.mjs'
+import { formatGitHubOutput, verifyDeployOutput } from './verify-deploy-output'
 
 const SHA = 'a'.repeat(40)
 

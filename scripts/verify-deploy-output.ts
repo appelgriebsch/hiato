@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Verify wrangler pages deploy NDJSON output (#440).
  *
@@ -12,27 +12,34 @@
 import { appendFileSync, readFileSync, realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
+export type VerifyResult = {
+  ok: boolean
+  outcome: string
+  url?: string
+  error?: string
+}
+
 /**
  * Parse and validate wrangler NDJSON deploy output.
- * @param {string} ndjson
- * @param {string} expectedEnv
- * @param {string} expectedSha
- * @returns {{ ok: boolean, outcome: string, url?: string, error?: string }}
  */
-export function verifyDeployOutput(ndjson, expectedEnv, expectedSha) {
+export function verifyDeployOutput(
+  ndjson: string,
+  expectedEnv: string,
+  expectedSha: string,
+): VerifyResult {
   if (expectedEnv !== 'preview' && expectedEnv !== 'production') {
     return { ok: false, outcome: '', error: `EXPECTED_ENVIRONMENT must be 'preview' or 'production', got ${JSON.stringify(expectedEnv)}` }
   }
 
-  const records = []
+  const records: Record<string, unknown>[] = []
   try {
     for (const line of ndjson.split('\n')) {
       const trimmed = line.trim()
       if (!trimmed) continue
-      records.push(JSON.parse(trimmed))
+      records.push(JSON.parse(trimmed) as Record<string, unknown>)
     }
   } catch (err) {
-    return { ok: false, outcome: '', error: `pages deploy output is not NDJSON: ${err.message}` }
+    return { ok: false, outcome: '', error: `pages deploy output is not NDJSON: ${(err as Error).message}` }
   }
 
   const detailed = records.filter((r) => r && r.type === 'pages-deploy-detailed')
@@ -45,25 +52,25 @@ export function verifyDeployOutput(ndjson, expectedEnv, expectedSha) {
     return {
       ok: false,
       outcome: `not-${expectedEnv}`,
-      url: notExpected.url,
+      url: notExpected.url as string | undefined,
       error: `expected environment ${expectedEnv}, found ${notExpected.environment}`,
     }
   }
 
   const record = detailed[0]
   if (detailed.length !== 1) {
-    return { ok: false, outcome: expectedEnv, url: record.url, error: `expected one pages-deploy-detailed record, found ${detailed.length}` }
+    return { ok: false, outcome: expectedEnv, url: record.url as string | undefined, error: `expected one pages-deploy-detailed record, found ${detailed.length}` }
   }
   if (record.version !== 1) {
-    return { ok: false, outcome: expectedEnv, url: record.url, error: `unexpected pages-deploy-detailed version ${record.version}` }
+    return { ok: false, outcome: expectedEnv, url: record.url as string | undefined, error: `unexpected pages-deploy-detailed version ${record.version}` }
   }
   const url = record.url
   if (typeof url !== 'string' || !url.startsWith('https://') || /[\r\n\s]/.test(url)) {
     return { ok: false, outcome: expectedEnv, error: 'pages-deploy-detailed url is missing or not https' }
   }
-  const commit = record.deployment_trigger && record.deployment_trigger.metadata
-    ? record.deployment_trigger.metadata.commit_hash
-    : ''
+  const trigger = record.deployment_trigger as Record<string, unknown> | undefined
+  const metadata = trigger?.metadata as Record<string, unknown> | undefined
+  const commit = (metadata?.commit_hash as string | undefined) ?? ''
   if (commit !== expectedSha) {
     return { ok: false, outcome: expectedEnv, url, error: `commit_hash ${commit} does not match ${expectedSha}` }
   }
@@ -72,10 +79,8 @@ export function verifyDeployOutput(ndjson, expectedEnv, expectedSha) {
 
 /**
  * Format a verify result as GITHUB_OUTPUT heredoc blocks.
- * @param {{ ok: boolean, outcome: string, url?: string, error?: string }} result
- * @returns {string}
  */
-export function formatGitHubOutput(result) {
+export function formatGitHubOutput(result: VerifyResult): string {
   let block = `outcome<<HIATO_OUTCOME\n${result.outcome}\nHIATO_OUTCOME\n`
   if (typeof result.url === 'string' && result.url.startsWith('https://') && !/[\r\n\s]/.test(result.url)) {
     block += `url<<HIATO_URL\n${result.url}\nHIATO_URL\n`
@@ -83,9 +88,9 @@ export function formatGitHubOutput(result) {
   return block
 }
 
-// CLI entry point. Both sides realpath'd, because Node resolves symlinks
-// for the main module (same pattern as node-check.mjs).
-function invokedDirectly() {
+// CLI entry point. Both sides realpath'd, because the runtime resolves
+// symlinks for the main module (same pattern as node-check.mjs).
+function invokedDirectly(): boolean {
   if (!process.argv[1]) return false
   try {
     return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))
@@ -100,11 +105,11 @@ if (invokedDirectly()) {
   const outputPath = process.env.WRANGLER_OUTPUT_FILE_PATH ?? ''
   const githubOutput = process.env.GITHUB_OUTPUT ?? ''
 
-  let text
+  let text: string
   try {
     text = readFileSync(outputPath, 'utf8')
   } catch (err) {
-    console.error(`pages deploy output was not written: ${err.message}`)
+    console.error(`pages deploy output was not written: ${(err as Error).message}`)
     process.exit(1)
   }
 
