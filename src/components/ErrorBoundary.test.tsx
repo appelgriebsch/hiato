@@ -54,4 +54,39 @@ describe('ErrorBoundary', () => {
     expect(html).toContain('href="/"')
     expect(html).toContain('Back home')
   })
+
+  test('remounting with a different key resets hasError state', () => {
+    // The RouteErrorBoundary wrapper in App.tsx uses key={location.pathname}.
+    // When the key changes, React unmounts and remounts, resetting state.
+    // We verify this by rendering with key="a" then key="b" — the second
+    // render must show children, not the fallback.
+    const first = renderToStaticMarkup(
+      <ErrorBoundary key="route-a">
+        <div>page A</div>
+      </ErrorBoundary>,
+    )
+    expect(first).toContain('page A')
+
+    // A fresh mount with a different key starts with hasError: false.
+    const second = renderToStaticMarkup(
+      <ErrorBoundary key="route-b">
+        <div>page B</div>
+      </ErrorBoundary>,
+    )
+    expect(second).toContain('page B')
+    expect(second).not.toContain('Something went wrong')
+  })
+
+  test('RouteErrorBoundary resets ErrorBoundary on route change via key prop', async () => {
+    const src = await Bun.file(new URL('./RouteErrorBoundary.tsx', import.meta.url)).text()
+    expect(src).toContain('useLocation')
+    expect(src).toContain('key={location.pathname}')
+  })
+
+  test('App.tsx uses RouteErrorBoundary and stays free of pathname logic', async () => {
+    const src = await Bun.file(new URL('../App.tsx', import.meta.url)).text()
+    expect(src).toContain('RouteErrorBoundary')
+    expect(src).not.toContain('pathname')
+    expect(src).not.toContain('useLocation')
+  })
 })

@@ -515,7 +515,7 @@ describe('deploy.yml', () => {
   })
 
   test('pages-deploy-detailed verification uses the shared script (#440)', () => {
-    // The inline heredoc was extracted to scripts/verify-deploy-output.mjs.
+    // The inline heredoc was extracted to scripts/verify-deploy-output.ts.
     // Behavior is tested in verify-deploy-output.test.ts; here we verify
     // both deploy jobs reference the script with the correct environment.
     const staging = job(deploy, 'staging')
