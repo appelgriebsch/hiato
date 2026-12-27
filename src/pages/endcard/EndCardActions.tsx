@@ -6,8 +6,8 @@ import { buildShareCardPayload } from '@/lib/share-card'
 import { sharePathWithToken } from '@/lib/share-url'
 import { pocketRetryHref } from '@/lib/pocket-save'
 import type { PackCefr, PackLang } from '@/packs/schema'
+import { type PlayMode } from '../types'
 
-type PlayMode = 'daily' | 'practice' | 'pocket'
 
 /**
  * Action button stack: save, retry, share, remove, practice, next word, back.

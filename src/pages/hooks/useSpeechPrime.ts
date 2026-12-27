@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { primeSpeechVoices, unlockSpeechGesture } from '@/lib/speech'
+import { type PlayMode } from '../types'
 
-type PlayMode = 'daily' | 'practice' | 'pocket'
 
 /**
  * Primes speech voices on mount and unlocks speech on the first user gesture.

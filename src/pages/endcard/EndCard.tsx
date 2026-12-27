@@ -13,8 +13,8 @@ import { EndCardActions } from './EndCardActions'
 import { EndCardConfirm } from './EndCardConfirm'
 import { EndCardStreak } from './EndCardStreak'
 import { EndCardTeach } from './EndCardTeach'
+import { type PlayMode } from '../types'
 
-type PlayMode = 'daily' | 'practice' | 'pocket'
 
 /**
  * EndCard composition root. Owns shared state, hooks, refs, and scroll logic.

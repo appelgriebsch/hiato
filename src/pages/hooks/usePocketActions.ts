@@ -14,7 +14,7 @@ import {
 import { useT } from '@/i18n/use-ui-locale'
 import type { PackCefr, PackLang } from '@/packs/schema'
 
-type SavePhase = 'idle' | 'confirm'
+export type SavePhase = 'idle' | 'confirm'
 
 /**
  * Owns pocket save/remove/reschedule actions and confirm dialog state.
