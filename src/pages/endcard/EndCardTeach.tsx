@@ -4,8 +4,8 @@ import { Badge } from '@/components/ui/badge'
 import { ACCENT_TEACH_FORGIVEN_CUE, type AccentTeachLine } from '@/engine'
 import { useT } from '@/i18n/use-ui-locale'
 import type { PackLang, PackPos } from '@/packs/schema'
+import { type PlayMode } from '../types'
 
-type PlayMode = 'daily' | 'practice' | 'pocket'
 
 /**
  * Teach panel: outcome badge, accent teach line, LemmaTeach, practice note.

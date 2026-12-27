@@ -53,8 +53,8 @@ import { useStreakCues } from './hooks/useStreakCues'
 import { DoneDaily } from './DoneDaily'
 import { EndCard } from './endcard/EndCard'
 import type { PackCefr, PackLang, PackLemma } from '@/packs/schema'
+import { type PlayMode } from './types'
 
-type PlayMode = 'daily' | 'practice' | 'pocket'
 
 function parseMode(raw: string | null): PlayMode {
   if (raw === 'practice') return 'practice'
@@ -120,7 +120,6 @@ function PlayRound({
   lang: PackLang
   cefr: PackCefr
 }) {
-  /* oxlint-disable react/immutability -- roundRef pattern: latest snapshot ref so handlers do not close over a stale render (Q2 decision, EPIC #442) */
   const nav = useNavigate()
   const t = useT()
   // Latest translator for the load effect (locale change must not reset the round).
@@ -219,6 +218,7 @@ function PlayRound({
       playCue('key-correct')
       const usedCorrect = new Set(r.usedCorrect).add(k)
       const won = isWon(next)
+      // oxlint-disable-next-line react/immutability -- roundRef snapshot update so handlers do not close over a stale render (Q2 decision, EPIC #442)
       roundRef.current = {
         ...r,
         cells: next,
@@ -236,6 +236,7 @@ function PlayRound({
       const lives =
         accentMiss && isForgivenAccentMiss(lang, cefr) ? r.lives : r.lives - 1
       const lost = lives <= 0
+      // oxlint-disable-next-line react/immutability -- roundRef snapshot update so handlers do not close over a stale render (Q2 decision, EPIC #442)
       roundRef.current = {
         ...r,
         usedWrong,
@@ -282,6 +283,7 @@ function PlayRound({
     playCue('hint')
     const usedCorrect = correctKeysFromCells(next)
     const won = isWon(next)
+    // oxlint-disable-next-line react/immutability -- roundRef snapshot update so handlers do not close over a stale render (Q2 decision, EPIC #442)
     roundRef.current = {
       ...r,
       cells: next,
@@ -302,6 +304,7 @@ function PlayRound({
     setTeachLine(null)
     const next = revealAllCells(r.wordEntry.word, r.cells)
     const usedCorrect = correctKeysFromCells(next)
+    // oxlint-disable-next-line react/immutability -- roundRef snapshot update so handlers do not close over a stale render (Q2 decision, EPIC #442)
     roundRef.current = {
       ...r,
       cells: next,

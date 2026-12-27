@@ -37,8 +37,8 @@ import {
 import type { TFn } from '@/i18n/use-ui-locale'
 import { loadPack } from '@/packs/load'
 import type { PackCefr, PackLang, PackLemma } from '@/packs/schema'
+import { type PlayMode } from '../types'
 
-type PlayMode = 'daily' | 'practice' | 'pocket'
 
 type RoundRefSnapshot = {
   cells: CellState[]
