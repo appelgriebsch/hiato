@@ -10,8 +10,8 @@ import {
   recordDailyWin,
 } from '@/lib/streaks'
 import type { PackCefr, PackLang, PackLemma } from '@/packs/schema'
+import { type PlayMode } from '../types'
 
-type PlayMode = 'daily' | 'practice' | 'pocket'
 
 /**
  * Owns streak state, persistence, and sound cues for daily rounds.

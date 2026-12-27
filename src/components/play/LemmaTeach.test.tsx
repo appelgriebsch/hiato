@@ -127,14 +127,21 @@ describe('LemmaTeach screen-reader lang (#401)', () => {
 
   test('Play.tsx teachLine keeps lang="en": the accent explanation is English by design (ADR 0053)', async () => {
     const src = await Bun.file(new URL('../../pages/Play.tsx', import.meta.url)).text()
+    const endcardTeach = await Bun.file(new URL('../../pages/endcard/EndCardTeach.tsx', import.meta.url)).text()
     const accents = await Bun.file(new URL('../../engine/accents.ts', import.meta.url)).text()
     // teachLine.text comes from the English ACCENT_TEACH map, not from the UI catalog.
     expect(accents).toContain('ACCENT_TEACH')
     expect(accents).not.toContain("t('")
-    const teachLangEn = src.match(/<p\s+lang="en"\s+role="status"/g)?.length ?? 0
+    // One wrapper in PlayRound (in-round), one in EndCardTeach (EndCard)
+    const teachLangEn =
+      (src.match(/<p\s+lang="en"\s+role="status"/g)?.length ?? 0) +
+      (endcardTeach.match(/<p\s+lang="en"\s+role="status"/g)?.length ?? 0)
     expect(teachLangEn).toBe(2)
     // the grapheme itself stays in the pack language inside those wrappers
-    expect(src.match(/<span lang=\{lang\} className="text-pixel-label text-accent-fg">/g)?.length).toBe(2)
+    const graphemeLang =
+      (src.match(/<span lang=\{lang\} className="text-pixel-label text-accent-fg">/g)?.length ?? 0) +
+      (endcardTeach.match(/<span lang=\{lang\} className="text-pixel-label text-accent-fg">/g)?.length ?? 0)
+    expect(graphemeLang).toBe(2)
   })
 })
 
@@ -156,15 +163,16 @@ describe('EndCard structural gate (ADR 0049, #246; ADR 0055, #314)', () => {
     expect(src).toContain('ipa={wordEntry.ipa}')
     expect(src).toContain('family={wordEntry.family}')
     // EndCard receives and forwards the example + extras to the teach block.
-    const endCard = src.slice(src.indexOf('function EndCard('))
-    expect(endCard).toContain('example?: string')
-    expect(endCard).toContain('example={teachExample}')
-    expect(endCard).toContain('pos?: PackPos')
-    expect(endCard).toContain('ipa?: string')
-    expect(endCard).toContain('family?: string[]')
-    expect(endCard).toContain('pos={teachPos}')
-    expect(endCard).toContain('ipa={teachIpa}')
-    expect(endCard).toContain('family={teachFamily}')
+    const endcardMain = await Bun.file(new URL('../../pages/endcard/EndCard.tsx', import.meta.url)).text()
+    const endcardTeach = await Bun.file(new URL('../../pages/endcard/EndCardTeach.tsx', import.meta.url)).text()
+    expect(endcardMain).toContain('example?: string')
+    expect(endcardTeach).toContain('example={teachExample}')
+    expect(endcardMain).toContain('pos?: PackPos')
+    expect(endcardMain).toContain('ipa?: string')
+    expect(endcardMain).toContain('family?: string[]')
+    expect(endcardTeach).toContain('pos={teachPos}')
+    expect(endcardTeach).toContain('ipa={teachIpa}')
+    expect(endcardTeach).toContain('family={teachFamily}')
     // Already-played daily replay carries the stored example + extras (via
     // useRoundState load effect); the finished round persists them from the
     // pack entry (via useStreakCues persistDaily).

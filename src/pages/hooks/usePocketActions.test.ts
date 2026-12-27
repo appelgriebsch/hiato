@@ -4,10 +4,6 @@ async function hookSrc(name: string): Promise<string> {
   return Bun.file(new URL(`./${name}`, import.meta.url)).text()
 }
 
-async function playSrc(): Promise<string> {
-  return Bun.file(new URL('../Play.tsx', import.meta.url)).text()
-}
-
 describe('usePocketActions hook (#444)', () => {
   test('hook file exists and exports usePocketActions', async () => {
     const src = await hookSrc('usePocketActions.ts')
@@ -74,21 +70,19 @@ describe('usePocketActions hook (#444)', () => {
     expect(src).toContain('removeFromPocket')
   })
 
-  test('Play.tsx imports and uses usePocketActions', async () => {
-    const src = await playSrc()
-    expect(src).toContain("from './hooks/usePocketActions'")
+  test('EndCard.tsx imports and uses usePocketActions', async () => {
+    const src = await Bun.file(new URL('../endcard/EndCard.tsx', import.meta.url)).text()
+    expect(src).toContain("from '../hooks/usePocketActions'")
     expect(src).toContain('usePocketActions(')
   })
 
-  test('EndCard no longer contains inline pocket action callbacks', async () => {
-    const src = await playSrc()
-    const endAt = src.indexOf('function EndCard(')
-    const endCard = src.slice(endAt)
-    expect(endCard).not.toContain('const commitSave = useCallback')
-    expect(endCard).not.toContain('const onSavePress = useCallback')
-    expect(endCard).not.toContain('const onConfirmReplace = useCallback')
-    expect(endCard).not.toContain('const onManualRemove = useCallback')
-    expect(endCard).not.toContain('const goHome = useCallback')
-    expect(endCard).not.toContain('leavingRef = useRef')
+  test('EndCard.tsx no longer contains inline pocket action callbacks', async () => {
+    const src = await Bun.file(new URL('../endcard/EndCard.tsx', import.meta.url)).text()
+    expect(src).not.toContain('const commitSave = useCallback')
+    expect(src).not.toContain('const onSavePress = useCallback')
+    expect(src).not.toContain('const onConfirmReplace = useCallback')
+    expect(src).not.toContain('const onManualRemove = useCallback')
+    expect(src).not.toContain('const goHome = useCallback')
+    expect(src).not.toContain('leavingRef = useRef')
   })
 })

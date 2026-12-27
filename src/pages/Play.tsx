@@ -1,24 +1,20 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { BrandMark } from '@/components/brand/BrandMark'
 import { Layout, TopBar } from '@/components/Layout'
-import { PixelIcon } from '@/components/PixelIcon'
 import { OfflineChip } from '@/components/OfflineChip'
 import { StreakChip } from '@/components/StreakChip'
 import { Keyboard } from '@/components/play/Keyboard'
 import { LearnerHint } from '@/components/play/LearnerHint'
-import { LemmaTeach } from '@/components/play/LemmaTeach'
 import { LetterGrid } from '@/components/play/LetterGrid'
 import { Lives } from '@/components/play/Lives'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
 import {
   TOTAL_LIVES,
   ACCENT_TEACH_FORGIVEN_CUE,
@@ -35,44 +31,30 @@ import {
   localDateKey,
   revealOneDiacritic,
   revealAllCells,
-  type AccentTeachLine,
 } from '@/engine'
-import { getDailyRecord, type DailyRecord } from '@/lib/daily-record'
+import { getDailyRecord } from '@/lib/daily-record'
 import { historySlot } from '@/lib/history'
 import { recordLearned } from '@/lib/learned'
 import {
-  listPocketStored,
-  nextReviewWhen,
   removeFromPocket,
   reschedulePocketEntry,
-  POCKET_CAP,
 } from '@/lib/pocket'
 import {
-  findPocketEntryById,
   parsePocketEntryId,
   pocketOutcomeOnFinish,
 } from '@/lib/pocket-play'
-import {
-  pocketListLabel,
-  pocketRetryHref,
-  shouldShowPractice,
-} from '@/lib/pocket-save'
 import { getPrefs } from '@/lib/prefs'
 import { useT, type TFn } from '@/i18n/use-ui-locale'
-import { buildShareCardPayload } from '@/lib/share-card'
-import { sharePathWithToken } from '@/lib/share-url'
 import { playCue } from '@/lib/sound'
 import { CEFR_CODES, LANG_CODES } from '@/packs/labels'
-import { primeSpeechVoices, subscribeSpeechAvailability } from '@/lib/speech'
-import { useLocalDateKey } from '@/lib/use-local-date-key'
-import { useFocusTrap } from './hooks/useFocusTrap'
-import { usePocketActions } from './hooks/usePocketActions'
 import { useRoundState } from './hooks/useRoundState'
 import { useSpeechPrime } from './hooks/useSpeechPrime'
 import { useStreakCues } from './hooks/useStreakCues'
-import { FAMILY_MAX, type PackCefr, type PackLang, type PackLemma, type PackPos } from '@/packs/schema'
+import { DoneDaily } from './DoneDaily'
+import { EndCard } from './endcard/EndCard'
+import type { PackCefr, PackLang, PackLemma } from '@/packs/schema'
+import { type PlayMode } from './types'
 
-type PlayMode = 'daily' | 'practice' | 'pocket'
 
 function parseMode(raw: string | null): PlayMode {
   if (raw === 'practice') return 'practice'
@@ -138,7 +120,6 @@ function PlayRound({
   lang: PackLang
   cefr: PackCefr
 }) {
-  /* oxlint-disable react/immutability -- roundRef pattern: latest snapshot ref so handlers do not close over a stale render (Q2 decision, EPIC #442) */
   const nav = useNavigate()
   const t = useT()
   // Latest translator for the load effect (locale change must not reset the round).
@@ -237,6 +218,7 @@ function PlayRound({
       playCue('key-correct')
       const usedCorrect = new Set(r.usedCorrect).add(k)
       const won = isWon(next)
+      // oxlint-disable-next-line react/immutability -- roundRef snapshot update so handlers do not close over a stale render (Q2 decision, EPIC #442)
       roundRef.current = {
         ...r,
         cells: next,
@@ -254,6 +236,7 @@ function PlayRound({
       const lives =
         accentMiss && isForgivenAccentMiss(lang, cefr) ? r.lives : r.lives - 1
       const lost = lives <= 0
+      // oxlint-disable-next-line react/immutability -- roundRef snapshot update so handlers do not close over a stale render (Q2 decision, EPIC #442)
       roundRef.current = {
         ...r,
         usedWrong,
@@ -300,6 +283,7 @@ function PlayRound({
     playCue('hint')
     const usedCorrect = correctKeysFromCells(next)
     const won = isWon(next)
+    // oxlint-disable-next-line react/immutability -- roundRef snapshot update so handlers do not close over a stale render (Q2 decision, EPIC #442)
     roundRef.current = {
       ...r,
       cells: next,
@@ -320,6 +304,7 @@ function PlayRound({
     setTeachLine(null)
     const next = revealAllCells(r.wordEntry.word, r.cells)
     const usedCorrect = correctKeysFromCells(next)
+    // oxlint-disable-next-line react/immutability -- roundRef snapshot update so handlers do not close over a stale render (Q2 decision, EPIC #442)
     roundRef.current = {
       ...r,
       cells: next,
@@ -633,592 +618,5 @@ function PlayRound({
       )}
       </div>
     </Layout>
-  )
-}
-
-function DoneDaily({
-  lang,
-  cefr,
-  dateKey,
-  streak,
-  freezes,
-  streakPulse,
-  practiceOk,
-  onPractice,
-  rec,
-}: {
-  lang: PackLang
-  cefr: PackCefr
-  dateKey: string
-  streak: number
-  freezes: number
-  streakPulse: boolean
-  practiceOk: boolean
-  onPractice: () => void
-  rec: DailyRecord | null
-}) {
-  const nav = useNavigate()
-  const t = useT()
-  const [speechOk, setSpeechOk] = useState(false)
-  const [shareError, setShareError] = useState<string | null>(null)
-  const won = rec?.won === true
-  const teachGloss = rec?.gloss?.trim() ?? ''
-  const teachSynonyms = (rec?.synonyms ?? [])
-    .filter((s) => s.trim().length > 0)
-    .slice(0, 3)
-
-  useEffect(() => {
-    primeSpeechVoices()
-    return subscribeSpeechAvailability(lang, setSpeechOk)
-  }, [lang])
-
-  return (
-    <Layout>
-      <TopBar
-        left={
-          <div className="flex items-center gap-2">
-            <BrandMark size="sm" className="opacity-90" />
-            <OfflineChip />
-          </div>
-        }
-        center={<Badge tone="accent">{t('play.badgeDaily')}</Badge>}
-        right={<StreakChip count={streak} freezes={freezes} pulse={streakPulse} />}
-      />
-      <div className="motion-result-enter flex flex-1 flex-col items-center justify-center gap-4 text-center">
-        <div
-          className={
-            won
-              ? 'px-frame flex h-16 w-16 items-center justify-center bg-accent-soft text-accent-fg [--px-edge:var(--color-accent-fg)]'
-              : 'px-frame flex h-16 w-16 items-center justify-center bg-cream-dark text-ink-muted [--px-edge:var(--color-line)]'
-          }
-          aria-hidden="true"
-        >
-          {won ? <PixelIcon name="check" size={32} /> : <PixelIcon name="close" size={32} />}
-        </div>
-        <h1 className="text-pixel-display text-ink">
-          {won ? t('play.todayDone') : t('play.todayMissed')}
-        </h1>
-        <p className="text-body max-w-xs text-ink-muted">
-          {t('play.doneBody')}
-        </p>
-        {rec ? (
-          <div
-            className="px-frame w-full bg-raised/80 px-4 py-4 text-center"
-            data-endcard-teach
-          >
-            <LemmaTeach
-              lang={lang}
-              word={rec.word}
-              gloss={teachGloss}
-              synonyms={teachSynonyms}
-              example={rec.example}
-              pos={rec.pos}
-              ipa={rec.ipa}
-              family={rec.family}
-              showSpeak={speechOk}
-            />
-          </div>
-        ) : null}
-        <Card className="px-flat w-full text-left [--px-edge:var(--color-line)]">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-ink-muted">
-              {LANG_CODES[lang]} · {CEFR_CODES[cefr]}
-            </span>
-            <StreakChip count={streak} freezes={freezes} />
-          </div>
-          {won ? (
-            <p className="mt-2 text-xs text-accent-fg">
-              {t('play.streakUpdated', { date: dateKey })}
-            </p>
-          ) : (
-            <p className="mt-2 text-xs text-ink-faint">
-              {t('play.streakPauses')}
-            </p>
-          )}
-        </Card>
-        <div className="mt-2 flex w-full flex-col gap-2">
-          {rec ? (
-            <Button
-              fullWidth
-              onClick={() => {
-                try {
-                  const sharePayload = buildShareCardPayload({
-                    lang,
-                    cefr,
-                    streak,
-                    dateKey,
-                    word: rec.word,
-                    won: rec.won,
-                    mode: 'daily',
-                  })
-                  setShareError(null)
-                  nav(sharePathWithToken(sharePayload), { state: sharePayload })
-                } catch {
-                  setShareError(t('play.couldNotOpenShare'))
-                }
-              }}
-            >
-              {t('common.share')}
-            </Button>
-          ) : null}
-          {shareError ? (
-            <p role="status" className="text-center text-sm text-danger">
-              {shareError}
-            </p>
-          ) : null}
-          <Button
-            fullWidth
-            variant={rec ? 'secondary' : 'primary'}
-            onClick={onPractice}
-            disabled={!practiceOk}
-          >
-            {t('common.practice')}
-          </Button>
-          {!practiceOk ? (
-            <p className="text-xs text-ink-faint">
-              {t('home.practiceUnavailable')}
-            </p>
-          ) : null}
-          <Button fullWidth variant="ghost" onClick={() => nav('/')}>
-            {t('common.backHome')}
-          </Button>
-          <Button fullWidth variant="ghost" onClick={() => nav('/language')}>
-            {t('play.changeLevel')}
-          </Button>
-        </div>
-      </div>
-    </Layout>
-  )
-}
-
-function EndCard({
-  won,
-  revealed = false,
-  teachLine,
-  mode,
-  word,
-  gloss,
-  synonyms,
-  example,
-  pos,
-  ipa,
-  family,
-  lang,
-  cefr,
-  dateKey,
-  streak,
-  freezes,
-  streakPulse,
-  practiceOk,
-  onPractice,
-  pocketId,
-  pocketWasDue,
-  dueReview,
-  onPocketCleared,
-}: {
-  won: boolean
-  /** Practice Reveal — badge "Word revealed" instead of "Out of lives". */
-  revealed?: boolean
-  /** ADR 0053 / #295: final losing accent miss — the teach line survives in the EndCard (short-land hides the grid). */
-  teachLine: AccentTeachLine | null
-  mode: PlayMode
-  word: string
-  gloss?: string
-  synonyms?: string[]
-  example?: string
-  /** ADR 0055 extras — EndCard-only, never in-round. */
-  pos?: PackPos
-  ipa?: string
-  family?: string[]
-  lang: PackLang
-  cefr: PackCefr
-  dateKey: string
-  streak: number
-  freezes: number
-  streakPulse: boolean
-  practiceOk: boolean
-  onPractice: () => void
-  pocketId: string | null
-  /** True when this pocket round started on a due entry (ADR 0044 1A). */
-  pocketWasDue: boolean
-  /** Opt-in Practice offer. Null leaves Next word as the only practice step. */
-  dueReview: { id: string; count: number } | null
-  onPocketCleared: () => void
-}) {
-  const nav = useNavigate()
-  const t = useT()
-  // The round freezes dateKey so a midnight cross cannot reseed the word.
-  // This line is the schedule the learner sees now, so it uses the live day.
-  const reviewDay = useLocalDateKey()
-  const showPractice = shouldShowPractice(mode, won)
-  const [shareError, setShareError] = useState<string | null>(null)
-  const confirmBtnRef = useRef<HTMLButtonElement>(null)
-  const saveBtnRef = useRef<HTMLButtonElement>(null)
-  const confirmPanelRef = useRef<HTMLDivElement>(null)
-  const confirmHeadingId = 'pocket-replace-confirm-heading'
-  const {
-    savePhase,
-    oldestLabel,
-    pocketRemoved,
-    saveError,
-    cancelConfirm,
-    onSavePress,
-    onConfirmReplace,
-    onManualRemove,
-  } = usePocketActions({
-    lang,
-    cefr,
-    word,
-    gloss,
-    pocketId,
-    onPocketCleared,
-  })
-
-  useFocusTrap({
-    savePhase,
-    cancelConfirm,
-    confirmBtnRef,
-    saveBtnRef,
-    confirmPanelRef,
-  })
-
-  const actionsRef = useRef<HTMLDivElement>(null)
-  /** scrollTop this card last left the scroller at. A mismatch means the reader moved. */
-  const anchorTopRef = useRef<number | null>(null)
-
-  const pocketSchedule =
-    mode === 'pocket' && pocketId
-      ? findPocketEntryById(listPocketStored(lang, cefr), pocketId)
-      : undefined
-  const reviewWhen = pocketSchedule
-    ? nextReviewWhen(pocketSchedule.dueAt, reviewDay)
-    : null
-  const confirming = showPractice && savePhase === 'confirm'
-  const shareMode = mode === 'practice' || mode === 'pocket' ? 'practice' : 'daily'
-  const endBadge =
-    mode === 'daily'
-      ? t('play.endBadgeDaily')
-      : mode === 'pocket'
-        ? t('play.endBadgePocket')
-        : t('play.endBadgePractice')
-  // ADR 0035 / #94: gloss is teach headline; lemma secondary; silent omit when empty
-  const teachGloss = gloss?.trim() ?? ''
-  const teachSynonyms = (synonyms ?? [])
-    .filter((s) => s.trim().length > 0)
-    .slice(0, 3)
-  // ADR 0049: one example sentence, pack language, EndCard only
-  const teachExample = example?.trim() ?? ''
-  // ADR 0055: pos / ipa / family render only here, inside the finished EndCard.
-  const teachPos = pos
-  const teachIpa = ipa?.trim() ?? ''
-  const teachFamily = (family ?? [])
-    .filter((f) => f.trim().length > 0)
-    .slice(0, FAMILY_MAX)
-
-  // ADR 0037 / #113: EndCard tap-to-speak on daily + practice only (not pocket).
-  const speakSurface = mode === 'daily' || mode === 'practice'
-  const [speechOk, setSpeechOk] = useState(false)
-  useEffect(() => {
-    if (!speakSurface) {
-      setSpeechOk(false)
-      return
-    }
-    // Mount prime only. voiceschanged / the poll may show the control later.
-    // Do not speak here — iOS drops speak() outside a user gesture.
-    primeSpeechVoices()
-    return subscribeSpeechAvailability(lang, setSpeechOk)
-  }, [speakSurface, lang])
-  const showSpeakControl = speakSurface && speechOk
-
-  function scrollActionsIntoView() {
-    const el = actionsRef.current
-    if (!el) return
-    const scroller = el.closest('[data-layout-scroll]')
-    // block:'nearest' is a no-op when the actions are already in view.
-    el.scrollIntoView({ block: 'nearest', behavior: 'auto' })
-    if (scroller instanceof HTMLElement) anchorTopRef.current = scroller.scrollTop
-  }
-
-  // Actions start in view (#209), including 1024×600 where short-land is off.
-  // block:'nearest' + behavior:'auto' does not move focus and does not
-  // animate, so reduced motion stays instant and the confirm focus rules
-  // still own focus. A speechOk flip scrolls again only while the scroller
-  // is still where this card left it.
-  useLayoutEffect(() => {
-    scrollActionsIntoView()
-  }, [])
-
-  useLayoutEffect(() => {
-    if (!speechOk) return
-    const scroller = actionsRef.current?.closest('[data-layout-scroll]')
-    // scrollTop other than the position this card left means the reader moved.
-    if (
-      scroller instanceof HTMLElement &&
-      anchorTopRef.current !== null &&
-      scroller.scrollTop !== anchorTopRef.current
-    ) {
-      return
-    }
-    scrollActionsIntoView()
-  }, [speechOk])
-
-  // Replace-confirm can be taller than the buttons it replaces. Only this
-  // transition scrolls, so a later manual scroll is left alone.
-  useLayoutEffect(() => {
-    if (!confirming) return
-    scrollActionsIntoView()
-  }, [confirming])
-
-  return (
-    <div className="motion-result-enter mb-2 space-y-2 short-land:mb-0 short-land:grid short-land:h-full short-land:min-h-0 short-land:grid-cols-2 short-land:items-center short-land:gap-6 short-land:space-y-0">
-      <div className="relative min-w-0 space-y-2">
-      <div
-        className="px-frame relative bg-raised/80 px-4 py-2 text-center short-land:max-h-full short-land:overflow-y-auto"
-        data-endcard-teach
-        inert={confirming ? true : undefined}
-      >
-        {won
-          ? ([
-              { top: -6, left: -6 },
-              { top: -6, right: -6 },
-              { bottom: -6, left: -6 },
-              { bottom: -6, right: -6 },
-              { top: '45%', left: -10 },
-              { top: '45%', right: -10 },
-            ] as const).map((pos, i) => (
-              <PixelIcon
-                key={i}
-                name="spark"
-                size={16}
-                className="px-spark text-spark [--icon-2:var(--color-coin)]"
-                style={pos}
-              />
-            ))
-          : null}
-        <h2>
-          <Badge tone={won ? 'accent' : 'warm'} pulse={won} data-endcard-badge>
-            {won ? t('play.youGotIt') : revealed ? t('play.wordRevealed') : t('play.outOfLives')}
-            {endBadge}
-          </Badge>
-        </h2>
-        {teachLine ? (
-          <p lang="en" role="status" className="mb-3 text-center text-xs text-ink-muted">
-            <span lang={lang} className="text-pixel-label text-accent-fg">
-              {teachLine.grapheme}
-            </span>
-            {`: ${teachLine.text}`}
-            {teachLine.forgiven ? ACCENT_TEACH_FORGIVEN_CUE : null}
-          </p>
-        ) : null}
-        <LemmaTeach
-          lang={lang}
-          word={word}
-          gloss={teachGloss}
-          synonyms={teachSynonyms}
-          example={teachExample}
-          pos={teachPos}
-          ipa={teachIpa}
-          family={teachFamily}
-          showSpeak={showSpeakControl}
-        />
-        {mode === 'practice' ? (
-          <p className="mt-1 text-center text-xs text-ink-faint">
-            {t('play.practiceNoStreak')}
-          </p>
-        ) : null}
-      </div>
-
-      {mode !== 'practice' ? (
-      <div inert={confirming ? true : undefined}>
-      <Card className="px-flat w-full p-2.5 text-left [--px-edge:var(--color-line)]">
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-ink-muted">
-            {LANG_CODES[lang]} · {CEFR_CODES[cefr]}
-          </span>
-          <StreakChip count={streak} freezes={freezes} pulse={streakPulse} />
-        </div>
-        {mode === 'daily' && won && (
-          <p className="mt-1 text-xs text-accent-fg">
-            {t('play.streakUpdated', { date: dateKey })}
-          </p>
-        )}
-        {mode === 'daily' && !won && (
-          <p className="mt-1 text-xs text-ink-faint">
-            {t('play.streakPauses')}
-          </p>
-        )}
-        {mode === 'pocket' && (
-          <p className="mt-1 text-xs text-ink-faint">
-            {t('play.pocketNote')}
-            {won || pocketRemoved ? t('play.pocketClearedSuffix') : ''}
-          </p>
-        )}
-        {mode === 'pocket' && !won && !pocketRemoved && reviewWhen ? (
-          <p role="status" className="mt-1 text-xs text-ink-faint">
-            {pocketWasDue ? t('play.backForReview') : t('play.nextReview')}{' '}
-            {t(reviewWhen.key, reviewWhen.params)}
-          </p>
-        ) : null}
-        </Card>
-      </div>
-      ) : null}
-      </div>
-
-      <div
-        ref={actionsRef}
-        data-endcard-actions
-        className="flex min-w-0 flex-col gap-2 short-land:justify-center"
-      >
-      {confirming ? (
-        <div ref={confirmPanelRef}>
-        <Card
-          className="px-drop-dialog w-full p-4 text-left"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={confirmHeadingId}
-        >
-          <p
-            id={confirmHeadingId}
-            className="text-pixel-title text-ink"
-          >
-            {t('play.replaceTitle')}
-          </p>
-          <p className="mt-1 text-[13px] leading-snug text-ink-muted">
-            {t('play.replaceBody', {
-              cap: POCKET_CAP,
-              oldest: oldestLabel ?? t('pocket.meaningNotSaved'),
-              word: pocketListLabel({ gloss }) ?? t('pocket.meaningNotSaved'),
-            })}
-          </p>
-          <div className="mt-2 flex flex-col gap-2">
-            <Button ref={confirmBtnRef} fullWidth onClick={onConfirmReplace}>
-              {t('play.replaceConfirm')}
-            </Button>
-            <Button fullWidth variant="ghost" onClick={cancelConfirm}>
-              {t('common.cancel')}
-            </Button>
-          </div>
-          {saveError ? (
-            <p role="status" className="mt-2 text-sm text-danger">
-              {saveError}
-            </p>
-          ) : null}
-        </Card>
-        </div>
-      ) : (
-        <div className="flex flex-col gap-2">
-          {showPractice ? (
-            <Button
-              ref={saveBtnRef}
-              fullWidth
-              onClick={onSavePress}
-            >
-              {t('play.saveToPocket')}
-            </Button>
-          ) : null}
-          {mode === 'pocket' && !won && pocketId && !pocketRemoved ? (
-            <Button
-              fullWidth
-              onClick={() =>
-                nav(
-                  `/play?mode=pocket&id=${encodeURIComponent(pocketId)}&seed=${Date.now()}`,
-                )
-              }
-            >
-              {t('common.retry')}
-            </Button>
-          ) : null}
-          {/* #402 CTA hierarchy: Share is primary only on a Daily/Pocket win;
-              on losses and in Practice the primary slot belongs to Pocket save /
-              Retry / Next word. */}
-          <Button
-            fullWidth
-            variant={won && mode !== 'practice' ? undefined : 'secondary'}
-            onClick={() => {
-              try {
-                const sharePayload = buildShareCardPayload({
-                  lang,
-                  cefr,
-                  streak,
-                  dateKey,
-                  word,
-                  won,
-                  mode: shareMode,
-                })
-                setShareError(null)
-                nav(sharePathWithToken(sharePayload), {
-                  state: sharePayload,
-                })
-              } catch {
-                setShareError(t('play.couldNotOpenShare'))
-              }
-            }}
-          >
-            {t('common.share')}
-          </Button>
-          {shareError ? (
-            <p role="status" className="text-center text-sm text-danger">
-              {shareError}
-            </p>
-          ) : null}
-          {saveError && !confirming ? (
-            <p role="status" className="text-center text-sm text-danger">
-              {saveError}
-            </p>
-          ) : null}
-          {mode === 'pocket' && !won && pocketId && !pocketRemoved ? (
-            <Button fullWidth variant="outline" onClick={onManualRemove}>
-              {t('play.removeFromPocket')}
-            </Button>
-          ) : null}
-          {mode === 'pocket' && pocketRemoved ? (
-            <p className="text-center text-sm text-accent-fg" role="status">
-              {t('play.removedFromPocket')}
-            </p>
-          ) : null}
-          {mode !== 'pocket' ? (
-            <>
-              {mode === 'practice' && dueReview ? (
-                <Button
-                  fullWidth
-                  variant="secondary"
-                  onClick={() => nav(pocketRetryHref(dueReview.id, Date.now()))}
-                >
-                  {dueReview.count === 1
-                    ? t('play.reviewDueOne')
-                    : t('play.reviewDueMany', { count: dueReview.count })}
-                </Button>
-              ) : null}
-              <Button
-                fullWidth
-                variant={mode === 'practice' ? undefined : 'secondary'}
-                onClick={onPractice}
-                disabled={!practiceOk}
-              >
-                {mode === 'practice' ? t('play.nextWord') : t('common.practice')}
-              </Button>
-            </>
-          ) : null}
-          {mode !== 'pocket' && !practiceOk ? (
-            <p className="text-center text-xs text-ink-faint">
-              {t('home.practiceUnavailable')}
-            </p>
-          ) : null}
-          {mode === 'practice' ? (
-            <Button
-              fullWidth
-              variant="outline"
-              onClick={() => nav('/play?mode=daily')}
-            >
-              {t('play.backToDaily')}
-            </Button>
-          ) : null}
-          <Button fullWidth variant="ghost" onClick={() => nav('/')}>
-            {t('common.backHome')}
-          </Button>
-        </div>
-      )}
-      </div>
-    </div>
   )
 }

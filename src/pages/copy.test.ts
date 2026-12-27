@@ -13,6 +13,28 @@ async function pageSrc(name: string): Promise<string> {
   return Bun.file(new URL(`./${name}`, import.meta.url)).text()
 }
 
+async function endcardSrc(name: string): Promise<string> {
+  return Bun.file(new URL(`./endcard/${name}`, import.meta.url)).text()
+}
+
+/**
+ * Play.tsx + DoneDaily + endcard files. No hooks.
+ * Used by tests that assert on EndCard/UI code but check not.toContain for
+ * hook-only patterns like setTimeout.
+ */
+async function playAllSrc(): Promise<string> {
+  const parts = await Promise.all([
+    pageSrc('Play.tsx'),
+    pageSrc('DoneDaily.tsx'),
+    endcardSrc('EndCard.tsx'),
+    endcardSrc('EndCardTeach.tsx'),
+    endcardSrc('EndCardActions.tsx'),
+    endcardSrc('EndCardConfirm.tsx'),
+    endcardSrc('EndCardStreak.tsx'),
+  ])
+  return parts.join('\n')
+}
+
 describe('Language picker (gh-30)', () => {
   test('mechanic helper replaced by selected-level line; 3-column grids (#182)', async () => {
     const src = await pageSrc('Language.tsx')
@@ -236,7 +258,7 @@ describe('Pocket sheet (gh-85)', () => {
 
 describe('Play EndCard Save to pocket (gh-436 / ADR 0068)', () => {
   test('gated on shouldShowPractice; saves then navigates Home; no pocket round', async () => {
-    const src = await pageSrc('Play.tsx')
+    const src = await playAllSrc()
     const pocketSrc = await Bun.file(
       new URL('./hooks/usePocketActions.ts', import.meta.url),
     ).text()
@@ -273,7 +295,7 @@ describe('Play EndCard Save to pocket (gh-436 / ADR 0068)', () => {
     expect(src).not.toContain('goPracticeWord')
     expect(src).not.toContain('pocketNoteFromState')
     expect(src).not.toContain('pocketRetryHref(pocketEntryId(lang, cefr, word), Date.now())')
-    const endAt = src.indexOf('function EndCard(')
+    const endAt = src.indexOf('export function EndCard(')
     expect(endAt).toBeGreaterThan(0)
     const endCard = src.slice(endAt)
     expect(endCard).not.toContain('setTimeout')
@@ -422,7 +444,7 @@ describe('Play EndCard Save to pocket (gh-436 / ADR 0068)', () => {
     expect(UI_COPY.en['play.practiceNote']).toBe('Practice · your streak isn’t affected')
     expect(UI_COPY.en['play.practiceNote']).not.toContain("isn't")
     const roundAt = src.indexOf('function PlayRound(')
-    const endAt = src.indexOf('function EndCard(', roundAt)
+    const endAt = src.indexOf('export function EndCard(', roundAt)
     const round = src.slice(roundAt, endAt)
     const lineAt = round.indexOf("t('play.practiceNote')")
     expect(lineAt).toBeGreaterThan(0)
@@ -440,7 +462,7 @@ describe('Play EndCard Save to pocket (gh-436 / ADR 0068)', () => {
 
 describe('Play LearnerHint after finish (gh-95 / ADR 0035)', () => {
   test('LearnerHint gated on !finished; not shown alongside EndCard', async () => {
-    const src = await pageSrc('Play.tsx')
+    const src = await playAllSrc()
 
     // Parent Play: strip only while in-progress (!finished) — ADR 0035 Decision 4
     // Addresses Avery blind spot: EndCard-only slices miss this parent coupling.
@@ -464,7 +486,7 @@ describe('Play LearnerHint after finish (gh-95 / ADR 0035)', () => {
     expect(endCardCall).toBeLessThan(src.indexOf(') : (', finishedAt))
 
     // EndCard itself never mounts LearnerHint (empty gloss still hides strip via parent gate)
-    const endFn = src.indexOf('function EndCard(')
+    const endFn = src.indexOf('export function EndCard(')
     expect(endFn).toBeGreaterThan(0)
     expect(src.slice(endFn)).not.toContain('<LearnerHint')
   })
@@ -510,24 +532,23 @@ describe('Play LearnerHint in-progress teach cue (gh-93 / ADR 0035)', () => {
 
 describe('Play EndCard teach headline (gh-94 / ADR 0035)', () => {
   test('gloss elevated as teach headline; lemma demoted; synonyms wired; silent omit', async () => {
-    const src = await pageSrc('Play.tsx')
-    const endAt = src.indexOf('function EndCard(')
-    expect(endAt).toBeGreaterThan(0)
-    const endCard = src.slice(endAt)
+    const src = await playAllSrc()
+    const endcardMain = await endcardSrc('EndCard.tsx')
+    const endcardTeach = await endcardSrc('EndCardTeach.tsx')
 
     // Synonyms passed from pack lemma; EndCard accepts synonyms prop
     expect(src).toContain('synonyms={wordEntry.synonyms}')
-    expect(endCard).toContain('synonyms?: string[]')
-    expect(endCard).toContain("const teachGloss = gloss?.trim() ?? ''")
-    expect(endCard).toContain('(synonyms ?? [])')
-    expect(endCard).toContain('.slice(0, 3)')
+    expect(endcardMain).toContain('synonyms?: string[]')
+    expect(endcardMain).toContain("const teachGloss = gloss?.trim() ?? ''")
+    expect(endcardMain).toContain('(synonyms ?? [])')
+    expect(endcardMain).toContain('.slice(0, 3)')
 
     const teach = await Bun.file(
       new URL('../components/play/LemmaTeach.tsx', import.meta.url),
     ).text()
-    expect(endCard).toContain('<LemmaTeach')
-    expect(endCard).toContain('gloss={teachGloss}')
-    expect(endCard).toContain('synonyms={teachSynonyms}')
+    expect(endcardTeach).toContain('<LemmaTeach')
+    expect(endcardTeach).toContain('gloss={teachGloss}')
+    expect(endcardTeach).toContain('synonyms={teachSynonyms}')
 
     // Gloss is teach headline (larger / ink) — not muted buried chip
     expect(teach).toContain(
@@ -535,7 +556,7 @@ describe('Play EndCard teach headline (gh-94 / ADR 0035)', () => {
     )
     expect(teach).toContain('{gloss}')
     // Old buried gloss chip must not remain
-    expect(endCard).not.toContain(
+    expect(endcardTeach).not.toContain(
       'mt-2 text-[13px] leading-relaxed text-ink-muted">{gloss}',
     )
     expect(teach).not.toContain(
@@ -561,30 +582,29 @@ describe('Play EndCard teach headline (gh-94 / ADR 0035)', () => {
 
     // Silent omit: trim empty gloss; no NO_HINT_COPY / faint placeholder in teach panel
     expect(teach).toContain('{gloss ? (')
-    expect(endCard).not.toContain('NO_HINT_COPY')
+    expect(endcardMain).not.toContain('NO_HINT_COPY')
+    expect(endcardTeach).not.toContain('NO_HINT_COPY')
     expect(teach).not.toContain('NO_HINT_COPY')
-    expect(endCard).not.toMatch(/No hint|no hint available|Add a gloss/i)
-    const panelStart = endCard.indexOf('data-endcard-teach')
-    const panelEnd = endCard.indexOf("{mode !== 'practice' ? (", panelStart)
-    expect(panelStart).toBeGreaterThan(0)
-    expect(panelEnd).toBeGreaterThan(panelStart)
-    const teachPanel = endCard.slice(panelStart, panelEnd)
+    expect(endcardMain).not.toMatch(/No hint|no hint available|Add a gloss/i)
+    expect(endcardTeach).not.toMatch(/No hint|no hint available|Add a gloss/i)
     // #402: sparks frame only the teach card; outcome badge is an h2; the
     // practice no-streak line folds into the teach panel footer.
-    expect(teachPanel).toContain('px-spark')
-    expect(teachPanel).toContain('<h2>')
-    expect(teachPanel).toContain('data-endcard-badge')
-    expect(teachPanel).toContain("t('play.practiceNoStreak')")
-    expect(teachPanel).not.toContain('NO_HINT_COPY')
-    expect(teachPanel).toContain('{teachGloss}')
-    expect(teachPanel).toContain('teachSynonyms')
+    expect(endcardTeach).toContain('data-endcard-teach')
+    expect(endcardTeach).toContain('px-spark')
+    expect(endcardTeach).toContain('<h2>')
+    expect(endcardTeach).toContain('data-endcard-badge')
+    expect(endcardTeach).toContain("t('play.practiceNoStreak')")
+    expect(endcardTeach).toContain('{teachGloss}')
+    expect(endcardTeach).toContain('teachSynonyms')
     // the DE-A1 stats Card renders for Daily/Pocket only, never Practice
-    expect(endCard).toContain("{mode !== 'practice' ? (")
-    expect(endCard).toContain('<Card className="px-flat w-full p-2.5 text-left')
+    expect(endcardMain).toContain("{mode !== 'practice' ? (")
+    const endcardStreak = await endcardSrc('EndCardStreak.tsx')
+    expect(endcardStreak).toContain('<Card className="px-flat w-full p-2.5 text-left')
 
     // Do not couple LearnerHint empty-state into EndCard
-    expect(endCard).not.toContain('LearnerHint')
-    expect(endCard).not.toContain("from '@/components/play/LearnerHint'")
+    expect(endcardMain).not.toContain('LearnerHint')
+    expect(endcardMain).not.toContain("from '@/components/play/LearnerHint'")
+    expect(endcardTeach).not.toContain('LearnerHint')
   })
 })
 
@@ -594,23 +614,26 @@ describe('Play pocket mode (gh-84 / ADR 0034)', () => {
     const roundSrc = await Bun.file(
       new URL('./hooks/useRoundState.ts', import.meta.url),
     ).text()
+    const endcardMain = await endcardSrc('EndCard.tsx')
+    const endcardActions = await endcardSrc('EndCardActions.tsx')
     expect(src).toContain("from '@/lib/pocket-play'")
     expect(src).toContain("raw === 'pocket'")
     expect(roundSrc).toContain('canPlayPocketEntry')
-    expect(src).toContain('findPocketEntryById')
+    expect(endcardMain).toContain('findPocketEntryById')
     expect(src).toContain('parsePocketEntryId')
     expect(src).toContain('pocketOutcomeOnFinish')
     expect(src).toContain('removeFromPocket')
-    expect(src).toContain("t('play.removeFromPocket')")
+    expect(endcardActions).toContain("t('play.removeFromPocket')")
     expect(UI_COPY.en['play.removeFromPocket']).toBe('Remove from pocket')
-    expect(src).toContain(
+    expect(endcardActions).toContain(
       '/play?mode=pocket&id=${encodeURIComponent(pocketId)}&seed=${Date.now()}',
     )
     expect(roundSrc).toContain("tRef.current('play.pocketLinkInvalid')")
     expect(UI_COPY.en['play.pocketLinkInvalid']).toBe('This pocket link isn’t valid.')
     expect(roundSrc).toContain("tRef.current('play.pocketDailyWon')")
     expect(UI_COPY.en['play.pocketDailyWon']).toContain('already won — pocket retry waits until tomorrow')
-    expect(src).toContain("t('play.pocketNote')")
+    const endcardStreak = await endcardSrc('EndCardStreak.tsx')
+    expect(endcardStreak).toContain("t('play.pocketNote')")
     expect(UI_COPY.en['play.pocketNote']).toBe('Pocket doesn’t affect your streak')
     expect(src).toContain('setActivePocketId(null)')
     const pocketBranch = roundSrc.indexOf("if (mode === 'pocket') {")
@@ -635,23 +658,24 @@ describe('Play pocket mode (gh-84 / ADR 0034)', () => {
 
   test('replace confirm does not open pocket play or the pocket sheet', async () => {
     const src = await pageSrc('Play.tsx')
+    const endcardMain = await endcardSrc('EndCard.tsx')
     const pocketSrc = await Bun.file(
       new URL('./hooks/usePocketActions.ts', import.meta.url),
     ).text()
-    const start = src.indexOf('confirming ? (')
-    const end = src.indexOf(') : (', start)
+    const start = endcardMain.indexOf('confirming ? (')
+    const end = endcardMain.indexOf(') : (', start)
     expect(start).toBeGreaterThan(0)
     expect(end).toBeGreaterThan(start)
-    const confirmingSlice = src.slice(start, end)
+    const confirmingSlice = endcardMain.slice(start, end)
     expect(confirmingSlice).not.toContain('View pocket')
     expect(confirmingSlice).not.toContain('PocketSheet')
     expect(confirmingSlice).not.toContain('goHome')
     expect(confirmingSlice).not.toContain('goPracticeWord')
-    expect(src).not.toContain('View pocket')
-    expect(src).not.toContain('<PocketSheet')
+    expect(endcardMain).not.toContain('View pocket')
+    expect(endcardMain).not.toContain('<PocketSheet')
     expect(src).toContain("mode !== 'pocket'")
     expect(pocketSrc).toContain("nav('/', { state: { pocketSaved: note } })")
-    expect(src).not.toContain('pocketRetryHref(pocketEntryId(lang, cefr, word), Date.now())')
+    expect(endcardMain).not.toContain('pocketRetryHref(pocketEntryId(lang, cefr, word), Date.now())')
   })
 })
 
@@ -695,7 +719,7 @@ describe('Pocket spaced review copy (gh-220 / ADR 0044)', () => {
   })
 
   test('Practice offer is opt-in and a pocket loss names the next review', async () => {
-    const src = await pageSrc('Play.tsx')
+    const src = await playAllSrc()
     const roundSrc = await Bun.file(
       new URL('./hooks/useRoundState.ts', import.meta.url),
     ).text()
@@ -727,8 +751,8 @@ describe('Pocket spaced review copy (gh-220 / ADR 0044)', () => {
   })
 
   test('#402 EndCard CTA hierarchy per mode/outcome (ADR 0068 aligned)', async () => {
-    const src = await pageSrc('Play.tsx')
-    const actionsAt = src.indexOf('data-endcard-actions')
+    const src = await endcardSrc('EndCardActions.tsx')
+    const actionsAt = 0
     const buttonBefore = (labelAt: number) => src.slice(src.lastIndexOf('<Button', labelAt), labelAt)
     // Daily loss: Pocket save ("Save to pocket") is the primary button.
     const saveLabel = src.indexOf("t('play.saveToPocket')", actionsAt)
@@ -744,7 +768,7 @@ describe('Pocket spaced review copy (gh-220 / ADR 0044)', () => {
     const retryLabel = src.indexOf("t('common.retry')", actionsAt)
     expect(buttonBefore(retryLabel)).not.toContain('variant=')
     // Pocket save renders before Share; generic Practice stays below Share.
-    const shareAt = src.indexOf('buildShareCardPayload', actionsAt)
+    const shareAt = src.indexOf('buildShareCardPayload({', actionsAt)
     const practiceAt = src.indexOf('onClick={onPractice}', actionsAt)
     expect(saveLabel).toBeLessThan(shareAt)
     expect(shareAt).toBeLessThan(practiceAt)
@@ -869,7 +893,7 @@ describe('Play tiles / Reveal / vowel caption (gh-103)', () => {
   })
 
   test('EndCard teach hierarchy + keyed PlayRound identity; Reveal badge copy', async () => {
-    const src = await pageSrc('Play.tsx')
+    const src = await playAllSrc()
     // Critical #1: remount round subtree — no ref+setState-during-render
     expect(src).not.toContain('playIdentityRef')
     expect(src).toContain('function PlayRound(')
@@ -877,7 +901,7 @@ describe('Play tiles / Reveal / vowel caption (gh-103)', () => {
     expect(src).toContain('data-endcard-teach')
     expect(src).toContain('{!finished && (')
     expect(src).toContain('<LearnerHint entry={wordEntry} lang={lang} />')
-    const endAt = src.indexOf('function EndCard(')
+    const endAt = src.indexOf('export function EndCard(')
     const endCard = src.slice(endAt)
     const teach = await Bun.file(
       new URL('../components/play/LemmaTeach.tsx', import.meta.url),
@@ -984,8 +1008,8 @@ describe('Hear the word EndCard Web Speech (gh-113 / ADR 0037)', () => {
   })
 
   test('HTW-endcard-button (#116): speak control next to lemma; daily+practice; no autoplay', async () => {
-    const src = await pageSrc('Play.tsx')
-    const endAt = src.indexOf('function EndCard(')
+    const src = await playAllSrc()
+    const endAt = src.indexOf('export function EndCard(')
     expect(endAt).toBeGreaterThan(0)
     const endCard = src.slice(endAt)
 
@@ -1138,7 +1162,7 @@ describe('Hear the word EndCard Web Speech (gh-113 / ADR 0037)', () => {
     expect(finishedGate).toBeGreaterThan(0)
     const inRound = play.slice(
       finishedGate,
-      play.indexOf('function EndCard('),
+      play.indexOf('export function EndCard('),
     )
     // The EndCard call is inside finished ? — exclude that; look at the else arm
     const elseArmStart = inRound.indexOf(') : (')
@@ -1191,8 +1215,7 @@ describe('Hear the word EndCard Web Speech (gh-113 / ADR 0037)', () => {
     // Must not latch before the unlock call.
     expect(earlyLatch).toBeGreaterThan(latchAt)
     // EndCard click path remains speakLemma only — no unlock/cancel there.
-    const play = await pageSrc('Play.tsx')
-    const endCard = play.slice(play.indexOf('function EndCard('))
+    const endCard = await endcardSrc('EndCard.tsx')
     const teach = await Bun.file(
       new URL('../components/play/LemmaTeach.tsx', import.meta.url),
     ).text()
@@ -1204,15 +1227,15 @@ describe('Hear the word EndCard Web Speech (gh-113 / ADR 0037)', () => {
   })
 
   test('HTW-tests (#118): hide when unsupported; utterance is lemma; win and lose share control', async () => {
-    const src = await pageSrc('Play.tsx')
-    const endCard = src.slice(src.indexOf('function EndCard('))
+    const endCard = await endcardSrc('EndCard.tsx')
+    const endcardTeach = await endcardSrc('EndCardTeach.tsx')
     const teach = await Bun.file(
       new URL('../components/play/LemmaTeach.tsx', import.meta.url),
     ).text()
 
     // Hidden when speech unsupported / no usable voice
     expect(endCard).toContain('showSpeakControl')
-    expect(endCard).toContain('showSpeak={showSpeakControl}')
+    expect(endcardTeach).toContain('showSpeak={showSpeakControl}')
     expect(endCard).toContain('subscribeSpeechAvailability')
 
     // Speaks lemma (`word`) only — not gloss
@@ -1695,7 +1718,8 @@ describe('Play accent teach line (ADR 0053 / #75 / #293 / #295)', () => {
       new URL('./hooks/useRoundState.ts', import.meta.url),
     ).text()
     const roundAt = src.indexOf('function PlayRound(')
-    const endAt = src.indexOf('function EndCard(', roundAt)
+    // EndCard and DoneDaily are extracted — PlayRound runs to end of file
+    const endAt = src.length
     expect(roundAt).toBeGreaterThan(0)
     const round = src.slice(roundAt, endAt)
     expect(roundSrc).toContain(
@@ -1742,10 +1766,10 @@ describe('Play accent teach line (ADR 0053 / #75 / #293 / #295)', () => {
     expect(round).toContain('isForgivenAccentMiss(lang, cefr)')
     // #295: a finishing losing accent miss carries the line into the EndCard (short-land hides the grid wrapper)
     expect(round).toContain('teachLine={teachLine}')
-    const endSrc = src.slice(endAt)
-    const endLineAt = endSrc.indexOf('{teachLine ? (')
+    const endcardTeach = await endcardSrc('EndCardTeach.tsx')
+    const endLineAt = endcardTeach.indexOf('{teachLine ? (')
     expect(endLineAt).toBeGreaterThan(0)
-    const endBlock = endSrc.slice(endLineAt, endLineAt + 400)
+    const endBlock = endcardTeach.slice(endLineAt, endLineAt + 400)
     expect(endBlock).toContain('lang="en"')
     expect(endBlock).toContain('role="status"')
     expect(endBlock).toContain('lang={lang}')

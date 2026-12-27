@@ -4,10 +4,6 @@ async function hookSrc(name: string): Promise<string> {
   return Bun.file(new URL(`./${name}`, import.meta.url)).text()
 }
 
-async function playSrc(): Promise<string> {
-  return Bun.file(new URL('../Play.tsx', import.meta.url)).text()
-}
-
 describe('useFocusTrap hook (#443)', () => {
   test('hook file exists and exports useFocusTrap', async () => {
     const src = await hookSrc('useFocusTrap.ts')
@@ -51,17 +47,15 @@ describe('useFocusTrap hook (#443)', () => {
     expect(src).toContain("removeEventListener('keydown'")
   })
 
-  test('Play.tsx imports and uses useFocusTrap', async () => {
-    const src = await playSrc()
-    expect(src).toContain("from './hooks/useFocusTrap'")
+  test('EndCard.tsx imports and uses useFocusTrap', async () => {
+    const src = await Bun.file(new URL('../endcard/EndCard.tsx', import.meta.url)).text()
+    expect(src).toContain("from '../hooks/useFocusTrap'")
     expect(src).toContain('useFocusTrap(')
   })
 
-  test('EndCard no longer contains inline focus trap effects', async () => {
-    const src = await playSrc()
-    const endAt = src.indexOf('function EndCard(')
-    const endCard = src.slice(endAt)
-    expect(endCard).not.toContain("window.addEventListener('keydown'")
-    expect(endCard).not.toContain('prevSavePhase = useRef')
+  test('EndCard.tsx no longer contains inline focus trap effects', async () => {
+    const src = await Bun.file(new URL('../endcard/EndCard.tsx', import.meta.url)).text()
+    expect(src).not.toContain("window.addEventListener('keydown'")
+    expect(src).not.toContain('prevSavePhase = useRef')
   })
 })

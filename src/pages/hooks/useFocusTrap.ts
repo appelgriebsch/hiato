@@ -1,6 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react'
-
-type SavePhase = 'idle' | 'confirm'
+import { type SavePhase } from './usePocketActions'
 
 /**
  * Manages focus for the replace-oldest confirm dialog (WCAG-critical).
