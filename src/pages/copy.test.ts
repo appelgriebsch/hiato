@@ -1153,7 +1153,9 @@ describe('Hear the word EndCard Web Speech (gh-113 / ADR 0037)', () => {
   })
 
   test('HTW-prime-ios (#124): unlock skips EndCard speak; latch only on success', async () => {
-    const src = await pageSrc('Play.tsx')
+    const src = await Bun.file(
+      new URL('./hooks/useSpeechPrime.ts', import.meta.url),
+    ).text()
     // Capture pointerdown unlocks earlier gestures only — never the speak button.
     expect(src).toContain("addEventListener('pointerdown', onPointerDown, true)")
     expect(src).toContain("closest('[data-endcard-speak]')")
@@ -1178,7 +1180,8 @@ describe('Hear the word EndCard Web Speech (gh-113 / ADR 0037)', () => {
     // Must not latch before the unlock call.
     expect(earlyLatch).toBeGreaterThan(latchAt)
     // EndCard click path remains speakLemma only — no unlock/cancel there.
-    const endCard = src.slice(src.indexOf('function EndCard('))
+    const play = await pageSrc('Play.tsx')
+    const endCard = play.slice(play.indexOf('function EndCard('))
     const teach = await Bun.file(
       new URL('../components/play/LemmaTeach.tsx', import.meta.url),
     ).text()
