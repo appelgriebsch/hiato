@@ -149,6 +149,8 @@ export const fr = {
   'about.title': 'À propos',
   'about.soundTitle': 'Effets sonores',
   'about.soundHelp': 'Bips courts d’arcade pour les lettres, les fautes et les résultats. Tout s’affiche aussi à l’écran.',
+  'about.cloudSpeechTitle': 'Voix cloud',
+  'about.cloudSpeechHelp': 'Utilise internet pour une prononciation constante. Hors ligne, utilise la voix de l’appareil.',
   'about.uiLanguage': 'Langue de l’interface',
   'about.uiLanguageHelp': 'Menus et boutons dans cette langue. La langue du paquet et le niveau restent tels que tu les as choisis.',
   'about.whatWeCount': 'Ce que nous comptons',

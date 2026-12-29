@@ -1018,7 +1018,7 @@ describe('Hear the word EndCard Web Speech (gh-113 / ADR 0037)', () => {
     ).text()
     expect(src).toContain("from '@/lib/speech'")
     expect(teach).toContain('data-endcard-speak')
-    expect(teach).toContain('speakLemma(word, lang)')
+    expect(teach).toContain('speakLemmaAuto(word, lang)')
     expect(teach).toContain('speakLemmaAriaLabel(lang)')
     expect(teach).toContain('min-h-11')
     expect(teach).toContain('min-w-11')
@@ -1030,34 +1030,34 @@ describe('Hear the word EndCard Web Speech (gh-113 / ADR 0037)', () => {
     expect(endCard).toContain('showSpeakControl = speakSurface && speechOk')
     expect(endCard).toContain('subscribeSpeechAvailability(lang, setSpeechOk)')
 
-    // No auto-play. The only speakLemma call is inside the button's own
+    // No auto-play. The only speakLemmaAuto call is inside the button's own
     // native click listener. iOS drops speak() from pointerup, so that
     // event must not speak and must not swallow the click. React onClick
     // on this button would double-fire, so the control must not set onClick.
-    expect(teach).toContain('speakLemma(word, lang)')
-    expect(teach.split('speakLemma(').length - 1).toBe(1)
-    expect(endCard).not.toContain('speakLemma(')
+    expect(teach).toContain('speakLemmaAuto(word, lang)')
+    expect(teach.split('speakLemmaAuto(').length - 1).toBe(1)
+    expect(endCard).not.toContain('speakLemmaAuto(')
     expect(teach).not.toContain("addEventListener('pointerup'")
     expect(teach).toContain("addEventListener('click', onClick)")
     expect(teach).toContain("removeEventListener('click', onClick)")
     expect(teach).toContain('ref={speakBtnRef}')
     // Lemma only — not gloss. Options must not replace (word, lang).
-    expect(teach).toMatch(/speakLemma\(\s*word\s*,\s*lang\s*\)/)
-    expect(teach).not.toMatch(/speakLemma\(\s*gloss/)
-    expect(teach).not.toMatch(/speakLemma\(\s*teachGloss/)
+    expect(teach).toMatch(/speakLemmaAuto\(\s*word\s*,\s*lang\s*\)/)
+    expect(teach).not.toMatch(/speakLemmaAuto\(\s*gloss/)
+    expect(teach).not.toMatch(/speakLemmaAuto\(\s*teachGloss/)
     const speakEffects: string[] = []
     const effectBodies = effectCallbackBodies(teach, 'useEffect')
     expect(effectBodies.length).toBeGreaterThan(0)
     for (const body of effectCallbackBodies(teach, 'useLayoutEffect')) {
-      expect(body).not.toContain('speakLemma(')
+      expect(body).not.toContain('speakLemmaAuto(')
     }
     for (const body of effectBodies) {
-      if (!body.includes('speakLemma(')) continue
+      if (!body.includes('speakLemmaAuto(')) continue
       speakEffects.push(body)
     }
     expect(speakEffects).toHaveLength(1)
     const speakEffect = speakEffects[0]!
-    const lemmaCallAt = speakEffect.indexOf('speakLemma(')
+    const lemmaCallAt = speakEffect.indexOf('speakLemmaAuto(')
     const clickFn = speakEffect.indexOf('const onClick')
     const addClick = speakEffect.indexOf("addEventListener('click'")
     expect(lemmaCallAt).toBeGreaterThan(-1)
@@ -1071,7 +1071,7 @@ describe('Hear the word EndCard Web Speech (gh-113 / ADR 0037)', () => {
     expect(beforeSpeak).not.toContain('await ')
     expect(beforeSpeak).not.toContain('setTimeout')
     expect(beforeSpeak).not.toContain('queueMicrotask')
-    expect(speakEffect.split('speakLemma(').length - 1).toBe(1)
+    expect(speakEffect.split('speakLemmaAuto(').length - 1).toBe(1)
     // Timer false is allowed to paint the failure line, not only a same-turn false.
     expect(speakEffect).not.toContain('sameTurn')
     expect(speakEffect).not.toContain('queueMicrotask')
@@ -1214,14 +1214,14 @@ describe('Hear the word EndCard Web Speech (gh-113 / ADR 0037)', () => {
     const earlyLatch = src.indexOf('speechGestureRef.current = true')
     // Must not latch before the unlock call.
     expect(earlyLatch).toBeGreaterThan(latchAt)
-    // EndCard click path remains speakLemma only — no unlock/cancel there.
+    // EndCard click path remains speakLemmaAuto only — no unlock/cancel there.
     const endCard = await endcardSrc('EndCard.tsx')
     const teach = await Bun.file(
       new URL('../components/play/LemmaTeach.tsx', import.meta.url),
     ).text()
-    expect(teach).toContain('speakLemma(word, lang)')
+    expect(teach).toContain('speakLemmaAuto(word, lang)')
     expect(teach).not.toContain('unlockSpeechGesture')
-    expect(teach.split('speakLemma(').length - 1).toBe(1)
+    expect(teach.split('speakLemmaAuto(').length - 1).toBe(1)
     expect(endCard).not.toContain('speakLemma(')
     expect(endCard).not.toContain('unlockSpeechGesture')
   })
@@ -1239,9 +1239,9 @@ describe('Hear the word EndCard Web Speech (gh-113 / ADR 0037)', () => {
     expect(endCard).toContain('subscribeSpeechAvailability')
 
     // Speaks lemma (`word`) only — not gloss
-    expect(teach).toContain('speakLemma(word, lang)')
-    expect(teach).not.toMatch(/speakLemma\(\s*gloss/)
-    expect(teach).not.toMatch(/speakLemma\(\s*teachGloss/)
+    expect(teach).toContain('speakLemmaAuto(word, lang)')
+    expect(teach).not.toMatch(/speakLemmaAuto\(\s*gloss/)
+    expect(teach).not.toMatch(/speakLemmaAuto\(\s*teachGloss/)
 
     // Same EndCard for win and lose — speak gate is mode-based, not won-based
     expect(endCard).toContain("mode === 'daily' || mode === 'practice'")

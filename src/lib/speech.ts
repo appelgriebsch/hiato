@@ -1,4 +1,5 @@
 import type { PackLang } from '@/packs/schema'
+import { getCloudSpeechOn, speakLemmaCloud } from '@/lib/cloud-speech'
 
 /**
  * Minimal voice shape for pure matching (no SpeechSynthesisVoice required).
@@ -319,7 +320,7 @@ export function subscribeSpeakActivity(
   }
 }
 
-function emitActivity(speaking: boolean) {
+export function emitActivity(speaking: boolean) {
   for (const listener of activityListeners) {
     try {
       listener(speaking)
@@ -653,4 +654,22 @@ export function subscribeSpeechAvailability(
     onChange(false)
     return () => {}
   }
+}
+
+/**
+ * Speak the lemma via cloud TTS when the user opted in, falling back to
+ * on-device speechSynthesis on any failure (ADR 0071, #458). The cloud path
+ * is tried first; a false from speakLemmaCloud silently falls through to
+ * speakLemma. Existing speakLemma is unchanged.
+ */
+export async function speakLemmaAuto(
+  lemma: string,
+  packLang: PackLang,
+  opts: SpeakLemmaOptions = {},
+): Promise<boolean> {
+  if (getCloudSpeechOn()) {
+    const ok = await speakLemmaCloud(lemma, packLang)
+    if (ok) return true
+  }
+  return speakLemma(lemma, packLang, opts)
 }

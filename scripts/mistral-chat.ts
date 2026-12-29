@@ -1,12 +1,13 @@
 /**
  * Shared Mistral chat client for pack tooling scripts (not run on CI / bun:test).
- * Key follows ADR 0048 via MISTRAL_API_KEY. Model defaults to mistral-small-latest
- * (ADR 0048 amendment 2026-11-12: mistral-large-4-0 was still in preview and hung/
- * 502'd on every CI call, run 43222663925; the gate/generate tasks need speed, not
- * frontier quality). Override with MISTRAL_MODEL.
+ * Key follows ADR 0048 via MISTRAL_API_KEY. Model defaults to mistral-5-nano
+ * (ADR 0048 amendment 2026-12-24, #458: cheaper $0.105/$0.30 vs $0.15/$0.60 per
+ * M tokens, 1M vs 256K context. Public Preview — retry logic handles transient
+ * failures; MISTRAL_MODEL env override is the rollback to mistral-small-latest).
+ * Override with MISTRAL_MODEL.
  */
 
-export const MISTRAL_MODEL = process.env.MISTRAL_MODEL || 'mistral-small-latest'
+export const MISTRAL_MODEL = process.env.MISTRAL_MODEL || 'mistral-5-nano'
 
 export function readMistralKey(): string | null {
   return process.env.MISTRAL_API_KEY || null

@@ -149,6 +149,8 @@ export const pt = {
   'about.title': 'Sobre',
   'about.soundTitle': 'Efeitos sonoros',
   'about.soundHelp': 'Bipes curtos de arcade para letras, erros e resultados. Tudo também aparece na tela.',
+  'about.cloudSpeechTitle': 'Voz na nuvem',
+  'about.cloudSpeechHelp': 'Usa a internet para uma pronúncia consistente. Offline, usa a voz do dispositivo.',
   'about.uiLanguage': 'Idioma da interface',
   'about.uiLanguageHelp': 'Menus e botões neste idioma. O idioma do pacote e o nível continuam como você escolheu.',
   'about.whatWeCount': 'O que contamos',
