@@ -61,6 +61,21 @@ describe('cache and security headers', () => {
     expect(csp).not.toContain('unsafe-inline')
     expect(security).toEqual(PAGES_SECURITY_HEADERS)
   })
+
+  test('allows cloud speech blob audio without opening script sources', async () => {
+    const rules = parseHeadersFile(await readRepo('public/_headers'))
+    const csp = headerRule(rules, '/*').headers['content-security-policy'] ?? ''
+    const mediaSrc = csp
+      .split(';')
+      .map((directive) => directive.trim())
+      .find((directive) => directive.startsWith('media-src '))
+
+    expect(mediaSrc).toBe("media-src 'self' blob:")
+    expect(PAGES_SECURITY_HEADERS['content-security-policy']).toContain(
+      "media-src 'self' blob:",
+    )
+    expect(csp).not.toMatch(/script-src[^;]*blob:/)
+  })
 })
 
 describe('staging bindings differ from production', () => {
