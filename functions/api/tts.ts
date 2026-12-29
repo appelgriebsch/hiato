@@ -6,10 +6,13 @@ import type { PackLang } from '../../src/packs/schema'
  *
  * Unauthenticated by design: Hiato is a consumer PWA with no accounts. Rate
  * limiting is the sole compensating control against abuse of the paid key.
- * Three layers:
- *   1. Burst — 30 req/min per IP, in-memory per-isolate counter.
- *   2. Daily per-IP — 200 req/day per IP via the TtsBudget Durable Object.
- *   3. Daily global — 10,000 req/day across all IPs via the same DO.
+ *
+ * Cloudflare Pages Functions cannot export Durable Object classes (the Pages
+ * bundler strips non-route exports), so rate limiting is a single in-memory
+ * burst layer: 30 req/min per IP, per-isolate. There is no cross-isolate
+ * daily cap — cost control relies on the opt-in nature of the feature and
+ * monitoring the Mistral usage dashboard. See ADR 0071 for the tradeoff.
+ *
  * The letters-only lemma rule ([\p{L}\p{M}]+) also blocks Voxtral markup
  * injection ([pause], [pace=slow]) — brackets and digits are rejected.
  */
@@ -33,15 +36,9 @@ const VOICE_BY_LANG: Record<PackLang, string> = {
 
 const BURST_LIMIT = 30
 const BURST_WINDOW_MS = 60_000
-const DAILY_IP_LIMIT = 200
-const DAILY_GLOBAL_LIMIT = 10_000
-const DAY_SECONDS = 86_400
 
 type TtsEnv = {
   MISTRAL_API_KEY?: string
-  TTS_BUDGET?: {
-    fetch: (request: Request) => Promise<Response>
-  }
 }
 
 type TtsBody = {
@@ -49,7 +46,7 @@ type TtsBody = {
   lang?: unknown
 }
 
-/** Layer 1: per-isolate burst counter. Resets 60s after the first hit. */
+/** Per-isolate burst counter. Resets 60s after the first hit. */
 const burstCounters = new Map<string, { count: number; resetAt: number }>()
 
 /** Test seam: current number of tracked burst entries. */
@@ -71,35 +68,6 @@ function checkBurst(ip: string): boolean {
   if (entry.count >= BURST_LIMIT) return false
   entry.count += 1
   return true
-}
-
-/**
- * Layer 2/3: daily counters in the TtsBudget Durable Object.
- * `failOpen` controls behavior when the DO is unavailable or errors:
- * the per-IP layer fails open (availability first), the global cost cap
- * fails closed (never spend without a verified budget).
- */
-async function checkDailyBudget(
-  env: TtsEnv,
-  key: string,
-  limit: number,
-  failOpen: boolean,
-): Promise<boolean> {
-  if (!env.TTS_BUDGET) return failOpen
-  try {
-    const res = await env.TTS_BUDGET.fetch(
-      new Request('https://do.internal/take', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ key, limit, windowSeconds: DAY_SECONDS }),
-      }),
-    )
-    if (!res.ok) return failOpen
-    const body = (await res.json()) as { allowed?: boolean }
-    return body.allowed === true
-  } catch {
-    return failOpen
-  }
 }
 
 function jsonError(status: number, error: string): Response {
@@ -138,11 +106,6 @@ export async function onRequestPost(context: {
   if (!parsed) return jsonError(400, 'bad_request')
 
   if (!checkBurst(ip)) return jsonError(429, 'rate_limited')
-  // Per-IP layer fails open (availability); global cost cap fails closed.
-  const ipOk = await checkDailyBudget(env, `tts:ip:${ip}`, DAILY_IP_LIMIT, true)
-  if (!ipOk) return jsonError(429, 'rate_limited')
-  const globalOk = await checkDailyBudget(env, 'tts:global', DAILY_GLOBAL_LIMIT, false)
-  if (!globalOk) return jsonError(429, 'rate_limited')
 
   const apiKey = env.MISTRAL_API_KEY
   if (!apiKey) return jsonError(502, 'upstream_error')

@@ -8,7 +8,6 @@ const MP3_BASE64 = btoa(String.fromCharCode(...MP3_BYTES))
 
 type StubEnv = {
   MISTRAL_API_KEY?: string
-  TTS_BUDGET?: { fetch: (req: Request) => Promise<Response> }
 }
 
 function makeContext(
@@ -36,13 +35,6 @@ function stubUpstream(status: number, body: unknown) {
     return new Response(JSON.stringify(body), { status })
   }) as typeof fetch
   return calls
-}
-
-function allowAllBudget() {
-  return {
-    fetch: async () =>
-      Response.json({ allowed: true, remaining: 100 }),
-  }
 }
 
 afterEach(() => {
@@ -105,10 +97,7 @@ describe('POST /api/tts upstream', () => {
   test('proxies to Mistral and returns audio/mpeg on success', async () => {
     const calls = stubUpstream(200, { audio_data: MP3_BASE64 })
     const res = await onRequestPost(
-      makeContext({ lemma: 'hello', lang: 'en' }, {
-        MISTRAL_API_KEY: 'test-key',
-        TTS_BUDGET: allowAllBudget(),
-      }),
+      makeContext({ lemma: 'hello', lang: 'en' }),
     )
     expect(res.status).toBe(200)
     expect(res.headers.get('content-type')).toContain('audio/mpeg')
@@ -138,10 +127,7 @@ describe('POST /api/tts upstream', () => {
     for (const [lang, voice] of Object.entries(voices)) {
       const calls = stubUpstream(200, { audio_data: MP3_BASE64 })
       const res = await onRequestPost(
-        makeContext({ lemma: 'wort', lang }, {
-          MISTRAL_API_KEY: 'test-key',
-          TTS_BUDGET: allowAllBudget(),
-        }),
+        makeContext({ lemma: 'wort', lang }),
       )
       expect(res.status).toBe(200)
       const sent = JSON.parse(calls[0].init.body ?? '{}') as Record<string, unknown>
@@ -152,10 +138,7 @@ describe('POST /api/tts upstream', () => {
   test('returns 502 on upstream error without leaking details', async () => {
     stubUpstream(500, { error: 'secret upstream detail' })
     const res = await onRequestPost(
-      makeContext({ lemma: 'hello', lang: 'en' }, {
-        MISTRAL_API_KEY: 'test-key',
-        TTS_BUDGET: allowAllBudget(),
-      }),
+      makeContext({ lemma: 'hello', lang: 'en' }),
     )
     expect(res.status).toBe(502)
     const text = await res.text()
@@ -165,7 +148,7 @@ describe('POST /api/tts upstream', () => {
   test('returns 502 when the API key is missing', async () => {
     stubUpstream(200, { audio_data: MP3_BASE64 })
     const res = await onRequestPost(
-      makeContext({ lemma: 'hello', lang: 'en' }, { TTS_BUDGET: allowAllBudget() }),
+      makeContext({ lemma: 'hello', lang: 'en' }, {}),
     )
     expect(res.status).toBe(502)
   })
@@ -175,10 +158,7 @@ describe('POST /api/tts upstream', () => {
       throw new DOMException('The operation timed out.', 'TimeoutError')
     }) as typeof fetch
     const res = await onRequestPost(
-      makeContext({ lemma: 'hello', lang: 'en' }, {
-        MISTRAL_API_KEY: 'test-key',
-        TTS_BUDGET: allowAllBudget(),
-      }),
+      makeContext({ lemma: 'hello', lang: 'en' }),
     )
     expect(res.status).toBe(504)
   })
@@ -186,103 +166,19 @@ describe('POST /api/tts upstream', () => {
   test('returns 502 when upstream sends invalid base64 audio_data', async () => {
     stubUpstream(200, { audio_data: '!!!not-valid-base64!!!' })
     const res = await onRequestPost(
-      makeContext({ lemma: 'hello', lang: 'en' }, {
-        MISTRAL_API_KEY: 'test-key',
-        TTS_BUDGET: allowAllBudget(),
-      }),
+      makeContext({ lemma: 'hello', lang: 'en' }),
     )
     expect(res.status).toBe(502)
   })
 })
 
 describe('POST /api/tts rate limiting', () => {
-  test('returns 429 when the daily per-IP budget is exhausted', async () => {
-    stubUpstream(200, { audio_data: MP3_BASE64 })
-    const budget = {
-      fetch: async (req: Request) => {
-        const body = (await req.json()) as { key: string }
-        if (body.key.startsWith('tts:ip:')) {
-          return Response.json({ allowed: false, remaining: 0 })
-        }
-        return Response.json({ allowed: true, remaining: 100 })
-      },
-    }
-    const res = await onRequestPost(
-      makeContext({ lemma: 'hello', lang: 'en' }, {
-        MISTRAL_API_KEY: 'test-key',
-        TTS_BUDGET: budget,
-      }),
-    )
-    expect(res.status).toBe(429)
-  })
-
-  test('returns 429 when the daily global budget is exhausted', async () => {
-    stubUpstream(200, { audio_data: MP3_BASE64 })
-    const budget = {
-      fetch: async (req: Request) => {
-        const body = (await req.json()) as { key: string }
-        if (body.key === 'tts:global') {
-          return Response.json({ allowed: false, remaining: 0 })
-        }
-        return Response.json({ allowed: true, remaining: 100 })
-      },
-    }
-    const res = await onRequestPost(
-      makeContext({ lemma: 'hello', lang: 'en' }, {
-        MISTRAL_API_KEY: 'test-key',
-        TTS_BUDGET: budget,
-      }),
-    )
-    expect(res.status).toBe(429)
-  })
-
-  test('fails closed when the global budget DO errors — cost cap holds', async () => {
-    stubUpstream(200, { audio_data: MP3_BASE64 })
-    const budget = {
-      fetch: async (req: Request) => {
-        const body = (await req.json()) as { key: string }
-        if (body.key === 'tts:global') {
-          throw new Error('DO unavailable')
-        }
-        return Response.json({ allowed: true, remaining: 100 })
-      },
-    }
-    const res = await onRequestPost(
-      makeContext({ lemma: 'hello', lang: 'en' }, {
-        MISTRAL_API_KEY: 'test-key',
-        TTS_BUDGET: budget,
-      }),
-    )
-    expect(res.status).toBe(429)
-  })
-
-  test('fails open when the per-IP budget DO errors — availability first', async () => {
-    stubUpstream(200, { audio_data: MP3_BASE64 })
-    const budget = {
-      fetch: async (req: Request) => {
-        const body = (await req.json()) as { key: string }
-        if (body.key.startsWith('tts:ip:')) {
-          throw new Error('DO unavailable')
-        }
-        return Response.json({ allowed: true, remaining: 100 })
-      },
-    }
-    const res = await onRequestPost(
-      makeContext({ lemma: 'hello', lang: 'en' }, {
-        MISTRAL_API_KEY: 'test-key',
-        TTS_BUDGET: budget,
-      }),
-    )
-    expect(res.status).toBe(200)
-  })
-
   test('returns 429 when the burst limit is exceeded', async () => {
     stubUpstream(200, { audio_data: MP3_BASE64 })
-    const env = { MISTRAL_API_KEY: 'test-key', TTS_BUDGET: allowAllBudget() }
     let lastStatus = 0
     for (let i = 0; i < 35; i++) {
       const res = await onRequestPost(
-        makeContext({ lemma: 'hello', lang: 'en' }, env, '198.51.100.99'),
+        makeContext({ lemma: 'hello', lang: 'en' }, undefined, '198.51.100.99'),
       )
       lastStatus = res.status
     }
@@ -295,11 +191,10 @@ describe('POST /api/tts rate limiting', () => {
     Date.now = () => now
     try {
       stubUpstream(200, { audio_data: MP3_BASE64 })
-      const env = { MISTRAL_API_KEY: 'test-key', TTS_BUDGET: allowAllBudget() }
       // Fill the burst counter for many unique IPs.
       for (let i = 0; i < 50; i++) {
         await onRequestPost(
-          makeContext({ lemma: 'hello', lang: 'en' }, env, `10.0.0.${i}`),
+          makeContext({ lemma: 'hello', lang: 'en' }, undefined, `10.0.0.${i}`),
         )
       }
       const sizeBefore = burstCounterSize()
@@ -308,7 +203,7 @@ describe('POST /api/tts rate limiting', () => {
       now += 61_000
       // One more request triggers the sweep of stale entries.
       await onRequestPost(
-        makeContext({ lemma: 'hello', lang: 'en' }, env, '10.0.0.200'),
+        makeContext({ lemma: 'hello', lang: 'en' }, undefined, '10.0.0.200'),
       )
       const sizeAfter = burstCounterSize()
       expect(sizeAfter).toBeLessThan(sizeBefore)
@@ -322,10 +217,7 @@ describe('POST /api/tts security headers', () => {
   test('sets security headers on the response', async () => {
     stubUpstream(200, { audio_data: MP3_BASE64 })
     const res = await onRequestPost(
-      makeContext({ lemma: 'hello', lang: 'en' }, {
-        MISTRAL_API_KEY: 'test-key',
-        TTS_BUDGET: allowAllBudget(),
-      }),
+      makeContext({ lemma: 'hello', lang: 'en' }),
     )
     expect(res.headers.get('x-content-type-options')).toBe('nosniff')
     expect(res.headers.get('x-frame-options')).toBe('DENY')

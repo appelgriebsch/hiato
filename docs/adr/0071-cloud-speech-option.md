@@ -39,24 +39,15 @@ falls back to the existing on-device `speechSynthesis` path (ADR 0037).
    voice ID, and returns `audio/mpeg`.
 3. **No authentication.** Hiato is a consumer PWA with no accounts. Rate
    limiting is the sole compensating control against abuse of the paid API
-   key. Three layers, matching the bica project pattern:
-   - **Burst:** 30 requests/minute per IP, in-memory counter (per-isolate,
-     no Cloudflare binding needed). Stale entries are swept on each check
-     so the counter map does not grow without bound.
-   - **Daily per-IP:** 200 requests/day per IP, tracked in a `TtsBudget`
-     Durable Object with key `tts:ip:${ip}`. Fails open when the DO is
-     unavailable — availability of the feature takes priority over this
-     layer.
-   - **Daily global:** 10,000 requests/day across all IPs, tracked in the
-     same `TtsBudget` Durable Object with key `tts:global`. This caps the
-     Mistral bill at roughly $0.70/day. Fails closed when the DO is
-     unavailable — the cost cap must hold even during a DO outage.
-   The letters-only lemma validation also blocks Voxtral emotion/pace markup
-   injection (`[pause]`, `[pace=slow]`). The Durable Object requires the
-   Workers Paid plan (available on this account). All rate-limit logic lives
-   in version control — no dashboard-only configuration. DO counters persist
-   via `ctx.storage` so an eviction or deploy does not reset the daily cost
-   cap.
+   key. A single in-memory burst layer: 30 requests/minute per IP, per-isolate
+   counter. Stale entries are swept on each check so the counter map does not
+   grow without bound. Cloudflare Pages Functions cannot export Durable Object
+   classes (the Pages bundler strips non-route exports from the worker bundle),
+   so cross-isolate daily counters are not possible on Pages. Cost control
+   relies on the opt-in nature of the feature and monitoring the Mistral usage
+   dashboard. The letters-only lemma validation also blocks Voxtral
+   emotion/pace markup injection (`[pause]`, `[pace=slow]`). All rate-limit
+   logic lives in version control — no dashboard-only configuration.
 4. **Curated voice per language.** One voice ID per pack language, chosen by
    us: en=`voice_478` (Sheila, US-F), de=`voice_481` (Heidi, F),
    es=`voice_483` (Elena, F), pt=`voice_480` (Gabriela, F),
@@ -89,22 +80,20 @@ falls back to the existing on-device `speechSynthesis` path (ADR 0037).
 - ADR 0037 decision 1 ("No cloud TTS") is superseded. All other ADR 0037
   decisions (EndCard-only surface, lemma-only, hide when unsupported, iOS
   gesture requirements for the on-device path) remain in force.
-- A new public endpoint `/api/tts` spends a paid API key. Rate limiting uses
-  three layers: in-memory burst counter (30/min/IP), `TtsBudget` Durable
-  Object for daily per-IP (200/day) and daily global (10,000/day) counters.
-  The DO requires the Workers Paid plan. All rate-limit code and configuration
-  (`wrangler.toml` binding, DO class) lives in version control.
-- The `TtsBudget` Durable Object must be created and bound in `wrangler.toml`
-  before the `/api/tts` endpoint ships. The migration tag and class name are
-  part of the implementation plan.
+- A new public endpoint `/api/tts` spends a paid API key. Rate limiting is a
+  single in-memory burst layer (30/min/IP, per-isolate). There is no
+  cross-isolate daily cap — Pages Functions cannot host Durable Object
+  classes. Cost control relies on opt-in adoption and Mistral dashboard
+  monitoring. All rate-limit code lives in version control.
 - The `MISTRAL_API_KEY` Cloudflare Pages secret must be configured for both
   production and preview environments before this ships.
 - Cloud speech adds 1–3s latency over on-device speech. The activity indicator
   covers this, but learners on slow connections may notice the difference.
 - Cost at scale: $13 per million characters. At ~7 chars per lemma, one dollar
-  covers roughly 140K pronunciations. The daily global cap of 10,000 requests
-  limits spend to roughly $0.70/day. Opt-in only; monitor the Mistral usage
-  dashboard after launch.
+  covers roughly 140K pronunciations. Without a daily global cap, cost
+  control depends on opt-in adoption being low and active monitoring of the
+  Mistral usage dashboard. If abuse is observed, Cloudflare dashboard rate
+  limiting rules can be added as a compensating control.
 - The model is pinned to `voxtral-mini-tts-3-1` (not `-latest`) so a future
   model rotation does not silently change behavior. If Voxtral is retired,
   the silent fallback means learners never see a broken feature.

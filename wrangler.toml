@@ -11,13 +11,3 @@ HIATO_STAGE = "production"
 
 [env.preview.vars]
 HIATO_STAGE = "staging"
-
-# TtsBudget Durable Object for /api/tts daily rate limiting (ADR 0071, #458).
-# Requires the Workers Paid plan. Run `wrangler deploy` once to create the namespace.
-[[durable_objects.bindings]]
-name = "TTS_BUDGET"
-class_name = "TtsBudget"
-
-[[migrations]]
-tag = "v1"
-new_classes = ["TtsBudget"]
