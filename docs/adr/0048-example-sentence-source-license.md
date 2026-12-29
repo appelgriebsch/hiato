@@ -45,6 +45,18 @@ Staging verification of 248b588 found Tatoeba stock persona names (Tom, Mary, Sa
 
 The lemma exemption in the stock-name guard above no longer applies, except in German: nouns are capitalised, so a `de` lemma's own spelling stays allowed. Elsewhere a capitalised stock-name token is rejected even when it is the lemma (`Tom`, `Jack`). A lowercase use stays allowed. Lemmas listed in `scripts/data/example-skip.txt` ship no example: the pipeline does not search Tatoeba or call the model for them, and `packs:check` fails if one still has an `example`.
 
+## Amendment (2026-12-24, #458)
+
+The default `MISTRAL_MODEL` in `scripts/mistral-chat.ts` changes from
+`mistral-small-latest` to `mistral-5-nano`. Reasons: `mistral-5-nano` is
+cheaper ($0.105/$0.30 vs $0.15/$0.60 per M input/output tokens) and has a
+larger context window (1M vs 256K tokens). `mistral-5-nano` is in Public
+Preview (released 2026-12-17); the existing retry logic in `mistralChat`
+(5 attempts, exponential backoff for 408/429/5xx) handles transient
+instability, and the `MISTRAL_MODEL` environment variable override remains
+as the rollback path to `mistral-small-latest` if preview instability
+appears in CI runs.
+
 ## Consequences
 
 - Pack JSON gains `example?: string` per lemma (ADR 0049); pack `version` bumps when examples land.

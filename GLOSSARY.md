@@ -82,3 +82,10 @@ Results history per language and level: the last 50 rounds kept on the device fo
 
 **Lost**:
 A recorded round that was not won. It covers both EndCard outcomes “Out of lives” and “Word revealed” (Practice Reveal).
+
+**Cloud speech**:
+The opt-in pronunciation voice on the EndCard that uses an internet service instead of the on-device voice. Off by default. Falls back to the on-device voice when the internet is unavailable.
+_Avoid_: Cloud TTS, Voxtral (those name the implementation, not the product concept)
+
+**On-device voice**:
+The pronunciation voice the device operating system provides through the browser. No internet needed.
