@@ -7,10 +7,15 @@ import type { PackLang } from '../../src/packs/schema'
  * Unauthenticated by design: Hiato is a consumer PWA with no accounts. Rate
  * limiting is the sole compensating control against abuse of the paid key.
  *
+ * Rate limiting uses the Cloudflare Cache API: 30 req/min per IP. The counter
+ * is stored as a cache entry with a 60s TTL, so it is shared across isolates
+ * within a data center (unlike an in-memory Map, which is per-isolate).
+ * Eventually consistent across data centers — a distributed abuser could
+ * exceed the limit slightly. No dashboard configuration, no paid plan needed.
+ *
  * Cloudflare Pages Functions cannot export Durable Object classes (the Pages
- * bundler strips non-route exports), so rate limiting is a single in-memory
- * burst layer: 30 req/min per IP, per-isolate. There is no cross-isolate
- * daily cap — cost control relies on the opt-in nature of the feature and
+ * bundler strips non-route exports), so a DO-based daily cap is not possible
+ * on Pages. Cost control relies on the opt-in nature of the feature and
  * monitoring the Mistral usage dashboard. See ADR 0071 for the tradeoff.
  *
  * The letters-only lemma rule ([\p{L}\p{M}]+) also blocks Voxtral markup
@@ -34,8 +39,8 @@ const VOICE_BY_LANG: Record<PackLang, string> = {
   it: 'voice_482',
 }
 
-const BURST_LIMIT = 30
-const BURST_WINDOW_MS = 60_000
+const RATE_LIMIT = 30
+const WINDOW_SECONDS = 60
 
 type TtsEnv = {
   MISTRAL_API_KEY?: string
@@ -46,28 +51,49 @@ type TtsBody = {
   lang?: unknown
 }
 
-/** Per-isolate burst counter. Resets 60s after the first hit. */
-const burstCounters = new Map<string, { count: number; resetAt: number }>()
-
-/** Test seam: current number of tracked burst entries. */
-export function burstCounterSize(): number {
-  return burstCounters.size
+/** Minimal Cache API surface so tests can inject a mock. */
+type CacheLike = {
+  match: (key: string) => Promise<Response | undefined>
+  put: (key: string, response: Response) => Promise<void>
 }
 
-function checkBurst(ip: string): boolean {
-  const now = Date.now()
-  // Sweep stale entries so the Map does not grow without bound.
-  for (const [key, entry] of burstCounters) {
-    if (now >= entry.resetAt) burstCounters.delete(key)
+function getCache(): CacheLike | null {
+  try {
+    const c = (globalThis as { caches?: { default?: CacheLike } }).caches
+    return c?.default ?? null
+  } catch {
+    return null
   }
-  let entry = burstCounters.get(ip)
-  if (!entry || now >= entry.resetAt) {
-    entry = { count: 0, resetAt: now + BURST_WINDOW_MS }
-    burstCounters.set(ip, entry)
+}
+
+/**
+ * Check and increment the rate-limit counter for `ip` via the Cache API.
+ * Returns true when the request is allowed. Fails open when the Cache API
+ * is unavailable (e.g. local dev without the caches global) — the endpoint
+ * still works, just without rate limiting.
+ *
+ * The counter lives in a cache entry with a 60s TTL. The Cache API shares
+ * entries across isolates within a data center, so the limit is per-data-
+ * center, not per-isolate. Across data centers it is eventually consistent.
+ */
+async function checkRateLimit(ip: string): Promise<boolean> {
+  const cache = getCache()
+  if (!cache) return true
+  const cacheKey = `https://ratelimit.internal/tts/${ip}`
+  try {
+    const cached = await cache.match(cacheKey)
+    const count = cached ? parseInt(await cached.text(), 10) : 0
+    if (count >= RATE_LIMIT) return false
+    await cache.put(
+      cacheKey,
+      new Response(String(count + 1), {
+        headers: { 'cache-control': `max-age=${WINDOW_SECONDS}` },
+      }),
+    )
+    return true
+  } catch {
+    return true
   }
-  if (entry.count >= BURST_LIMIT) return false
-  entry.count += 1
-  return true
 }
 
 function jsonError(status: number, error: string): Response {
@@ -105,7 +131,7 @@ export async function onRequestPost(context: {
   const parsed = parseBody(rawBody)
   if (!parsed) return jsonError(400, 'bad_request')
 
-  if (!checkBurst(ip)) return jsonError(429, 'rate_limited')
+  if (!(await checkRateLimit(ip))) return jsonError(429, 'rate_limited')
 
   const apiKey = env.MISTRAL_API_KEY
   if (!apiKey) return jsonError(502, 'upstream_error')

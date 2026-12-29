@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
-import { burstCounterSize, onRequestPost } from './tts'
+import { onRequestPost } from './tts'
 
 const originalFetch = globalThis.fetch
+const originalCaches = (globalThis as { caches?: unknown }).caches
 
 const MP3_BYTES = new Uint8Array([0xff, 0xfb, 0x90, 0x00])
 const MP3_BASE64 = btoa(String.fromCharCode(...MP3_BYTES))
@@ -37,8 +38,46 @@ function stubUpstream(status: number, body: unknown) {
   return calls
 }
 
+/** In-memory Cache API mock. Stores response bodies as text keyed by cache key. */
+function installCacheMock() {
+  const store = new Map<string, string>()
+  const cache = {
+    match: async (key: string) => {
+      const body = store.get(key)
+      if (body === undefined) return undefined
+      return new Response(body)
+    },
+    put: async (key: string, response: Response) => {
+      store.set(key, await response.text())
+    },
+  }
+  Object.defineProperty(globalThis, 'caches', {
+    configurable: true,
+    writable: true,
+    value: { default: cache },
+  })
+  return store
+}
+
+function removeCacheMock() {
+  if (originalCaches === undefined) {
+    delete (globalThis as { caches?: unknown }).caches
+  } else {
+    Object.defineProperty(globalThis, 'caches', {
+      configurable: true,
+      writable: true,
+      value: originalCaches,
+    })
+  }
+}
+
+beforeEach(() => {
+  installCacheMock()
+})
+
 afterEach(() => {
   globalThis.fetch = originalFetch
+  removeCacheMock()
 })
 
 describe('POST /api/tts validation', () => {
@@ -127,7 +166,7 @@ describe('POST /api/tts upstream', () => {
     for (const [lang, voice] of Object.entries(voices)) {
       const calls = stubUpstream(200, { audio_data: MP3_BASE64 })
       const res = await onRequestPost(
-        makeContext({ lemma: 'wort', lang }),
+        makeContext({ lemma: 'wort', lang }, undefined, `10.0.1.${lang.length}`),
       )
       expect(res.status).toBe(200)
       const sent = JSON.parse(calls[0].init.body ?? '{}') as Record<string, unknown>
@@ -173,7 +212,7 @@ describe('POST /api/tts upstream', () => {
 })
 
 describe('POST /api/tts rate limiting', () => {
-  test('returns 429 when the burst limit is exceeded', async () => {
+  test('returns 429 when the rate limit is exceeded', async () => {
     stubUpstream(200, { audio_data: MP3_BASE64 })
     let lastStatus = 0
     for (let i = 0; i < 35; i++) {
@@ -185,31 +224,56 @@ describe('POST /api/tts rate limiting', () => {
     expect(lastStatus).toBe(429)
   })
 
-  test('burst counter entries are cleaned up after the window expires', async () => {
-    const realNow = Date.now
-    let now = 1_000_000
-    Date.now = () => now
-    try {
-      stubUpstream(200, { audio_data: MP3_BASE64 })
-      // Fill the burst counter for many unique IPs.
-      for (let i = 0; i < 50; i++) {
-        await onRequestPost(
-          makeContext({ lemma: 'hello', lang: 'en' }, undefined, `10.0.0.${i}`),
-        )
-      }
-      const sizeBefore = burstCounterSize()
-      expect(sizeBefore).toBeGreaterThanOrEqual(50)
-      // Advance past the burst window so all entries are stale.
-      now += 61_000
-      // One more request triggers the sweep of stale entries.
+  test('tracks IPs independently', async () => {
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+    // Exhaust the limit for one IP.
+    for (let i = 0; i < 30; i++) {
       await onRequestPost(
-        makeContext({ lemma: 'hello', lang: 'en' }, undefined, '10.0.0.200'),
+        makeContext({ lemma: 'hello', lang: 'en' }, undefined, '192.0.2.1'),
       )
-      const sizeAfter = burstCounterSize()
-      expect(sizeAfter).toBeLessThan(sizeBefore)
-    } finally {
-      Date.now = realNow
     }
+    // Same IP is now blocked.
+    const blocked = await onRequestPost(
+      makeContext({ lemma: 'hello', lang: 'en' }, undefined, '192.0.2.1'),
+    )
+    expect(blocked.status).toBe(429)
+    // A different IP is still allowed.
+    const allowed = await onRequestPost(
+      makeContext({ lemma: 'hello', lang: 'en' }, undefined, '192.0.2.2'),
+    )
+    expect(allowed.status).toBe(200)
+  })
+
+  test('fails open when the Cache API is unavailable', async () => {
+    removeCacheMock()
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+    // Without caches.default, requests still succeed (no rate limiting).
+    for (let i = 0; i < 35; i++) {
+      const res = await onRequestPost(
+        makeContext({ lemma: 'hello', lang: 'en' }, undefined, '198.51.100.1'),
+      )
+      expect(res.status).toBe(200)
+    }
+  })
+
+  test('fails open when the cache match throws', async () => {
+    Object.defineProperty(globalThis, 'caches', {
+      configurable: true,
+      writable: true,
+      value: {
+        default: {
+          match: async () => {
+            throw new Error('cache unavailable')
+          },
+          put: async () => {},
+        },
+      },
+    })
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+    const res = await onRequestPost(
+      makeContext({ lemma: 'hello', lang: 'en' }, undefined, '198.51.100.2'),
+    )
+    expect(res.status).toBe(200)
   })
 })
 
