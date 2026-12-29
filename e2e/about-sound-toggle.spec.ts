@@ -23,12 +23,12 @@ test.describe('About sound effects toggle across locales (#400)', () => {
           localStorage.setItem('hiato.ui-locale', JSON.stringify({ v: 1, locale: l }))
         }, locale)
         await page.goto('/about')
-        const sw = page.locator('[role="switch"]')
+        const sw = page.locator('[role="switch"][aria-labelledby="sound-label"]')
         await expect(sw).toBeVisible()
         await page.evaluate(() => document.fonts.ready)
         const where = `about ${locale} ${vp.name}`
         const m = await page.evaluate(() => {
-          const switchEl = document.querySelector('[role="switch"]') as HTMLElement
+          const switchEl = document.querySelector('[role="switch"][aria-labelledby="sound-label"]') as HTMLElement
           const row = switchEl.parentElement as HTMLElement
           const label = row.querySelector('span[aria-hidden="true"]') as HTMLElement
           const track = switchEl.firstElementChild as HTMLElement
@@ -82,7 +82,7 @@ test.describe('About sound effects toggle across locales (#400)', () => {
         await sw.click()
         await expect(sw).toHaveAttribute('aria-checked', 'true')
         const after = await page.evaluate(() => {
-          const row = (document.querySelector('[role="switch"]') as HTMLElement).parentElement!
+          const row = (document.querySelector('[role="switch"][aria-labelledby="sound-label"]') as HTMLElement).parentElement!
           return (row.querySelector('span[aria-hidden="true"]') as HTMLElement).textContent ?? ''
         })
         expect(after, `${where} label swaps on toggle`).not.toBe(before)
