@@ -313,6 +313,21 @@ describe('POST /api/tts rate limiting', () => {
     expect(res.status).toBe(200)
     expect(store.get('https://ratelimit.internal/tts/203.0.113.7')).toBe('1')
   })
+
+  test('serializes concurrent same-IP requests at the limit boundary', async () => {
+    const store = installCacheMock()
+    // One slot left: counter at RATE_LIMIT - 1 = 29.
+    store.set('https://ratelimit.internal/tts/203.0.113.50', '29')
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+    const [a, b] = await Promise.all([
+      onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, '203.0.113.50')),
+      onRequestPost(makeContext({ lemma: 'world', lang: 'en' }, undefined, '203.0.113.50')),
+    ])
+    const statuses = [a.status, b.status].sort()
+    // Exactly one passes; the other sees the incremented counter and is blocked.
+    expect(statuses).toEqual([200, 429])
+    expect(store.get('https://ratelimit.internal/tts/203.0.113.50')).toBe('30')
+  })
 })
 
 describe('POST /api/tts security headers', () => {
