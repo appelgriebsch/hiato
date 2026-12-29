@@ -264,4 +264,68 @@ describe('speakLemmaCloud', () => {
     await speakLemmaCloud('hello', 'en')
     expect(audioSession.type).toBe('playback')
   })
+
+  test('stale call does not clear activity for a newer call (generation guard)', async () => {
+    const { subscribeSpeakActivity } = await import('./speech')
+    const events: boolean[] = []
+    const unsub = subscribeSpeakActivity((on) => events.push(on))
+
+    // Call A: slow fetch that fails after call B has started.
+    let resolveA: ((r: Response) => void) | null = null
+    let callCount = 0
+    globalThis.fetch = ((_input: unknown) => {
+      callCount += 1
+      if (callCount === 1) {
+        // First call (A): returns a promise we control.
+        return new Promise<Response>((resolve) => {
+          resolveA = resolve
+        })
+      }
+      // Second call (B): fast success.
+      return Promise.resolve(
+        new Response(new Uint8Array([1]), {
+          status: 200,
+          headers: { 'content-type': 'audio/mpeg' },
+        }),
+      )
+    }) as typeof fetch
+
+    // Mock Audio: B plays and holds briefly, then ends.
+    const audioInstances: { onended: (() => void) | null; onerror: (() => void) | null }[] = []
+    const MockAudioHeld = function (_src: string) {
+      const instance = {
+        onended: null as (() => void) | null,
+        onerror: null as (() => void) | null,
+        play: () => Promise.resolve(),
+      }
+      audioInstances.push(instance)
+      return instance
+    }
+    Object.defineProperty(globalThis, 'Audio', {
+      configurable: true,
+      writable: true,
+      value: MockAudioHeld,
+    })
+
+    try {
+      // Start call A (slow, will fail later).
+      const promiseA = speakLemmaCloud('hello', 'en')
+      // Start call B (fast, succeeds and holds audio).
+      const promiseB = speakLemmaCloud('world', 'en')
+      // Let B's fetch resolve and audio start.
+      await new Promise((r) => setTimeout(r, 10))
+      // Now A's fetch fails — A is stale, must not emit activity(false).
+      resolveA?.(new Response('error', { status: 500 }))
+      await promiseA
+      // B is still the active call. The last activity event must be `true`
+      // (from B's fetch start), not `false` (from A's stale settle).
+      const lastEvent = events[events.length - 1]
+      expect(lastEvent).toBe(true)
+      // Clean up B: fire onended so its promise resolves.
+      audioInstances[0]?.onended?.()
+      await promiseB
+    } finally {
+      unsub()
+    }
+  })
 })

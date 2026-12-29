@@ -75,12 +75,23 @@ function setPlaybackAudioSession(): void {
  *
  * The activity indicator fires at fetch *start* — cloud TTS has 1–3s
  * time-to-first-audio, and without this the button looks dead mid-fetch.
+ *
+ * A generation counter guards the activity indicator: only the latest call
+ * may emit activity changes. A stale call settling must not clear the
+ * indicator while a newer call is still fetching or playing (mirrors the
+ * speakGeneration pattern in speech.ts).
  */
+let cloudGeneration = 0
+
 export async function speakLemmaCloud(
   lemma: string,
   lang: PackLang,
 ): Promise<boolean> {
-  emitActivity(true)
+  const generation = ++cloudGeneration
+  const emitIfCurrent = (on: boolean) => {
+    if (generation === cloudGeneration) emitActivity(on)
+  }
+  emitIfCurrent(true)
   try {
     const res = await fetch('/api/tts', {
       method: 'POST',
@@ -88,7 +99,7 @@ export async function speakLemmaCloud(
       body: JSON.stringify({ lemma, lang }),
     })
     if (!res.ok) {
-      emitActivity(false)
+      emitIfCurrent(false)
       return false
     }
     const buf = await res.arrayBuffer()
@@ -101,7 +112,7 @@ export async function speakLemmaCloud(
       const settle = (ok: boolean) => {
         if (settled) return
         settled = true
-        emitActivity(false)
+        emitIfCurrent(false)
         URL.revokeObjectURL(url)
         resolve(ok)
       }
@@ -111,7 +122,7 @@ export async function speakLemmaCloud(
       audio.play().catch(() => settle(false))
     })
   } catch {
-    emitActivity(false)
+    emitIfCurrent(false)
     return false
   }
 }

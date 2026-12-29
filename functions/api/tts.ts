@@ -52,8 +52,17 @@ type TtsBody = {
 /** Layer 1: per-isolate burst counter. Resets 60s after the first hit. */
 const burstCounters = new Map<string, { count: number; resetAt: number }>()
 
+/** Test seam: current number of tracked burst entries. */
+export function burstCounterSize(): number {
+  return burstCounters.size
+}
+
 function checkBurst(ip: string): boolean {
   const now = Date.now()
+  // Sweep stale entries so the Map does not grow without bound.
+  for (const [key, entry] of burstCounters) {
+    if (now >= entry.resetAt) burstCounters.delete(key)
+  }
   let entry = burstCounters.get(ip)
   if (!entry || now >= entry.resetAt) {
     entry = { count: 0, resetAt: now + BURST_WINDOW_MS }
@@ -64,13 +73,19 @@ function checkBurst(ip: string): boolean {
   return true
 }
 
-/** Layer 2/3: daily counters in the TtsBudget Durable Object. */
+/**
+ * Layer 2/3: daily counters in the TtsBudget Durable Object.
+ * `failOpen` controls behavior when the DO is unavailable or errors:
+ * the per-IP layer fails open (availability first), the global cost cap
+ * fails closed (never spend without a verified budget).
+ */
 async function checkDailyBudget(
   env: TtsEnv,
   key: string,
   limit: number,
+  failOpen: boolean,
 ): Promise<boolean> {
-  if (!env.TTS_BUDGET) return true
+  if (!env.TTS_BUDGET) return failOpen
   try {
     const res = await env.TTS_BUDGET.fetch(
       new Request('https://do.internal/take', {
@@ -79,11 +94,11 @@ async function checkDailyBudget(
         body: JSON.stringify({ key, limit, windowSeconds: DAY_SECONDS }),
       }),
     )
-    if (!res.ok) return true
+    if (!res.ok) return failOpen
     const body = (await res.json()) as { allowed?: boolean }
     return body.allowed === true
   } catch {
-    return true
+    return failOpen
   }
 }
 
@@ -123,9 +138,10 @@ export async function onRequestPost(context: {
   if (!parsed) return jsonError(400, 'bad_request')
 
   if (!checkBurst(ip)) return jsonError(429, 'rate_limited')
-  const ipOk = await checkDailyBudget(env, `tts:ip:${ip}`, DAILY_IP_LIMIT)
+  // Per-IP layer fails open (availability); global cost cap fails closed.
+  const ipOk = await checkDailyBudget(env, `tts:ip:${ip}`, DAILY_IP_LIMIT, true)
   if (!ipOk) return jsonError(429, 'rate_limited')
-  const globalOk = await checkDailyBudget(env, 'tts:global', DAILY_GLOBAL_LIMIT)
+  const globalOk = await checkDailyBudget(env, 'tts:global', DAILY_GLOBAL_LIMIT, false)
   if (!globalOk) return jsonError(429, 'rate_limited')
 
   const apiKey = env.MISTRAL_API_KEY
@@ -156,21 +172,19 @@ export async function onRequestPost(context: {
 
   if (!upstream.ok) return jsonError(502, 'upstream_error')
 
-  let audioData: string
+  let bytes: Uint8Array
   try {
     const payload = (await upstream.json()) as { audio_data?: unknown }
     if (typeof payload.audio_data !== 'string') {
       return jsonError(502, 'upstream_error')
     }
-    audioData = payload.audio_data
+    const binary = atob(payload.audio_data)
+    bytes = new Uint8Array(binary.length)
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i)
+    }
   } catch {
     return jsonError(502, 'upstream_error')
-  }
-
-  const binary = atob(audioData)
-  const bytes = new Uint8Array(binary.length)
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i)
   }
 
   return withSecurityHeaders(

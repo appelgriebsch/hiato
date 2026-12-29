@@ -41,16 +41,22 @@ falls back to the existing on-device `speechSynthesis` path (ADR 0037).
    limiting is the sole compensating control against abuse of the paid API
    key. Three layers, matching the bica project pattern:
    - **Burst:** 30 requests/minute per IP, in-memory counter (per-isolate,
-     no Cloudflare binding needed).
+     no Cloudflare binding needed). Stale entries are swept on each check
+     so the counter map does not grow without bound.
    - **Daily per-IP:** 200 requests/day per IP, tracked in a `TtsBudget`
-     Durable Object with key `tts:ip:${ip}`.
+     Durable Object with key `tts:ip:${ip}`. Fails open when the DO is
+     unavailable — availability of the feature takes priority over this
+     layer.
    - **Daily global:** 10,000 requests/day across all IPs, tracked in the
      same `TtsBudget` Durable Object with key `tts:global`. This caps the
-     Mistral bill at roughly $0.70/day.
+     Mistral bill at roughly $0.70/day. Fails closed when the DO is
+     unavailable — the cost cap must hold even during a DO outage.
    The letters-only lemma validation also blocks Voxtral emotion/pace markup
    injection (`[pause]`, `[pace=slow]`). The Durable Object requires the
    Workers Paid plan (available on this account). All rate-limit logic lives
-   in version control — no dashboard-only configuration.
+   in version control — no dashboard-only configuration. DO counters persist
+   via `ctx.storage` so an eviction or deploy does not reset the daily cost
+   cap.
 4. **Curated voice per language.** One voice ID per pack language, chosen by
    us: en=`voice_478` (Sheila, US-F), de=`voice_481` (Heidi, F),
    es=`voice_483` (Elena, F), pt=`voice_480` (Gabriela, F),

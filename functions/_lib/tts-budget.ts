@@ -1,9 +1,15 @@
 /**
  * TtsBudget Durable Object (ADR 0071, #458). Counts requests per key inside a
- * fixed window. One DO instance holds many keys in a Map; the Pages Function
- * uses key `tts:ip:${ip}` for the daily per-IP layer and `tts:global` for the
- * daily global layer. All state is in-memory — a DO eviction resets counts,
- * which is acceptable for rate limiting (the burst layer is per-isolate too).
+ * fixed window. One DO instance holds many keys; the Pages Function uses key
+ * `tts:ip:${ip}` for the daily per-IP layer and `tts:global` for the daily
+ * global cost cap.
+ *
+ * Counters persist via `ctx.storage` so a DO eviction or deploy does not
+ * reset the daily cost cap. State loads once at construction inside
+ * `blockConcurrencyWhile`; mutations write through to storage.
+ *
+ * Lives under `functions/_lib/` so the Pages Functions runtime can resolve
+ * the class for the `wrangler.toml` binding.
  */
 
 type BudgetEntry = { count: number; resetAt: number }
@@ -15,6 +21,18 @@ type TakeRequest = {
 }
 
 type TakeResult = { allowed: boolean; remaining: number }
+
+const STORAGE_KEY = 'counters'
+
+type StorageLike = {
+  get: (key: string) => Promise<unknown>
+  put: (key: string, value: unknown) => Promise<void>
+}
+
+type DurableObjectStateLike = {
+  storage: StorageLike
+  blockConcurrencyWhile: (fn: () => Promise<void>) => Promise<void>
+}
 
 function parseTake(body: unknown): TakeRequest | null {
   if (!body || typeof body !== 'object') return null
@@ -34,9 +52,30 @@ function parseTake(body: unknown): TakeRequest | null {
 }
 
 export class TtsBudget {
+  private readonly ctx: DurableObjectStateLike
   private readonly counters = new Map<string, BudgetEntry>()
+  private ready: Promise<void>
+
+  constructor(ctx: DurableObjectStateLike) {
+    this.ctx = ctx
+    this.ready = ctx.blockConcurrencyWhile(async () => {
+      const stored = (await ctx.storage.get(STORAGE_KEY)) as
+        | Record<string, BudgetEntry>
+        | undefined
+      if (stored && typeof stored === 'object') {
+        for (const [key, entry] of Object.entries(stored)) {
+          this.counters.set(key, entry)
+        }
+      }
+    })
+  }
+
+  private async persist(): Promise<void> {
+    await this.ctx.storage.put(STORAGE_KEY, Object.fromEntries(this.counters))
+  }
 
   async fetch(request: Request): Promise<Response> {
+    await this.ready
     let body: unknown
     try {
       body = await request.json()
@@ -54,7 +93,10 @@ export class TtsBudget {
       this.counters.set(take.key, entry)
     }
     const allowed = entry.count < take.limit
-    if (allowed) entry.count += 1
+    if (allowed) {
+      entry.count += 1
+      await this.persist()
+    }
     const result: TakeResult = {
       allowed,
       remaining: Math.max(0, take.limit - entry.count),

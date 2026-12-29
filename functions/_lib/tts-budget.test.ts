@@ -9,11 +9,36 @@ function makeRequest(body: unknown): Request {
   })
 }
 
+/** In-memory DurableObjectStorage mock. */
+function makeStorage() {
+  const data = new Map<string, unknown>()
+  return {
+    get: async (key: string) => data.get(key),
+    put: async (key: string, value: unknown) => {
+      data.set(key, value)
+    },
+    _data: data,
+  }
+}
+
+function makeCtx() {
+  const storage = makeStorage()
+  return {
+    storage,
+    blockConcurrencyWhile: async (fn: () => Promise<void>) => {
+      await fn()
+    },
+    _storage: storage,
+  }
+}
+
 describe('TtsBudget', () => {
+  let ctx: ReturnType<typeof makeCtx>
   let budget: TtsBudget
 
   beforeEach(() => {
-    budget = new TtsBudget()
+    ctx = makeCtx()
+    budget = new TtsBudget(ctx)
   })
 
   test('allows a request under the limit and reports remaining', async () => {
@@ -69,5 +94,34 @@ describe('TtsBudget', () => {
   test('rejects a malformed body with 400', async () => {
     const res = await budget.fetch(makeRequest({ key: 'k' }))
     expect(res.status).toBe(400)
+  })
+
+  test('persists counters to storage so eviction does not reset them', async () => {
+    await budget.fetch(makeRequest({ key: 'k', limit: 5, windowSeconds: 86400 }))
+    await budget.fetch(makeRequest({ key: 'k', limit: 5, windowSeconds: 86400 }))
+    // Simulate eviction: create a new instance from the same storage.
+    const budget2 = new TtsBudget(ctx)
+    const res = await budget2.fetch(
+      makeRequest({ key: 'k', limit: 5, windowSeconds: 86400 }),
+    )
+    const body = (await res.json()) as { allowed: boolean; remaining: number }
+    expect(body.allowed).toBe(true)
+    expect(body.remaining).toBe(2)
+  })
+
+  test('denied requests do not increment the persisted count', async () => {
+    await budget.fetch(makeRequest({ key: 'k', limit: 1, windowSeconds: 60 }))
+    const denied = await budget.fetch(
+      makeRequest({ key: 'k', limit: 1, windowSeconds: 60 }),
+    )
+    expect(((await denied.json()) as { allowed: boolean }).allowed).toBe(false)
+    // A new instance from the same storage sees count=1, not count=2.
+    const budget2 = new TtsBudget(ctx)
+    const res = await budget2.fetch(
+      makeRequest({ key: 'k', limit: 2, windowSeconds: 60 }),
+    )
+    const body = (await res.json()) as { allowed: boolean; remaining: number }
+    expect(body.allowed).toBe(true)
+    expect(body.remaining).toBe(0)
   })
 })

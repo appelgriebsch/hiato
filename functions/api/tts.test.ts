@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
-import { onRequestPost } from './tts'
+import { burstCounterSize, onRequestPost } from './tts'
 
 const originalFetch = globalThis.fetch
 
@@ -182,6 +182,17 @@ describe('POST /api/tts upstream', () => {
     )
     expect(res.status).toBe(504)
   })
+
+  test('returns 502 when upstream sends invalid base64 audio_data', async () => {
+    stubUpstream(200, { audio_data: '!!!not-valid-base64!!!' })
+    const res = await onRequestPost(
+      makeContext({ lemma: 'hello', lang: 'en' }, {
+        MISTRAL_API_KEY: 'test-key',
+        TTS_BUDGET: allowAllBudget(),
+      }),
+    )
+    expect(res.status).toBe(502)
+  })
 })
 
 describe('POST /api/tts rate limiting', () => {
@@ -225,6 +236,46 @@ describe('POST /api/tts rate limiting', () => {
     expect(res.status).toBe(429)
   })
 
+  test('fails closed when the global budget DO errors — cost cap holds', async () => {
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+    const budget = {
+      fetch: async (req: Request) => {
+        const body = (await req.json()) as { key: string }
+        if (body.key === 'tts:global') {
+          throw new Error('DO unavailable')
+        }
+        return Response.json({ allowed: true, remaining: 100 })
+      },
+    }
+    const res = await onRequestPost(
+      makeContext({ lemma: 'hello', lang: 'en' }, {
+        MISTRAL_API_KEY: 'test-key',
+        TTS_BUDGET: budget,
+      }),
+    )
+    expect(res.status).toBe(429)
+  })
+
+  test('fails open when the per-IP budget DO errors — availability first', async () => {
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+    const budget = {
+      fetch: async (req: Request) => {
+        const body = (await req.json()) as { key: string }
+        if (body.key.startsWith('tts:ip:')) {
+          throw new Error('DO unavailable')
+        }
+        return Response.json({ allowed: true, remaining: 100 })
+      },
+    }
+    const res = await onRequestPost(
+      makeContext({ lemma: 'hello', lang: 'en' }, {
+        MISTRAL_API_KEY: 'test-key',
+        TTS_BUDGET: budget,
+      }),
+    )
+    expect(res.status).toBe(200)
+  })
+
   test('returns 429 when the burst limit is exceeded', async () => {
     stubUpstream(200, { audio_data: MP3_BASE64 })
     const env = { MISTRAL_API_KEY: 'test-key', TTS_BUDGET: allowAllBudget() }
@@ -236,6 +287,34 @@ describe('POST /api/tts rate limiting', () => {
       lastStatus = res.status
     }
     expect(lastStatus).toBe(429)
+  })
+
+  test('burst counter entries are cleaned up after the window expires', async () => {
+    const realNow = Date.now
+    let now = 1_000_000
+    Date.now = () => now
+    try {
+      stubUpstream(200, { audio_data: MP3_BASE64 })
+      const env = { MISTRAL_API_KEY: 'test-key', TTS_BUDGET: allowAllBudget() }
+      // Fill the burst counter for many unique IPs.
+      for (let i = 0; i < 50; i++) {
+        await onRequestPost(
+          makeContext({ lemma: 'hello', lang: 'en' }, env, `10.0.0.${i}`),
+        )
+      }
+      const sizeBefore = burstCounterSize()
+      expect(sizeBefore).toBeGreaterThanOrEqual(50)
+      // Advance past the burst window so all entries are stale.
+      now += 61_000
+      // One more request triggers the sweep of stale entries.
+      await onRequestPost(
+        makeContext({ lemma: 'hello', lang: 'en' }, env, '10.0.0.200'),
+      )
+      const sizeAfter = burstCounterSize()
+      expect(sizeAfter).toBeLessThan(sizeBefore)
+    } finally {
+      Date.now = realNow
+    }
   })
 })
 
