@@ -53,11 +53,15 @@ Date: 2026-12-24. Grilling on the request to switch the build-time LLM from `mis
 
 ## Q6 — Rate limiting: 30 req/min per IP
 
-**Chosen:** Cloudflare native rate limiting on `/api/tts`: 30 requests per minute per IP address.
+**Chosen (revised 2026-12-24):** Three-layer rate limiting matching the bica project pattern. The original dashboard-rule approach was replaced because Cloudflare free DNS plans do not support WAF rate limiting rules on custom domains.
 
-**Why:** Generous enough for normal use (one tap per round, even repeated taps), tight enough to prevent scripted draining of the paid Mistral API key. Cloudflare Pages/Workers provides this natively.
+- **Layer 1 — Burst:** 30 requests/minute per IP. In-memory counter, per-isolate, no Cloudflare binding.
+- **Layer 2 — Daily per-IP:** 200 requests/day per IP. `TtsBudget` Durable Object, key `tts:ip:${ip}`.
+- **Layer 3 — Daily global:** 10,000 requests/day across all IPs. Same DO, key `tts:global`. Caps Mistral spend at ~$0.70/day.
 
-**Rejected:** 10 req/min — may frustrate users re-tapping to hear pronunciation. No rate limit — unacceptable abuse risk on a public endpoint spending a paid key.
+**Why:** The bica project already aligned on this three-layer pattern for its TTS features. The account has Workers Paid (unlocking Durable Objects) but free DNS (no WAF rate limiting rules). The DO approach gives strongly consistent daily counters, keeps all code in version control, and matches the existing bica architecture. The burst layer uses the same in-memory approach as bica.
+
+**Rejected:** Cloudflare dashboard rate limiting rule — not available on free DNS plans even with a custom domain. Cache API-based counters — eventually consistent, less accurate than DO for daily caps. 10 req/min burst — may frustrate users re-tapping. No rate limit — unacceptable abuse risk.
 
 ## Q7 — ADR approach: new ADR 0071 + amend ADR 0048
 

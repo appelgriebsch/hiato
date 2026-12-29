@@ -38,10 +38,19 @@ falls back to the existing on-device `speechSynthesis` path (ADR 0037).
    lang: one of the six pack languages), maps language to a curated Voxtral
    voice ID, and returns `audio/mpeg`.
 3. **No authentication.** Hiato is a consumer PWA with no accounts. Rate
-   limiting (30 requests/minute/IP via Cloudflare dashboard rule) is the sole
-   compensating control against abuse of the paid API key. The letters-only
-   lemma validation also blocks Voxtral emotion/pace markup injection
-   (`[pause]`, `[pace=slow]`).
+   limiting is the sole compensating control against abuse of the paid API
+   key. Three layers, matching the bica project pattern:
+   - **Burst:** 30 requests/minute per IP, in-memory counter (per-isolate,
+     no Cloudflare binding needed).
+   - **Daily per-IP:** 200 requests/day per IP, tracked in a `TtsBudget`
+     Durable Object with key `tts:ip:${ip}`.
+   - **Daily global:** 10,000 requests/day across all IPs, tracked in the
+     same `TtsBudget` Durable Object with key `tts:global`. This caps the
+     Mistral bill at roughly $0.70/day.
+   The letters-only lemma validation also blocks Voxtral emotion/pace markup
+   injection (`[pause]`, `[pace=slow]`). The Durable Object requires the
+   Workers Paid plan (available on this account). All rate-limit logic lives
+   in version control — no dashboard-only configuration.
 4. **Curated voice per language.** One voice ID per pack language, chosen by
    us: en=`voice_478` (Sheila, US-F), de=`voice_481` (Heidi, F),
    es=`voice_483` (Elena, F), pt=`voice_480` (Gabriela, F),
@@ -74,17 +83,21 @@ falls back to the existing on-device `speechSynthesis` path (ADR 0037).
 - ADR 0037 decision 1 ("No cloud TTS") is superseded. All other ADR 0037
   decisions (EndCard-only surface, lemma-only, hide when unsupported, iOS
   gesture requirements for the on-device path) remain in force.
-- A new public endpoint `/api/tts` spends a paid API key. The Cloudflare rate
-  limiting rule (30 req/min/IP) is configured in the dashboard and is **not
-  version-controlled**. The exact rule configuration is documented here for
-  restoration: **rule name `hiato-tts-rate-limit`, path `/api/tts*`, 30
-  requests per 60 seconds per IP, action: block.**
+- A new public endpoint `/api/tts` spends a paid API key. Rate limiting uses
+  three layers: in-memory burst counter (30/min/IP), `TtsBudget` Durable
+  Object for daily per-IP (200/day) and daily global (10,000/day) counters.
+  The DO requires the Workers Paid plan. All rate-limit code and configuration
+  (`wrangler.toml` binding, DO class) lives in version control.
+- The `TtsBudget` Durable Object must be created and bound in `wrangler.toml`
+  before the `/api/tts` endpoint ships. The migration tag and class name are
+  part of the implementation plan.
 - The `MISTRAL_API_KEY` Cloudflare Pages secret must be configured for both
   production and preview environments before this ships.
 - Cloud speech adds 1–3s latency over on-device speech. The activity indicator
   covers this, but learners on slow connections may notice the difference.
 - Cost at scale: $13 per million characters. At ~7 chars per lemma, one dollar
-  covers roughly 140K pronunciations. Opt-in only; monitor the Mistral usage
+  covers roughly 140K pronunciations. The daily global cap of 10,000 requests
+  limits spend to roughly $0.70/day. Opt-in only; monitor the Mistral usage
   dashboard after launch.
 - The model is pinned to `voxtral-mini-tts-3-1` (not `-latest`) so a future
   model rotation does not silently change behavior. If Voxtral is retired,

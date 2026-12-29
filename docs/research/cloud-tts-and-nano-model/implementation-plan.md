@@ -41,7 +41,12 @@ Proxies speech requests to the Mistral API. The API key never reaches the client
   ```
 - **Upstream call:** `POST https://api.mistral.ai/v1/audio/speech` with `{ model: 'voxtral-mini-tts-3-1', input: lemma, voice_id: VOICE_BY_LANG[lang], response_format: 'mp3' }`. Key from `env.MISTRAL_API_KEY` (Cloudflare Pages secret).
 - **Response:** Decode `audio_data` from base64, return as `audio/mpeg` with `cache-control: no-store`. Non-200 from upstream → 502 with generic body (no upstream error details leaked).
-- **Rate limiting:** 30 requests/minute/IP via Cloudflare rate limiting rule (configured in dashboard, not code). Document the rule in the ADR. **Operational risk:** the rule is not version-controlled — if accidentally deleted, the endpoint is unprotected. The PR description and ADR must name the exact rule configuration so it can be restored.
+- **Rate limiting — three layers** (matches the bica project pattern, requires Workers Paid plan for the Durable Object):
+  - **Layer 1 — Burst:** 30 requests/minute per IP. In-memory `Map` counter, per-isolate, no Cloudflare binding. Resets after 60s.
+  - **Layer 2 — Daily per-IP:** 200 requests/day per IP. `TtsBudget` Durable Object, key `tts:ip:${ip}`, 24h window.
+  - **Layer 3 — Daily global:** 10,000 requests/day across all IPs. Same `TtsBudget` DO, key `tts:global`, 24h window. Caps Mistral spend at ~$0.70/day.
+  - All rate-limit code and the `wrangler.toml` DO binding live in version control. No dashboard-only configuration.
+- **Durable Object:** New `TtsBudget` class (`src/durable-objects/tts-budget.ts`). Stores counters in a `Map` with per-key `(count, resetAt)` entries. Exposes a `fetch` method that accepts `{ key, limit, windowSeconds }` and returns `{ allowed, remaining }`. Bound in `wrangler.toml` as `TTS_BUDGET` with a migration.
 - **Security headers:** Use `withSecurityHeaders` from `src/deploy/harden.ts`, same as `functions/api/health.ts`.
 - **Timeout:** `AbortSignal.timeout(15_000)` on the upstream fetch. Timeout → 504, client falls back to local TTS.
 
@@ -100,7 +105,9 @@ User taps EndCard speak button
        │
        ├─ POST /api/tts { lemma, lang }
        │     │
-       │     ├─ rate limited (30/min/IP)? → 429 → fallback to local
+       │     ├─ Layer 1: burst > 30/min/IP (in-memory)? → 429 → fallback to local
+       │     ├─ Layer 2: daily > 200/day/IP (TtsBudget DO)? → 429 → fallback to local
+       │     ├─ Layer 3: daily > 10,000/day global (TtsBudget DO)? → 429 → fallback to local
        │     ├─ invalid input? → 400 → fallback to local
        │     ├─ Pages Function → Mistral /v1/audio/speech
        │     │     ├─ success → audio/mpeg → HTMLAudioElement.play() → audio out
@@ -124,7 +131,7 @@ User taps EndCard speak button
 
 1. Merge Milestone 1 (model switch) independently — it is build-time only, zero runtime risk.
 2. Configure Cloudflare Pages secret `MISTRAL_API_KEY` for the Pages project (production + preview environments).
-3. Configure Cloudflare rate limiting rule: 30 req/min/IP on `/api/tts`.
+3. Deploy the `TtsBudget` Durable Object: the `wrangler.toml` binding and migration are in version control. Run `wrangler deploy` to create the DO namespace.
 4. Merge Milestone 2 behind the opt-in toggle. Off by default — no user sees any change until they enable it.
 5. Monitor Mistral API usage dashboard for the first week after launch.
 
@@ -133,11 +140,13 @@ User taps EndCard speak button
 | Risk | Mitigation |
 | --- | --- |
 | `mistral-5-nano` Public Preview instability breaks CI gate scripts | Existing retry logic (5 attempts, backoff). `MISTRAL_MODEL` env override for immediate rollback. Monitor first few CI runs. |
-| `/api/tts` abuse drains the Mistral API key | 30 req/min/IP rate limit. Input validation (letters only — also blocks TTS markup injection, max 20 chars, known langs). Monitor usage dashboard. |
-| Cloudflare rate limiting rule accidentally deleted (not in version control) | Rule configuration documented in ADR 0071 and PR description for restoration. |
+| `/api/tts` abuse drains the Mistral API key | Three-layer rate limiting: in-memory burst (30/min/IP), DO daily per-IP (200/day), DO daily global (10,000/day). Letters-only input validation blocks TTS markup injection. |
+| Durable Object binding missing or misconfigured | `wrangler.toml` migration and binding are in version control. CI validates the wrangler config. |
+| DO cold start adds latency on first request | DO initializes on first access — typically <50ms. Subsequent requests are fast. Activity indicator covers any perceived delay. |
+| Burst counter is per-isolate (not global) | Same limitation as bica. Daily DO layers provide the strongly consistent backstop. |
 | Voxtral preview status changes or model is retired | Pin to `voxtral-mini-tts-3-1` (not `-latest`). Silent fallback means users never see a broken feature. |
 | iOS HTMLAudioElement playback issues | Same `navigator.audioSession.type = 'playback'` pattern as speechSynthesis path. Physical device test before promote. |
-| Cost at scale ($13/1M chars) | Opt-in only. A lemma is ~5-10 chars. 1M chars ≈ 100K-200K word pronunciations. Monitor and revisit if costs grow. |
+| Cost at scale ($13/1M chars) | Opt-in only. Daily global cap of 10,000 requests limits spend to ~$0.70/day. Monitor usage dashboard. |
 | Cloud TTS latency (1–3s time-to-first-audio) feels broken vs instant local TTS | Activity indicator fires at fetch start, not audio start. Users see immediate feedback. |
 
 ## Domain expert review (Step 4a)
@@ -148,10 +157,10 @@ User taps EndCard speak button
 
 1. **Security:** Added explicit note that `/api/tts` is unauthenticated by design (no accounts in Hiato) with rate limiting as the sole compensating control. Must be in ADR 0071.
 2. **Security:** Noted that letters-only lemma validation also blocks Voxtral emotion/pace markup injection (`[pause]`, `[pace=slow]`).
-3. **Security/CI-CD:** Flagged that the Cloudflare rate limiting rule is not version-controlled (dashboard-only). Added to risks table and required in ADR + PR description for restoration.
+3. **Security/CI-CD:** Rate limiting uses a `TtsBudget` Durable Object (Workers Paid plan) with three layers — in-memory burst, daily per-IP, daily global. All code and `wrangler.toml` configuration in version control. This replaces the original dashboard-rule approach which was not available on the free DNS plan.
 4. **Web-frontend:** Activity indicator must fire at fetch *start*, not audio *start* — otherwise the button looks dead during the 1–3s network fetch. Added to Component B.
 5. **UI-UX:** Added enable-feedback sample pronunciation when the toggle is turned on (cloud equivalent of SoundCard's coin cue). Added to Component E.
-6. **Risk table:** Added cloud TTS latency risk and rate-limit-rule-deletion risk.
+6. **Risk table:** Added DO cold start risk, burst per-isolate limitation, and daily global cost cap.
 
 **No-expert hints:** None.
 
