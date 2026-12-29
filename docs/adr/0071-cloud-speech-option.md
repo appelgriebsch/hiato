@@ -42,15 +42,16 @@ falls back to the existing on-device `speechSynthesis` path (ADR 0037).
    key. A single burst layer using the Cloudflare Cache API: 30 requests/minute
    per IP. The counter is a cache entry with a 60s TTL, shared across isolates
    within a data center. Eventually consistent across data centers — a
-   distributed abuser could exceed the limit slightly. Fails open when the
-   Cache API is unavailable. Cloudflare Pages Functions cannot export Durable
-   Object classes (the Pages bundler strips non-route exports from the worker
-   bundle), so a DO-based daily cap is not possible on Pages. Cost control
-   relies on the opt-in nature of the feature and monitoring the Mistral usage
-   dashboard. The letters-only lemma validation also blocks Voxtral
-   emotion/pace markup injection (`[pause]`, `[pace=slow]`). All rate-limit
-   logic lives in version control — no dashboard-only configuration, no paid
-   plan required.
+   distributed abuser could exceed the limit slightly. An in-memory per-isolate
+   fallback takes over when the Cache API is unavailable, so a cache outage
+   does not disable rate limiting entirely. Cloudflare Pages Functions cannot
+   export Durable Object classes (the Pages bundler strips non-route exports
+   from the worker bundle), so a DO-based daily cap is not possible on Pages.
+   Cost control relies on the opt-in nature of the feature and monitoring the
+   Mistral usage dashboard. The letters-only lemma validation also blocks
+   Voxtral emotion/pace markup injection (`[pause]`, `[pace=slow]`). All
+   rate-limit logic lives in version control — no dashboard-only configuration,
+   no paid plan required.
 4. **Curated voice per language.** One voice ID per pack language, chosen by
    us: en=`voice_478` (Sheila, US-F), de=`voice_481` (Heidi, F),
    es=`voice_483` (Elena, F), pt=`voice_480` (Gabriela, F),
@@ -85,10 +86,11 @@ falls back to the existing on-device `speechSynthesis` path (ADR 0037).
   gesture requirements for the on-device path) remain in force.
 - A new public endpoint `/api/tts` spends a paid API key. Rate limiting uses
   the Cloudflare Cache API (30/min/IP, 60s TTL, shared across isolates within
-  a data center). There is no cross-data-center daily cap — Pages Functions
-  cannot host Durable Object classes. Cost control relies on opt-in adoption
-  and Mistral dashboard monitoring. All rate-limit code lives in version
-  control; no dashboard configuration or paid plan is required.
+  a data center) with an in-memory per-isolate fallback for cache outages.
+  There is no cross-data-center daily cap — Pages Functions cannot host
+  Durable Object classes. Cost control relies on opt-in adoption and Mistral
+  dashboard monitoring. All rate-limit code lives in version control; no
+  dashboard configuration or paid plan is required.
 - The `MISTRAL_API_KEY` Cloudflare Pages secret must be configured for both
   production and preview environments before this ships.
 - Cloud speech adds 1–3s latency over on-device speech. The activity indicator

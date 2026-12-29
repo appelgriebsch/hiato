@@ -12,6 +12,8 @@ import type { PackLang } from '../../src/packs/schema'
  * within a data center (unlike an in-memory Map, which is per-isolate).
  * Eventually consistent across data centers — a distributed abuser could
  * exceed the limit slightly. No dashboard configuration, no paid plan needed.
+ * An in-memory per-isolate fallback takes over when the Cache API is
+ * unavailable, so a cache outage does not disable rate limiting entirely.
  *
  * Cloudflare Pages Functions cannot export Durable Object classes (the Pages
  * bundler strips non-route exports), so a DO-based daily cap is not possible
@@ -67,22 +69,50 @@ function getCache(): CacheLike | null {
 }
 
 /**
- * Check and increment the rate-limit counter for `ip` via the Cache API.
- * Returns true when the request is allowed. Fails open when the Cache API
- * is unavailable (e.g. local dev without the caches global) — the endpoint
- * still works, just without rate limiting.
+ * In-memory fallback counter, used only when the Cache API is unavailable.
+ * Per-isolate (weaker than the Cache API's per-data-center sharing) but
+ * prevents a cache outage from disabling rate limiting entirely.
+ * Stale entries are swept on each check.
+ */
+const fallbackCounters = new Map<string, { count: number; resetAt: number }>()
+
+function checkFallback(ip: string): boolean {
+  const now = Date.now()
+  for (const [key, entry] of fallbackCounters) {
+    if (now >= entry.resetAt) fallbackCounters.delete(key)
+  }
+  let entry = fallbackCounters.get(ip)
+  if (!entry || now >= entry.resetAt) {
+    entry = { count: 0, resetAt: now + WINDOW_SECONDS * 1000 }
+    fallbackCounters.set(ip, entry)
+  }
+  if (entry.count >= RATE_LIMIT) return false
+  entry.count += 1
+  return true
+}
+
+/**
+ * Check and increment the rate-limit counter for `ip`.
+ * Returns true when the request is allowed.
  *
- * The counter lives in a cache entry with a 60s TTL. The Cache API shares
- * entries across isolates within a data center, so the limit is per-data-
- * center, not per-isolate. Across data centers it is eventually consistent.
+ * Primary path: Cloudflare Cache API — the counter is a cache entry with a
+ * 60s TTL, shared across isolates within a data center. Eventually consistent
+ * across data centers.
+ *
+ * Fallback path: in-memory per-isolate counter, used when the Cache API is
+ * unavailable or throws. Weaker (per-isolate) but prevents a cache outage
+ * from disabling rate limiting entirely.
  */
 async function checkRateLimit(ip: string): Promise<boolean> {
   const cache = getCache()
-  if (!cache) return true
+  if (!cache) return checkFallback(ip)
   const cacheKey = `https://ratelimit.internal/tts/${ip}`
   try {
     const cached = await cache.match(cacheKey)
-    const count = cached ? parseInt(await cached.text(), 10) : 0
+    const raw = cached ? parseInt(await cached.text(), 10) : 0
+    // Guard against NaN from empty or corrupted cache bodies — treat as zero
+    // rather than poisoning the counter with 'NaN'.
+    const count = Number.isNaN(raw) ? 0 : raw
     if (count >= RATE_LIMIT) return false
     await cache.put(
       cacheKey,
@@ -92,7 +122,7 @@ async function checkRateLimit(ip: string): Promise<boolean> {
     )
     return true
   } catch {
-    return true
+    return checkFallback(ip)
   }
 }
 

@@ -247,16 +247,19 @@ describe('POST /api/tts rate limiting', () => {
   test('fails open when the Cache API is unavailable', async () => {
     removeCacheMock()
     stubUpstream(200, { audio_data: MP3_BASE64 })
-    // Without caches.default, requests still succeed (no rate limiting).
+    // Without caches.default, the in-memory fallback still enforces the limit.
+    // First 30 requests succeed, the 31st is rate-limited.
+    let lastStatus = 0
     for (let i = 0; i < 35; i++) {
       const res = await onRequestPost(
         makeContext({ lemma: 'hello', lang: 'en' }, undefined, '198.51.100.1'),
       )
-      expect(res.status).toBe(200)
+      lastStatus = res.status
     }
+    expect(lastStatus).toBe(429)
   })
 
-  test('fails open when the cache match throws', async () => {
+  test('in-memory fallback enforces limit when cache match throws', async () => {
     Object.defineProperty(globalThis, 'caches', {
       configurable: true,
       writable: true,
@@ -270,10 +273,45 @@ describe('POST /api/tts rate limiting', () => {
       },
     })
     stubUpstream(200, { audio_data: MP3_BASE64 })
+    let lastStatus = 0
+    for (let i = 0; i < 35; i++) {
+      const res = await onRequestPost(
+        makeContext({ lemma: 'hello', lang: 'en' }, undefined, '198.51.100.2'),
+      )
+      lastStatus = res.status
+    }
+    expect(lastStatus).toBe(429)
+  })
+
+  test('treats non-numeric cache body as zero (NaN guard)', async () => {
+    // Poison the cache with a non-numeric body.
+    const store = installCacheMock()
+    store.set('https://ratelimit.internal/tts/203.0.113.7', 'NaN')
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+    // First request should succeed (NaN treated as 0) and write back a valid count.
+    const res1 = await onRequestPost(
+      makeContext({ lemma: 'hello', lang: 'en' }),
+    )
+    expect(res1.status).toBe(200)
+    // The cache should now contain '1', not 'NaN'.
+    expect(store.get('https://ratelimit.internal/tts/203.0.113.7')).toBe('1')
+    // Second request reads '1' and increments to '2'.
+    const res2 = await onRequestPost(
+      makeContext({ lemma: 'hello', lang: 'en' }),
+    )
+    expect(res2.status).toBe(200)
+    expect(store.get('https://ratelimit.internal/tts/203.0.113.7')).toBe('2')
+  })
+
+  test('treats empty cache body as zero (NaN guard)', async () => {
+    const store = installCacheMock()
+    store.set('https://ratelimit.internal/tts/203.0.113.7', '')
+    stubUpstream(200, { audio_data: MP3_BASE64 })
     const res = await onRequestPost(
-      makeContext({ lemma: 'hello', lang: 'en' }, undefined, '198.51.100.2'),
+      makeContext({ lemma: 'hello', lang: 'en' }),
     )
     expect(res.status).toBe(200)
+    expect(store.get('https://ratelimit.internal/tts/203.0.113.7')).toBe('1')
   })
 })
 
