@@ -180,14 +180,14 @@ function SoundCard() {
   )
 }
 
-/** Sample word per pack language for the toggle-on cloud speech cue. */
+/** Sample greeting per pack language for the toggle-on cloud speech cue (#465). All six share one meaning so the spoken sample is consistent across languages. */
 const CLOUD_SPEECH_SAMPLE: Record<PackLang, string> = {
   en: 'hello',
-  de: 'Haus',
-  es: 'casa',
-  pt: 'casa',
-  fr: 'maison',
-  it: 'casa',
+  de: 'Hallo',
+  es: 'hola',
+  pt: 'olá',
+  fr: 'bonjour',
+  it: 'buongiorno',
 }
 
 /**
