@@ -150,6 +150,8 @@ export const en = {
   'about.title': 'About',
   'about.soundTitle': 'Sound effects',
   'about.soundHelp': 'Short arcade beeps for letters, misses and results. Everything also shows on screen.',
+  'about.cloudSpeechTitle': 'Cloud speech',
+  'about.cloudSpeechHelp': 'Uses internet to pronounce words with a consistent voice. Falls back to the device voice when offline.',
   'about.uiLanguage': 'Interface language',
   'about.uiLanguageHelp': 'Menus and buttons in this language. Your pack language and level stay as you chose them.',
   'about.whatWeCount': 'What we count',

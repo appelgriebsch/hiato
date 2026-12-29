@@ -10,6 +10,14 @@ import { moveRadio } from '@/pages/Language'
 import { PACK_LICENSES } from '@/packs/licenses'
 import { LANG_CODES, LANG_LABELS } from '@/packs/labels'
 import { getSoundOn, playCue, setSoundOn, subscribeSoundChange } from '@/lib/sound'
+import {
+  getCloudSpeechOn,
+  setCloudSpeechOn,
+  speakLemmaCloud,
+  subscribeCloudSpeechChange,
+} from '@/lib/cloud-speech'
+import { getPrefs } from '@/lib/prefs'
+import type { PackLang } from '@/packs/schema'
 
 const CC_BY_SA_DEED = 'https://creativecommons.org/licenses/by-sa/4.0/'
 const CEFRJ_TERMS = 'http://www.cefr-j.org/download.html'
@@ -172,6 +180,92 @@ function SoundCard() {
   )
 }
 
+/** Sample word per pack language for the toggle-on cloud speech cue. */
+const CLOUD_SPEECH_SAMPLE: Record<PackLang, string> = {
+  en: 'hello',
+  de: 'Haus',
+  es: 'casa',
+  pt: 'casa',
+  fr: 'maison',
+  it: 'casa',
+}
+
+/**
+ * "Cloud speech" switch (ADR 0071, #458). Off by default, stored in
+ * `hiato.cloud-speech`. Same role="switch" pattern as SoundCard. Turning it
+ * on speaks a sample word via cloud TTS — immediate proof the feature works.
+ * If the sample fails (offline), the toggle still turns on; the next EndCard
+ * tap falls back to the on-device voice silently.
+ */
+function CloudSpeechCard() {
+  const t = useT()
+  const [on, setOn] = useState(getCloudSpeechOn)
+
+  useEffect(() => subscribeCloudSpeechChange(() => setOn(getCloudSpeechOn())), [])
+
+  function toggle() {
+    const next = !on
+    setCloudSpeechOn(next)
+    setOn(next)
+    if (next) {
+      const lang = getPrefs()?.lang ?? 'en'
+      void speakLemmaCloud(CLOUD_SPEECH_SAMPLE[lang], lang)
+    }
+  }
+
+  return (
+    <Card className="mb-4">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-start gap-2.5">
+          <PixelIcon
+            name="spark"
+            size={24}
+            className="mt-1 shrink-0 text-ink-muted"
+            aria-hidden="true"
+          />
+          <div className="min-w-0">
+            <h2 id="cloud-speech-label" className="text-pixel-title text-ink">
+              {t('about.cloudSpeechTitle')}
+            </h2>
+            <p id="cloud-speech-help" className="mt-1 text-sm leading-snug text-ink-muted">
+              {t('about.cloudSpeechHelp')}
+            </p>
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <span aria-hidden="true" className="text-pixel-label text-ink">
+            {on ? t('common.on') : t('common.off')}
+          </span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={on}
+            aria-labelledby="cloud-speech-label"
+            aria-describedby="cloud-speech-help"
+            onClick={toggle}
+            className="motion-press relative flex min-h-11 w-12 items-center justify-center"
+          >
+            <span
+              aria-hidden="true"
+              className={[
+                'px-frame flex h-7 w-12 items-center px-1',
+                on ? 'bg-accent [--px-edge:var(--color-edge)]' : 'bg-cream-dark',
+              ].join(' ')}
+            >
+              <span
+                className={[
+                  'block h-[18px] w-[18px] transition-[transform] duration-150 [transition-timing-function:steps(2,end)] motion-reduce:transition-none',
+                  on ? 'translate-x-[22px] bg-white' : 'translate-x-0 bg-ink',
+                ].join(' ')}
+              />
+            </span>
+          </button>
+        </div>
+      </div>
+    </Card>
+  )
+}
+
 type UiLocaleOption = UILocale | 'system'
 
 const UI_LOCALE_OPTIONS: readonly UiLocaleOption[] = ['system', ...UI_LOCALES]
@@ -264,6 +358,8 @@ export function About() {
       />
 
       <SoundCard />
+
+      <CloudSpeechCard />
 
       <UiLanguageCard />
 

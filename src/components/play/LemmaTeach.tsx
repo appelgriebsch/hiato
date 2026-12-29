@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { PixelIcon } from '@/components/PixelIcon'
 import { useT } from '@/i18n/use-ui-locale'
-import { speakLemma, subscribeSpeakActivity } from '@/lib/speech'
+import { speakLemmaAuto, subscribeSpeakActivity } from '@/lib/speech'
 import { posLabel, speakLemmaAriaLabel } from '@/packs/labels'
 import { FAMILY_MAX, type PackLang, type PackPos } from '@/packs/schema'
 
@@ -72,7 +72,7 @@ export function LemmaTeach({
     // A keyboard activation is also a click. A false from speakLemma,
     // including the three-second timer, shows the failure line.
     const onClick = () => {
-      void speakLemma(word, lang).then((ok) => {
+      void speakLemmaAuto(word, lang).then((ok) => {
         if (ok) return
         setSpeakNote((note) => (note === 'playing' ? note : 'failed'))
       })

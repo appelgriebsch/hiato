@@ -1571,3 +1571,150 @@ describe('HTW-ios-playback (#129) — audio session', () => {
     }
   })
 })
+
+// --- speakLemmaAuto (ADR 0071, #458) ---
+
+import { setCloudSpeechOn } from './cloud-speech'
+import { speakLemmaAuto } from './speech'
+
+describe('speakLemmaAuto', () => {
+  const g = globalThis as Record<string, unknown>
+  const originalFetch = g.fetch
+  const originalLocalStorage = g.localStorage
+  const originalAudio = g.Audio
+
+  function installLocalStorageMock() {
+    const mem = new Map<string, string>()
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        getItem: (k: string) => mem.get(k) ?? null,
+        setItem: (k: string, v: string) => {
+          mem.set(k, v)
+        },
+        removeItem: (k: string) => {
+          mem.delete(k)
+        },
+        clear: () => {
+          mem.clear()
+        },
+      },
+    })
+    return mem
+  }
+
+  function installAudioMock() {
+    class MockAudio {
+      onended: (() => void) | null = null
+      onerror: (() => void) | null = null
+      constructor(_src: string) {}
+      play() {
+        setTimeout(() => this.onended?.(), 0)
+        return Promise.resolve()
+      }
+    }
+    Object.defineProperty(globalThis, 'Audio', {
+      configurable: true,
+      writable: true,
+      value: MockAudio,
+    })
+  }
+
+  function utter(text: string): SpeechUtteranceLike {
+    return { text, lang: '', voice: null }
+  }
+
+  beforeEach(() => {
+    installLocalStorageMock()
+    installAudioMock()
+    setCloudSpeechOn(false)
+  })
+
+  function restoreAll() {
+    globalThis.fetch = originalFetch
+    if (originalLocalStorage === undefined) delete g.localStorage
+    else g.localStorage = originalLocalStorage
+    if (originalAudio === undefined) delete g.Audio
+    else g.Audio = originalAudio
+  }
+
+  test('cloud off → goes straight to local speakLemma', async () => {
+    try {
+      setCloudSpeechOn(false)
+      let fetchCalled = false
+      globalThis.fetch = (async () => {
+        fetchCalled = true
+        return new Response('{}', { status: 200 })
+      }) as typeof fetch
+      const live = mockSynth([{ lang: 'en-US', localService: true }])
+      const result = await speakLemmaAuto('hello', 'en', {
+        getSynth: () => live.synth,
+        createUtterance: utter,
+      })
+      expect(result).toBe(true)
+      expect(fetchCalled).toBe(false)
+      expect(live.spoken.length).toBe(1)
+      live.spoken[0]!.onend?.()
+    } finally {
+      restoreAll()
+    }
+  })
+
+  test('cloud on + cloud success → no local speakLemma call', async () => {
+    try {
+      setCloudSpeechOn(true)
+      globalThis.fetch = (async () =>
+        new Response(new Uint8Array([1, 2, 3]), {
+          status: 200,
+          headers: { 'content-type': 'audio/mpeg' },
+        })) as typeof fetch
+      const live = mockSynth([{ lang: 'en-US', localService: true }])
+      const result = await speakLemmaAuto('hello', 'en', {
+        getSynth: () => live.synth,
+        createUtterance: utter,
+      })
+      expect(result).toBe(true)
+      expect(live.spoken.length).toBe(0)
+    } finally {
+      restoreAll()
+    }
+  })
+
+  test('cloud on + cloud failure → silent fallback to local', async () => {
+    try {
+      setCloudSpeechOn(true)
+      globalThis.fetch = (async () => {
+        throw new Error('offline')
+      }) as typeof fetch
+      const live = mockSynth([{ lang: 'en-US', localService: true }])
+      const result = await speakLemmaAuto('hello', 'en', {
+        getSynth: () => live.synth,
+        createUtterance: utter,
+      })
+      expect(result).toBe(true)
+      expect(live.spoken.length).toBe(1)
+      live.spoken[0]!.onend?.()
+    } finally {
+      restoreAll()
+    }
+  })
+
+  test('cloud on + cloud 429 → silent fallback to local', async () => {
+    try {
+      setCloudSpeechOn(true)
+      globalThis.fetch = (async () =>
+        new Response('rate limited', { status: 429 })) as typeof fetch
+      const live = mockSynth([{ lang: 'de-DE', localService: true }])
+      const result = await speakLemmaAuto('Haus', 'de', {
+        getSynth: () => live.synth,
+        createUtterance: utter,
+      })
+      expect(result).toBe(true)
+      expect(live.spoken.length).toBe(1)
+      live.spoken[0]!.onend?.()
+    } finally {
+      restoreAll()
+    }
+  })
+})

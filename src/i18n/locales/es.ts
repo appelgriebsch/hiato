@@ -149,6 +149,8 @@ export const es = {
   'about.title': 'Acerca de',
   'about.soundTitle': 'Efectos de sonido',
   'about.soundHelp': 'Pitidos cortos de arcade para letras, fallos y resultados. Todo también se muestra en pantalla.',
+  'about.cloudSpeechTitle': 'Voz en la nube',
+  'about.cloudSpeechHelp': 'Usa internet para pronunciar con una voz consistente. Sin conexión, usa la voz del dispositivo.',
   'about.uiLanguage': 'Idioma de la interfaz',
   'about.uiLanguageHelp': 'Menús y botones en este idioma. El idioma del paquete y el nivel siguen como los elegiste.',
   'about.whatWeCount': 'Qué contamos',

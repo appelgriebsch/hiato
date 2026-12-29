@@ -149,6 +149,8 @@ export const de = {
   'about.title': 'Über',
   'about.soundTitle': 'Soundeffekte',
   'about.soundHelp': 'Kurze Arcade-Pieptöne für Buchstaben, Fehler und Ergebnisse. Alles wird auch auf dem Bildschirm angezeigt.',
+  'about.cloudSpeechTitle': 'Cloud-Sprachausgabe',
+  'about.cloudSpeechHelp': 'Nutzt das Internet für eine gleichbleibende Aussprache. Bei Offline wird die Geräte-Stimme verwendet.',
   'about.uiLanguage': 'Sprache der Oberfläche',
   'about.uiLanguageHelp': 'Menüs und Schaltflächen in dieser Sprache. Paketsprache und Niveau bleiben so, wie du sie gewählt hast.',
   'about.whatWeCount': 'Was wir zählen',
