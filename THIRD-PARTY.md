@@ -26,14 +26,14 @@ Direct dependencies declared by this repository. Rows returned by the PR #40 rev
 | oxlint | 1.90.0 | MIT | | none found |
 | react | 19.3.0 | MIT | | none found |
 | react-dom | 19.3.0 | MIT | | none found |
-| react-router-dom | 7.18.4 | MIT | | none found |
+| react-router-dom | 7.18.7 | MIT | | none found |
 | tailwind-merge | 3.7.0 | MIT | | none found |
 | tailwindcss | 4.3.3 | MIT | | none found |
 | Tatoeba sentences (per-language dumps, data not a package) | downloaded dump | CC-BY 2.0 FR — https://tatoeba.org | | n/a — data, not a package; used under CC-BY 2.0 FR attribution (ADR 0048) |
 | Wiktionary via wiktextract (kaikki.org per-language extracts, data not a package) | downloaded dump | CC-BY-SA-4.0 — https://creativecommons.org/licenses/by-sa/4.0/ | | n/a — data, not a package; aggregate attribution in NOTICE/About (ADR 0055, #316) |
 | Jersey 10 font (self-hosted woff2 in public/fonts, not an npm package) | v5.3.0 files from @fontsource/jersey-10 | OFL-1.1 — https://openfontlicense.org | | n/a — font files, not a package; © 2023 The Soft Type Project Authors, https://github.com/scfried/soft-type-jersey (ADR 0052) |
 | typescript | 6.0.3 | unknown | | not checked |
-| vite | 8.3.8 | MIT | | GHSA-p4f5-76q4-ffq7, fixed in 8.3.7+ |
+| vite | 8.3.8 | MIT | | none found (GHSA-p4f5-76q4-ffq7 cleared in 8.3.8) |
 | vite-plugin-pwa | 1.3.0 | MIT | | none found |
 | wrangler | 4.166.0 | MIT OR Apache-2.0 | | none found; wrangler 4.166.0 and its miniflare 5.20261119.0-beta pin undici 7.30.2 / sharp 0.35.5 themselves, so the package.json overrides to undici 7.30.2 / sharp 0.35.5 now match the pins instead of lifting them |
 | zustand | 5.0.15 | MIT | | none found |

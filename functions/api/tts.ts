@@ -92,8 +92,14 @@ function checkFallback(ip: string): boolean {
 }
 
 /**
- * Check and increment the rate-limit counter for `ip`.
- * Returns true when the request is allowed.
+ * Check and increment the rate-limit counter for `ip`, serialized per IP
+ * within this isolate. Returns true when the request is allowed.
+ *
+ * The Cache API read-modify-write is not atomic: two concurrent requests
+ * could both read count N and both write N+1. Chaining per IP closes that
+ * race inside one isolate. Cross-isolate and cross-data-center races remain
+ * (the cache is eventually consistent) — the limit stays a conservative
+ * compensating control, not a hard guarantee.
  *
  * Primary path: Cloudflare Cache API — the counter is a cache entry with a
  * 60s TTL, shared across isolates within a data center. Eventually consistent
@@ -103,7 +109,24 @@ function checkFallback(ip: string): boolean {
  * unavailable or throws. Weaker (per-isolate) but prevents a cache outage
  * from disabling rate limiting entirely.
  */
-async function checkRateLimit(ip: string): Promise<boolean> {
+const rateLimitChains = new Map<string, Promise<boolean>>()
+
+function checkRateLimit(ip: string): Promise<boolean> {
+  const prev = rateLimitChains.get(ip) ?? Promise.resolve(true)
+  const next = prev.catch(() => true).then(() => checkRateLimitInner(ip))
+  rateLimitChains.set(ip, next)
+  void next.then(
+    () => {
+      if (rateLimitChains.get(ip) === next) rateLimitChains.delete(ip)
+    },
+    () => {
+      if (rateLimitChains.get(ip) === next) rateLimitChains.delete(ip)
+    },
+  )
+  return next
+}
+
+async function checkRateLimitInner(ip: string): Promise<boolean> {
   const cache = getCache()
   if (!cache) return checkFallback(ip)
   const cacheKey = `https://ratelimit.internal/tts/${ip}`
