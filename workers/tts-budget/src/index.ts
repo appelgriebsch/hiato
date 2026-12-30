@@ -28,6 +28,10 @@ export class TtsBudget extends DurableObject {
     }
 
     if (limit < 1) return false
+    // Sweep rows expired more than one full window ago so one-time visitor
+    // IPs do not accumulate indefinitely. Runs only on the insert path
+    // (new key or window reset), not on every increment.
+    sql.exec('DELETE FROM counters WHERE reset_at < ?', now - windowSeconds * 1000)
     sql.exec(
       `INSERT INTO counters (key, count, reset_at) VALUES (?, 1, ?)
        ON CONFLICT(key) DO UPDATE SET

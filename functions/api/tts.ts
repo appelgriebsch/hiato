@@ -212,6 +212,10 @@ async function checkDailyCap(env: TtsEnv, key: string, limit: number): Promise<b
     const stub = binding.get(binding.idFromName(BUDGET_DO_NAME))
     return await stub.checkAndIncrement(key, limit, DAILY_WINDOW_SECONDS)
   } catch {
+    // ponytail: fail-open on DO errors — daily caps are bypassed when the DO is
+    // unreachable; only the burst layer (30 req/min/IP) still applies. Upgrade
+    // to fail-closed on the global cap if Mistral spend during a DO outage
+    // exceeds the cost of TTS unavailability. See ADR 0072.
     return true
   }
 }

@@ -84,4 +84,48 @@ describe('TtsBudget', () => {
     expect(await budget.checkAndIncrement('ip:two', 1, 60)).toBe(true)
     expect(await budget.checkAndIncrement('ip:two', 1, 60)).toBe(false)
   })
+
+  test('sweeps rows expired more than one window ago on the insert path', async () => {
+    // now = 1_000_000. Create a row that will become stale.
+    expect(await budget.checkAndIncrement('ip:old', 100, 60)).toBe(true)
+    // Row: reset_at = 1_060_000
+
+    // Advance 180s — the old row expired 120s ago (more than one 60s window).
+    now = 1_180_000
+
+    // Insert a new key — triggers the sweep on the insert path.
+    // Sweep threshold: now - 60_000 = 1_120_000. Old row reset_at 1_060_000 < 1_120_000 → deleted.
+    expect(await budget.checkAndIncrement('ip:new', 100, 60)).toBe(true)
+
+    // Verify the old row was physically removed from the table.
+    const rows = database
+      .query('SELECT key FROM counters WHERE key = ?')
+      .all('ip:old') as SqlRow[]
+    expect(rows).toHaveLength(0)
+
+    // Verify the new row exists.
+    const newRows = database
+      .query('SELECT key FROM counters WHERE key = ?')
+      .all('ip:new') as SqlRow[]
+    expect(newRows).toHaveLength(1)
+  })
+
+  test('does not sweep rows still within their grace window', async () => {
+    // now = 1_000_000. Create a row.
+    expect(await budget.checkAndIncrement('ip:recent', 100, 60)).toBe(true)
+    // Row: reset_at = 1_060_000
+
+    // Advance 90s — the row expired 30s ago (less than one 60s window grace).
+    now = 1_090_000
+
+    // Insert a new key — triggers the sweep.
+    // Sweep threshold: now - 60_000 = 1_030_000. Row reset_at 1_060_000 > 1_030_000 → kept.
+    expect(await budget.checkAndIncrement('ip:other', 100, 60)).toBe(true)
+
+    // The recent row should still exist (within grace window).
+    const rows = database
+      .query('SELECT key FROM counters WHERE key = ?')
+      .all('ip:recent') as SqlRow[]
+    expect(rows).toHaveLength(1)
+  })
 })

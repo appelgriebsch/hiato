@@ -69,6 +69,10 @@ the burst layer remains the primary protection.
 - Daily caps fail open: if the DO binding is missing or the DO call fails, the
   request is allowed and the burst layer still applies. This is a deliberate
   availability-over-strictness tradeoff.
+- Counter rows are swept on the insert path: rows expired more than one full
+  window ago are deleted, so one-time visitor IPs do not accumulate indefinitely
+  in DO SQLite storage. Rows are retained for one window past expiry (48h total
+  for daily caps) before removal.
 - DO costs are negligible at expected volume (thousands of requests/day vs 1M
   included request units/month on Workers Paid).
 - If response caching (postponed from the original review) is later introduced,

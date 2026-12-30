@@ -18,7 +18,7 @@ A push to `main` runs the `CI` workflow. When that run succeeds for a push to `m
 
 Wrangler is the lockfile devDependency (`bun install --frozen-lockfile --ignore-scripts`) and runs as `node node_modules/wrangler/bin/wrangler.js`. Do not run `bunx wrangler`; it rewrites `package.json` and `bun.lock`.
 
-`CLOUDFLARE_API_TOKEN` (Cloudflare Pages Edit / Pages Write only) and `CLOUDFLARE_ACCOUNT_ID` are GitHub environment secrets on `staging` and `production`. They are not repository secrets. The deploy step is the only step that receives them.
+`CLOUDFLARE_API_TOKEN` (Cloudflare Pages Edit / Pages Write **plus Workers Scripts Edit** — the TTS budget Worker deploy in ADR 0072 requires Worker deployment permissions) and `CLOUDFLARE_ACCOUNT_ID` are GitHub environment secrets on `staging` and `production`. They are not repository secrets. The deploy steps are the only steps that receive them.
 
 ## Environment variables
 
