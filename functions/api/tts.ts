@@ -46,6 +46,7 @@ const VOICE_BY_LANG: Record<PackLang, string> = {
 const RATE_LIMIT = 30
 const WINDOW_SECONDS = 60
 const DAILY_IP_LIMIT = 200
+const DAILY_GLOBAL_LIMIT = 10_000
 const DAILY_WINDOW_SECONDS = 86_400
 const BUDGET_DO_NAME = 'tts-budget'
 const SWEEP_THRESHOLD = 1000
@@ -280,6 +281,9 @@ export async function onRequestPost(context: {
     return jsonError(429, 'rate_limited', { 'retry-after': String(WINDOW_SECONDS) })
   }
   if (!(await checkDailyCap(env, `ip:${ip}`, DAILY_IP_LIMIT))) {
+    return jsonError(429, 'rate_limited', { 'retry-after': String(DAILY_WINDOW_SECONDS) })
+  }
+  if (!(await checkDailyCap(env, 'global', DAILY_GLOBAL_LIMIT))) {
     return jsonError(429, 'rate_limited', { 'retry-after': String(DAILY_WINDOW_SECONDS) })
   }
 

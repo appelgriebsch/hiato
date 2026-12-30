@@ -585,14 +585,52 @@ describe('POST /api/tts daily per-IP rate limiting', () => {
     expect(upstream.length).toBe(1)
   })
 
-  test('fails open when the Durable Object call fails', async () => {
+  test('fails open when the Durable Object calls fail', async () => {
     const upstream = stubUpstream(200, { audio_data: MP3_BASE64 })
     const { calls, env } = makeBudgetEnv(async () => {
       throw new Error('Durable Object unavailable')
     })
     const res = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, env))
     expect(res.status).toBe(200)
-    expect(calls.length).toBe(1)
+    expect(calls.map((call) => call.key)).toEqual(['ip:203.0.113.7', 'global'])
+    expect(upstream.length).toBe(1)
+  })
+})
+
+describe('POST /api/tts global daily rate limiting', () => {
+  test('enforces the 10,000 request global cap after the per-IP check', async () => {
+    const upstream = stubUpstream(200, { audio_data: MP3_BASE64 })
+    const { calls, env } = makeBudgetEnv(async (call) => call.key !== 'global')
+    const res = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, env))
+    expect(res.status).toBe(429)
+    expect(res.headers.get('retry-after')).toBe('86400')
+    expect(calls).toEqual([
+      { key: 'ip:203.0.113.7', limit: 200, windowSeconds: 86400 },
+      { key: 'global', limit: 10000, windowSeconds: 86400 },
+    ])
+    expect(upstream.length).toBe(0)
+  })
+
+  test('does not check the global counter when the per-IP cap rejects', async () => {
+    const upstream = stubUpstream(200, { audio_data: MP3_BASE64 })
+    const { calls, env } = makeBudgetEnv(async (call) => call.key !== 'ip:203.0.113.7')
+    const res = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, env))
+    expect(res.status).toBe(429)
+    expect(calls).toEqual([
+      { key: 'ip:203.0.113.7', limit: 200, windowSeconds: 86400 },
+    ])
+    expect(upstream.length).toBe(0)
+  })
+
+  test('fails open when only the global Durable Object check fails', async () => {
+    const upstream = stubUpstream(200, { audio_data: MP3_BASE64 })
+    const { calls, env } = makeBudgetEnv(async (call) => {
+      if (call.key === 'global') throw new Error('Durable Object unavailable')
+      return true
+    })
+    const res = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, env))
+    expect(res.status).toBe(200)
+    expect(calls.map((call) => call.key)).toEqual(['ip:203.0.113.7', 'global'])
     expect(upstream.length).toBe(1)
   })
 })
