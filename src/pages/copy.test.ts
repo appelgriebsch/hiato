@@ -1359,9 +1359,11 @@ describe('Share copy confirmation (#135)', () => {
     const catchArm = fn.slice(fn.indexOf('} catch {'))
     expect(catchArm).toContain('window.clearTimeout(copyReset.current)')
     expect(catchArm).toContain("setCopyLabel('share.copyText')")
-    // Unmount clears any open timer (same cleanup as the alive ref).
+    // Unmount clears any open timer; the shared hook owns the mounted ref.
     const effect = src.slice(src.indexOf('useEffect('), src.indexOf('const show'))
-    expect(effect).toContain('alive.current = false')
+    expect(src).toContain('const alive = useMountedRef()')
+    const mounted = await Bun.file(new URL('./hooks/useMountedRef.ts', import.meta.url)).text()
+    expect(mounted).toContain('mounted.current = false')
     expect(effect).toContain('window.clearTimeout(copyReset.current)')
     // Simulate success→failure label transitions (no DOM harness)
     let label = 'Copy text'
@@ -1379,8 +1381,9 @@ describe('Share invite-to-play CTA (#226 / #274, ADR 0036 amendment)', () => {
     expect(src).toContain(
       "import { acceptDailyInvite, dailyInviteTarget } from '@/lib/invite'",
     )
+    expect(src).toContain('const coldLink = isColdShareLink(searchParams.has(\'p\'), loc.state)')
     expect(src).toContain(
-      'const invite = loc.state == null && payload ? dailyInviteTarget(payload) : null',
+      'const invite = coldLink && payload ? dailyInviteTarget(payload) : null',
     )
     // #400: actions render in normal flow below the card, never in a sticky footer.
     expect(src).not.toContain('footer={')

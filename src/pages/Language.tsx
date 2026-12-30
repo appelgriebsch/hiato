@@ -12,6 +12,7 @@ import { precacheSelectedLanguage } from '@/packs/cache'
 import { CEFR_CODES, LANG_CODES, LANG_LABELS } from '@/packs/labels'
 import { packInfoLabel, provenanceCaption } from '@/packs/provenance'
 import { PACK_CEFRS, PACK_LANGS, type PackCefr, type PackLang } from '@/packs/schema'
+import { useMountedRef } from './hooks/useMountedRef'
 
 export function moveRadio<T extends string>(
   e: KeyboardEvent<HTMLButtonElement>,
@@ -126,14 +127,8 @@ export function Language() {
   const [checkOpen, setCheckOpen] = useState(false)
   const today = useLocalDateKey()
   const nav = useNavigate()
-  const alive = useRef(true)
+  const alive = useMountedRef()
   const cacheGen = useRef(0)
-
-  useEffect(() => {
-    return () => {
-      alive.current = false
-    }
-  }, [])
 
   // Choosing lang×CEFR triggers pack download/cache for that selection (#103).
   useEffect(() => {
@@ -154,7 +149,7 @@ export function Language() {
         setCachePhase('error')
       })
     return () => clearTimeout(t)
-  }, [lang, cefr])
+  }, [lang, cefr, alive])
 
   async function continuePlay() {
     if (preparing) return

@@ -12,14 +12,15 @@ import {
   downloadShareCard,
   shareResult,
 } from '@/lib/share-actions'
-import { resolveSharePayload } from '@/lib/share-url'
+import { isColdShareLink, resolveSharePayload } from '@/lib/share-url'
 import { CEFR_CODES, LANG_CODES } from '@/packs/labels'
+import { useMountedRef } from './hooks/useMountedRef'
 
 export function Share() {
   const nav = useNavigate()
   const loc = useLocation()
   const [searchParams] = useSearchParams()
-  const fromToken = searchParams.has('p')
+  const coldLink = isColdShareLink(searchParams.has('p'), loc.state)
   const payload = resolveSharePayload(searchParams, loc.state)
   const [toast, setToast] = useState<string | null>(null)
   const [toastTone, setToastTone] = useState<'neutral' | 'error'>('neutral')
@@ -27,15 +28,14 @@ export function Share() {
   const [preparing, setPreparing] = useState(false)
   const [inviteError, setInviteError] = useState<string | null>(null)
   // Play navigates here with state. A cold /share link does not.
-  const invite = loc.state == null && payload ? dailyInviteTarget(payload) : null
+  const invite = coldLink && payload ? dailyInviteTarget(payload) : null
   const t = useT()
   const [copyLabel, setCopyLabel] = useState<UiKey>('share.copyText')
-  const alive = useRef(true)
+  const alive = useMountedRef()
   const copyReset = useRef(0)
 
   useEffect(
     () => () => {
-      alive.current = false
       window.clearTimeout(copyReset.current)
     },
     [],
@@ -51,12 +51,12 @@ export function Share() {
 
   /** A shared link (`?p=`) opens Home. In-app share uses browser history. */
   const goBack = useCallback(() => {
-    if (fromToken) {
+    if (coldLink) {
       nav('/')
       return
     }
     nav(-1)
-  }, [fromToken, nav])
+  }, [coldLink, nav])
 
   async function run(
     action: () => ReturnType<typeof shareResult>,
@@ -127,7 +127,7 @@ export function Share() {
   }
 
   if (!payload) {
-    const emptyCopy = fromToken ? t('share.emptyToken') : t('share.empty')
+    const emptyCopy = coldLink ? t('share.emptyToken') : t('share.empty')
     return (
       <Layout>
         <div className="flex flex-1 flex-col items-center justify-center gap-4">
@@ -211,7 +211,7 @@ export function Share() {
         >
           {t(copyLabel)}
         </Button>
-        {fromToken ? (
+        {coldLink ? (
           <Button fullWidth variant="outline" onClick={() => nav('/')}>
             {t('share.home')}
           </Button>

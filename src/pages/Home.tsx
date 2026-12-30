@@ -21,6 +21,7 @@ import { useLocalDateKey } from '@/lib/use-local-date-key'
 import { precacheSelectedLanguage } from '@/packs/cache'
 import { CEFR_CODES, LANG_CODES } from '@/packs/labels'
 import { isPackCachedLocally, loadPack } from '@/packs/load'
+import { useMountedRef } from './hooks/useMountedRef'
 
 export function Home() {
   const nav = useNavigate()
@@ -111,13 +112,8 @@ export function Home() {
 
   // Warm selected-language packs (all CEFR) into SW + localStorage (ADR 0006).
   // cacheGen + alive cancel stale lang×CEFR .then so Offline ready cannot flash wrong (#103).
-  const cacheAlive = useRef(true)
+  const cacheAlive = useMountedRef()
   const cacheGen = useRef(0)
-  useEffect(() => {
-    return () => {
-      cacheAlive.current = false
-    }
-  }, [])
 
   useEffect(() => {
     if (!selectedLang || !selectedCefr) {
@@ -137,7 +133,7 @@ export function Home() {
         if (!cacheAlive.current || gen !== cacheGen.current) return
         setPackCached(isPackCachedLocally(selectedLang, selectedCefr))
       })
-  }, [selectedLang, selectedCefr])
+  }, [selectedLang, selectedCefr, cacheAlive])
 
   useEffect(() => {
     if (!selectedLang || !selectedCefr) return
