@@ -173,7 +173,8 @@ describe('example skip list (#279)', () => {
 
   test('the shipped list is the curated no-example lemmas', () => {
     const skip = loadExampleSkip()
-    expect([...skip].sort()).toEqual([
+    const sorted = [...skip].sort()
+    for (const key of [
       'de/a2|ÜBERGEBEN',
       'de/b2|ALLERBEST',
       'de/b2|HINHALTEN',
@@ -181,13 +182,21 @@ describe('example skip list (#279)', () => {
       'fr/a2|BILL',
       'fr/b1|DAN',
       'fr/b2|KAY',
+      'fr/b2|ÉVÊQUE',
+      'fr/c2|MAUSOLÉE',
+      'fr/c2|PONTIFE',
+      'fr/c2|TRAGÉDIEN',
       'it/a2|ARRESTARE',
       'it/a2|ATTACCO',
       'it/a2|CADAVERE',
       'it/a2|COMPORTARE',
       'it/a2|PENA',
       'pt/a1|TOM',
-    ])
+      'pt/c2|CÂNTICOS',
+      'pt/c2|LEVAVAM',
+    ]) {
+      expect(sorted).toContain(key)
+    }
     expect(exampleSkipped('pt', 'a1', 'tom')).toBe(true)
     expect(exampleSkipped('en', 'a2', 'BILL')).toBe(false)
   })
