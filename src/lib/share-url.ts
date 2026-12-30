@@ -23,6 +23,10 @@ const FORBIDDEN_TOKEN_KEYS = [
  */
 export const SHARE_URL_TOKEN_MAX_CHARS = 4096
 
+export function isColdShareLink(hasToken: boolean, state: unknown): boolean {
+  return hasToken && state == null
+}
+
 function bytesToBase64Url(bytes: Uint8Array): string {
   let binary = ''
   for (let i = 0; i < bytes.length; i++) {

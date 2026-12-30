@@ -63,6 +63,8 @@ Date: 2026-12-24. Grilling on the request to switch the build-time LLM from `mis
 
 **Rejected:** Cloudflare dashboard rate limiting rule — not available on free DNS plans even with a custom domain. Cache API-based counters — eventually consistent, less accurate than DO for daily caps. 10 req/min burst — may frustrate users re-tapping. No rate limit — unacceptable abuse risk.
 
+> **As-built note (2026-12-29):** Only Layer 1 shipped. Cloudflare Pages Functions cannot export Durable Object classes (the Pages bundler strips non-route exports), so Layers 2 and 3 were not implementable on Pages. The shipped implementation uses a single burst layer via the Cloudflare Cache API (30 req/min/IP, fixed 60s window, JSON cache entry `{ count, resetAt }`) with an in-memory per-isolate fallback. There is no daily per-IP or global cap — cost control relies on opt-in adoption and Mistral dashboard monitoring. See ADR 0071 for the tradeoff. A future migration to a standalone Worker with Durable Objects would unlock Layers 2 and 3.
+
 ## Q7 — ADR approach: new ADR 0071 + amend ADR 0048
 
 **Chosen:** Write a new ADR (0071) for the cloud TTS option that explicitly supersedes the "No cloud TTS" decision in ADR 0037. Amend ADR 0048 to record the `mistral-5-nano` model switch.

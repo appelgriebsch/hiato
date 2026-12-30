@@ -1,5 +1,5 @@
 /**
- * Person given-name / surname list loader (exact uppercase NFC match).
+ * Person given-name / surname list loader (NFC entries, accent-folded lookup).
  *
  * #366: a listed name is rejected whatever its gloss says, in every pack
  * language. Common-word homographs (WILL, MERVEILLE, the slots 0–399 base)
@@ -15,6 +15,14 @@ const ALLOW_FILE = path.join(import.meta.dir, 'data', 'lemma-names-allow.txt')
 
 let cached: Set<string> | null = null
 let allowCache: Set<string> | null = null
+const foldedLists = new WeakMap<Set<string>, Set<string>>()
+
+function nameKey(word: string): string {
+  return word
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toUpperCase()
+}
 
 export type NameAllowEntry = { lang: string; word: string; reason: string }
 
@@ -32,7 +40,13 @@ export function loadNameList(): Set<string> {
 }
 
 export function onNameList(word: string, names = loadNameList()): boolean {
-  return names.has(nfcUpper(word))
+  let folded = foldedLists.get(names)
+  if (!folded) {
+    folded = new Set<string>()
+    for (const name of names) folded.add(nameKey(name))
+    foldedLists.set(names, folded)
+  }
+  return folded.has(nameKey(word))
 }
 
 /** `lang WORD # reason`. An entry whose word is not on the name list is stale. */

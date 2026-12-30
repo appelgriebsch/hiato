@@ -34,13 +34,13 @@ import {
   type PackLang,
   type WordPack,
 } from '../src/packs/schema'
-import { spoilerContains } from '../src/packs/spoilers'
-import { isDeniedGlossToken, letterTokens, loadDenylist, nfcUpper } from './lemma-denylist'
-import { loadNameList, onNameList } from './lemma-names'
+import { letterTokens, nfcUpper } from './lemma-denylist'
 import { GATE_VERSION, isCurrentPass } from './example-gate'
-import { isStockName, stockNameInText } from './tatoeba-stock-names'
+import { sentenceAllowed, sentenceContentAllowed } from './example-sentence-rules'
 import { mistralChat, readMistralKey } from './mistral-chat'
 import { packPinEntry } from './pack-pin'
+
+export { aunAsiMismatch, sentenceAllowed } from './example-sentence-rules'
 
 const ROOT = path.join(import.meta.dir, '..')
 const PACKS = path.join(ROOT, 'public', 'packs')
@@ -152,53 +152,14 @@ export function lemmaExampleAction(
   return 'gate'
 }
 
-/**
- * Guards every candidate must pass (ADR 0048): whole-word lemma match, denylist
- * (profanity/slur) tokens, no capitalized person names, and no Tatoeba stock
- * persona names at any position (#247 reopen, #279). A capitalised stock-name
- * token is rejected even when it is the lemma, except in German, where the
- * lemma's own spelling stays allowed. A lowercase use stays allowed.
- * The lemma stays exempt from the denylist (isDeniedGlossToken skips it).
- */
-/** A gate-2 pass is reusable only while its sentence still clears the stock-name and AUN guards. */
+/** A gate-2 pass is reusable only while its sentence still clears the current content guards. */
 export function reuseCachedPass(
   entry: { verdict?: string; gate?: number; sentence?: string } | null | undefined,
   lang: string,
   word: string,
 ): boolean {
   const sentence = entry?.sentence ?? ''
-  return isCurrentPass(entry) && !stockNameInText(sentence, word, lang) && !aunAsiMismatch(sentence, word)
-}
-
-/**
- * Lemma AUN's gloss is todavía ("still"). Unaccented "aun" is the other word
- * ("even", including "aun así").
- */
-export function aunAsiMismatch(sentence: string, word: string): boolean {
-  return nfcUpper(word) === 'AUN' && /(?<![\p{L}])aun(?![\p{L}])/iu.test(sentence)
-}
-
-export function sentenceAllowed(sentence: string, lang: PackLang, word: string): boolean {
-  if (!spoilerContains(sentence, word)) return false
-  if (aunAsiMismatch(sentence, word)) return false
-  if (stockNameInText(sentence, word, lang)) return false
-  const DENY = loadDenylist()
-  const NAMES = loadNameList()
-  const re = /[\p{L}\p{M}]+/gu
-  let m: RegExpExecArray | null
-  let first = true
-  while ((m = re.exec(sentence)) !== null) {
-    const tok = m[0]!
-    if (isDeniedGlossToken(tok, lang, word, DENY)) return false
-    // A name-list token is a person name only when capitalized mid-sentence;
-    // the first word is capitalized by sentence case alone. A German stock-name
-    // lemma stays: nouns are capitalised, so "Die Mark…" would fail here.
-    const ownGermanStockLemma =
-      lang === 'de' && nfcUpper(tok) === nfcUpper(word) && isStockName(tok)
-    if (!ownGermanStockLemma && !first && /^\p{Lu}/u.test(tok) && onNameList(tok, NAMES)) return false
-    first = false
-  }
-  return true
+  return isCurrentPass(entry) && sentenceContentAllowed(sentence, lang as PackLang, word)
 }
 
 /**
