@@ -110,6 +110,7 @@ export function pickPracticeLemma(
   }
   const candidates = lemmasExcludingDaily(lemmas, dateKey, lang, cefr)
   if (candidates.length === 0) return null
-  const idx = ((seed % candidates.length) + candidates.length) % candidates.length
-  return candidates[idx]!
+  const normalizedSeed = Number.isFinite(seed) ? Math.trunc(seed) : 0
+  const idx = ((normalizedSeed % candidates.length) + candidates.length) % candidates.length
+  return candidates[idx] ?? null
 }

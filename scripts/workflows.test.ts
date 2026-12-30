@@ -601,7 +601,7 @@ describe('ci.yml', () => {
     expect(build).toContain('node scripts/node-check.mjs --exact')
     expect(build).toContain('bun run lint')
     expect(build).toContain('bun run licenses:check')
-    expect(build).toContain('bun audit --audit-level=high')
+    expect(build).toContain('bun audit\n')
     expect(build).not.toContain('bun audit --prod')
     expect(build).toContain('actionlint -shellcheck')
     expect(build).toContain('shellcheck scripts/*.sh')

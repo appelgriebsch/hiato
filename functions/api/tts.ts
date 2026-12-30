@@ -35,6 +35,7 @@ const TTS_MODEL = 'voxtral-mini-tts-3-1'
 const UPSTREAM_TIMEOUT_MS = 15_000
 
 const LEMMA_MAX = 20
+const REQUEST_BODY_MAX_BYTES = 4096
 const LETTERS_ONLY = /^[\p{L}\p{M}]+$/u
 const PACK_LANGS = new Set(['en', 'de', 'es', 'pt', 'fr', 'it'])
 
@@ -202,6 +203,40 @@ function jsonError(status: number, error: string, extraHeaders?: Record<string, 
   )
 }
 
+class RequestBodyTooLarge extends Error {}
+
+async function readRequestJson(request: Request): Promise<unknown> {
+  const contentLength = request.headers.get('content-length')
+  if (contentLength !== null && Number(contentLength) > REQUEST_BODY_MAX_BYTES) {
+    throw new RequestBodyTooLarge()
+  }
+  if (!request.body) return request.json()
+  const reader = request.body.getReader()
+  const chunks: Uint8Array[] = []
+  let total = 0
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      total += value.byteLength
+      if (total > REQUEST_BODY_MAX_BYTES) {
+        await reader.cancel().catch(() => {})
+        throw new RequestBodyTooLarge()
+      }
+      chunks.push(value)
+    }
+  } finally {
+    reader.releaseLock()
+  }
+  const bytes = new Uint8Array(total)
+  let offset = 0
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  return JSON.parse(new TextDecoder().decode(bytes))
+}
+
 function parseBody(body: unknown): { lemma: string; lang: PackLang } | null {
   if (!body || typeof body !== 'object') return null
   const rec = body as TtsBody
@@ -228,8 +263,11 @@ export async function onRequestPost(context: {
 
   let rawBody: unknown
   try {
-    rawBody = await context.request.json()
-  } catch {
+    rawBody = await readRequestJson(context.request)
+  } catch (error) {
+    if (error instanceof RequestBodyTooLarge) {
+      return jsonError(413, 'payload_too_large')
+    }
     return jsonError(400, 'bad_request')
   }
   const parsed = parseBody(rawBody)

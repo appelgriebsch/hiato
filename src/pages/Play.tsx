@@ -65,7 +65,7 @@ function parseMode(raw: string | null): PlayMode {
 function parseSeed(raw: string | null): number {
   if (raw == null || raw === '') return 0
   const n = Number(raw)
-  return Number.isFinite(n) ? n : 0
+  return Number.isFinite(n) ? Math.trunc(n) : 0
 }
 
 function modeBadgeLabel(mode: PlayMode, t: TFn): string {

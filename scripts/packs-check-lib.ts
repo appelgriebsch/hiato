@@ -26,7 +26,8 @@ import { isDeniedGlossToken, isDeniedLemma, isDeniedTextToken, letterTokens, loa
 import { isReintroduceDenied, loadReintroduceDeny } from './lemma-reintroduce'
 import { listedNameRejected, loadNameList, onNameList } from './lemma-names'
 import { GATE_VERSION, isCurrentPass } from './example-gate'
-import { aunAsiMismatch, exampleSkipped } from './example-sentences'
+import { exampleSkipped } from './example-sentences'
+import { aunAsiMismatch, capitalizedNameRejected, sentenceContentAllowed } from './example-sentence-rules'
 import { stockNameInText } from './tatoeba-stock-names'
 import { isFrPersonGloss, isItNameOrPlaceGloss, isNameOrPlaceGloss, isPersonNameGloss } from './name-gloss'
 import { isTemplateGloss, isWrongLanguageGloss, TEMPLATE_GLOSS_RE } from './gloss-quality'
@@ -318,6 +319,12 @@ export function checkExampleGate(
       )
       continue
     }
+    if (!sentenceContentAllowed(L.example, pack.lang, L.word)) {
+      errors.push(
+        `${rel}: example for "${L.word}" fails current denylist or person name rules — "${L.example}"`,
+      )
+      continue
+    }
     const entry = gate[exampleGateKey(rel, L.word)]
     if (!entry) {
       errors.push(
@@ -528,6 +535,13 @@ export function validatePack(raw: unknown, file: string): WordPack {
         if (!raw.trim()) {
           throw new Error(`${file}: lemmas[${i}].synonyms[${j}] is blank — omit empty chips (#426)`)
         }
+        for (const tok of letterTokens(raw)) {
+          if (capitalizedNameRejected(o.lang as PackLang, tok)) {
+            throw new Error(
+              `${file}: lemmas[${i}] synonyms[${j}] person-name list — "${raw}"`,
+            )
+          }
+        }
         // #362 / #366: every pack language is chip-gated — every chip token
         // must be a word of the pack language (Hunspell).
         const reason = invalidSynonymChipReason(
@@ -706,6 +720,11 @@ export function validatePack(raw: unknown, file: string): WordPack {
           if (isDeniedTextToken(tok, o.lang as string, word, DENY)) {
             throw new Error(
               `${file}: lemmas[${i}] denylist — family[${j}] token "${tok}" — "${raw}"`,
+            )
+          }
+          if (capitalizedNameRejected(o.lang as PackLang, tok)) {
+            throw new Error(
+              `${file}: lemmas[${i}] family[${j}] person-name list — "${raw}"`,
             )
           }
         }

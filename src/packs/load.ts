@@ -9,6 +9,7 @@ import {
 } from './schema'
 
 const memory = new Map<string, WordPack>()
+const PACK_FETCH_TIMEOUT_MS = 3000
 
 export function localPackCacheKey(lang: PackLang, cefr: PackCefr): string {
   return `hiato:pack:${lang}:${cefr}`
@@ -18,7 +19,7 @@ function readLocal(lang: PackLang, cefr: PackCefr): WordPack | null {
   try {
     const raw = localStorage.getItem(localPackCacheKey(lang, cefr))
     if (!raw) return null
-    const pack = assertPack(JSON.parse(raw))
+    const pack = assertPack(JSON.parse(raw), { lang, cefr })
     return pack
   } catch {
     // corrupt or unversioned cache — discard
@@ -77,13 +78,19 @@ function assertLemma(raw: unknown): PackLemma {
   return raw as PackLemma
 }
 
-function assertPack(raw: unknown): WordPack {
+function assertPack(
+  raw: unknown,
+  expected?: { lang: PackLang; cefr: PackCefr },
+): WordPack {
   if (!raw || typeof raw !== 'object') throw new Error('invalid pack')
   const o = raw as WordPack
   if (typeof o.version !== 'number' || !Number.isFinite(o.version)) {
     throw new Error('pack missing version')
   }
   if (!isPackLang(o.lang) || !isPackCefr(o.cefr)) throw new Error('bad lang/cefr')
+  if (expected && (o.lang !== expected.lang || o.cefr !== expected.cefr)) {
+    throw new Error('pack lang/cefr does not match the request')
+  }
   if (!Array.isArray(o.lemmas) || o.lemmas.length === 0) {
     throw new Error('empty lemmas')
   }
@@ -94,9 +101,11 @@ function assertPack(raw: unknown): WordPack {
 }
 
 async function fetchPack(lang: PackLang, cefr: PackCefr): Promise<WordPack> {
-  const res = await fetch(packUrl(lang, cefr))
+  const res = await fetch(packUrl(lang, cefr), {
+    signal: AbortSignal.timeout(PACK_FETCH_TIMEOUT_MS),
+  })
   if (!res.ok) throw new Error(`pack fetch ${res.status}`)
-  return assertPack(await res.json())
+  return assertPack(await res.json(), { lang, cefr })
 }
 
 /** Fetch pack JSON, cache in memory + localStorage (ADR 0006). */
@@ -125,8 +134,8 @@ export async function loadPack(
       memory.set(key, pack)
       writeLocal(pack)
       return pack
-    } catch {
-      // fall through to cache / hard fail
+    } catch (error) {
+      if (!cached) throw error
     }
   }
 
@@ -177,7 +186,7 @@ export function isPackCachedLocally(lang: PackLang, cefr: PackCefr): boolean {
   try {
     const raw = localStorage.getItem(localPackCacheKey(lang, cefr))
     if (!raw) return false
-    assertPack(JSON.parse(raw))
+    assertPack(JSON.parse(raw), { lang, cefr })
     return true
   } catch {
     // Corrupt / unversioned JSON — discard poison key (mirror readLocal).
