@@ -120,3 +120,15 @@ consistent daily caps: 200 req/day per IP and 10,000 req/day global. The Cache
 API burst layer (30 req/min/IP) remains as Layer 1. See ADR 0072 for the full
 decision record and `docs/research/tts-rate-limit-do-migration/research.md` for
 primary-source citations.
+
+## Amendment (2026-12-30) — Serialized playback and iOS retry
+
+- Identical in-flight Cloud speech calls share one promise. Calls for different
+  lemmas serialize, so repeated taps do not create duplicate requests and
+  different words do not overlap.
+- Outside iOS, the silent one-tap fallback to the On-device voice is unchanged.
+  On iOS, a failed Cloud speech attempt shows a localized instruction to tap
+  again. The next tap calls `speakLemma` synchronously inside the click gesture
+  and uses the On-device voice. This supersedes silent one-tap fallback on iOS
+  only, because an awaited cloud failure cannot preserve that gesture.
+- Physical iPhone verification remains required before Promote.

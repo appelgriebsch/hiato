@@ -18,8 +18,9 @@ import type { PackLang } from '../../src/packs/schema'
  * is unavailable, so a cache outage does not disable rate limiting entirely.
  * Old bare-number cache entries are read as { count: N, resetAt: now + 60s }.
  *
- * The rate limit is checked before body parsing, so invalid requests also
- * consume budget. Requests without a cf-connecting-ip header are rejected.
+ * The burst limit is checked before body parsing, so invalid requests also
+ * consume burst budget. The 24-hour caps use one atomic Durable Object call
+ * after validation. Requests without a cf-connecting-ip header are rejected.
  *
  * The letters-only lemma rule ([\p{L}\p{M}]+) also blocks Voxtral markup
  * injection ([pause], [pace=slow]) — brackets and digits are rejected.
