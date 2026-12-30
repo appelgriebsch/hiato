@@ -24,7 +24,7 @@ import {
 import { spoilerContains } from '../src/packs/spoilers'
 import { isDeniedGlossToken, isDeniedLemma, isDeniedTextToken, letterTokens, loadDenylist, nfcUpper, spellingKey } from './lemma-denylist'
 import { isReintroduceDenied, loadReintroduceDeny } from './lemma-reintroduce'
-import { loadNameList, onNameList } from './lemma-names'
+import { listedNameRejected, loadNameList, onNameList } from './lemma-names'
 import { GATE_VERSION, isCurrentPass } from './example-gate'
 import { exampleSkipped } from './example-sentences'
 import { aunAsiMismatch, capitalizedNameRejected, sentenceContentAllowed } from './example-sentence-rules'
@@ -599,7 +599,7 @@ export function validatePack(raw: unknown, file: string): WordPack {
     }
     // #366: a name-list lemma fails whatever the gloss says, unless the
     // homograph allowlist records a common-word reading for this language.
-    if (capitalizedNameRejected(o.lang as PackLang, word)) {
+    if (listedNameRejected(o.lang as string, word, NAMES)) {
       throw new Error(`${file}: lemmas[${i}] person-name list — "${word}"`)
     }
     if (
