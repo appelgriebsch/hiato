@@ -21,11 +21,6 @@ import type { PackLang } from '../../src/packs/schema'
  * The rate limit is checked before body parsing, so invalid requests also
  * consume budget. Requests without a cf-connecting-ip header are rejected.
  *
- * Cloudflare Pages Functions cannot export Durable Object classes (the Pages
- * bundler strips non-route exports), so a DO-based daily cap is not possible
- * on Pages. Cost control relies on the opt-in nature of the feature and
- * monitoring the Mistral usage dashboard. See ADR 0071 for the tradeoff.
- *
  * The letters-only lemma rule ([\p{L}\p{M}]+) also blocks Voxtral markup
  * injection ([pause], [pace=slow]) — brackets and digits are rejected.
  */
@@ -50,10 +45,23 @@ const VOICE_BY_LANG: Record<PackLang, string> = {
 
 const RATE_LIMIT = 30
 const WINDOW_SECONDS = 60
+const DAILY_IP_LIMIT = 200
+const DAILY_WINDOW_SECONDS = 86_400
+const BUDGET_DO_NAME = 'tts-budget'
 const SWEEP_THRESHOLD = 1000
+
+type TtsBudgetStub = {
+  checkAndIncrement: (key: string, limit: number, windowSeconds: number) => Promise<boolean>
+}
+
+type TtsBudgetNamespace = {
+  idFromName: (name: string) => unknown
+  get: (id: unknown) => TtsBudgetStub
+}
 
 type TtsEnv = {
   MISTRAL_API_KEY?: string
+  TTS_BUDGET?: TtsBudgetNamespace
 }
 
 type TtsBody = {
@@ -196,6 +204,17 @@ async function checkRateLimitInner(ip: string): Promise<boolean> {
   }
 }
 
+async function checkDailyCap(env: TtsEnv, key: string, limit: number): Promise<boolean> {
+  const binding = env.TTS_BUDGET
+  if (!binding) return true
+  try {
+    const stub = binding.get(binding.idFromName(BUDGET_DO_NAME))
+    return await stub.checkAndIncrement(key, limit, DAILY_WINDOW_SECONDS)
+  } catch {
+    return true
+  }
+}
+
 function jsonError(status: number, error: string, extraHeaders?: Record<string, string>): Response {
   return withSecurityHeaders(
     Response.json({ ok: false, error }, { status }),
@@ -259,6 +278,9 @@ export async function onRequestPost(context: {
   // Rate limit before body parsing so invalid requests also consume budget.
   if (!(await checkRateLimit(ip))) {
     return jsonError(429, 'rate_limited', { 'retry-after': String(WINDOW_SECONDS) })
+  }
+  if (!(await checkDailyCap(env, `ip:${ip}`, DAILY_IP_LIMIT))) {
+    return jsonError(429, 'rate_limited', { 'retry-after': String(DAILY_WINDOW_SECONDS) })
   }
 
   let rawBody: unknown

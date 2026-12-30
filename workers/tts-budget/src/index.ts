@@ -1,0 +1,41 @@
+import { DurableObject } from 'cloudflare:workers'
+
+type CounterRow = {
+  count: number
+  reset_at: number
+}
+
+export class TtsBudget extends DurableObject {
+  async checkAndIncrement(key: string, limit: number, windowSeconds: number): Promise<boolean> {
+    const sql = this.ctx.storage.sql
+    sql.exec(`
+      CREATE TABLE IF NOT EXISTS counters (
+        key TEXT PRIMARY KEY,
+        count INTEGER NOT NULL,
+        reset_at INTEGER NOT NULL
+      )
+    `)
+    const now = Date.now()
+    const row = sql.exec(
+      'SELECT count, reset_at FROM counters WHERE key = ?',
+      key,
+    ).toArray()[0] as CounterRow | undefined
+
+    if (row && now < row.reset_at) {
+      if (row.count >= limit) return false
+      sql.exec('UPDATE counters SET count = count + 1 WHERE key = ?', key)
+      return true
+    }
+
+    if (limit < 1) return false
+    sql.exec(
+      `INSERT INTO counters (key, count, reset_at) VALUES (?, 1, ?)
+       ON CONFLICT(key) DO UPDATE SET
+         count = excluded.count,
+         reset_at = excluded.reset_at`,
+      key,
+      now + windowSeconds * 1000,
+    )
+    return true
+  }
+}

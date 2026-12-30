@@ -7,8 +7,40 @@ const originalCaches = (globalThis as { caches?: unknown }).caches
 const MP3_BYTES = new Uint8Array([0xff, 0xfb, 0x90, 0x00])
 const MP3_BASE64 = btoa(String.fromCharCode(...MP3_BYTES))
 
+type BudgetCall = {
+  key: string
+  limit: number
+  windowSeconds: number
+}
+
+type BudgetChecker = (call: BudgetCall) => Promise<boolean>
+
 type StubEnv = {
   MISTRAL_API_KEY?: string
+  TTS_BUDGET?: {
+    idFromName: (name: string) => unknown
+    get: (id: unknown) => {
+      checkAndIncrement: (key: string, limit: number, windowSeconds: number) => Promise<boolean>
+    }
+  }
+}
+
+function makeBudgetEnv(check: BudgetChecker) {
+  const calls: BudgetCall[] = []
+  const env: StubEnv = {
+    MISTRAL_API_KEY: 'test-key',
+    TTS_BUDGET: {
+      idFromName: (name) => name,
+      get: () => ({
+        checkAndIncrement: async (key, limit, windowSeconds) => {
+          const call = { key, limit, windowSeconds }
+          calls.push(call)
+          return check(call)
+        },
+      }),
+    },
+  }
+  return { calls, env }
 }
 
 function makeContext(
@@ -530,6 +562,38 @@ describe('POST /api/tts fixed-window TTL', () => {
     // Next request should be blocked (count is now 30).
     const res2 = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, ip))
     expect(res2.status).toBe(429)
+  })
+})
+
+describe('POST /api/tts daily per-IP rate limiting', () => {
+  test('enforces the 200 request daily cap after the burst check', async () => {
+    const upstream = stubUpstream(200, { audio_data: MP3_BASE64 })
+    const { calls, env } = makeBudgetEnv(async () => false)
+    const res = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, env))
+    expect(res.status).toBe(429)
+    expect(res.headers.get('retry-after')).toBe('86400')
+    expect(calls).toEqual([
+      { key: 'ip:203.0.113.7', limit: 200, windowSeconds: 86400 },
+    ])
+    expect(upstream.length).toBe(0)
+  })
+
+  test('skips the daily cap when the binding is absent', async () => {
+    const upstream = stubUpstream(200, { audio_data: MP3_BASE64 })
+    const res = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }))
+    expect(res.status).toBe(200)
+    expect(upstream.length).toBe(1)
+  })
+
+  test('fails open when the Durable Object call fails', async () => {
+    const upstream = stubUpstream(200, { audio_data: MP3_BASE64 })
+    const { calls, env } = makeBudgetEnv(async () => {
+      throw new Error('Durable Object unavailable')
+    })
+    const res = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, env))
+    expect(res.status).toBe(200)
+    expect(calls.length).toBe(1)
+    expect(upstream.length).toBe(1)
   })
 })
 
