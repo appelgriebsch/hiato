@@ -110,6 +110,13 @@ describe('TtsBudget', () => {
     expect(newRows).toHaveLength(1)
   })
 
+  test('rejects non-positive limit or windowSeconds', async () => {
+    expect(await budget.checkAndIncrement('ip:one', 0, 60)).toBe(false)
+    expect(await budget.checkAndIncrement('ip:one', -1, 60)).toBe(false)
+    expect(await budget.checkAndIncrement('ip:one', 1, 0)).toBe(false)
+    expect(await budget.checkAndIncrement('ip:one', 1, -1)).toBe(false)
+  })
+
   test('does not sweep rows still within their grace window', async () => {
     // now = 1_000_000. Create a row.
     expect(await budget.checkAndIncrement('ip:recent', 100, 60)).toBe(true)

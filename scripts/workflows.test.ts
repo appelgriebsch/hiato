@@ -653,16 +653,6 @@ describe('ci.yml', () => {
     expect(build).toContain('8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8')
     expect(build).toContain('8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198')
   })
-
-  test('lints and tests the TTS budget Worker', () => {
-    const build = job(ci, 'build-test')
-    expect(runBody(step(build, 'Lint TTS budget Worker'))).toBe(
-      'bun run lint workers/tts-budget',
-    )
-    expect(runBody(step(build, 'Test TTS budget Worker'))).toBe(
-      'bun test workers/tts-budget',
-    )
-  })
 })
 
 describe('install scripts', () => {

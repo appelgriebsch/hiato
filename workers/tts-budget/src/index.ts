@@ -6,15 +6,21 @@ type CounterRow = {
 }
 
 export class TtsBudget extends DurableObject {
+  private tableReady = false
+
   async checkAndIncrement(key: string, limit: number, windowSeconds: number): Promise<boolean> {
+    if (limit < 1 || windowSeconds < 1) return false
     const sql = this.ctx.storage.sql
-    sql.exec(`
-      CREATE TABLE IF NOT EXISTS counters (
-        key TEXT PRIMARY KEY,
-        count INTEGER NOT NULL,
-        reset_at INTEGER NOT NULL
-      )
-    `)
+    if (!this.tableReady) {
+      sql.exec(`
+        CREATE TABLE IF NOT EXISTS counters (
+          key TEXT PRIMARY KEY,
+          count INTEGER NOT NULL,
+          reset_at INTEGER NOT NULL
+        )
+      `)
+      this.tableReady = true
+    }
     const now = Date.now()
     const row = sql.exec(
       'SELECT count, reset_at FROM counters WHERE key = ?',
@@ -27,7 +33,6 @@ export class TtsBudget extends DurableObject {
       return true
     }
 
-    if (limit < 1) return false
     // Sweep rows expired more than one full window ago so one-time visitor
     // IPs do not accumulate indefinitely. Runs only on the insert path
     // (new key or window reset), not on every increment.
