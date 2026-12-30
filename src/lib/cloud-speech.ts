@@ -82,15 +82,19 @@ function setPlaybackAudioSession(): void {
  * speakGeneration pattern in speech.ts).
  */
 let cloudGeneration = 0
+let cloudTail: Promise<boolean> = Promise.resolve(false)
+let activeKey: string | null = null
+let activePromise: Promise<boolean> | null = null
 
-export async function speakLemmaCloud(
+async function performCloudSpeech(
   lemma: string,
   lang: PackLang,
+  generation: number,
 ): Promise<boolean> {
-  const generation = ++cloudGeneration
   const emitIfCurrent = (on: boolean) => {
     if (generation === cloudGeneration) emitActivity(on)
   }
+  if (generation !== cloudGeneration) return false
   emitIfCurrent(true)
   try {
     const res = await fetch('/api/tts', {
@@ -125,4 +129,24 @@ export async function speakLemmaCloud(
     emitIfCurrent(false)
     return false
   }
+}
+
+export function speakLemmaCloud(lemma: string, lang: PackLang): Promise<boolean> {
+  const key = JSON.stringify([lemma, lang])
+  if (activePromise && activeKey === key) return activePromise
+  const generation = ++cloudGeneration
+  const promise = cloudTail.then(
+    () => performCloudSpeech(lemma, lang, generation),
+    () => performCloudSpeech(lemma, lang, generation),
+  )
+  cloudTail = promise
+  activeKey = key
+  activePromise = promise
+  const clean = () => {
+    if (activePromise !== promise) return
+    activePromise = null
+    activeKey = null
+  }
+  void promise.then(clean, clean)
+  return promise
 }

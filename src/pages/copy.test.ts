@@ -1079,6 +1079,11 @@ describe('Hear the word EndCard Web Speech (gh-113 / ADR 0037)', () => {
     expect(speakEffect).toContain("'failed'")
     expect(teach).toContain("t('teach.speakFailed')")
     expect(UI_COPY.en['teach.speakFailed']).toBe('Could not play the word.')
+    expect(teach).toContain('isLocalFallbackPending(word, lang)')
+    expect(teach).toContain("t('teach.speakRetryLocal')")
+    expect(UI_COPY.en['teach.speakRetryLocal']).toBe(
+      'Cloud speech failed. Tap again to use the on-device voice.',
+    )
     // Registered, not invoked, when the effect runs.
     expect(speakEffect).not.toContain('onClick()')
 

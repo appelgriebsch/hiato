@@ -266,6 +266,7 @@ export const en = {
   'teach.theWordWas': 'The word was',
   'teach.playing': 'Playing',
   'teach.speakFailed': 'Could not play the word.',
+  'teach.speakRetryLocal': 'Cloud speech failed. Tap again to use the on-device voice.',
   'teach.muteHelp': 'If you hear nothing, the phone’s mute switch (Ring/Silent) mutes spoken words.',
   'teach.synonyms': 'Synonyms',
   'teach.wordFamily': 'Word family',

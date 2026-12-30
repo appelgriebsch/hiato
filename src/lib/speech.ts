@@ -55,6 +55,7 @@ export type SpeakLemmaOptions = {
   createUtterance?: (text: string) => SpeechUtteranceLike
   /** Fires when this utterance ends or errors and this call is still current. */
   onDone?: () => void
+  detectIOS?: () => boolean
 }
 
 /**
@@ -73,6 +74,22 @@ export const SPEECH_LANG_PREFIX: Record<PackLang, string> = {
 /** Normalize voice.lang for prefix compare (underscores → hyphens). */
 export function normalizeVoiceLang(voiceLang: string): string {
   return voiceLang.trim().toLowerCase().replace(/_/g, '-')
+}
+
+export function isIOSPlatform(nav?: {
+  userAgent?: string
+  platform?: string
+  maxTouchPoints?: number
+}): boolean {
+  const current = nav ?? (typeof navigator === 'undefined' ? undefined : navigator)
+  if (!current) return false
+  const userAgent = current.userAgent ?? ''
+  const platform = current.platform ?? ''
+  return (
+    /iPad|iPhone|iPod/.test(userAgent) ||
+    /iPad|iPhone|iPod/.test(platform) ||
+    (platform === 'MacIntel' && (current.maxTouchPoints ?? 0) > 1)
+  )
 }
 
 /**
@@ -99,6 +116,11 @@ const PACK_DEFAULT_UTTERANCE_LANG: Record<PackLang, string> = {
  * that is already an empty cache.
  */
 let cachedVoices: readonly SpeechVoiceLike[] = []
+let localFallback: { lemma: string; lang: PackLang } | null = null
+
+export function isLocalFallbackPending(lemma: string, lang: PackLang): boolean {
+  return localFallback?.lemma === lemma && localFallback.lang === lang
+}
 
 /**
  * Drop the voice-list cache and the page-session prime/unlock hooks.
@@ -106,6 +128,7 @@ let cachedVoices: readonly SpeechVoiceLike[] = []
  */
 export function clearCachedSpeechVoices(): void {
   cachedVoices = []
+  localFallback = null
   speechGestureUnlocked = false
   if (voicesChangedUnsub) {
     const unsub = voicesChangedUnsub
@@ -657,19 +680,31 @@ export function subscribeSpeechAvailability(
 }
 
 /**
- * Speak the lemma via cloud TTS when the user opted in, falling back to
- * on-device speechSynthesis on any failure (ADR 0071, #458). The cloud path
- * is tried first; a false from speakLemmaCloud silently falls through to
- * speakLemma. Existing speakLemma is unchanged.
+ * Speak the lemma via cloud TTS when the user opted in. Other platforms fall
+ * back to on-device speechSynthesis on failure. iOS arms that fallback for the
+ * next tap so speakLemma still runs inside the click gesture (ADR 0071).
  */
 export async function speakLemmaAuto(
   lemma: string,
   packLang: PackLang,
   opts: SpeakLemmaOptions = {},
 ): Promise<boolean> {
+  const ios = opts.detectIOS?.() ?? isIOSPlatform()
+  if (ios && isLocalFallbackPending(lemma, packLang)) {
+    localFallback = null
+    return speakLemma(lemma, packLang, opts)
+  }
   if (getCloudSpeechOn()) {
     const ok = await speakLemmaCloud(lemma, packLang)
-    if (ok) return true
+    if (ok) {
+      localFallback = null
+      return true
+    }
+    if (ios) {
+      localFallback = { lemma, lang: packLang }
+      return false
+    }
   }
+  localFallback = null
   return speakLemma(lemma, packLang, opts)
 }

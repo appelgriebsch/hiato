@@ -265,6 +265,7 @@ export const de = {
   'teach.theWordWas': 'Das Wort war',
   'teach.playing': 'Wird wiedergegeben',
   'teach.speakFailed': 'Das Wort konnte nicht wiedergegeben werden.',
+  'teach.speakRetryLocal': 'Cloud-Sprachausgabe fehlgeschlagen. Tippe erneut, um die Geräte-Stimme zu verwenden.',
   'teach.muteHelp': 'Wenn du nichts hörst: Der Stummschalter des Telefons (Ring/Silent) dämpft gesprochene Wörter.',
   'teach.synonyms': 'Synonyme',
   'teach.wordFamily': 'Wortfamilie',

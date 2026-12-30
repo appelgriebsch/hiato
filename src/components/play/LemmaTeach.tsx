@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { PixelIcon } from '@/components/PixelIcon'
 import { useT } from '@/i18n/use-ui-locale'
-import { speakLemmaAuto, subscribeSpeakActivity } from '@/lib/speech'
+import { isLocalFallbackPending, speakLemmaAuto, subscribeSpeakActivity } from '@/lib/speech'
 import { posLabel, speakLemmaAriaLabel } from '@/packs/labels'
 import { FAMILY_MAX, type PackLang, type PackPos } from '@/packs/schema'
 
@@ -46,7 +46,7 @@ export function LemmaTeach({
     .slice(0, FAMILY_MAX)
   const speakBtnRef = useRef<HTMLButtonElement>(null)
   const [speaking, setSpeaking] = useState(false)
-  const [speakNote, setSpeakNote] = useState<'idle' | 'playing' | 'failed'>('idle')
+  const [speakNote, setSpeakNote] = useState<'idle' | 'playing' | 'failed' | 'retry-local'>('idle')
 
   useEffect(() => {
     if (!showSpeak) {
@@ -64,6 +64,7 @@ export function LemmaTeach({
   }, [showSpeak])
 
   useEffect(() => {
+    setSpeakNote('idle')
     const btn = speakBtnRef.current
     if (!btn) return
     // WebKit on iOS drops speechSynthesis.speak() unless the call is
@@ -74,6 +75,10 @@ export function LemmaTeach({
     const onClick = () => {
       void speakLemmaAuto(word, lang).then((ok) => {
         if (ok) return
+        if (isLocalFallbackPending(word, lang)) {
+          setSpeakNote('retry-local')
+          return
+        }
         setSpeakNote((note) => (note === 'playing' ? note : 'failed'))
       })
     }
@@ -165,6 +170,11 @@ export function LemmaTeach({
       {speakNote === 'playing' ? (
         <p role="status" className="mt-1.5 text-xs text-ink-muted">
           {t('teach.playing')}
+        </p>
+      ) : null}
+      {speakNote === 'retry-local' ? (
+        <p role="status" className="mt-1.5 text-xs text-ink-muted">
+          {t('teach.speakRetryLocal')}
         </p>
       ) : null}
       {speakNote === 'failed' ? (

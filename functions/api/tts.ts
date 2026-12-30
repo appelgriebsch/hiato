@@ -18,8 +18,9 @@ import type { PackLang } from '../../src/packs/schema'
  * is unavailable, so a cache outage does not disable rate limiting entirely.
  * Old bare-number cache entries are read as { count: N, resetAt: now + 60s }.
  *
- * The rate limit is checked before body parsing, so invalid requests also
- * consume budget. Requests without a cf-connecting-ip header are rejected.
+ * The burst limit is checked before body parsing, so invalid requests also
+ * consume burst budget. The 24-hour caps use one atomic Durable Object call
+ * after validation. Requests without a cf-connecting-ip header are rejected.
  *
  * The letters-only lemma rule ([\p{L}\p{M}]+) also blocks Voxtral markup
  * injection ([pause], [pace=slow]) — brackets and digits are rejected.
@@ -51,8 +52,16 @@ const DAILY_WINDOW_SECONDS = 86_400
 const BUDGET_DO_NAME = 'tts-budget'
 const SWEEP_THRESHOLD = 1000
 
+type TtsBudgetPair = {
+  ipKey: string
+  ipLimit: number
+  globalKey: string
+  globalLimit: number
+  windowSeconds: number
+}
+
 type TtsBudgetStub = {
-  checkAndIncrement: (key: string, limit: number, windowSeconds: number) => Promise<boolean>
+  checkAndIncrementPair: (request: TtsBudgetPair) => Promise<boolean>
 }
 
 type TtsBudgetNamespace = {
@@ -205,12 +214,18 @@ async function checkRateLimitInner(ip: string): Promise<boolean> {
   }
 }
 
-async function checkDailyCap(env: TtsEnv, key: string, limit: number): Promise<boolean> {
+async function checkDailyCaps(env: TtsEnv, ip: string): Promise<boolean> {
   const binding = env.TTS_BUDGET
   if (!binding) return true
   try {
     const stub = binding.get(binding.idFromName(BUDGET_DO_NAME))
-    return await stub.checkAndIncrement(key, limit, DAILY_WINDOW_SECONDS)
+    return await stub.checkAndIncrementPair({
+      ipKey: `ip:${ip}`,
+      ipLimit: DAILY_IP_LIMIT,
+      globalKey: 'global',
+      globalLimit: DAILY_GLOBAL_LIMIT,
+      windowSeconds: DAILY_WINDOW_SECONDS,
+    })
   } catch {
     // ponytail: fail-open on DO errors — daily caps are bypassed when the DO is
     // unreachable; only the burst layer (30 req/min/IP) still applies. Upgrade
@@ -280,15 +295,9 @@ export async function onRequestPost(context: {
   const ip = context.request.headers.get('cf-connecting-ip')
   if (!ip) return jsonError(400, 'bad_request')
 
-  // Rate limit before body parsing so invalid requests also consume budget.
+  // Burst rate limit before body parsing so invalid requests also consume burst budget.
   if (!(await checkRateLimit(ip))) {
     return jsonError(429, 'rate_limited', { 'retry-after': String(WINDOW_SECONDS) })
-  }
-  if (!(await checkDailyCap(env, `ip:${ip}`, DAILY_IP_LIMIT))) {
-    return jsonError(429, 'rate_limited', { 'retry-after': String(DAILY_WINDOW_SECONDS) })
-  }
-  if (!(await checkDailyCap(env, 'global', DAILY_GLOBAL_LIMIT))) {
-    return jsonError(429, 'rate_limited', { 'retry-after': String(DAILY_WINDOW_SECONDS) })
   }
 
   let rawBody: unknown
@@ -305,6 +314,10 @@ export async function onRequestPost(context: {
 
   const apiKey = env.MISTRAL_API_KEY
   if (!apiKey) return jsonError(502, 'upstream_error')
+
+  if (!(await checkDailyCaps(env, ip))) {
+    return jsonError(429, 'rate_limited', { 'retry-after': String(DAILY_WINDOW_SECONDS) })
+  }
 
   let upstream: Response
   try {

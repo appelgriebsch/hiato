@@ -77,3 +77,23 @@ the burst layer remains the primary protection.
   included request units/month on Workers Paid).
 - If response caching (postponed from the original review) is later introduced,
   the daily limits may be lowered since each allowed request costs less.
+
+## Amendment (2026-12-30) — Atomic rolling caps
+
+- The Pages Function validates the request body and API key before calling the
+  Durable Object. Invalid requests consume only the burst layer's budget. This
+  supersedes the earlier decision to count every request in the 24-hour caps.
+- One `checkAndIncrementPair` RPC evaluates the per-IP and global counters in a
+  single SQLite transaction. A rejection of either cap leaves both counters
+  unchanged, and an allowed request increments both together.
+- Counters now use rolling 24-hour windows and store one row per request in
+  `counter_events`, so a burst cannot double the cap at a fixed-window reset.
+  Indexes cover per-key reads and expired-event cleanup. Time-based cleanup
+  runs at least once per window; new-key cleanups do not postpone it. A
+  `migrated_at` marker is added lazily for existing databases. Legacy
+  fixed-window counts become timestamped events at migration time and remain
+  active for one full window.
+- The previous single-counter RPC remains available during the Worker-first
+  deployment. It uses the same rolling-event store as the new atomic pair RPC.
+- The deliberate fail-open behavior for a missing binding or Durable Object
+  error is unchanged.
