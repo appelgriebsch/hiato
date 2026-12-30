@@ -60,6 +60,8 @@ the burst layer remains the primary protection.
   corrected. Pages Functions can bind to DOs from a separate Worker.
 - A new Worker (`hiato-tts-budget`) must be deployed before the Pages Function
   changes take effect. CI deploys the Worker before Pages.
+- Staging uses `hiato-tts-budget-staging` through the preview binding. Production
+  uses `hiato-tts-budget`, so a Staging deploy does not change Production counters.
 - Daily caps are strongly consistent (DO single-threaded model per key),
   eliminating the cross-isolate race that exists with the Cache API burst layer.
 - The global daily cap (10,000/day) limits Mistral spend to ~$0.70/day even

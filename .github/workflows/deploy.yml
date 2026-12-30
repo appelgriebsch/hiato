@@ -183,6 +183,22 @@ jobs:
             *"$version"*) ;;
             *) echo "::error::wrangler $got does not contain $version"; exit 1 ;;
           esac
+      - name: Deploy TTS budget Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          tip=$(git rev-parse origin/main)
+          if [ "$SHA" != "$tip" ]; then
+            echo "Refusing TTS budget Worker deploy. $SHA is not origin/main $tip"
+            exit 1
+          fi
+          node node_modules/wrangler/bin/wrangler.js deploy \
+            --config workers/tts-budget/wrangler.toml \
+            --env staging
       - name: Publish preview branch staging
         id: deploy
         env:
@@ -411,6 +427,21 @@ jobs:
             *"$version"*) ;;
             *) echo "::error::wrangler $got does not contain $version"; exit 1 ;;
           esac
+      - name: Deploy TTS budget Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          tip=$(git rev-parse origin/main)
+          if [ "$SHA" != "$tip" ]; then
+            echo "Refusing TTS budget Worker deploy. $SHA is not origin/main $tip"
+            exit 1
+          fi
+          node node_modules/wrangler/bin/wrangler.js deploy \
+            --config workers/tts-budget/wrangler.toml
       - name: Publish production branch main
         id: deploy
         env:

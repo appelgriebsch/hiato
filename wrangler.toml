@@ -16,3 +16,8 @@ HIATO_STAGE = "staging"
 name = "TTS_BUDGET"
 class_name = "TtsBudget"
 script_name = "hiato-tts-budget"
+
+[[env.preview.durable_objects.bindings]]
+name = "TTS_BUDGET"
+class_name = "TtsBudget"
+script_name = "hiato-tts-budget-staging"

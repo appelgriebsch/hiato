@@ -42,6 +42,10 @@ jobs:
             git fetch --depth=1 --no-tags origin "$PACK_PIN_BASE"
             bun scripts/pack-pin.ts
           fi
+      - name: Lint TTS budget Worker
+        run: bun run lint workers/tts-budget
+      - name: Test TTS budget Worker
+        run: bun test workers/tts-budget
       - run: bun run lint
       - run: bun run licenses:check
       - run: bun audit
