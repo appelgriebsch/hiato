@@ -265,6 +265,7 @@ export const es = {
   'teach.theWordWas': 'La palabra era',
   'teach.playing': 'Reproduciendo',
   'teach.speakFailed': 'No se pudo reproducir la palabra.',
+  'teach.speakRetryLocal': 'La voz en la nube falló. Toca de nuevo para usar la voz del dispositivo.',
   'teach.muteHelp': 'Si no oyes nada, el interruptor de silencio del teléfono (Ring/Silent) silencia las palabras habladas.',
   'teach.synonyms': 'Sinónimos',
   'teach.wordFamily': 'Familia de palabras',

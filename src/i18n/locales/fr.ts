@@ -265,6 +265,7 @@ export const fr = {
   'teach.theWordWas': 'Le mot était',
   'teach.playing': 'Lecture en cours',
   'teach.speakFailed': 'Impossible de lire le mot.',
+  'teach.speakRetryLocal': 'Échec de la voix cloud. Touche à nouveau pour utiliser la voix de l’appareil.',
   'teach.muteHelp': 'Si tu n’entends rien, le curseur de sourdine du téléphone (Ring/Silent) coupe les mots parlés.',
   'teach.synonyms': 'Synonymes',
   'teach.wordFamily': 'Famille de mots',

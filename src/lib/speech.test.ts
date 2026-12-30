@@ -1717,4 +1717,59 @@ describe('speakLemmaAuto', () => {
       restoreAll()
     }
   })
+
+  test('iOS cloud failure arms a synchronous On-device voice fallback for the next tap', async () => {
+    try {
+      setCloudSpeechOn(true)
+      globalThis.fetch = (async () => {
+        throw new Error('offline')
+      }) as typeof fetch
+      const live = mockSynth([{ lang: 'en-US', localService: true }])
+      const options = {
+        getSynth: () => live.synth,
+        createUtterance: utter,
+        detectIOS: () => true,
+      }
+      const first = await speakLemmaAuto('hello', 'en', options)
+      expect(first).toBe(false)
+      expect(live.spoken).toHaveLength(0)
+      const speechModule = await import('./speech')
+      const isLocalFallbackPending = (
+        speechModule as unknown as {
+          isLocalFallbackPending: (lemma: string, lang: PackLang) => boolean
+        }
+      ).isLocalFallbackPending
+      expect(isLocalFallbackPending('hello', 'en')).toBe(true)
+
+      const second = speakLemmaAuto('hello', 'en', options)
+      expect(live.spoken).toHaveLength(1)
+      expect(isLocalFallbackPending('hello', 'en')).toBe(false)
+      expect(await second).toBe(true)
+      live.spoken[0]!.onend?.()
+    } finally {
+      restoreAll()
+    }
+  })
+
+  test('iOS detection includes iPhone and touch-enabled iPadOS', async () => {
+    const speechModule = await import('./speech')
+    const isIOSPlatform = (
+      speechModule as unknown as {
+        isIOSPlatform: (nav: {
+          userAgent: string
+          platform: string
+          maxTouchPoints: number
+        }) => boolean
+      }
+    ).isIOSPlatform
+    expect(
+      isIOSPlatform({ userAgent: 'Mozilla/5.0 (iPhone)', platform: 'iPhone', maxTouchPoints: 5 }),
+    ).toBe(true)
+    expect(
+      isIOSPlatform({ userAgent: 'Mozilla/5.0 (Macintosh)', platform: 'MacIntel', maxTouchPoints: 5 }),
+    ).toBe(true)
+    expect(
+      isIOSPlatform({ userAgent: 'Mozilla/5.0 (Windows)', platform: 'Win32', maxTouchPoints: 0 }),
+    ).toBe(false)
+  })
 })

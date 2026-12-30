@@ -104,7 +104,7 @@ describe('LemmaTeach screen-reader lang (#401)', () => {
   test('translated UI labels carry no lang="en"; target-language elements retain lang={lang}', async () => {
     const src = await Bun.file(new URL('./LemmaTeach.tsx', import.meta.url)).text()
     expect(src).not.toContain('lang="en"')
-    for (const key of ['teach.playing', 'teach.speakFailed', 'teach.muteHelp', 'teach.synonyms', 'teach.wordFamily']) {
+    for (const key of ['teach.playing', 'teach.speakFailed', 'teach.speakRetryLocal', 'teach.muteHelp', 'teach.synonyms', 'teach.wordFamily']) {
       expect(src).toContain(`t('${key}')`)
     }
     const html = renderToStaticMarkup(

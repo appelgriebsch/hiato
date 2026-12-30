@@ -308,17 +308,18 @@ describe('speakLemmaCloud', () => {
     })
 
     try {
-      // Start call A (slow, will fail later).
+      // Start call A and let its fetch begin before queueing call B.
       const promiseA = speakLemmaCloud('hello', 'en')
-      // Start call B (fast, succeeds and holds audio).
+      await new Promise((r) => setTimeout(r, 0))
       const promiseB = speakLemmaCloud('world', 'en')
-      // Let B's fetch resolve and audio start.
+      // B waits for A under the serialization guard.
       await new Promise((r) => setTimeout(r, 10))
-      // Now A's fetch fails — A is stale, must not emit activity(false).
+      // A fails before B starts. A is stale and must not emit activity(false).
       resolveA?.(new Response('error', { status: 500 }))
       await promiseA
-      // B is still the active call. The last activity event must be `true`
-      // (from B's fetch start), not `false` (from A's stale settle).
+      await new Promise((r) => setTimeout(r, 0))
+      // B is now playing. The last activity event must be `true` from B's
+      // fetch start, not `false` from A's stale settle.
       const lastEvent = events[events.length - 1]
       expect(lastEvent).toBe(true)
       // Clean up B: fire onended so its promise resolves.
@@ -327,5 +328,97 @@ describe('speakLemmaCloud', () => {
     } finally {
       unsub()
     }
+  })
+})
+
+describe('speakLemmaCloud concurrency', () => {
+  test('deduplicates repeated taps for the same lemma and language', async () => {
+    let fetchCalls = 0
+    globalThis.fetch = (async () => {
+      fetchCalls += 1
+      return new Response(new Uint8Array([1]), { status: 200 })
+    }) as typeof fetch
+    const instances: MockAudio[] = []
+    class MockAudio {
+      onended: (() => void) | null = null
+      onerror: (() => void) | null = null
+      constructor() {
+        instances.push(this)
+      }
+      play() {
+        return Promise.resolve()
+      }
+    }
+    Object.defineProperty(globalThis, 'Audio', {
+      configurable: true,
+      writable: true,
+      value: MockAudio,
+    })
+
+    const first = speakLemmaCloud('hello', 'en')
+    const second = speakLemmaCloud('hello', 'en')
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    for (const instance of instances) instance.onended?.()
+    await Promise.all([first, second])
+
+    expect(fetchCalls).toBe(1)
+    expect(instances).toHaveLength(1)
+  })
+
+  test('serializes different lemmas instead of overlapping playback', async () => {
+    const resolvers: ((response: Response) => void)[] = []
+    globalThis.fetch = (() =>
+      new Promise<Response>((resolve) => {
+        resolvers.push(resolve)
+      })) as typeof fetch
+    const instances: MockAudio[] = []
+    let active = 0
+    let maxActive = 0
+    class MockAudio {
+      onended: (() => void) | null = null
+      onerror: (() => void) | null = null
+      finished = false
+      constructor() {
+        instances.push(this)
+      }
+      play() {
+        active += 1
+        maxActive = Math.max(maxActive, active)
+        return Promise.resolve()
+      }
+      finish() {
+        if (this.finished) return
+        this.finished = true
+        active -= 1
+        this.onended?.()
+      }
+    }
+    Object.defineProperty(globalThis, 'Audio', {
+      configurable: true,
+      writable: true,
+      value: MockAudio,
+    })
+
+    const first = speakLemmaCloud('hello', 'en')
+    const second = speakLemmaCloud('world', 'en')
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    const initialFetchCalls = resolvers.length
+    for (const resolve of resolvers.splice(0)) {
+      resolve(new Response(new Uint8Array([1]), { status: 200 }))
+    }
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    const overlap = maxActive
+    instances[0]?.finish()
+    await first
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    for (const resolve of resolvers.splice(0)) {
+      resolve(new Response(new Uint8Array([1]), { status: 200 }))
+    }
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    for (const instance of instances) instance.finish()
+    await second
+
+    expect(initialFetchCalls).toBe(1)
+    expect(overlap).toBe(1)
   })
 })
