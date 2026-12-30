@@ -86,9 +86,12 @@ the burst layer remains the primary protection.
 - One `checkAndIncrementPair` RPC evaluates the per-IP and global counters in a
   single SQLite transaction. A rejection of either cap leaves both counters
   unchanged, and an allowed request increments both together.
-- Counters now use rolling 24-hour windows and store request timestamps, so a
-  burst cannot double the cap at a fixed-window reset. A nullable `timestamps`
-  column is added lazily for existing databases. Legacy fixed-window counts
-  remain active at their first read and are then rewritten in the new format.
+- Counters now use rolling 24-hour windows and store one row per request in
+  `counter_events`, so a burst cannot double the cap at a fixed-window reset.
+  Indexes cover per-key reads and expired-event cleanup. A `migrated_at` marker
+  is added lazily for existing databases. Legacy fixed-window counts become
+  timestamped events at migration time and remain active for one full window.
+- The previous single-counter RPC remains available during the Worker-first
+  deployment. It uses the same rolling-event store as the new atomic pair RPC.
 - The deliberate fail-open behavior for a missing binding or Durable Object
   error is unchanged.

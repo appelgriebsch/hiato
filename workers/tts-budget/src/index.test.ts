@@ -202,4 +202,17 @@ describe('TtsBudget atomic rolling caps', () => {
     expect(await check(request)).toBe(true)
     expect(await check(request)).toBe(false)
   })
+
+  test('single-counter RPC remains compatible during a Worker-first deploy', async () => {
+    const legacy = (key: string, limit: number, windowSeconds: number) =>
+      (
+        budget as unknown as {
+          checkAndIncrement: (key: string, limit: number, windowSeconds: number) => Promise<boolean>
+        }
+      ).checkAndIncrement(key, limit, windowSeconds)
+    expect(await legacy('ip:legacy', 1, 60)).toBe(true)
+    expect(await legacy('ip:legacy', 1, 60)).toBe(false)
+    now += 60_000
+    expect(await legacy('ip:legacy', 1, 60)).toBe(true)
+  })
 })

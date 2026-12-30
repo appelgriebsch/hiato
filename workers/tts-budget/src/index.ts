@@ -8,125 +8,153 @@ export type TtsBudgetPair = {
   windowSeconds: number
 }
 
-type CounterRow = {
+type CounterRequest = {
+  key: string
+  limit: number
+}
+
+type LegacyCounterRow = {
+  key: string
   count: number
   reset_at: number
-  timestamps: string | null
 }
 
 type CounterState = {
-  timestamps: number[]
+  count: number
   needsSweep: boolean
 }
 
 export class TtsBudget extends DurableObject {
   private tableReady = false
 
-  private prepare() {
-    const sql = this.ctx.storage.sql
+  private prepare(windowMs: number) {
     if (this.tableReady) return
+    const sql = this.ctx.storage.sql
     sql.exec(`
       CREATE TABLE IF NOT EXISTS counters (
         key TEXT PRIMARY KEY,
         count INTEGER NOT NULL,
         reset_at INTEGER NOT NULL,
-        timestamps TEXT
+        migrated_at INTEGER
       )
     `)
     try {
-      sql.exec('SELECT timestamps FROM counters LIMIT 0').toArray()
+      sql.exec('SELECT migrated_at FROM counters LIMIT 0').toArray()
     } catch {
-      sql.exec('ALTER TABLE counters ADD COLUMN timestamps TEXT')
+      sql.exec('ALTER TABLE counters ADD COLUMN migrated_at INTEGER')
     }
-    this.tableReady = true
-  }
-
-  private readCounter(key: string, now: number, windowMs: number, limit: number): CounterState {
-    const row = this.ctx.storage.sql.exec(
-      'SELECT count, reset_at, timestamps FROM counters WHERE key = ?',
-      key,
-    ).toArray()[0] as CounterRow | undefined
-    if (!row || now >= row.reset_at) return { timestamps: [], needsSweep: true }
-    if (row.timestamps === null) {
-      const count = Number.isFinite(row.count)
-        ? Math.max(0, Math.min(limit, Math.floor(row.count)))
-        : limit
-      return { timestamps: Array(count).fill(now), needsSweep: false }
-    }
+    sql.exec(`
+      CREATE TABLE IF NOT EXISTS counter_events (
+        key TEXT NOT NULL,
+        requested_at INTEGER NOT NULL
+      )
+    `)
+    sql.exec(
+      'CREATE INDEX IF NOT EXISTS counter_events_key_requested_at ON counter_events (key, requested_at)',
+    )
+    sql.exec(
+      'CREATE INDEX IF NOT EXISTS counter_events_requested_at ON counter_events (requested_at)',
+    )
+    const now = Date.now()
+    sql.exec('BEGIN IMMEDIATE')
     try {
-      const parsed: unknown = JSON.parse(row.timestamps)
-      if (
-        !Array.isArray(parsed) ||
-        parsed.some((value) => typeof value !== 'number' || !Number.isFinite(value))
-      ) {
-        return { timestamps: Array(limit).fill(now), needsSweep: false }
+      const legacyRows = sql.exec(
+        'SELECT key, count, reset_at FROM counters WHERE migrated_at IS NULL',
+      ).toArray() as LegacyCounterRow[]
+      for (const row of legacyRows) {
+        const count = Number.isFinite(row.count) ? Math.max(0, Math.floor(row.count)) : 0
+        if (now < row.reset_at) {
+          for (let index = 0; index < count; index += 1) {
+            sql.exec('INSERT INTO counter_events (key, requested_at) VALUES (?, ?)', row.key, now)
+          }
+        }
+        sql.exec(
+          'UPDATE counters SET count = 0, reset_at = ?, migrated_at = ? WHERE key = ?',
+          now + windowMs,
+          now,
+          row.key,
+        )
       }
-      return {
-        timestamps: parsed.filter(
-          (value): value is number => value > now - windowMs,
-        ),
-        needsSweep: false,
-      }
-    } catch {
-      return { timestamps: Array(limit).fill(now), needsSweep: false }
+      sql.exec('COMMIT')
+      this.tableReady = true
+    } catch (error) {
+      try {
+        sql.exec('ROLLBACK')
+      } catch {}
+      throw error
     }
   }
 
-  private writeCounter(key: string, timestamps: number[], now: number, windowMs: number) {
+  private readCounter(key: string, now: number, windowMs: number): CounterState {
+    const sql = this.ctx.storage.sql
+    const row = sql.exec('SELECT reset_at FROM counters WHERE key = ?', key).toArray()[0] as
+      | { reset_at: number }
+      | undefined
+    const result = sql.exec(
+      'SELECT COUNT(*) AS count FROM counter_events WHERE key = ? AND requested_at > ?',
+      key,
+      now - windowMs,
+    ).toArray()[0] as { count: number } | undefined
+    return {
+      count: Number(result?.count ?? 0),
+      needsSweep: !row || now >= row.reset_at,
+    }
+  }
+
+  private writeCounter(key: string, count: number, now: number, windowMs: number) {
     this.ctx.storage.sql.exec(
-      `INSERT INTO counters (key, count, reset_at, timestamps) VALUES (?, ?, ?, ?)
+      `INSERT INTO counters (key, count, reset_at, migrated_at) VALUES (?, ?, ?, ?)
        ON CONFLICT(key) DO UPDATE SET
          count = excluded.count,
          reset_at = excluded.reset_at,
-         timestamps = excluded.timestamps`,
+         migrated_at = excluded.migrated_at`,
       key,
-      timestamps.length,
+      count,
       now + windowMs,
-      JSON.stringify(timestamps),
+      now,
     )
   }
 
-  async checkAndIncrementPair(request: TtsBudgetPair): Promise<boolean> {
+  private async checkAndIncrementMany(
+    counters: CounterRequest[],
+    windowSeconds: number,
+  ): Promise<boolean> {
+    const windowMs = windowSeconds * 1000
     if (
-      !request.ipKey ||
-      !request.globalKey ||
-      request.ipKey === request.globalKey ||
-      !Number.isSafeInteger(request.ipLimit) ||
-      !Number.isSafeInteger(request.globalLimit) ||
-      request.ipLimit < 1 ||
-      request.globalLimit < 1 ||
-      !Number.isFinite(request.windowSeconds) ||
-      request.windowSeconds <= 0
+      counters.length === 0 ||
+      !Number.isFinite(windowMs) ||
+      windowMs <= 0 ||
+      counters.some(
+        (counter) =>
+          !counter.key || !Number.isSafeInteger(counter.limit) || counter.limit < 1,
+      ) ||
+      new Set(counters.map((counter) => counter.key)).size !== counters.length
     ) {
       return false
     }
-    this.prepare()
+    this.prepare(windowMs)
     const sql = this.ctx.storage.sql
     const now = Date.now()
-    const windowMs = request.windowSeconds * 1000
     sql.exec('BEGIN IMMEDIATE')
     try {
-      const ip = this.readCounter(request.ipKey, now, windowMs, request.ipLimit)
-      const global = this.readCounter(
-        request.globalKey,
-        now,
-        windowMs,
-        request.globalLimit,
-      )
-      if (
-        ip.timestamps.length >= request.ipLimit ||
-        global.timestamps.length >= request.globalLimit
-      ) {
+      const states = counters.map((counter) => this.readCounter(counter.key, now, windowMs))
+      if (states.some((state, index) => state.count >= counters[index]!.limit)) {
         sql.exec('ROLLBACK')
         return false
       }
-      if (ip.needsSweep || global.needsSweep) {
+      if (states.some((state) => state.needsSweep)) {
+        sql.exec('DELETE FROM counter_events WHERE requested_at <= ?', now - windowMs)
         sql.exec('DELETE FROM counters WHERE reset_at < ?', now - windowMs)
       }
-      ip.timestamps.push(now)
-      global.timestamps.push(now)
-      this.writeCounter(request.ipKey, ip.timestamps, now, windowMs)
-      this.writeCounter(request.globalKey, global.timestamps, now, windowMs)
+      for (const [index, counter] of counters.entries()) {
+        const state = states[index]!
+        sql.exec(
+          'INSERT INTO counter_events (key, requested_at) VALUES (?, ?)',
+          counter.key,
+          now,
+        )
+        this.writeCounter(counter.key, state.count + 1, now, windowMs)
+      }
       sql.exec('COMMIT')
       return true
     } catch (error) {
@@ -135,5 +163,19 @@ export class TtsBudget extends DurableObject {
       } catch {}
       throw error
     }
+  }
+
+  async checkAndIncrement(key: string, limit: number, windowSeconds: number): Promise<boolean> {
+    return this.checkAndIncrementMany([{ key, limit }], windowSeconds)
+  }
+
+  async checkAndIncrementPair(request: TtsBudgetPair): Promise<boolean> {
+    return this.checkAndIncrementMany(
+      [
+        { key: request.ipKey, limit: request.ipLimit },
+        { key: request.globalKey, limit: request.globalLimit },
+      ],
+      request.windowSeconds,
+    )
   }
 }
