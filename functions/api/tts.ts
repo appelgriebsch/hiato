@@ -82,7 +82,7 @@ function getCache(): CacheLike | null {
  * Stale entries are swept only when the map grows past SWEEP_THRESHOLD,
  * avoiding an O(n) scan on every request.
  */
-const fallbackCounters = new Map<string, { count: number; resetAt: number }>()
+export const fallbackCounters = new Map<string, { count: number; resetAt: number }>()
 
 function checkFallback(ip: string): boolean {
   const now = Date.now()
@@ -155,12 +155,12 @@ function parseEntry(text: string, now: number): RateLimitEntry {
     }
     // JSON parsed as a bare number — old format (e.g. '29').
     if (typeof parsed === 'number' && !Number.isNaN(parsed)) {
-      return { count: parsed, resetAt: now + WINDOW_SECONDS * 1000 }
+      return { count: Math.max(0, parsed), resetAt: now + WINDOW_SECONDS * 1000 }
     }
   } catch {
     // Not valid JSON — try old bare-number format (e.g. '29' that is not JSON).
     const raw = parseInt(text, 10)
-    if (!Number.isNaN(raw)) return { count: raw, resetAt: now + WINDOW_SECONDS * 1000 }
+    if (!Number.isNaN(raw)) return { count: Math.max(0, raw), resetAt: now + WINDOW_SECONDS * 1000 }
   }
   return fallback
 }
@@ -172,7 +172,9 @@ async function checkRateLimitInner(ip: string): Promise<boolean> {
   try {
     const now = Date.now()
     const cached = await cache.match(cacheKey)
-    let entry = cached ? parseEntry(await cached.text(), now) : { count: 0, resetAt: now + WINDOW_SECONDS * 1000 }
+    let entry = cached
+      ? parseEntry(await cached.text(), now)
+      : { count: 0, resetAt: now + WINDOW_SECONDS * 1000 }
     // Fixed window: reset when the window has elapsed, not on every write.
     if (now >= entry.resetAt) {
       entry = { count: 0, resetAt: now + WINDOW_SECONDS * 1000 }

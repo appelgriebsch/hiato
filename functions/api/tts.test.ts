@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
-import { onRequestPost } from './tts'
+import { fallbackCounters, onRequestPost } from './tts'
 
 const originalFetch = globalThis.fetch
 const originalCaches = (globalThis as { caches?: unknown }).caches
@@ -78,6 +78,7 @@ beforeEach(() => {
 afterEach(() => {
   globalThis.fetch = originalFetch
   removeCacheMock()
+  fallbackCounters.clear()
 })
 
 describe('POST /api/tts validation', () => {
@@ -332,6 +333,56 @@ describe('POST /api/tts rate limiting', () => {
     const entry = JSON.parse(store.get('https://ratelimit.internal/tts/203.0.113.50') ?? '{}') as { count: number }
     expect(entry.count).toBe(30)
   })
+
+  test('treats negative cache count as zero (negative guard)', async () => {
+    const store = installCacheMock()
+    store.set('https://ratelimit.internal/tts/203.0.113.7', '-5')
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+    const res = await onRequestPost(
+      makeContext({ lemma: 'hello', lang: 'en' }),
+    )
+    expect(res.status).toBe(200)
+    const entry = JSON.parse(store.get('https://ratelimit.internal/tts/203.0.113.7') ?? '{}') as { count: number }
+    expect(entry.count).toBe(1)
+  })
+
+  test('fallback sweep only runs above threshold', async () => {
+    removeCacheMock()
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+
+    const originalDateNow = Date.now
+    let mockNow = 0
+    Date.now = () => mockNow
+
+    try {
+      // Fill the fallback map to exactly SWEEP_THRESHOLD (1000) entries at t=0.
+      for (let i = 0; i < 1000; i++) {
+        const ip = `10.1.${i >> 8}.${i & 0xff}`
+        await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, ip))
+      }
+      expect(fallbackCounters.size).toBe(1000)
+
+      // Advance past the 60s window — all 1000 entries are now stale.
+      mockNow = 61_000
+
+      // Map size is 1000, not > 1000, so no sweep. Stale entries remain.
+      // The new IP gets a fresh entry; map grows to 1001.
+      await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, '10.2.0.1'))
+      expect(fallbackCounters.size).toBe(1001)
+      expect(fallbackCounters.has('10.1.0.0')).toBe(true)
+
+      // Map size is now 1001 > 1000, so the next request triggers a sweep.
+      // All 1000 stale entries are removed. The entry for 10.2.0.1 (resetAt
+      // in the future) survives. The new entry for 10.2.0.2 is then added.
+      await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, '10.2.0.2'))
+      expect(fallbackCounters.size).toBe(2)
+      expect(fallbackCounters.has('10.1.0.0')).toBe(false)
+      expect(fallbackCounters.has('10.2.0.1')).toBe(true)
+      expect(fallbackCounters.has('10.2.0.2')).toBe(true)
+    } finally {
+      Date.now = originalDateNow
+    }
+  })
 })
 
 describe('POST /api/tts rate limiting — hardening', () => {
@@ -389,6 +440,7 @@ describe('POST /api/tts rate limiting — hardening', () => {
 describe('POST /api/tts fixed-window TTL', () => {
   let mockNow = 0
   let originalDateNow: typeof Date.now
+  let store: Map<string, { body: string; writtenAt: number; ttlMs: number }>
 
   function installTtlCacheMock() {
     const store = new Map<string, { body: string; writtenAt: number; ttlMs: number }>()
@@ -421,7 +473,7 @@ describe('POST /api/tts fixed-window TTL', () => {
     mockNow = 0
     originalDateNow = Date.now
     Date.now = () => mockNow
-    installTtlCacheMock()
+    store = installTtlCacheMock()
     globalThis.fetch = (async () =>
       new Response(JSON.stringify({ audio_data: MP3_BASE64 }), { status: 200 })
     ) as typeof fetch
@@ -464,7 +516,6 @@ describe('POST /api/tts fixed-window TTL', () => {
   })
 
   test('backward compatible with old-format cache entries (plain number)', async () => {
-    const store = installTtlCacheMock()
     const ip = '10.0.0.4'
     // Poison with old-format entry: plain number, no JSON.
     store.set(`https://ratelimit.internal/tts/${ip}`, {
