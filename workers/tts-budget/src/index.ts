@@ -26,6 +26,7 @@ type CounterState = {
 
 export class TtsBudget extends DurableObject {
   private tableReady = false
+  private lastSweepAt = Number.NEGATIVE_INFINITY
 
   private prepare(windowMs: number) {
     if (this.tableReady) return
@@ -142,9 +143,11 @@ export class TtsBudget extends DurableObject {
         sql.exec('ROLLBACK')
         return false
       }
-      if (states.some((state) => state.needsSweep)) {
+      const periodicSweep = now - this.lastSweepAt >= windowMs
+      if (periodicSweep || states.some((state) => state.needsSweep)) {
         sql.exec('DELETE FROM counter_events WHERE requested_at <= ?', now - windowMs)
         sql.exec('DELETE FROM counters WHERE reset_at < ?', now - windowMs)
+        if (periodicSweep) this.lastSweepAt = now
       }
       for (const [index, counter] of counters.entries()) {
         const state = states[index]!

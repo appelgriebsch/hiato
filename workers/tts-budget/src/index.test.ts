@@ -215,4 +215,16 @@ describe('TtsBudget atomic rolling caps', () => {
     now += 60_000
     expect(await legacy('ip:legacy', 1, 60)).toBe(true)
   })
+
+  test('continuous traffic still sweeps another key’s expired events', async () => {
+    expect(await checkCounter('ip:old', 100, 60)).toBe(true)
+    now += 30_000
+    expect(await checkCounter('ip:active', 100, 60)).toBe(true)
+    now += 30_000
+    expect(await checkCounter('ip:active', 100, 60)).toBe(true)
+    const rows = database
+      .query('SELECT requested_at FROM counter_events WHERE key = ?')
+      .all('ip:old') as SqlRow[]
+    expect(rows).toHaveLength(0)
+  })
 })
