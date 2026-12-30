@@ -7,13 +7,19 @@ import type { PackLang } from '../../src/packs/schema'
  * Unauthenticated by design: Hiato is a consumer PWA with no accounts. Rate
  * limiting is the sole compensating control against abuse of the paid key.
  *
- * Rate limiting uses the Cloudflare Cache API: 30 req/min per IP. The counter
- * is stored as a cache entry with a 60s TTL, so it is shared across isolates
- * within a data center (unlike an in-memory Map, which is per-isolate).
- * Eventually consistent across data centers — a distributed abuser could
- * exceed the limit slightly. No dashboard configuration, no paid plan needed.
- * An in-memory per-isolate fallback takes over when the Cache API is
- * unavailable, so a cache outage does not disable rate limiting entirely.
+ * Rate limiting uses the Cloudflare Cache API: 30 req/min per IP, fixed
+ * 60s window. The counter is stored as a JSON cache entry { count, resetAt }
+ * whose TTL matches the remaining window time, so the entry expires exactly
+ * at the window boundary. Each write does not extend the window. The entry is
+ * shared across isolates within a data center (unlike an in-memory Map, which
+ * is per-isolate). Eventually consistent across data centers — a distributed
+ * abuser could exceed the limit slightly. No dashboard configuration, no paid
+ * plan needed. An in-memory per-isolate fallback takes over when the Cache API
+ * is unavailable, so a cache outage does not disable rate limiting entirely.
+ * Old bare-number cache entries are read as { count: N, resetAt: now + 60s }.
+ *
+ * The rate limit is checked before body parsing, so invalid requests also
+ * consume budget. Requests without a cf-connecting-ip header are rejected.
  *
  * Cloudflare Pages Functions cannot export Durable Object classes (the Pages
  * bundler strips non-route exports), so a DO-based daily cap is not possible
@@ -43,6 +49,7 @@ const VOICE_BY_LANG: Record<PackLang, string> = {
 
 const RATE_LIMIT = 30
 const WINDOW_SECONDS = 60
+const SWEEP_THRESHOLD = 1000
 
 type TtsEnv = {
   MISTRAL_API_KEY?: string
@@ -72,14 +79,17 @@ function getCache(): CacheLike | null {
  * In-memory fallback counter, used only when the Cache API is unavailable.
  * Per-isolate (weaker than the Cache API's per-data-center sharing) but
  * prevents a cache outage from disabling rate limiting entirely.
- * Stale entries are swept on each check.
+ * Stale entries are swept only when the map grows past SWEEP_THRESHOLD,
+ * avoiding an O(n) scan on every request.
  */
 const fallbackCounters = new Map<string, { count: number; resetAt: number }>()
 
 function checkFallback(ip: string): boolean {
   const now = Date.now()
-  for (const [key, entry] of fallbackCounters) {
-    if (now >= entry.resetAt) fallbackCounters.delete(key)
+  if (fallbackCounters.size > SWEEP_THRESHOLD) {
+    for (const [key, entry] of fallbackCounters) {
+      if (now >= entry.resetAt) fallbackCounters.delete(key)
+    }
   }
   let entry = fallbackCounters.get(ip)
   if (!entry || now >= entry.resetAt) {
@@ -101,8 +111,10 @@ function checkFallback(ip: string): boolean {
  * (the cache is eventually consistent) — the limit stays a conservative
  * compensating control, not a hard guarantee.
  *
- * Primary path: Cloudflare Cache API — the counter is a cache entry with a
- * 60s TTL, shared across isolates within a data center. Eventually consistent
+ * Primary path: Cloudflare Cache API — the counter is a JSON cache entry
+ * { count, resetAt } with a TTL matching the remaining window time, shared
+ * across isolates within a data center. Fixed 60s window: the entry expires
+ * at the window boundary, not 60s after each write. Eventually consistent
  * across data centers.
  *
  * Fallback path: in-memory per-isolate counter, used when the Cache API is
@@ -126,21 +138,53 @@ function checkRateLimit(ip: string): Promise<boolean> {
   return next
 }
 
+/** Cache entry format: JSON { count, resetAt }. Old format was a bare number. */
+type RateLimitEntry = { count: number; resetAt: number }
+
+function parseEntry(text: string, now: number): RateLimitEntry {
+  const fallback = { count: 0, resetAt: now + WINDOW_SECONDS * 1000 }
+  try {
+    const parsed: unknown = JSON.parse(text)
+    if (
+      parsed &&
+      typeof parsed === 'object' &&
+      typeof (parsed as RateLimitEntry).count === 'number' &&
+      typeof (parsed as RateLimitEntry).resetAt === 'number'
+    ) {
+      return parsed as RateLimitEntry
+    }
+    // JSON parsed as a bare number — old format (e.g. '29').
+    if (typeof parsed === 'number' && !Number.isNaN(parsed)) {
+      return { count: parsed, resetAt: now + WINDOW_SECONDS * 1000 }
+    }
+  } catch {
+    // Not valid JSON — try old bare-number format (e.g. '29' that is not JSON).
+    const raw = parseInt(text, 10)
+    if (!Number.isNaN(raw)) return { count: raw, resetAt: now + WINDOW_SECONDS * 1000 }
+  }
+  return fallback
+}
+
 async function checkRateLimitInner(ip: string): Promise<boolean> {
   const cache = getCache()
   if (!cache) return checkFallback(ip)
   const cacheKey = `https://ratelimit.internal/tts/${ip}`
   try {
+    const now = Date.now()
     const cached = await cache.match(cacheKey)
-    const raw = cached ? parseInt(await cached.text(), 10) : 0
-    // Guard against NaN from empty or corrupted cache bodies — treat as zero
-    // rather than poisoning the counter with 'NaN'.
-    const count = Number.isNaN(raw) ? 0 : raw
-    if (count >= RATE_LIMIT) return false
+    let entry = cached ? parseEntry(await cached.text(), now) : { count: 0, resetAt: now + WINDOW_SECONDS * 1000 }
+    // Fixed window: reset when the window has elapsed, not on every write.
+    if (now >= entry.resetAt) {
+      entry = { count: 0, resetAt: now + WINDOW_SECONDS * 1000 }
+    }
+    if (entry.count >= RATE_LIMIT) return false
+    // TTL matches the remaining window time so the cache entry expires exactly
+    // at the window boundary. Each put does not extend the window.
+    const ttlSeconds = Math.max(1, Math.ceil((entry.resetAt - now) / 1000))
     await cache.put(
       cacheKey,
-      new Response(String(count + 1), {
-        headers: { 'cache-control': `max-age=${WINDOW_SECONDS}` },
+      new Response(JSON.stringify({ count: entry.count + 1, resetAt: entry.resetAt }), {
+        headers: { 'cache-control': `max-age=${ttlSeconds}` },
       }),
     )
     return true
@@ -149,10 +193,10 @@ async function checkRateLimitInner(ip: string): Promise<boolean> {
   }
 }
 
-function jsonError(status: number, error: string): Response {
+function jsonError(status: number, error: string, extraHeaders?: Record<string, string>): Response {
   return withSecurityHeaders(
     Response.json({ ok: false, error }, { status }),
-    { 'cache-control': 'no-store' },
+    { 'cache-control': 'no-store', ...extraHeaders },
   )
 }
 
@@ -172,8 +216,13 @@ export async function onRequestPost(context: {
   env?: TtsEnv
 }): Promise<Response> {
   const env = context.env ?? {}
-  const ip =
-    context.request.headers.get('cf-connecting-ip') ?? 'unknown'
+  const ip = context.request.headers.get('cf-connecting-ip')
+  if (!ip) return jsonError(400, 'bad_request')
+
+  // Rate limit before body parsing so invalid requests also consume budget.
+  if (!(await checkRateLimit(ip))) {
+    return jsonError(429, 'rate_limited', { 'retry-after': String(WINDOW_SECONDS) })
+  }
 
   let rawBody: unknown
   try {
@@ -183,8 +232,6 @@ export async function onRequestPost(context: {
   }
   const parsed = parseBody(rawBody)
   if (!parsed) return jsonError(400, 'bad_request')
-
-  if (!(await checkRateLimit(ip))) return jsonError(429, 'rate_limited')
 
   const apiKey = env.MISTRAL_API_KEY
   if (!apiKey) return jsonError(502, 'upstream_error')

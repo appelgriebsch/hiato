@@ -288,19 +288,21 @@ describe('POST /api/tts rate limiting', () => {
     const store = installCacheMock()
     store.set('https://ratelimit.internal/tts/203.0.113.7', 'NaN')
     stubUpstream(200, { audio_data: MP3_BASE64 })
-    // First request should succeed (NaN treated as 0) and write back a valid count.
+    // First request should succeed (NaN treated as 0) and write back a valid entry.
     const res1 = await onRequestPost(
       makeContext({ lemma: 'hello', lang: 'en' }),
     )
     expect(res1.status).toBe(200)
-    // The cache should now contain '1', not 'NaN'.
-    expect(store.get('https://ratelimit.internal/tts/203.0.113.7')).toBe('1')
-    // Second request reads '1' and increments to '2'.
+    // The cache should now contain a JSON entry with count=1, not 'NaN'.
+    const entry1 = JSON.parse(store.get('https://ratelimit.internal/tts/203.0.113.7') ?? '{}') as { count: number }
+    expect(entry1.count).toBe(1)
+    // Second request reads count=1 and increments to 2.
     const res2 = await onRequestPost(
       makeContext({ lemma: 'hello', lang: 'en' }),
     )
     expect(res2.status).toBe(200)
-    expect(store.get('https://ratelimit.internal/tts/203.0.113.7')).toBe('2')
+    const entry2 = JSON.parse(store.get('https://ratelimit.internal/tts/203.0.113.7') ?? '{}') as { count: number }
+    expect(entry2.count).toBe(2)
   })
 
   test('treats empty cache body as zero (NaN guard)', async () => {
@@ -311,12 +313,13 @@ describe('POST /api/tts rate limiting', () => {
       makeContext({ lemma: 'hello', lang: 'en' }),
     )
     expect(res.status).toBe(200)
-    expect(store.get('https://ratelimit.internal/tts/203.0.113.7')).toBe('1')
+    const entry = JSON.parse(store.get('https://ratelimit.internal/tts/203.0.113.7') ?? '{}') as { count: number }
+    expect(entry.count).toBe(1)
   })
 
   test('serializes concurrent same-IP requests at the limit boundary', async () => {
     const store = installCacheMock()
-    // One slot left: counter at RATE_LIMIT - 1 = 29.
+    // One slot left: counter at RATE_LIMIT - 1 = 29 (old bare-number format).
     store.set('https://ratelimit.internal/tts/203.0.113.50', '29')
     stubUpstream(200, { audio_data: MP3_BASE64 })
     const [a, b] = await Promise.all([
@@ -326,7 +329,156 @@ describe('POST /api/tts rate limiting', () => {
     const statuses = [a.status, b.status].sort()
     // Exactly one passes; the other sees the incremented counter and is blocked.
     expect(statuses).toEqual([200, 429])
-    expect(store.get('https://ratelimit.internal/tts/203.0.113.50')).toBe('30')
+    const entry = JSON.parse(store.get('https://ratelimit.internal/tts/203.0.113.50') ?? '{}') as { count: number }
+    expect(entry.count).toBe(30)
+  })
+})
+
+describe('POST /api/tts rate limiting — hardening', () => {
+  test('rate limit is checked before body parsing — invalid requests consume budget', async () => {
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+    const ip = '198.51.100.10'
+    // Send 30 invalid requests (missing lemma). All should be 400.
+    for (let i = 0; i < 30; i++) {
+      const res = await onRequestPost(makeContext({ lang: 'en' }, undefined, ip))
+      expect(res.status).toBe(400)
+    }
+    // The 31st request — even a valid one — should be 429.
+    const res = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, ip))
+    expect(res.status).toBe(429)
+  })
+
+  test('rate limit is checked before body parsing — valid then invalid still 429', async () => {
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+    const ip = '198.51.100.11'
+    // Exhaust the limit with valid requests.
+    for (let i = 0; i < 30; i++) {
+      await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, ip))
+    }
+    // An invalid request should also be 429, not 400.
+    const res = await onRequestPost(makeContext({ lang: 'en' }, undefined, ip))
+    expect(res.status).toBe(429)
+  })
+
+  test('rejects requests without cf-connecting-ip header', async () => {
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+    const context = {
+      request: new Request('https://hiato.pages.dev/api/tts', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ lemma: 'hello', lang: 'en' }),
+      }),
+      env: { MISTRAL_API_KEY: 'test-key' },
+    }
+    const res = await onRequestPost(context)
+    expect(res.status).toBe(400)
+  })
+
+  test('429 response includes Retry-After header', async () => {
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+    const ip = '198.51.100.12'
+    for (let i = 0; i < 30; i++) {
+      await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, ip))
+    }
+    const res = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, ip))
+    expect(res.status).toBe(429)
+    expect(res.headers.get('retry-after')).toBe('60')
+  })
+})
+
+describe('POST /api/tts fixed-window TTL', () => {
+  let mockNow = 0
+  let originalDateNow: typeof Date.now
+
+  function installTtlCacheMock() {
+    const store = new Map<string, { body: string; writtenAt: number; ttlMs: number }>()
+    const cache = {
+      match: async (key: string) => {
+        const entry = store.get(key)
+        if (!entry) return undefined
+        if (mockNow >= entry.writtenAt + entry.ttlMs) {
+          store.delete(key)
+          return undefined
+        }
+        return new Response(entry.body)
+      },
+      put: async (key: string, response: Response) => {
+        const cc = response.headers.get('cache-control') ?? ''
+        const maxAge = /max-age=(\d+)/.exec(cc)
+        const ttlMs = maxAge ? parseInt(maxAge[1], 10) * 1000 : 0
+        store.set(key, { body: await response.text(), writtenAt: mockNow, ttlMs })
+      },
+    }
+    Object.defineProperty(globalThis, 'caches', {
+      configurable: true,
+      writable: true,
+      value: { default: cache },
+    })
+    return store
+  }
+
+  beforeEach(() => {
+    mockNow = 0
+    originalDateNow = Date.now
+    Date.now = () => mockNow
+    installTtlCacheMock()
+    globalThis.fetch = (async () =>
+      new Response(JSON.stringify({ audio_data: MP3_BASE64 }), { status: 200 })
+    ) as typeof fetch
+  })
+
+  afterEach(() => {
+    Date.now = originalDateNow
+  })
+
+  test('counter resets after the fixed 60s window — steady user is never blocked', async () => {
+    const ip = '10.0.0.2'
+    // Make 1 request every 30s for 20 minutes (40 requests). A fixed 60s window
+    // allows 30/min, so this user (2/min) should never be blocked.
+    // With the sliding-TTL bug, the counter climbs to 30 after ~15 min and blocks.
+    for (let i = 0; i < 40; i++) {
+      mockNow = i * 30_000
+      const res = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, ip))
+      expect(res.status).toBe(200)
+    }
+  })
+
+  test('counter resets at window boundary — burst then wait then burst again', async () => {
+    const ip = '10.0.0.3'
+    // Burn 30 requests at t=0.
+    for (let i = 0; i < 30; i++) {
+      const res = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, ip))
+      expect(res.status).toBe(200)
+    }
+    // 31st at t=0 is blocked.
+    const blocked = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, ip))
+    expect(blocked.status).toBe(429)
+    // At t=30s (halfway through the window), still blocked.
+    mockNow = 30_000
+    const stillBlocked = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, ip))
+    expect(stillBlocked.status).toBe(429)
+    // At t=61s (past the window), allowed again.
+    mockNow = 61_000
+    const allowed = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, ip))
+    expect(allowed.status).toBe(200)
+  })
+
+  test('backward compatible with old-format cache entries (plain number)', async () => {
+    const store = installTtlCacheMock()
+    const ip = '10.0.0.4'
+    // Poison with old-format entry: plain number, no JSON.
+    store.set(`https://ratelimit.internal/tts/${ip}`, {
+      body: '29',
+      writtenAt: 0,
+      ttlMs: 60_000,
+    })
+    stubUpstream(200, { audio_data: MP3_BASE64 })
+    // One slot left. This request should succeed (count 29→30).
+    const res1 = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, ip))
+    expect(res1.status).toBe(200)
+    // Next request should be blocked (count is now 30).
+    const res2 = await onRequestPost(makeContext({ lemma: 'hello', lang: 'en' }, undefined, ip))
+    expect(res2.status).toBe(429)
   })
 })
 
