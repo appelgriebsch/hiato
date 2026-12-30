@@ -104,3 +104,19 @@ falls back to the existing on-device `speechSynthesis` path (ADR 0037).
   model rotation does not silently change behavior. If Voxtral is retired,
   the silent fallback means learners never see a broken feature.
 - GLOSSARY.md gains **Cloud speech** and **On-device voice** terms.
+
+## Amendment (2026-12-29) — ADR 0072
+
+The claim in decision 3 and the Consequences section that "a DO-based daily cap
+is not possible on Pages" was **incorrect**. Pages Functions cannot *define*
+Durable Object classes inside the Pages project, but they CAN *bind* to DO
+classes defined in a **separate Worker** via `script_name` in `wrangler.toml`.
+This is a documented, supported pattern
+(`https://developers.cloudflare.com/pages/functions/bindings/`).
+
+ADR 0072 records the decision to deploy a `TtsBudget` DO from a separate Worker
+(`hiato-tts-budget`) and bind it to the Pages project. This adds strongly
+consistent daily caps: 200 req/day per IP and 10,000 req/day global. The Cache
+API burst layer (30 req/min/IP) remains as Layer 1. See ADR 0072 for the full
+decision record and `docs/research/tts-rate-limit-do-migration/research.md` for
+primary-source citations.
