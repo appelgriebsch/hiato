@@ -1,0 +1,22 @@
+name = "hiato-tts-budget"
+main = "src/index.ts"
+compatibility_date = "2026-09-19"
+
+[[durable_objects.bindings]]
+name = "TTS_BUDGET"
+class_name = "TtsBudget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TtsBudget"]
+
+[env.staging]
+name = "hiato-tts-budget-staging"
+
+[[env.staging.durable_objects.bindings]]
+name = "TTS_BUDGET"
+class_name = "TtsBudget"
+
+[[env.staging.migrations]]
+tag = "v1"
+new_sqlite_classes = ["TtsBudget"]

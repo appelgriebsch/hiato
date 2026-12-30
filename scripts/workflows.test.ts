@@ -9,6 +9,8 @@ import { describe, expect, test } from 'bun:test'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const deploy = readFileSync(join(root, '.github/workflows/deploy.yml'), 'utf8')
 const ci = readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8')
+const pagesWrangler = readFileSync(join(root, 'wrangler.toml'), 'utf8')
+const workerWrangler = readFileSync(join(root, 'workers/tts-budget/wrangler.toml'), 'utf8')
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
   trustedDependencies: string[]
   scripts: { build: string }
@@ -386,10 +388,14 @@ describe('deploy.yml', () => {
       expect(body.split('\n').some((line) => line.startsWith('    secrets:'))).toBe(false)
       const title = name === 'staging' ? 'Publish preview branch staging' : 'Publish production branch main'
       const publish = step(body, title)
-      expect(publish).toContain('CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}')
-      expect(publish).toContain('CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}')
-      expect(body.replace(publish, '')).not.toContain('CLOUDFLARE_')
-      expect(body.replace(publish, '')).not.toContain('secrets.')
+      const worker = step(body, 'Deploy TTS budget Worker')
+      for (const deployStep of [publish, worker]) {
+        expect(deployStep).toContain('CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}')
+        expect(deployStep).toContain('CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}')
+      }
+      const withoutDeploySteps = body.replace(publish, '').replace(worker, '')
+      expect(withoutDeploySteps).not.toContain('CLOUDFLARE_')
+      expect(withoutDeploySteps).not.toContain('secrets.')
     }
   })
 
@@ -427,6 +433,43 @@ describe('deploy.yml', () => {
       expect(script).not.toMatch(/--commit-dirty[ =]/)
       expect(script).not.toMatch(/--env[ =]|--config[ =]/)
     }
+  })
+
+  test('deploys the TTS budget Worker before Pages with the existing secrets', () => {
+    for (const name of ['staging', 'production'] as const) {
+      const body = job(deploy, name)
+      const worker = step(body, 'Deploy TTS budget Worker')
+      const title = name === 'staging' ? 'Publish preview branch staging' : 'Publish production branch main'
+      expect(body.indexOf('- name: Deploy TTS budget Worker')).toBeLessThan(
+        body.indexOf(`- name: ${title}`),
+      )
+      expect(worker).toContain('CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}')
+      expect(worker).toContain('CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}')
+      expect(worker).toContain('SHA: ${{ needs.build.outputs.sha }}')
+      const script = runBody(worker)
+      expect(script).toContain('tip=$(git rev-parse origin/main)')
+      expect(script).toContain('if [ "$SHA" != "$tip" ]; then')
+      expect(script).toContain('node node_modules/wrangler/bin/wrangler.js deploy')
+      expect(script).toContain('--config workers/tts-budget/wrangler.toml')
+      if (name === 'staging') expect(script).toContain('--env staging')
+      else expect(script).not.toMatch(/--env\b/)
+    }
+  })
+
+  test('isolates staging and production TTS budget bindings', () => {
+    expect(pagesWrangler).toMatch(
+      /\[\[durable_objects\.bindings\]\]\nname = "TTS_BUDGET"\nclass_name = "TtsBudget"\nscript_name = "hiato-tts-budget"/,
+    )
+    expect(pagesWrangler).toMatch(
+      /\[\[env\.preview\.durable_objects\.bindings\]\]\nname = "TTS_BUDGET"\nclass_name = "TtsBudget"\nscript_name = "hiato-tts-budget-staging"/,
+    )
+    expect(workerWrangler).toMatch(/\[env\.staging\]\nname = "hiato-tts-budget-staging"/)
+    expect(workerWrangler).toMatch(
+      /\[\[env\.staging\.durable_objects\.bindings\]\]\nname = "TTS_BUDGET"\nclass_name = "TtsBudget"/,
+    )
+    expect(workerWrangler).toMatch(
+      /\[\[env\.staging\.migrations\]\]\ntag = "v1"\nnew_sqlite_classes = \["TtsBudget"\]/,
+    )
   })
 
   test('wrangler install guard fails closed', () => {
