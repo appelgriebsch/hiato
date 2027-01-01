@@ -1574,7 +1574,7 @@ describe('HTW-ios-playback (#129) — audio session', () => {
 
 // --- speakLemmaAuto (ADR 0071, #458) ---
 
-import { setCloudSpeechOn } from './cloud-speech'
+import { CLOUD_SPEECH_STORAGE_KEY, setCloudSpeechOn } from './cloud-speech'
 import { speakLemmaAuto } from './speech'
 
 describe('speakLemmaAuto', () => {
@@ -1843,5 +1843,251 @@ describe('Cloud speech availability (ADR 0071)', () => {
 
   test('hides the control without a local engine when Cloud speech is off', () => {
     expect(readAvailability(false, true)).toEqual([false])
+  })
+})
+
+describe('Cloud speech availability reactive updates (ADR 0071, #475)', () => {
+  const g = globalThis as Record<string, unknown>
+  const savedGlobals = {
+    localStorage: g.localStorage,
+    navigator: g.navigator,
+    window: g.window,
+  }
+
+  function installLocalStorageMock() {
+    const mem = new Map<string, string>()
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        getItem: (key: string) => mem.get(key) ?? null,
+        setItem: (key: string, value: string) => {
+          mem.set(key, value)
+        },
+      },
+    })
+  }
+
+  const navState = { onLine: true }
+
+  function installNavigatorMock() {
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      writable: true,
+      value: navState,
+    })
+  }
+
+  type Listener = (event?: { key?: string | null }) => void
+  const windowListeners = new Map<string, Set<Listener>>()
+
+  function installWindowMock() {
+    windowListeners.clear()
+    Object.defineProperty(globalThis, 'window', {
+      configurable: true,
+      writable: true,
+      value: {
+        addEventListener: (type: string, listener: Listener) => {
+          if (!windowListeners.has(type)) windowListeners.set(type, new Set())
+          windowListeners.get(type)!.add(listener)
+        },
+        removeEventListener: (type: string, listener: Listener) => {
+          windowListeners.get(type)?.delete(listener)
+        },
+      },
+    })
+  }
+
+  function dispatchWindow(type: string, event?: { key?: string | null }) {
+    for (const listener of windowListeners.get(type) ?? []) listener(event)
+  }
+
+  function listenerCount(type: string): number {
+    return windowListeners.get(type)?.size ?? 0
+  }
+
+  function restoreGlobals() {
+    for (const [key, value] of Object.entries(savedGlobals)) {
+      if (value === undefined) {
+        delete g[key]
+      } else {
+        Object.defineProperty(globalThis, key, {
+          configurable: true,
+          writable: true,
+          value,
+        })
+      }
+    }
+  }
+
+  beforeEach(() => {
+    installLocalStorageMock()
+    // Reset module state an earlier test file may have leaked so the
+    // preference read comes from this block's storage mock.
+    setCloudSpeechOn(false)
+    navState.onLine = true
+    installNavigatorMock()
+    installWindowMock()
+  })
+
+  afterEach(() => {
+    setCloudSpeechOn(false)
+    restoreGlobals()
+  })
+
+  test('online and offline window events update availability without a local engine', () => {
+    setCloudSpeechOn(true)
+    const seen: boolean[] = []
+    const unsub = subscribeSpeechAvailability('en', (ok) => seen.push(ok), {
+      getSynth: () => null,
+    })
+    expect(seen).toEqual([true])
+
+    navState.onLine = false
+    dispatchWindow('offline')
+    expect(seen.at(-1)).toBe(false)
+
+    navState.onLine = true
+    dispatchWindow('online')
+    expect(seen.at(-1)).toBe(true)
+    unsub()
+  })
+
+  test('Cloud speech storage events update availability without a local engine', () => {
+    const seen: boolean[] = []
+    const unsub = subscribeSpeechAvailability('en', (ok) => seen.push(ok), {
+      getSynth: () => null,
+    })
+    expect(seen).toEqual([false])
+
+    setCloudSpeechOn(true)
+    dispatchWindow('storage', { key: CLOUD_SPEECH_STORAGE_KEY })
+    expect(seen.at(-1)).toBe(true)
+
+    setCloudSpeechOn(false)
+    dispatchWindow('storage', { key: CLOUD_SPEECH_STORAGE_KEY })
+    expect(seen.at(-1)).toBe(false)
+
+    // A write to a different key does not renotify.
+    const count = seen.length
+    dispatchWindow('storage', { key: 'hiato.sound' })
+    expect(seen.length).toBe(count)
+    unsub()
+  })
+
+  test('local engine errors do not hide an available Cloud speech path', () => {
+    const broken: SpeechSynthLike = {
+      getVoices: () => {
+        throw new Error('engine gone')
+      },
+      cancel: () => {},
+      speak: () => {},
+    }
+    setCloudSpeechOn(true)
+    const cloudSeen: boolean[] = []
+    const unsubCloud = subscribeSpeechAvailability(
+      'en',
+      (ok) => cloudSeen.push(ok),
+      { getSynth: () => broken },
+    )
+    expect(cloudSeen).toEqual([true])
+    unsubCloud()
+
+    setCloudSpeechOn(false)
+    const offSeen: boolean[] = []
+    const unsubOff = subscribeSpeechAvailability('en', (ok) => offSeen.push(ok), {
+      getSynth: () => broken,
+    })
+    expect(offSeen).toEqual([false])
+    unsubOff()
+
+    // getSynth itself throwing must not hide Cloud speech either.
+    setCloudSpeechOn(true)
+    const throwSeen: boolean[] = []
+    const unsubThrow = subscribeSpeechAvailability(
+      'en',
+      (ok) => throwSeen.push(ok),
+      {
+        getSynth: () => {
+          throw new Error('no synth access')
+        },
+      },
+    )
+    expect(throwSeen).toEqual([true])
+    unsubThrow()
+  })
+
+  test('a local voice keeps the control when Cloud speech is on but the device is offline', () => {
+    setCloudSpeechOn(true)
+    navState.onLine = false
+    const synth = mockSynth([{ lang: 'en-US', localService: true }]).synth
+    const seen: boolean[] = []
+    const unsub = subscribeSpeechAvailability('en', (ok) => seen.push(ok), {
+      getSynth: () => synth,
+    })
+    expect(seen).toEqual([true])
+    unsub()
+  })
+
+  test('cleanup removes network, storage, and voiceschanged listeners', () => {
+    setCloudSpeechOn(true)
+    const synthListeners = new Set<() => void>()
+    const synth: SpeechSynthLike = {
+      getVoices: () => [],
+      cancel: () => {},
+      speak: () => {},
+      addEventListener: (_type, listener) => {
+        synthListeners.add(listener)
+      },
+      removeEventListener: (_type, listener) => {
+        synthListeners.delete(listener)
+      },
+    }
+    const seen: boolean[] = []
+    const unsub = subscribeSpeechAvailability('en', (ok) => seen.push(ok), {
+      getSynth: () => synth,
+    })
+    expect(listenerCount('online')).toBe(1)
+    expect(listenerCount('offline')).toBe(1)
+    expect(listenerCount('storage')).toBe(1)
+    expect(synthListeners.size).toBe(1)
+
+    unsub()
+    expect(listenerCount('online')).toBe(0)
+    expect(listenerCount('offline')).toBe(0)
+    expect(listenerCount('storage')).toBe(0)
+    expect(synthListeners.size).toBe(0)
+
+    // No notifications after cleanup.
+    const count = seen.length
+    navState.onLine = false
+    dispatchWindow('offline')
+    dispatchWindow('storage', { key: CLOUD_SPEECH_STORAGE_KEY })
+    expect(seen.length).toBe(count)
+  })
+
+  test('no voice polling starts without a local synth', () => {
+    const realSetTimeout = globalThis.setTimeout
+    const registered: number[] = []
+    globalThis.setTimeout = ((_fn: () => void, ms?: number) => {
+      registered.push(ms ?? 0)
+      return 0 as unknown as ReturnType<typeof setTimeout>
+    }) as typeof setTimeout
+    try {
+      const unsubNoSynth = subscribeSpeechAvailability('en', () => {}, {
+        getSynth: () => null,
+      })
+      expect(registered).toEqual([])
+      unsubNoSynth()
+
+      const synth = mockSynth([]).synth
+      const unsubSynth = subscribeSpeechAvailability('en', () => {}, {
+        getSynth: () => synth,
+      })
+      expect(registered.length).toBeGreaterThan(0)
+      unsubSynth()
+    } finally {
+      globalThis.setTimeout = realSetTimeout
+    }
   })
 })
