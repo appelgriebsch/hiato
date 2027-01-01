@@ -4,6 +4,8 @@
  * (ADR 0048 amendment 2026-12-24, #458: cheaper $0.105/$0.30 vs $0.15/$0.60 per
  * M tokens, 1M vs 256K context. Public Preview — retry logic handles transient
  * failures; MISTRAL_MODEL env override is the rollback to mistral-small-latest).
+ * Reasoning models reject an explicit temperature (error 3051): once seen, it
+ * is omitted for the rest of the process (see temperatureRejected below).
  * Override with MISTRAL_MODEL.
  */
 
@@ -45,6 +47,24 @@ function isTransientStatus(status: number): boolean {
   return status === 408 || status === 429 || status >= 500
 }
 
+/**
+ * Learned per-process quirk: Mistral 5 reasoning models (mistral-5-nano &
+ * friends) reject any explicit temperature — API error 3051 "temperature is
+ * controlled by reasoning_effort for this model; omit it or use 1.0".
+ * Once the API has told us, temperature/top_p are omitted for the rest of the
+ * process instead of paying one failed request per call. Callers' temperature
+ * argument is then ignored (randomness is the model's reasoning_effort).
+ * Concurrent callers (example-sentences mapPool) may already have a request
+ * in flight that was sent with temperature before the quirk was learned;
+ * those retry per call via omitTemperature below instead of throwing.
+ */
+let temperatureRejected = false
+
+/** Test-only: clear learned API quirks (module state persists across tests in one process). */
+export function resetMistralChatQuirks(): void {
+  temperatureRejected = false
+}
+
 export async function mistralChat(
   key: string,
   system: string,
@@ -53,6 +73,10 @@ export async function mistralChat(
   timeoutMs = 300_000,
 ): Promise<string> {
   let lastStatus = 0
+  // Per-call view of the learned quirk, so a request that was already in
+  // flight with temperature when a concurrent call discovered error 3051
+  // still retries without it instead of throwing (mapPool concurrency).
+  let omitTemperature = temperatureRejected
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
       const res = await fetch('https://api.mistral.ai/v1/chat/completions', {
@@ -65,10 +89,12 @@ export async function mistralChat(
         },
         body: JSON.stringify({
           model: MISTRAL_MODEL,
-          temperature,
+          // Omitted once the API rejected it (error 3051, reasoning models);
           // Mistral rejects greedy sampling (temperature 0) unless top_p is 1
           // (API error 3054 "top_p must be 1 when using greedy sampling").
-          ...(temperature === 0 ? { top_p: 1 } : {}),
+          ...(omitTemperature
+            ? {}
+            : { temperature, ...(temperature === 0 ? { top_p: 1 } : {}) }),
           messages: [
             { role: 'system', content: system },
             { role: 'user', content: prompt },
@@ -83,7 +109,28 @@ export async function mistralChat(
         continue
       }
       if (!res.ok) {
-        throw new MistralHttpError(res.status, await res.text())
+        const text = await res.text()
+        // Error 3051: reasoning models control randomness via reasoning_effort
+        // and reject an explicit temperature. Drop temperature/top_p and retry
+        // once; the quirk is remembered for the rest of the process. Not
+        // counted against the attempt budget — it is a discovery, not a failure.
+        // Keyed on the per-call flag: a concurrent sibling may have learned the
+        // quirk after this request was already sent with temperature.
+        if (
+          res.status === 400 &&
+          !omitTemperature &&
+          text.includes('reasoning_effort') &&
+          text.includes('temperature')
+        ) {
+          omitTemperature = true
+          if (!temperatureRejected) {
+            temperatureRejected = true
+            console.warn('  Mistral 400: temperature is reasoning_effort-controlled for this model — omitting it and retrying')
+          }
+          attempt -= 1
+          continue
+        }
+        throw new MistralHttpError(res.status, text)
       }
       const body = (await res.json()) as {
         choices?: {

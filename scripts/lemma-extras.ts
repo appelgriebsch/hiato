@@ -11,7 +11,7 @@
  *
  * Deterministic gates: ipa `/…/` form (broad `[…]` rewritten to slashes) + IPA allowlist + IPA_MAX; family ≤ 3 NFC
  * entries, entry ≠ lemma, no lemma spoiler, lemma denylist (entry + tokens),
- * Hunspell language membership. Every shipped ipa/family gets a passing entry in
+ * capitalized person/place-name list tokens (same gate as packs:check), Hunspell language membership. Every shipped ipa/family gets a passing entry in
  * the committed, versioned gate log scripts/data/lemma-extras-gate.json;
  * packs:check fails on missing/stale/mismatched entries (same pattern as
  * example-gate.json). The log and pin persist incrementally, so a re-run resumes.
@@ -52,6 +52,7 @@ import {
   type WordPack,
 } from '../src/packs/schema'
 import { spoilerContains } from '../src/packs/spoilers'
+import { capitalizedNameRejected } from './example-sentence-rules'
 import { isDeniedLemma, letterTokens, loadDenylist, nfcUpper, spellingKey } from './lemma-denylist'
 import { IPA_FORM_RE } from './packs-check-lib'
 import { EXTRAS_GATE_VERSION, extrasGateKey, type ExtrasGateLog } from './extras-gate'
@@ -222,6 +223,10 @@ export function gateFamilyEntry(lemma: string, entry: string, lang: PackLang): b
   if (isDeniedLemma(raw, DENY, lang)) return false
   for (const tok of letterTokens(raw)) {
     if (isDeniedLemma(tok, DENY, lang)) return false
+    // Same person/place-name gate packs:check applies to family tokens
+    // (packs-check-lib validatePack): a capitalized name-list token never
+    // ships as a family chip (#366/#423 — d5ef801 removed such chips).
+    if (capitalizedNameRejected(lang, tok)) return false
   }
   if (!isWordOfLang(lang, raw)) return false
   return true

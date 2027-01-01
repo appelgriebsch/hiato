@@ -10,9 +10,12 @@
  * a word of the pack language per `isWordOfLang` (en accepts en-US or en-GB;
  * pt accepts pt-PT or pt-BR) or the loanword allowlist. Every pack language
  * with a Hunspell dictionary is in the set. Generation and packs:check apply
- * the same rule.
+ * the same rule. Capitalized person/place-name list tokens are dropped the
+ * same way (validatePack rejects them in shipped chips, #366/#423).
  */
 import { spoilerContains } from '../src/packs/spoilers'
+import type { PackLang } from '../src/packs/schema'
+import { capitalizedNameRejected } from './example-sentence-rules'
 import { familyLeakTokens, stemSpoilerTokens } from './gloss-quality'
 import type { MembershipLang } from './lang-membership'
 import { isDeniedTextToken, letterTokens, spellingKey } from './lemma-denylist'
@@ -113,6 +116,11 @@ export function filterSynonymChips(
     if (typeof raw !== 'string') continue
     const chip = raw.normalize('NFC').trim()
     if (invalidSynonymChipReason(lemma, chip, denylist, lang, isWordOfLang)) continue
+    // #366/#423: packs:check rejects capitalized name-list tokens in chips
+    // (validatePack), so generation drops them instead of caching them.
+    if (lang && letterTokens(chip).some((tok) => capitalizedNameRejected(lang as PackLang, tok))) {
+      continue
+    }
     // #179/#193: packs:check scans chips for stem/family leaks too
     // (stemSpoilerErrors/familyLeakErrors cover gloss AND synonyms), so
     // generation drops a leaking chip instead of caching it.
