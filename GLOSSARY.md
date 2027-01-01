@@ -59,6 +59,18 @@ The meaning of the word, always written in the Pack language.
 **Synonym chips**:
 Same-language synonyms shown as hints, up to three.
 
+**Example sentence**:
+One sentence in the Pack language that uses the lemma as a whole word. Shown on the EndCard only.
+
+**Hint ceiling**:
+The CEFR level above which a Gloss or Synonym chip token must not sit for the Pack's level. A token whose easiest candidate band is strictly above the Pack band fails the ceiling.
+
+**Unique referent**:
+A lemma that has no same-language synonym. The synonym cache records an empty array for it; the pipeline never retries it.
+
+**Gate log**:
+The committed file that records the passing verdict for every shipped Example sentence, IPA, or family value. `packs:check` fails when a shipped value has no current passing entry.
+
 **Hint strip**:
 Learner hints under the puzzle during the round.
 
