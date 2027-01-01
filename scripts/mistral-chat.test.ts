@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { MISTRAL_MODEL, mistralChat, readMistralKey } from './mistral-chat'
+import { MISTRAL_MODEL, mistralChat, readMistralKey, resetMistralChatQuirks } from './mistral-chat'
 
 const originalFetch = globalThis.fetch
 const originalSleep = Bun.sleep
@@ -225,6 +225,56 @@ describe('mistralChat', () => {
       expect((err as Error).message).toContain('Mistral API 400')
       expect(calls.length).toBe(1)
     } finally {
+      restoreGlobals()
+    }
+  })
+
+  test('reasoning models (error 3051) retry once without temperature, then omit it from the start', async () => {
+    try {
+      resetMistralChatQuirks()
+      const reject = {
+        status: 400,
+        body: {
+          message: 'temperature is controlled by reasoning_effort for this model; omit it or use 1.0.',
+          code: '3051',
+        },
+      }
+      const { bodies } = stubFetch([reject, OK, OK])
+      const content = await mistralChat('k', 'sys', 'prompt', 0)
+      expect(content).toBe('{"A": ["b"]}')
+      // First request still carried the caller's temperature + top_p …
+      const first = JSON.parse(bodies[0]) as { temperature?: number; top_p?: number }
+      expect(first.temperature).toBe(0)
+      expect(first.top_p).toBe(1)
+      // … the retry omits both …
+      const second = JSON.parse(bodies[1]) as { temperature?: number; top_p?: number }
+      expect('temperature' in second).toBe(false)
+      expect('top_p' in second).toBe(false)
+      // … and the quirk is remembered: the next call omits temperature upfront.
+      await mistralChat('k', 'sys', 'prompt', 0.7)
+      const third = JSON.parse(bodies[2]) as { temperature?: number; top_p?: number }
+      expect('temperature' in third).toBe(false)
+      expect('top_p' in third).toBe(false)
+    } finally {
+      resetMistralChatQuirks()
+      restoreGlobals()
+    }
+  })
+
+  test('a 400 that only mentions temperature (no reasoning_effort) still throws without retrying', async () => {
+    try {
+      resetMistralChatQuirks()
+      const { calls } = stubFetch([{ status: 400, body: { message: 'temperature out of range' } }])
+      let err: unknown
+      try {
+        await mistralChat('k', 'sys', 'prompt', 0.2)
+      } catch (e) {
+        err = e
+      }
+      expect((err as Error).message).toContain('Mistral API 400')
+      expect(calls.length).toBe(1)
+    } finally {
+      resetMistralChatQuirks()
       restoreGlobals()
     }
   })

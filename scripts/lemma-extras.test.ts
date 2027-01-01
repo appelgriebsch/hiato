@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
-import { mergeFamily, mistralFallback, toSlashIpa } from './lemma-extras'
+import { gateFamilyEntry, mergeFamily, mistralFallback, toSlashIpa } from './lemma-extras'
 import { installFixtureSpellersFromDir, resetDicts } from './lang-membership'
 import { nfcUpper } from './lemma-denylist'
 import { FAMILY_MAX } from '../src/packs/schema'
@@ -62,6 +62,14 @@ describe('lemma-extras mergeFamily (#426 — never shrink a passing family)', ()
   test('undefined existing family behaves like the plain extract pick', () => {
     const merged = mergeFamily('HOTEL', undefined, ['hello', 'world'], 'en')
     expect(merged).toEqual(['hello', 'world'])
+  })
+
+  test('capitalized name-list tokens are dropped (packs:check parity, #366/#423)', () => {
+    // 'Ross' is loanword-allowlisted, so Hunspell membership passes — only
+    // the person/place-name gate (lemma-names.txt) can drop it. Without the
+    // gate, packs:extras re-ships chips that packs:check then rejects.
+    expect(gateFamilyEntry('HAUS', 'Ross', 'de')).toBe(false)
+    expect(mergeFamily('HAUS', ['Zeit', 'Ross'], [], 'de')).toEqual(['Zeit'])
   })
 })
 
