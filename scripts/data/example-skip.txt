@@ -1,5 +1,14 @@
 # Lemmas that ship no example (#279). One lang/cefr|WORD per line.
 # The pipeline does not search Tatoeba or call the model for these.
+#
+# Disposition of non-CONTENT_RULE entries (#482 M6):
+# - Person-name entries (pt/a1 TOM) are final: the lemma is a person name,
+#   not a common word. No example will ever be generated.
+# - Sense/level entries (fr/a2 BILL, fr/b1 DAN, it/a2 COMPORTARE, fr/b2 KAY,
+#   de/b2 HINHALTEN, de/b2 ALLERBEST, de/a2 ÜBERGEBEN) carry a lexicographer
+#   review note inline. The skip is accepted for now; any in-slot lemma
+#   replacement is a separate ADR 0058 decision, out of scope for #482.
+# - CONTENT_RULE entries are content-policy skips, final by design.
 pt/a1|TOM # Tom is a person name, not tom (manner of speaking)
 fr/a2|BILL # bill is not natural French for the bill; sentence is artificial
 fr/b1|DAN # dan is not natural French for a group dance; sentence is artificial
