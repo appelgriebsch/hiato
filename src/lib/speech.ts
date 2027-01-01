@@ -707,21 +707,24 @@ export function subscribeSpeechAvailability(
       // and preference subscriptions below still work.
       cleanups.push(pollVoicesForVisibility(notify))
       if (typeof synth.addEventListener === 'function') {
-        synth.addEventListener('voiceschanged', notify)
+        // Register the detach before the attach: removeEventListener on a
+        // listener that never attached is a no-op, so an attach that throws
+        // still leaves one cleanup path (#475 review).
         cleanups.push(() => {
           synth.removeEventListener?.('voiceschanged', notify)
         })
+        synth.addEventListener('voiceschanged', notify)
       }
     }
 
     if (typeof window !== 'undefined') {
       const onNetworkChange = () => notify()
-      window.addEventListener('online', onNetworkChange)
-      window.addEventListener('offline', onNetworkChange)
       cleanups.push(() => {
         window.removeEventListener('online', onNetworkChange)
         window.removeEventListener('offline', onNetworkChange)
       })
+      window.addEventListener('online', onNetworkChange)
+      window.addEventListener('offline', onNetworkChange)
     }
     cleanups.push(subscribeCloudSpeechChange(notify))
   } catch {
