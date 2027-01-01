@@ -16,6 +16,7 @@
     "packs:grow": "bun run scripts/packs-grow.ts",
     "packs:pos": "bun run scripts/build-lemma-pos.ts && bun run scripts/apply-lemma-pos.ts",
     "packs:extras": "bun run scripts/lemma-extras.ts",
+    "packs:synonyms": "bun run scripts/synonym-gap-fill.ts",
     "packs:hint-ceiling-data": "bun run scripts/build-hint-ceiling-data.ts"
   },
   "dependencies": {

@@ -54,6 +54,9 @@ function isTransientStatus(status: number): boolean {
  * Once the API has told us, temperature/top_p are omitted for the rest of the
  * process instead of paying one failed request per call. Callers' temperature
  * argument is then ignored (randomness is the model's reasoning_effort).
+ * Concurrent callers (example-sentences mapPool) may already have a request
+ * in flight that was sent with temperature before the quirk was learned;
+ * those retry per call via omitTemperature below instead of throwing.
  */
 let temperatureRejected = false
 
@@ -70,6 +73,10 @@ export async function mistralChat(
   timeoutMs = 300_000,
 ): Promise<string> {
   let lastStatus = 0
+  // Per-call view of the learned quirk, so a request that was already in
+  // flight with temperature when a concurrent call discovered error 3051
+  // still retries without it instead of throwing (mapPool concurrency).
+  let omitTemperature = temperatureRejected
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
       const res = await fetch('https://api.mistral.ai/v1/chat/completions', {
@@ -85,7 +92,7 @@ export async function mistralChat(
           // Omitted once the API rejected it (error 3051, reasoning models);
           // Mistral rejects greedy sampling (temperature 0) unless top_p is 1
           // (API error 3054 "top_p must be 1 when using greedy sampling").
-          ...(temperatureRejected
+          ...(omitTemperature
             ? {}
             : { temperature, ...(temperature === 0 ? { top_p: 1 } : {}) }),
           messages: [
@@ -107,14 +114,19 @@ export async function mistralChat(
         // and reject an explicit temperature. Drop temperature/top_p and retry
         // once; the quirk is remembered for the rest of the process. Not
         // counted against the attempt budget — it is a discovery, not a failure.
+        // Keyed on the per-call flag: a concurrent sibling may have learned the
+        // quirk after this request was already sent with temperature.
         if (
           res.status === 400 &&
-          !temperatureRejected &&
+          !omitTemperature &&
           text.includes('reasoning_effort') &&
           text.includes('temperature')
         ) {
-          temperatureRejected = true
-          console.warn('  Mistral 400: temperature is reasoning_effort-controlled for this model — omitting it and retrying')
+          omitTemperature = true
+          if (!temperatureRejected) {
+            temperatureRejected = true
+            console.warn('  Mistral 400: temperature is reasoning_effort-controlled for this model — omitting it and retrying')
+          }
           attempt -= 1
           continue
         }

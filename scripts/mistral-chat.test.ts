@@ -261,6 +261,77 @@ describe('mistralChat', () => {
     }
   })
 
+  test('concurrent in-flight calls retry without temperature after a sibling learns the 3051 quirk (mapPool crash)', async () => {
+    try {
+      resetMistralChatQuirks()
+      // Answer 3051 for any body that still carries temperature, OK otherwise —
+      // mimics N concurrent requests all sent with temperature before the first
+      // 400 taught the quirk (example-sentences runs MISTRAL_CONCURRENCY = 4).
+      const bodies: string[] = []
+      globalThis.fetch = (async (_input: unknown, init?: { body?: unknown }) => {
+        const body = String(init?.body ?? '')
+        bodies.push(body)
+        const sent = JSON.parse(body) as { temperature?: number }
+        if ('temperature' in sent) {
+          return new Response(
+            JSON.stringify({
+              message: 'temperature is controlled by reasoning_effort for this model; omit it or use 1.0.',
+              code: '3051',
+            }),
+            { status: 400 },
+          )
+        }
+        return new Response(JSON.stringify(OK.body), { status: 200 })
+      }) as typeof fetch
+      const [a, b] = await Promise.all([
+        mistralChat('k', 'sys', 'prompt-a', 0),
+        mistralChat('k', 'sys', 'prompt-b', 0),
+      ])
+      expect(a).toBe('{"A": ["b"]}')
+      expect(b).toBe('{"A": ["b"]}')
+      // Both first requests carried temperature (sent before the quirk was
+      // learned) … and both retries omitted it. The old code threw
+      // MistralHttpError from the sibling whose 400 arrived after the flag was set.
+      expect(bodies.length).toBe(4)
+      const sent = bodies.map((b) => JSON.parse(b) as { temperature?: number })
+      expect('temperature' in sent[0]!).toBe(true)
+      expect('temperature' in sent[1]!).toBe(true)
+      expect('temperature' in sent[2]!).toBe(false)
+      expect('temperature' in sent[3]!).toBe(false)
+    } finally {
+      resetMistralChatQuirks()
+      restoreGlobals()
+    }
+  })
+
+  test('a 3051 received while already omitting temperature throws instead of retry-looping', async () => {
+    try {
+      resetMistralChatQuirks()
+      const reject = {
+        status: 400,
+        body: {
+          message: 'temperature is controlled by reasoning_effort for this model; omit it or use 1.0.',
+          code: '3051',
+        },
+      }
+      stubFetch([reject, OK])
+      await mistralChat('k', 'sys', 'prompt', 0) // learns the quirk
+      // The API (wrongly) 3051s even a temperature-less request: fail fast.
+      const { calls } = stubFetch([reject])
+      let err: unknown
+      try {
+        await mistralChat('k', 'sys', 'prompt', 0)
+      } catch (e) {
+        err = e
+      }
+      expect((err as Error).message).toContain('Mistral API 400')
+      expect(calls.length).toBe(1)
+    } finally {
+      resetMistralChatQuirks()
+      restoreGlobals()
+    }
+  })
+
   test('a 400 that only mentions temperature (no reasoning_effort) still throws without retrying', async () => {
     try {
       resetMistralChatQuirks()

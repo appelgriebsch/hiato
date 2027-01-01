@@ -30,6 +30,13 @@ describe('filterSynonymChips', () => {
     expect(SYNONYM_CHIP_CAP).toBe(3)
   })
 
+  test('drops capitalized name-list chips (packs:check parity, #366/#423)', () => {
+    // 'Ross' is on lemma-names.txt; only the name gate can drop it here.
+    expect(filterSynonymChips('HAUS', ['Ross', 'Zeit'], DENY, 'de')).toEqual(['Zeit'])
+    // Natural case variation stays allowed, same as validatePack.
+    expect(filterSynonymChips('HAUS', ['ross'], DENY, 'de')).toEqual(['ross'])
+  })
+
   test('empty array is unique referent (no chips, not invalid)', () => {
     expect(filterSynonymChips('BANANA', [], DENY)).toEqual([])
     expect(lemmaHasValidChips('BANANA', [], DENY)).toBe(false)
