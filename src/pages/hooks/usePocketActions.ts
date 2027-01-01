@@ -121,7 +121,7 @@ export function usePocketActions({
     if (!pocketId) return
     const remaining = removeFromPocket(pocketId)
     if (remaining === null) {
-      setSaveError(t('play.couldNotSave'))
+      setSaveError(t('play.couldNotUpdatePocket'))
       return
     }
     setSaveError(null)

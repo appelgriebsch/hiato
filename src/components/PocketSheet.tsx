@@ -161,7 +161,7 @@ export function PocketSheet({
     const removedAt = entries.findIndex((entry) => entry.id === id)
     const remaining = removeFromPocket(id)
     if (remaining === null) {
-      setRemoveError(t('play.couldNotSave'))
+      setRemoveError(t('play.couldNotUpdatePocket'))
       return
     }
     setRemoveError(null)

@@ -199,14 +199,14 @@ function PlayRound({
         if (outcome.type === 'remove') {
           const remaining = removeFromPocket(activePocketId)
           if (remaining === null) {
-            setPocketWriteError(t('play.couldNotSave'))
+            setPocketWriteError(t('play.couldNotUpdatePocket'))
           } else {
             setPocketWriteError(null)
             setActivePocketId(null)
           }
         } else if (outcome.type === 'advance') {
           const scheduled = reschedulePocketEntry(activePocketId, outcome.stage, outcome.dueAt)
-          setPocketWriteError(scheduled === null ? t('play.couldNotSave') : null)
+          setPocketWriteError(scheduled === null ? t('play.couldNotUpdatePocket') : null)
         }
       }
     },

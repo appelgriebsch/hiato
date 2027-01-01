@@ -116,6 +116,7 @@ export const fr = {
   'play.reviewDueMany': 'Réviser {count} mots en attente',
   'play.saveToPocket': 'Enregistrer dans la poche',
   'play.couldNotSave': 'Impossible d’enregistrer dans la poche',
+  'play.couldNotUpdatePocket': 'Impossible de mettre à jour la poche',
   'play.couldNotOpenShare': 'Impossible d’ouvrir le partage',
   'play.replaceTitle': 'Remplacer le mot le plus ancien ?',
   'play.replaceBody': 'La poche est pleine ({cap}). « {oldest} » sera supprimé pour que tu puisses enregistrer « {word} ».',

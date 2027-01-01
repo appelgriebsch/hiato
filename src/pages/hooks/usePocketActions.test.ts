@@ -74,7 +74,7 @@ describe('usePocketActions hook (#444)', () => {
     const src = await hookSrc('usePocketActions.ts')
     expect(src).toContain('const remaining = removeFromPocket(pocketId)')
     expect(src).toContain('if (remaining === null)')
-    expect(src).toContain("setSaveError(t('play.couldNotSave'))")
+    expect(src).toContain("setSaveError(t('play.couldNotUpdatePocket'))")
   })
 
   test('EndCard.tsx imports and uses usePocketActions', async () => {

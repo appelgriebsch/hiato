@@ -116,6 +116,7 @@ export const it = {
   'play.reviewDueMany': 'Rivedi {count} parole della tasca',
   'play.saveToPocket': 'Salva nella tasca',
   'play.couldNotSave': 'Impossibile salvare nella tasca',
+  'play.couldNotUpdatePocket': 'Impossibile aggiornare la tasca',
   'play.couldNotOpenShare': 'Impossibile aprire la condivisione',
   'play.replaceTitle': 'Sostituire la parola più vecchia?',
   'play.replaceBody': 'La tasca è piena ({cap}). «{oldest}» verrà rimossa per poter salvare «{word}».',

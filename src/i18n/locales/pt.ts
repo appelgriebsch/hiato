@@ -116,6 +116,7 @@ export const pt = {
   'play.reviewDueMany': 'Revisar {count} palavras do bolso',
   'play.saveToPocket': 'Salvar no bolso',
   'play.couldNotSave': 'Não foi possível salvar no bolso',
+  'play.couldNotUpdatePocket': 'Não foi possível atualizar o bolso',
   'play.couldNotOpenShare': 'Não foi possível abrir o compartilhamento',
   'play.replaceTitle': 'Substituir a palavra mais antiga?',
   'play.replaceBody': 'O bolso está cheio ({cap}). “{oldest}” será removida para você poder salvar “{word}”.',

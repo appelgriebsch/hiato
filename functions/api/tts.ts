@@ -287,6 +287,12 @@ function parseBody(body: unknown): { lemma: string; lang: PackLang } | null {
   return { lemma, lang: rec.lang as PackLang }
 }
 
+/**
+ * Fetch-Metadata origin check. Effective against browser-based cross-origin
+ * requests (the primary threat for an unauthenticated endpoint). Non-browser
+ * clients can omit both `sec-fetch-site` and `origin` and bypass this check
+ * entirely — rate limiting remains the compensating control for those.
+ */
 function isSameOriginRequest(request: Request): boolean {
   const site = request.headers.get('sec-fetch-site')?.toLowerCase()
   if (site && site !== 'same-origin' && site !== 'none') return false
