@@ -1,5 +1,9 @@
 import type { PackLang } from '@/packs/schema'
-import { getCloudSpeechOn, speakLemmaCloud } from '@/lib/cloud-speech'
+import {
+  getCloudSpeechOn,
+  speakLemmaCloud,
+  subscribeCloudSpeechChange,
+} from '@/lib/cloud-speech'
 
 /**
  * Minimal voice shape for pure matching (no SpeechSynthesisVoice required).
@@ -589,6 +593,12 @@ export function speakLemma(
  * on a brand-new subscription (Play changes lang and resubscribes). The
  * tap does not assign that cached voice. A non-empty list with no match
  * still hides.
+ *
+ * Cloud speech (#475, ADR 0071) needs no local engine: when the user opted
+ * in and the device is online, the control shows even without a compatible
+ * On-device voice. Missing speechSynthesis, getVoices() errors, and local
+ * exceptions never hide that path. Online/offline and cross-tab Cloud
+ * preference changes renotify, and one cleanup detaches every listener.
  */
 
 /**
@@ -618,6 +628,21 @@ function pollVoicesForVisibility(notify: () => void): () => void {
   }
 }
 
+/**
+ * Device network state for Cloud speech availability (#475). Follows
+ * OfflineChip: a missing navigator stays online, and anything that is not
+ * an explicit `onLine === true` counts as offline, so an unreadable network
+ * state never shows a Cloud control that cannot reach /api/tts.
+ */
+function deviceOnline(): boolean {
+  try {
+    if (typeof navigator === 'undefined') return true
+    return navigator.onLine === true
+  } catch {
+    return false
+  }
+}
+
 export function subscribeSpeechAvailability(
   packLang: PackLang,
   onChange: (ok: boolean) => void,
@@ -626,56 +651,90 @@ export function subscribeSpeechAvailability(
   // Seed from the module cache, not only voices this subscription has seen.
   // A resubscribe starts with getVoices() === [] on iOS; hiding then would
   // drop the control. Speak with an empty list uses lang only, not this
-  // cache. A non-empty list with no match still hides. Missing synth hides.
+  // cache. A non-empty list with no match still hides.
   let everMatched = pickVoiceForLang(cachedVoices, packLang) !== null
-  const notify = () => {
+
+  const getSynthSafe = (): SpeechSynthLike | null => {
     try {
-      const synth = opts.getSynth ? opts.getSynth() : defaultSynth()
-      if (!synth) {
-        onChange(false)
-        return
-      }
-      const read = readVoices(synth)
-      if (read.threw) {
-        onChange(false)
-        return
-      }
-      const matched = pickVoiceForLang(read.voices, packLang) !== null
-      if (matched) everMatched = true
-      if (!matched && everMatched && read.voices.length === 0) {
-        onChange(true)
-        return
-      }
-      onChange(matched)
+      return (opts.getSynth ? opts.getSynth() : defaultSynth()) ?? null
     } catch {
-      onChange(false)
+      return null
     }
   }
 
-  try {
-    const synth = opts.getSynth ? opts.getSynth() : defaultSynth()
-    if (!synth) {
-      onChange(false)
-      return () => {}
+  // Cloud speech needs no local engine (#475): the opt-in preference plus
+  // the device network state decide. Evaluated on every notification so
+  // local engine failures never hide an available Cloud speech path.
+  const cloudOk = (): boolean => {
+    try {
+      return getCloudSpeechOn() && deviceOnline()
+    } catch {
+      return false
     }
+  }
 
+  const notify = () => {
+    let localOk = false
+    try {
+      const synth = getSynthSafe()
+      if (synth) {
+        const read = readVoices(synth)
+        if (!read.threw) {
+          const matched = pickVoiceForLang(read.voices, packLang) !== null
+          if (matched) everMatched = true
+          localOk = matched || (everMatched && read.voices.length === 0)
+        }
+      }
+    } catch {
+      /* local engine errors must not hide an available Cloud speech path */
+    }
+    try {
+      onChange(localOk || cloudOk())
+    } catch {
+      /* a visibility listener must not break the subscription */
+    }
+  }
+
+  const cleanups: (() => void)[] = []
+  try {
+    const synth = getSynthSafe()
     notify()
 
-    // Visibility only. iOS may fill getVoices() without a reliable
-    // voiceschanged. Never delays speakLemma — that path does not poll.
-    const stopPoll = pollVoicesForVisibility(notify)
-
-    if (typeof synth.addEventListener === 'function') {
-      synth.addEventListener('voiceschanged', notify)
-      return () => {
-        stopPoll()
-        synth.removeEventListener?.('voiceschanged', notify)
+    if (synth) {
+      // Visibility only. iOS may fill getVoices() without a reliable
+      // voiceschanged. Never delays speakLemma — that path does not poll.
+      // Without a local synth there is nothing to poll (#475); the network
+      // and preference subscriptions below still work.
+      cleanups.push(pollVoicesForVisibility(notify))
+      if (typeof synth.addEventListener === 'function') {
+        synth.addEventListener('voiceschanged', notify)
+        cleanups.push(() => {
+          synth.removeEventListener?.('voiceschanged', notify)
+        })
       }
     }
-    return stopPoll
+
+    if (typeof window !== 'undefined') {
+      const onNetworkChange = () => notify()
+      window.addEventListener('online', onNetworkChange)
+      window.addEventListener('offline', onNetworkChange)
+      cleanups.push(() => {
+        window.removeEventListener('online', onNetworkChange)
+        window.removeEventListener('offline', onNetworkChange)
+      })
+    }
+    cleanups.push(subscribeCloudSpeechChange(notify))
   } catch {
     onChange(false)
-    return () => {}
+  }
+  return () => {
+    for (const cleanup of cleanups) {
+      try {
+        cleanup()
+      } catch {
+        /* cleanup must not throw */
+      }
+    }
   }
 }
 
