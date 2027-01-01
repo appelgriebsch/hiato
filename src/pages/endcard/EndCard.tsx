@@ -43,6 +43,7 @@ export function EndCard({
   pocketId,
   pocketWasDue,
   dueReview,
+  writeError,
   onPocketCleared,
 }: {
   won: boolean
@@ -72,6 +73,7 @@ export function EndCard({
   pocketWasDue: boolean
   /** Opt-in Practice offer. Null leaves Next word as the only practice step. */
   dueReview: { id: string; count: number } | null
+  writeError: string | null
   onPocketCleared: () => void
 }) {
   const t = useT()
@@ -88,7 +90,7 @@ export function EndCard({
     savePhase,
     oldestLabel,
     pocketRemoved,
-    saveError,
+    saveError: actionSaveError,
     cancelConfirm,
     onSavePress,
     onConfirmReplace,
@@ -101,6 +103,7 @@ export function EndCard({
     pocketId,
     onPocketCleared,
   })
+  const saveError = writeError ?? actionSaveError
 
   useFocusTrap({
     savePhase,

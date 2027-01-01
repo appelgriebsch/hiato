@@ -443,7 +443,7 @@ export function reschedulePocketEntry(
   id: string,
   stage: PocketStage,
   dueAt: number,
-): PocketEntry[] {
+): PocketEntry[] | null {
   const read = readPocket()
   if (read.kind === 'future' || read.kind === 'blocked') return []
   repairFromRead(read)
@@ -455,18 +455,18 @@ export function reschedulePocketEntry(
     changed = true
     return { ...entry, stage, dueAt }
   })
-  if (changed) writeEnvelope({ v: POCKET_VERSION, entries: next })
+  if (changed && !writeEnvelope({ v: POCKET_VERSION, entries: next })) return null
   return next
 }
 
 /** Persist remove by id; returns the full remaining entry list. */
-export function removeFromPocket(id: string): PocketEntry[] {
+export function removeFromPocket(id: string): PocketEntry[] | null {
   const read = readPocket()
   if (read.kind === 'future' || read.kind === 'blocked') return []
   repairFromRead(read)
   const next = removePocketEntry(read.entries, id)
   if (next.length !== read.entries.length) {
-    writeEnvelope({ v: POCKET_VERSION, entries: next })
+    if (!writeEnvelope({ v: POCKET_VERSION, entries: next })) return null
   }
   return next
 }

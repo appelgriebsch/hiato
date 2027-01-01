@@ -119,10 +119,15 @@ export function usePocketActions({
 
   const onManualRemove = useCallback(() => {
     if (!pocketId) return
-    removeFromPocket(pocketId)
+    const remaining = removeFromPocket(pocketId)
+    if (remaining === null) {
+      setSaveError(t('play.couldNotSave'))
+      return
+    }
+    setSaveError(null)
     setPocketRemoved(true)
     onPocketCleared()
-  }, [pocketId, onPocketCleared])
+  }, [pocketId, onPocketCleared, t])
 
   return {
     savePhase,

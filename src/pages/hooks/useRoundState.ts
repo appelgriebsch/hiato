@@ -248,7 +248,9 @@ export function useRoundState({
                 Date.now(),
               ).type === 'remove'
             ) {
-              removeFromPocket(pocketEntry.id)
+              if (removeFromPocket(pocketEntry.id) === null) {
+                setError(tRef.current('play.couldNotSave'))
+              }
             }
           } else {
             setFinished(null)
