@@ -254,6 +254,19 @@ function pickFamily(lemma: string, candidates: readonly string[], lang: PackLang
 }
 
 /**
+ * ADR 0074: IPA writes are fill-only. A shipped `ipa` is never overwritten
+ * by a pipeline run; only a missing `ipa` is filled. Correcting a wrong
+ * shipped IPA is an in-slot replacement decision under ADR 0058, not a side
+ * effect of an extras run. Mirrors the #426 `mergeFamily` guard for family.
+ */
+export function fillOnlyIpa(
+  shipped: string | undefined,
+  incoming: string | undefined,
+): string | undefined {
+  return shipped ?? incoming
+}
+
+/**
  * #426: merge, never shrink. A shipped `family` that still passes the gates
  * keeps every member, in place; the freshly extracted `incoming` list only
  * fills the remaining slots up to FAMILY_MAX. The old code overwrote the
@@ -495,25 +508,36 @@ async function main() {
       }
     }
 
-    // #426: the shipped family is merged with the extract (fill only, never
-    // shrink — see mergeFamily), so the gate log and the pack must both record
-    // the merged value (checkExtrasGate requires them to match exactly).
+    // #426 / ADR 0074: the shipped family is merged with the extract (fill
+    // only, never shrink — see mergeFamily) and the shipped ipa is kept when
+    // present (fill only — see fillOnlyIpa), so the gate log and the pack
+    // must both record the effective value (checkExtrasGate requires them to
+    // match exactly).
     const shippedFamily = new Map<string, string[] | undefined>()
+    const shippedIpa = new Map<string, string | undefined>()
     if (!dryRun) {
       for (const cefr of levelFilter) {
         const file = path.join(PACKS, lang, `${cefr}.json`)
         if (!existsSync(file)) continue
         const pack = JSON.parse(readFileSync(file, 'utf8')) as WordPack
-        for (const L of pack.lemmas) shippedFamily.set(nfcUpper(L.word), L.family)
+        for (const L of pack.lemmas) {
+          shippedFamily.set(nfcUpper(L.word), L.family)
+          shippedIpa.set(nfcUpper(L.word), L.ipa)
+        }
       }
     }
     const mergedFamily = new Map<string, string[]>()
+    const effectiveIpa = new Map<string, string>()
     for (const l of lemmas) {
       const key = nfcUpper(l.word)
       const r = result.get(key)
-      if (!r?.family?.length) continue
-      const merged = mergeFamily(l.word, shippedFamily.get(key), r.family, lang)
-      if (merged.length) mergedFamily.set(key, merged)
+      if (r?.family?.length) {
+        const merged = mergeFamily(l.word, shippedFamily.get(key), r.family, lang)
+        if (merged.length) mergedFamily.set(key, merged)
+      }
+      // ADR 0074: fill-only — a shipped ipa wins over the extract.
+      const ipa = fillOnlyIpa(shippedIpa.get(key), r?.ipa)
+      if (ipa) effectiveIpa.set(key, ipa)
     }
 
     // Gate log entries + pack rewrite.
@@ -524,9 +548,10 @@ async function main() {
       const key = nfcUpper(l.word)
       const r = result.get(key)
       if (!r) continue
-      if (r.ipa) {
+      const ipa = effectiveIpa.get(key)
+      if (ipa) {
         log[extrasGateKey(lang, l.word, 'ipa')] = {
-          value: r.ipa,
+          value: ipa,
           source: r.ipaSource ?? 'wiktextract',
           verdict: 'pass',
           gate: EXTRAS_GATE_VERSION,
@@ -556,15 +581,18 @@ async function main() {
         const pack = JSON.parse(readFileSync(file, 'utf8')) as WordPack
         let changed = 0
         for (const L of pack.lemmas) {
-          const r = result.get(nfcUpper(L.word))
+          const key = nfcUpper(L.word)
+          const r = result.get(key)
           if (!r) continue
-          if (r.ipa && L.ipa !== r.ipa) {
-            L.ipa = r.ipa
+          // ADR 0074: fill-only — never overwrite a shipped ipa.
+          const ipa = effectiveIpa.get(key)
+          if (ipa && L.ipa !== ipa) {
+            L.ipa = ipa
             changed += 1
           }
           // #426: merge the extract into the shipped family (fill only) —
           // never overwrite a passing family with a shorter extract list.
-          const merged = mergedFamily.get(nfcUpper(L.word))
+          const merged = mergedFamily.get(key)
           if (merged && JSON.stringify(L.family ?? null) !== JSON.stringify(merged)) {
             L.family = merged
             changed += 1

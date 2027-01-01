@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
-import { gateFamilyEntry, mergeFamily, mistralFallback, toSlashIpa } from './lemma-extras'
+import { fillOnlyIpa, gateFamilyEntry, mergeFamily, mistralFallback, toSlashIpa } from './lemma-extras'
 import { installFixtureSpellersFromDir, resetDicts } from './lang-membership'
 import { nfcUpper } from './lemma-denylist'
 import { FAMILY_MAX } from '../src/packs/schema'
@@ -31,6 +31,24 @@ function stubMistralReply(content: string): void {
       headers: { 'Content-Type': 'application/json' },
     })) as typeof fetch
 }
+
+describe('lemma-extras fillOnlyIpa (ADR 0074 — never overwrite a shipped ipa)', () => {
+  test('keeps the shipped ipa when the extract differs', () => {
+    expect(fillOnlyIpa('/haʊs/', '/haws/')).toBe('/haʊs/')
+  })
+
+  test('fills a missing ipa from the extract', () => {
+    expect(fillOnlyIpa(undefined, '/haʊs/')).toBe('/haʊs/')
+  })
+
+  test('returns undefined when both are missing', () => {
+    expect(fillOnlyIpa(undefined, undefined)).toBeUndefined()
+  })
+
+  test('keeps the shipped ipa when the extract has nothing', () => {
+    expect(fillOnlyIpa('/haʊs/', undefined)).toBe('/haʊs/')
+  })
+})
 
 describe('lemma-extras mergeFamily (#426 — never shrink a passing family)', () => {
   beforeAll(() => installFixtureSpellersFromDir())
