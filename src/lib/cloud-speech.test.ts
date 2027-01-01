@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import {
   CLOUD_SPEECH_STORAGE_KEY,
+  CLOUD_SPEECH_TIMEOUT_MS,
   getCloudSpeechOn,
   setCloudSpeechOn,
   speakLemmaCloud,
@@ -420,5 +421,81 @@ describe('speakLemmaCloud concurrency', () => {
 
     expect(initialFetchCalls).toBe(1)
     expect(overlap).toBe(1)
+  })
+})
+
+describe('speakLemmaCloud timeouts', () => {
+  test('aborts a stalled fetch and releases the queue', async () => {
+    const originalTimeout = AbortSignal.timeout
+    const realSetTimeout = globalThis.setTimeout
+    let timeoutMs: number | undefined
+    let fetchCalls = 0
+    AbortSignal.timeout = ((ms: number) => {
+      timeoutMs = ms
+      const controller = new AbortController()
+      realSetTimeout(() => controller.abort(), 0)
+      return controller.signal
+    }) as typeof AbortSignal.timeout
+    globalThis.fetch = (async (_input: unknown, init?: RequestInit) => {
+      fetchCalls += 1
+      const signal = init?.signal
+      if (!signal) throw new Error('missing abort signal')
+      return await new Promise<Response>((_resolve, reject) => {
+        signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), {
+          once: true,
+        })
+      })
+    }) as typeof fetch
+
+    try {
+      const first = speakLemmaCloud('hello', 'en')
+      expect(await first).toBe(false)
+      const second = speakLemmaCloud('world', 'en')
+      expect(await second).toBe(false)
+      expect(fetchCalls).toBe(2)
+      expect(timeoutMs).toBe(CLOUD_SPEECH_TIMEOUT_MS)
+    } finally {
+      AbortSignal.timeout = originalTimeout
+    }
+  })
+
+  test('times out stalled playback and pauses the audio', async () => {
+    const realSetTimeout = globalThis.setTimeout
+    let watchdog: (() => void) | undefined
+    globalThis.setTimeout = ((fn: () => void, ms?: number) => {
+      if (ms === CLOUD_SPEECH_TIMEOUT_MS) {
+        watchdog = fn
+        return 1
+      }
+      return realSetTimeout(fn, ms)
+    }) as unknown as typeof setTimeout
+    globalThis.fetch = (async () => new Response(new Uint8Array([1]), { status: 200 })) as typeof fetch
+    let paused = false
+    class MockAudio {
+      onended: (() => void) | null = null
+      onerror: (() => void) | null = null
+      play() {
+        return Promise.resolve()
+      }
+      pause() {
+        paused = true
+      }
+    }
+    Object.defineProperty(globalThis, 'Audio', {
+      configurable: true,
+      writable: true,
+      value: MockAudio,
+    })
+
+    try {
+      const pending = speakLemmaCloud('hello', 'en')
+      for (let index = 0; index < 10 && !watchdog; index += 1) await Promise.resolve()
+      expect(watchdog).toBeDefined()
+      watchdog!()
+      expect(await pending).toBe(false)
+      expect(paused).toBe(true)
+    } finally {
+      globalThis.setTimeout = realSetTimeout
+    }
   })
 })

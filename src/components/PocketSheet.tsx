@@ -55,11 +55,13 @@ export function PocketSheet({
   const [loadedFor, setLoadedFor] = useState<string | null>(null)
   const [entries, setEntries] = useState<PocketEntry[]>([])
   const [gate, setGate] = useState<DailyGateSnapshot | null>(null)
+  const [removeError, setRemoveError] = useState<string | null>(null)
 
   if (open && loadedFor !== slotKey) {
     setLoadedFor(slotKey)
     setEntries(sortForSheet(listPocketStored(lang, cefr), today))
     setGate(null)
+    setRemoveError(null)
     // oxlint-disable-next-line react/refs -- clear the pending focus index when the slot changes, in this render
     focusRetryAt.current = null
   } else if (!open && loadedFor !== null) {
@@ -157,7 +159,12 @@ export function PocketSheet({
 
   function handleRemove(id: string) {
     const removedAt = entries.findIndex((entry) => entry.id === id)
-    removeFromPocket(id)
+    const remaining = removeFromPocket(id)
+    if (remaining === null) {
+      setRemoveError(t('play.couldNotUpdatePocket'))
+      return
+    }
+    setRemoveError(null)
     const next = sortForSheet(listPocketStored(lang, cefr), today)
     onCount(next.length)
     if (next.length === 0) {
@@ -214,6 +221,11 @@ export function PocketSheet({
                 when: nextAt == null ? t('common.tomorrow') : whenLabel(nextAt),
               })}
         </p>
+        {removeError ? (
+          <p role="alert" className="mb-3 text-sm text-danger">
+            {removeError}
+          </p>
+        ) : null}
         {playable.length > 0 ? (
           <Button
             type="button"

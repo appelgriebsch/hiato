@@ -70,6 +70,13 @@ describe('usePocketActions hook (#444)', () => {
     expect(src).toContain('removeFromPocket')
   })
 
+  test('manual remove checks persistence before clearing Pocket state', async () => {
+    const src = await hookSrc('usePocketActions.ts')
+    expect(src).toContain('const remaining = removeFromPocket(pocketId)')
+    expect(src).toContain('if (remaining === null)')
+    expect(src).toContain("setSaveError(t('play.couldNotUpdatePocket'))")
+  })
+
   test('EndCard.tsx imports and uses usePocketActions', async () => {
     const src = await Bun.file(new URL('../endcard/EndCard.tsx', import.meta.url)).text()
     expect(src).toContain("from '../hooks/usePocketActions'")

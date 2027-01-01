@@ -129,6 +129,7 @@ function PlayRound({
   // Freeze local date for this remounted round (midnight cannot reseed).
   const [dateKey] = useState(() => localDateKey())
   const shakeTimer = useRef(0)
+  const [pocketWriteError, setPocketWriteError] = useState<string | null>(null)
   useSpeechPrime(mode)
   const { streak, freezes, streakPulse, persistDaily, recordRound } = useStreakCues({
     lang,
@@ -196,14 +197,20 @@ function PlayRound({
           Date.now(),
         )
         if (outcome.type === 'remove') {
-          removeFromPocket(activePocketId)
-          setActivePocketId(null)
+          const remaining = removeFromPocket(activePocketId)
+          if (remaining === null) {
+            setPocketWriteError(t('play.couldNotUpdatePocket'))
+          } else {
+            setPocketWriteError(null)
+            setActivePocketId(null)
+          }
         } else if (outcome.type === 'advance') {
-          reschedulePocketEntry(activePocketId, outcome.stage, outcome.dueAt)
+          const scheduled = reschedulePocketEntry(activePocketId, outcome.stage, outcome.dueAt)
+          setPocketWriteError(scheduled === null ? t('play.couldNotUpdatePocket') : null)
         }
       }
     },
-    [mode, persistDaily, recordRound, activePocketId, pocketWasDue, pocketStage, lang, cefr, setFinished, setActivePocketId, roundRef],
+    [mode, persistDaily, recordRound, activePocketId, pocketWasDue, pocketStage, lang, cefr, setFinished, setActivePocketId, roundRef, t],
   )
 
   function onKey(letter: string) {
@@ -544,6 +551,7 @@ function PlayRound({
               pocketId={activePocketId}
               pocketWasDue={pocketWasDue}
               dueReview={dueReview}
+              writeError={pocketWriteError}
               onPocketCleared={() => setActivePocketId(null)}
             />
           ) : mode === 'practice' ? (

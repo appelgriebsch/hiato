@@ -116,6 +116,7 @@ export const de = {
   'play.reviewDueMany': '{count} fällige Taschenwörter wiederholen',
   'play.saveToPocket': 'In die Tasche speichern',
   'play.couldNotSave': 'Konnte nicht in der Tasche gespeichert werden',
+  'play.couldNotUpdatePocket': 'Tasche konnte nicht aktualisiert werden',
   'play.couldNotOpenShare': 'Teilen konnte nicht geöffnet werden',
   'play.replaceTitle': 'Ältestes Wort ersetzen?',
   'play.replaceBody': 'Die Tasche ist voll ({cap}). „{oldest}“ wird entfernt, damit du „{word}“ speichern kannst.',

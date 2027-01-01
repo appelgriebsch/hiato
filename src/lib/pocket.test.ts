@@ -569,6 +569,27 @@ describe('pocket repair (#86)', () => {
     expect(mem.has(POCKET_KEY)).toBe(false)
   })
 
+  test('removeFromPocket reports persistence failure and keeps the stored entry', () => {
+    addToPocket({ lang: 'en', cefr: 'a1', word: 'tree', addedAt: 1 })
+    const id = pocketEntryId('en', 'a1', 'tree')
+    localStorage.setItem = () => {
+      throw new Error('quota')
+    }
+    expect(removeFromPocket(id)).toBeNull()
+    expect(loadPocket().map((row) => row.word)).toEqual(['tree'])
+  })
+
+  test('reschedulePocketEntry reports persistence failure and keeps the stored schedule', () => {
+    addToPocket({ lang: 'en', cefr: 'a1', word: 'tree', addedAt: 1 })
+    const id = pocketEntryId('en', 'a1', 'tree')
+    const before = loadPocket()[0]!
+    localStorage.setItem = () => {
+      throw new Error('quota')
+    }
+    expect(reschedulePocketEntry(id, 1, before.dueAt + 1000)).toBeNull()
+    expect(loadPocket()[0]).toEqual(before)
+  })
+
   test('setItem throwing on a salvage of good rows returns the clamped list', () => {
     const entries = ['a', 'b', 'c', 'd', 'e', 'f'].map((word, index) =>
       storedRow('en', 'a1', word, index + 1),

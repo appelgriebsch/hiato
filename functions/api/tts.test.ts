@@ -59,6 +59,17 @@ function makeContext(
   }
 }
 
+function makeHeaderContext(headers: Record<string, string>) {
+  return {
+    request: new Request('https://hiato.pages.dev/api/tts', {
+      method: 'POST',
+      headers: { 'cf-connecting-ip': '203.0.113.7', ...headers },
+      body: JSON.stringify({ lemma: 'hello', lang: 'en' }),
+    }),
+    env: { MISTRAL_API_KEY: 'test-key' },
+  }
+}
+
 function stubUpstream(status: number, body: unknown) {
   const calls: { url: string; init: { body?: string; headers?: Record<string, string> } }[] = []
   globalThis.fetch = (async (input: unknown, init?: unknown) => {
@@ -163,6 +174,45 @@ describe('POST /api/tts validation', () => {
   test('rejects a missing lang with 400', async () => {
     const res = await onRequestPost(makeContext({ lemma: 'hello' }))
     expect(res.status).toBe(400)
+  })
+})
+
+describe('POST /api/tts request origin', () => {
+  test('rejects cross-origin metadata before rate limiting or upstream fetch', async () => {
+    const store = installCacheMock()
+    const upstream = stubUpstream(200, { audio_data: MP3_BASE64 })
+    const res = await onRequestPost(
+      makeHeaderContext({
+        'content-type': 'application/json',
+        origin: 'https://attacker.example',
+        'sec-fetch-site': 'cross-site',
+      }),
+    )
+    expect(res.status).toBe(403)
+    expect(store.size).toBe(0)
+    expect(upstream).toHaveLength(0)
+  })
+
+  test('rejects a safelisted non-JSON content type before rate limiting', async () => {
+    const store = installCacheMock()
+    const upstream = stubUpstream(200, { audio_data: MP3_BASE64 })
+    const res = await onRequestPost(makeHeaderContext({ 'content-type': 'text/plain' }))
+    expect(res.status).toBe(415)
+    expect(store.size).toBe(0)
+    expect(upstream).toHaveLength(0)
+  })
+
+  test('allows same-origin JSON with a charset parameter', async () => {
+    const upstream = stubUpstream(200, { audio_data: MP3_BASE64 })
+    const res = await onRequestPost(
+      makeHeaderContext({
+        'content-type': 'application/json; charset=utf-8',
+        origin: 'https://hiato.pages.dev',
+        'sec-fetch-site': 'same-origin',
+      }),
+    )
+    expect(res.status).toBe(200)
+    expect(upstream).toHaveLength(1)
   })
 })
 

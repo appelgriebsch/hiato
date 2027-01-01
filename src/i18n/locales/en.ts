@@ -117,6 +117,7 @@ export const en = {
   'play.reviewDueMany': 'Review {count} due pocket words',
   'play.saveToPocket': 'Save to pocket',
   'play.couldNotSave': 'Could not save to pocket',
+  'play.couldNotUpdatePocket': 'Could not update pocket',
   'play.couldNotOpenShare': 'Could not open share',
   'play.replaceTitle': 'Replace oldest word?',
   'play.replaceBody': 'Pocket is full ({cap}). “{oldest}” will be removed so you can save “{word}”.',

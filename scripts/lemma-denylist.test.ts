@@ -640,6 +640,7 @@ describe('ADR 0065 violence stem patterns (#381)', () => {
       ['BOMBARDEO', 'es'],
       ['TORTURADO', 'es'],
       ['ATENTADO', 'es'],
+      ['GUERRA', 'es'],
       ['MORDER', 'pt'],
       ['TORTUROU', 'pt'],
       ['MORDRE', 'fr'],
@@ -681,7 +682,6 @@ describe('ADR 0065 violence stem patterns (#381)', () => {
       ['PROTOTYP', 'es'],
       ['PRIMORDIAL', 'es'], // MORD is not stem-initial here
       ['ARMARIO', 'es'], // ARMA is not a violence stem
-      ['GUERRA', 'es'],
       ['MORDWAFFE', 'en'], // scoped: the de pattern does not leak into en
       ['BOMBARD', 'fr'], // scoped: the en/de BOMB rules do not leak into fr
       ['TERROR', 'en'], // bare stem stays on the exact list

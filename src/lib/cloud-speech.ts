@@ -11,6 +11,7 @@ import { emitActivity } from '@/lib/speech'
  */
 
 export const CLOUD_SPEECH_STORAGE_KEY = 'hiato.cloud-speech'
+export const CLOUD_SPEECH_TIMEOUT_MS = 20_000
 
 let sessionOn = false
 let persistFailed = false
@@ -101,6 +102,7 @@ async function performCloudSpeech(
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ lemma, lang }),
+      signal: AbortSignal.timeout(CLOUD_SPEECH_TIMEOUT_MS),
     })
     if (!res.ok) {
       emitIfCurrent(false)
@@ -113,17 +115,29 @@ async function performCloudSpeech(
     return await new Promise<boolean>((resolve) => {
       const audio = new Audio(url)
       let settled = false
+      let watchdog: ReturnType<typeof setTimeout> | undefined
       const settle = (ok: boolean) => {
         if (settled) return
         settled = true
+        if (watchdog !== undefined) clearTimeout(watchdog)
         emitIfCurrent(false)
         URL.revokeObjectURL(url)
         resolve(ok)
       }
       audio.onended = () => settle(true)
       audio.onerror = () => settle(false)
+      watchdog = setTimeout(() => {
+        settle(false)
+        try {
+          audio.pause()
+        } catch {}
+      }, CLOUD_SPEECH_TIMEOUT_MS)
       setPlaybackAudioSession()
-      audio.play().catch(() => settle(false))
+      try {
+        audio.play().catch(() => settle(false))
+      } catch {
+        settle(false)
+      }
     })
   } catch {
     emitIfCurrent(false)
