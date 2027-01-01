@@ -287,11 +287,27 @@ function parseBody(body: unknown): { lemma: string; lang: PackLang } | null {
   return { lemma, lang: rec.lang as PackLang }
 }
 
+function isSameOriginRequest(request: Request): boolean {
+  const site = request.headers.get('sec-fetch-site')?.toLowerCase()
+  if (site && site !== 'same-origin' && site !== 'none') return false
+  const origin = request.headers.get('origin')
+  return !origin || origin === new URL(request.url).origin
+}
+
+function hasJsonContentType(request: Request): boolean {
+  const mime = request.headers.get('content-type')?.split(';', 1)[0]?.trim().toLowerCase()
+  return mime === 'application/json'
+}
+
 export async function onRequestPost(context: {
   request: Request
   env?: TtsEnv
 }): Promise<Response> {
   const env = context.env ?? {}
+  if (!isSameOriginRequest(context.request)) return jsonError(403, 'forbidden')
+  if (!hasJsonContentType(context.request)) {
+    return jsonError(415, 'unsupported_media_type')
+  }
   const ip = context.request.headers.get('cf-connecting-ip')
   if (!ip) return jsonError(400, 'bad_request')
 
