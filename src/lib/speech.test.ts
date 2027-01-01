@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { PACK_LANGS, type PackLang } from '../packs/schema'
 import { SPEAK_LEMMA_ARIA, speakLemmaAriaLabel } from '../packs/labels'
 import {
@@ -1771,5 +1771,77 @@ describe('speakLemmaAuto', () => {
     expect(
       isIOSPlatform({ userAgent: 'Mozilla/5.0 (Windows)', platform: 'Win32', maxTouchPoints: 0 }),
     ).toBe(false)
+  })
+})
+
+describe('Cloud speech availability (ADR 0071)', () => {
+  const g = globalThis as Record<string, unknown>
+  const savedGlobals = {
+    localStorage: g.localStorage,
+    navigator: g.navigator,
+  }
+
+  function installLocalStorageMock() {
+    const mem = new Map<string, string>()
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      writable: true,
+      value: {
+        getItem: (key: string) => mem.get(key) ?? null,
+        setItem: (key: string, value: string) => {
+          mem.set(key, value)
+        },
+      },
+    })
+  }
+
+  function restoreGlobals() {
+    for (const [key, value] of Object.entries(savedGlobals)) {
+      if (value === undefined) {
+        delete g[key]
+      } else {
+        Object.defineProperty(globalThis, key, {
+          configurable: true,
+          writable: true,
+          value,
+        })
+      }
+    }
+  }
+
+  function readAvailability(cloudOn: boolean, online: boolean): boolean[] {
+    setCloudSpeechOn(cloudOn)
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      writable: true,
+      value: { onLine: online },
+    })
+    const seen: boolean[] = []
+    const unsub = subscribeSpeechAvailability('en', (ok) => seen.push(ok), {
+      getSynth: () => null,
+    })
+    unsub()
+    return seen
+  }
+
+  beforeEach(() => {
+    installLocalStorageMock()
+  })
+
+  afterEach(() => {
+    setCloudSpeechOn(false)
+    restoreGlobals()
+  })
+
+  test('shows the control without a local engine when Cloud speech is on and the device is online', () => {
+    expect(readAvailability(true, true)).toEqual([true])
+  })
+
+  test('hides the control without a local engine when Cloud speech is on but the device is offline', () => {
+    expect(readAvailability(true, false)).toEqual([false])
+  })
+
+  test('hides the control without a local engine when Cloud speech is off', () => {
+    expect(readAvailability(false, true)).toEqual([false])
   })
 })
