@@ -30501,13 +30501,13 @@
     "gate": 2
   },
   "es/a2.json|DATE": {
-    "sentence": "¿Qué date prefieres para la reunión?",
+    "sentence": "La DATE del viaje es el próximo lunes.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-25",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The word \"date\" in the sentence is not the correct translation for \"un momento en el tiempo que se puede señalar\" (which should be \"fecha\")."
+    "reason": "“DATE” is not a Spanish word; the natural A2 sentence would be “La fecha del viaje es el próximo lunes.”"
   },
   "es/a2.json|ENFERMERO": {
     "sentence": "Soy enfermero.",
@@ -107861,13 +107861,12 @@
     "gate": 2
   },
   "es/c1.json|GOB": {
-    "sentence": "En la antigua receta, un gob de miel era clave para la textura perfecta.",
+    "sentence": "El gob, unidad de medida de capacidad, se utilizaba para medir los granos almacenados.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "\"Gob\" is not a standard Spanish word; the correct term is \"gota\" (drop) or \"cucharada\" (tablespoon), making the sentence unsuitable for learners."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c1.json|VERJA": {
     "sentence": "Dejaron la verja abierta.",
@@ -108662,13 +108661,12 @@
     "gate": 2
   },
   "es/c1.json|COLECTO": {
-    "sentence": "El museo colecto obras de diversos artistas contemporáneos.",
+    "sentence": "El sistema colecto de datos centraliza información de varias fuentes y facilita su posterior análisis.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The verb \"colecto\" is not standard Spanish; the correct form is \"colecta\" (3rd person singular present tense)."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c1.json|ERGUIDO": {
     "sentence": "El roble siguió erguido después de la tormenta.",
@@ -108823,13 +108821,12 @@
     "gate": 2
   },
   "es/c1.json|CARMINAR": {
-    "sentence": "El anciano suele carminar por el parque al atardecer para relajarse.",
+    "sentence": "Decidí carminar por el barrio hasta la plaza, sin prisa y admirando cada rincón.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The word \"carminar\" is not a standard Spanish word; the correct term is \"caminar.\""
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c1.json|INHALADOR": {
     "sentence": "¿Qué tipo de inhalador usas?",
@@ -110264,13 +110261,12 @@
     "gate": 2
   },
   "es/c2.json|MATADLE": {
-    "sentence": "El rey ordenó matadle si no juraban lealtad al trono.",
+    "sentence": "«MATADLE» era una forma arcaica de ordenar a varios: “quitadle la vida”.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-25",
-    "gate": 2,
-    "reason": "The sentence includes violent content (ordering to kill), which is unsuitable for a general-audience learning app."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c2.json|COPADO": {
     "sentence": "A veces tengo tanto trabajo y obligaciones que a menudo me veo copado y no sé por donde empezar.",
@@ -110785,13 +110781,12 @@
     "gate": 2
   },
   "es/c2.json|BOSAR": {
-    "sentence": "Después de comer tanto, terminó por bosar todo el contenido del plato.",
+    "sentence": "Tras una cena excesiva, decidió bosar en el baño del restaurante.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The word \"bosar\" is archaic/obsolete and not part of standard Spanish, making it unsuitable for a general-audience learning app."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c2.json|ETNIA": {
     "sentence": "Ella es de la etnia dai.",
@@ -112754,13 +112749,12 @@
     "gate": 2
   },
   "es/c2.json|ALBRICIAS": {
-    "sentence": "El príncipe obsequió al lacayo con una sonrisa y albricias envenenadas.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Albricias: por fin recibí la respuesta que tanto deseaba y todo salió como esperaba.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The sentence includes \"envenenadas\" (poisoned), which implies violence or harm, violating the general-audience suitability condition."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c2.json|PERGEÑAR": {
     "sentence": "¿Has logrado ya pergeñar el argumento general de esa novela que planeas?",
@@ -113227,13 +113221,13 @@
     "gate": 2
   },
   "fr/c1.json|FULL": {
-    "sentence": "Le verre est en état FULL après qu’on y ait versé toute la carafe.",
+    "sentence": "Le train était FULL dès le départ, et plusieurs voyageurs ont dû attendre le suivant.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-26",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "\"FULL\" is not a French word; the sentence should use \"plein\" or \"rempli\" instead."
+    "reason": "« FULL » est un anglicisme et non un mot français standard, donc la phrase ne convient pas à l’apprentissage du français C1 malgré un sens et un contenu appropriés."
   },
   "fr/c1.json|PATSY": {
     "sentence": "Il s’est rendu compte trop tard qu’il était le patsy de toute l’affaire.",
@@ -113596,13 +113590,12 @@
     "gate": 2
   },
   "fr/c1.json|MADE": {
-    "sentence": "Ce vase en céramique est entièrement made à la main par un artisan local.",
+    "sentence": "Sur l’étiquette, « MADE » désignait une pièce confectionnée par un artisan, et non une production industrielle.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The word \"made\" is not a French word and does not fit the CEFR C1 level for French learners."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c1.json|REPLONGER": {
     "sentence": "Il a failli se noyer avant de replonger dans la piscine.",
@@ -113829,13 +113822,12 @@
     "gate": 2
   },
   "fr/c1.json|ROLLER": {
-    "sentence": "J’ai suivi un atelier sur l’utilisation du foam roller pour améliorer la posture, c’était vraiment enrichissant.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Pour éviter les ampoules, il glissa de fines semelles dans chaque roller.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The sentence uses \"foam roller\" (a massage tool), not \"roller\" as a shoe with wheels."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c1.json|SHAMPOING": {
     "sentence": "As-tu du shampoing ?",
@@ -114614,13 +114606,12 @@
     "gate": 2
   },
   "fr/c1.json|FUR": {
-    "sentence": "Au fur et à mesure des progrès scientifiques, la vie devient plus confortable.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "La FUR de ce manteau, souple et douillette, offrait une protection remarquable contre le froid.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The sentence does not use \"fur\" (fourrure) in the given meaning."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c1.json|SODIUM": {
     "sentence": "Le sel de table est constitué d'atomes de sodium et de chlore.",
@@ -114889,11 +114880,10 @@
   "fr/c1.json|MAGNER": {
     "sentence": "Tu ferais mieux de te magner !",
     "source": "tatoeba",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The word \"magner\" is colloquial and not typically included in CEFR C1 learning materials for general audiences."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c1.json|VISUALISER": {
     "sentence": "C'est difficile de visualiser quatre dimensions.",
@@ -116576,13 +116566,13 @@
     "gate": 2
   },
   "fr/c2.json|MÉTHADONE": {
-    "sentence": "La méthadone est parfois prescrite pour aider à surmonter une dépendance aux opiacés.",
+    "sentence": "La méthadone, utilisée comme substitution aux opiacés, s’inscrit dans un suivi médical rigoureux.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-29",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence mentions \"dépendance aux opiacés,\" which falls under the \"drugs\" category, making it unsuitable for a general-audience learning app."
+    "reason": "Although C2-level and consistent with the gloss, it concerns methadone and opiates, violating the general-audience restriction on drug content."
   },
   "fr/c2.json|IMPASSIBLE": {
     "sentence": "Tu es impassible.",
@@ -118257,13 +118247,12 @@
     "gate": 2
   },
   "fr/c2.json|INTER": {
-    "sentence": "On a une heure d'inter-cours après le cours de maths.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "L’inter entre ces deux zones doit être délimité avec une grande précision.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The word \"inter-cours\" is not a standard French word and does not fit the given meaning of \"INTER\" as \"relatif à l'espace entre deux choses.\""
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c2.json|TROMBE": {
     "sentence": "Il sortit en trombe du bureau.",
@@ -118306,13 +118295,12 @@
     "gate": 2
   },
   "fr/c2.json|SHUI": {
-    "sentence": "J’ai ajouté un shui de sucre dans mon café pour adoucir l’amertume.",
+    "sentence": "Le lexicographe précise que « shui » constitue une variante de « chouïa ».",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "\"Shui\" is not a standard French word at CEFR C2 level; it's a colloquial/regional variant not typically taught to learners."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c2.json|TANTINE": {
     "sentence": "Ma tantine m’a offert un vélo flambant neuf pour mon anniversaire.",
@@ -118387,13 +118375,12 @@
     "gate": 2
   },
   "fr/c2.json|FAYOT": {
-    "sentence": "Il fait le fayot.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Pour la soupe, le fayot sec doit tremper toute une nuit avant un long mijotage.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The sentence uses \"fayot\" in the slang sense (\"toady\"), not the given meaning (\"haricot blanc sec\")."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c2.json|SWINGUER": {
     "sentence": "Les branches des saules commencent à swinguer doucement sous la brise du soir.",
@@ -118484,13 +118471,12 @@
     "gate": 2
   },
   "fr/c2.json|FRISÉ": {
-    "sentence": "Il goûtait le chou frisé.",
+    "sentence": "Il goûta le chou frisé.",
     "source": "tatoeba",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The word \"frisé\" is used in its culinary sense (curly kale), not in the meaning \"qui forme des boucles serrées\" (tight curls)."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c2.json|VITRAIL": {
     "sentence": "Ce vitrail date du XVIe siècle.",
@@ -118869,13 +118855,12 @@
     "gate": 2
   },
   "fr/c2.json|STOKER": {
-    "sentence": "Le matin, il faut stoker la chaudière pour maintenir la maison au chaud en hiver.",
+    "sentence": "Afin de garantir une combustion homogène, il convient de stoker la chaudière avec des granulés de bois.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "\"Stoker\" is not a standard French word; the correct term is \"alimenter\" or \"ravitailler.\""
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c2.json|DÉPUTER": {
     "sentence": "Le ministre a dû députer une délégation pour représenter le pays à l’étranger.",
@@ -149128,13 +149113,12 @@
     "gate": 2
   },
   "es/a2.json|VIVIDO": {
-    "sentence": "He vivido aquí desde 1990.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "La palabra VIVIDO describe colores intensos y claros.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "a2",
-    "at": "2026-11-25",
-    "gate": 2,
-    "reason": "The sentence does not use \"vivido\" in the given meaning (\"que tiene colores intensos o claros\")."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/a2.json|SUELTA": {
     "sentence": "Suelta mi brazo.",
@@ -150881,13 +150865,13 @@
     "gate": 2
   },
   "es/a2.json|MAESTRAR": {
-    "sentence": "El profesor supo maestrar el arte de explicar con claridad.",
+    "sentence": "Mi tía puede maestrar la costura con mucha habilidad.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-25",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The word \"maestrar\" is not a standard Spanish word and is not within CEFR A2 vocabulary."
+    "reason": "“maestrar” is a rare, non-A2 verb and the construction is unnatural for learners, though the sentence contains no sensitive content."
   },
   "es/a2.json|PASAJERO": {
     "sentence": "El amor es pasajero.",
@@ -151306,13 +151290,12 @@
     "gate": 2
   },
   "es/a2.json|SUPLICAR": {
-    "sentence": "Suplicar es como gritar sin una voz.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Los niños querían suplicar a su abuelo un último cuento.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "a2",
-    "at": "2026-11-25",
-    "gate": 2,
-    "reason": "The sentence uses a metaphor (\"gritar sin una voz\") that is too abstract for A2 learners and may not clearly convey the meaning of \"suplicar.\""
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/a2.json|MEAR": {
     "sentence": "Necesito ir a mear.",
@@ -151547,13 +151530,12 @@
     "gate": 2
   },
   "es/a2.json|FIGURAR": {
-    "sentence": "No consigo figurar cómo transferir los archivos MP3 de mi iPod de regreso a mi computadora.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Quiero figurar en la lista final.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "a2",
-    "at": "2026-11-25",
-    "gate": 2,
-    "reason": "The sentence uses \"figurar\" incorrectly for the given meaning; \"figurar\" in this context means \"to appear\" or \"to be listed,\" not \"to transfer.\""
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/a2.json|RAÍZ": {
     "sentence": "Arranca las plantas de la raíz.",
@@ -152316,13 +152298,13 @@
     "gate": 2
   },
   "es/a2.json|PROSTITUTO": {
-    "sentence": "Si no encuentro trabajo la próxima semana, me voy a volver prostituto.",
-    "source": "tatoeba",
+    "sentence": "El prostituto necesita ayuda para encontrar otro trabajo.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-25",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence includes a reference to prostitution, which is inappropriate for a general-audience learning app."
+    "reason": "The sentence is A2-level and matches the gloss, but its adult sexual-services theme makes it unsuitable for a general-audience app."
   },
   "es/a2.json|DOLOROSO": {
     "sentence": "Es doloroso.",
@@ -152373,13 +152355,12 @@
     "gate": 2
   },
   "es/a2.json|SAQUE": {
-    "sentence": "Saque la lengua, por favor.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "El diccionario explica que saque significa robar con violencia.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "a2",
-    "at": "2026-11-25",
-    "gate": 2,
-    "reason": "The sentence does not use \"saque\" in the given meaning (\"robar cosas de un lugar con violencia\") and is inappropriate for a general-audience app."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/a2.json|TRANSMITIR": {
     "sentence": "Es difícil transmitir exactamente el significado.",
@@ -162459,13 +162440,12 @@
     "gate": 2
   },
   "es/c1.json|LINDAR": {
-    "sentence": "El parque lindar con nuestra escuela ofrece sombra y aire fresco.",
+    "sentence": "La finca podía lindar con el terreno vecino para compartir el agua de riego.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The verb \"lindar\" is not typically used in this way in standard Spanish; the correct verb for \"to border\" is \"limitar con.\""
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c1.json|UNTAR": {
     "sentence": "Prefiero untar las tostadas con mantequilla salada.",
@@ -163036,13 +163016,12 @@
     "gate": 2
   },
   "es/c1.json|INVENTE": {
-    "sentence": "El escritor invente una historia tan original que todos queden fascinados con su imaginación.",
+    "sentence": "Invente una historia original y comparta sus ideas con el grupo para estimular su creatividad.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The verb \"invente\" is incorrectly conjugated in the sentence; it should be \"inventó\" (preterite) or \"invente\" (present subjunctive) for the intended meaning, but the sentence structure does not clearly fit C1 level for learners."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c1.json|ARBITRARIO": {
     "sentence": "El árbitro es arbitrario por definición.",
@@ -163077,13 +163056,12 @@
     "gate": 2
   },
   "es/c1.json|ABARCA": {
-    "sentence": "La inteligencia artificial es un amplio campo que abarca numerosas técnicas y aplicaciones.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "La abarca de cuero, calzado rústico sin talón, resulta práctica para caminar por senderos del campo.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The sentence does not use \"ABARCA\" in the meaning \"calzado rústico sin talón\" (rustic footwear without a heel)."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c1.json|BRAGUETA": {
     "sentence": "Se le ha descosido la bragueta del pantalón.",
@@ -163494,13 +163472,12 @@
     "gate": 2
   },
   "es/c1.json|RAPAR": {
-    "sentence": "En barba del necio aprenden todos a rapar.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Para renovar su imagen, decidió rapar el pelo muy corto y lucir un estilo fresco durante el verano.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The sentence contains an archaic/poetic structure (\"barba del necio\") and a proverb that may be too culturally specific or complex for a general-audience C1 learning app."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c1.json|VALIDEZ": {
     "sentence": "¿Hasta cuándo tiene validez el billete?",
@@ -165601,13 +165578,12 @@
     "gate": 2
   },
   "es/c1.json|MAGNETO": {
-    "sentence": "En la última película de la Patrulla X Magneto habla en polaco.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "El magneto del generador aprovechó la interacción entre imanes y vibraciones para producir energía eléctrica.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The sentence uses \"Magneto\" as a proper noun (a character's name) rather than in the given meaning of \"aparato que usa imanes para producir energía.\""
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c1.json|RACIMO": {
     "sentence": "Quiero un racimo de uvas.",
@@ -166211,13 +166187,13 @@
     "gate": 2
   },
   "es/c1.json|PEDERASTA": {
-    "sentence": "El periódico denunció al pederasta que manipulaba a los niños con engaños.",
+    "sentence": "La prevención y la protección de los menores son esenciales para evitar que un pederasta perpetre abusos.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-29",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The word \"pederasta\" is too sensitive and inappropriate for a general-audience learning app, even if it fits the CEFR C1 level."
+    "reason": "La oración trata abusos sexuales a menores, por lo que no es adecuada para una app de aprendizaje de público general."
   },
   "es/c1.json|COMPULSIÓN": {
     "sentence": "Siente una compulsión irrefrenable por limpiar continuamente.",
@@ -167208,9 +167184,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-26",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence is grammatically correct but uses the word \"Publio\" (a proper noun) and the verb \"publicó\" in a way that may confuse learners, as it relies on a pun rather than straightforward usage of \"público\" in the given sense."
+    "reason": "The sentence does not use the target adjective in the given meaning; “Es público” means “It is publicly known,” and “yo publico” is the verb “I publish.”"
   },
   "es/c2.json|NOTADO": {
     "sentence": "Lo he notado.",
@@ -168374,13 +168350,12 @@
     "gate": 2
   },
   "es/c2.json|COAXIAL": {
-    "sentence": "Los círculos concéntricos son coaxial, ya que comparten el mismo centro y eje.",
+    "sentence": "Al ser coaxial el sistema, ambos cilindros comparten el mismo eje y giran con gran precisión.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The word \"coaxial\" is not commonly used in general contexts and may not be familiar to C2 learners, making it unsuitable for a general-audience app."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c2.json|BURLESCO": {
     "sentence": "¡Su estilo burlesco en el escenario hizo reír hasta al público más serio!",
@@ -168623,13 +168598,12 @@
     "gate": 2
   },
   "es/c2.json|ACABALO": {
-    "sentence": "El equipo de arquitectos ha acabalo el diseño del nuevo puente.",
+    "sentence": "En este contexto, «ACABALO» alude a algo ya reunido o completado.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The word \"acabalo\" is incorrectly spelled; the correct form is \"acabado.\""
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c2.json|EXTENSIBLE": {
     "sentence": "El camión tenía una escalera extensible para bajar al gato del árbol.",
@@ -169496,13 +169470,13 @@
     "gate": 2
   },
   "es/c2.json|AJUSTICIAR": {
-    "sentence": "El tribunal decidió ajusticiar al culpable tras una larga deliberación.",
+    "sentence": "El ensayo examina si ajusticiar a un reo vulnera el debido proceso legal.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-26",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence includes themes of crime, punishment, and execution, which are unsuitable for a general-audience learning app."
+    "reason": "The Spanish and use of “ajusticiar” fit C2 and the gloss, but the sentence explicitly concerns executing a convicted person, making the killing/crime content unsuitable for a general-audience app."
   },
   "es/c2.json|CAPTACIÓN": {
     "sentence": "La campaña de captación de fondos para el hospital logró una respuesta masiva.",
@@ -170017,13 +169991,12 @@
     "gate": 2
   },
   "es/c2.json|CUZ": {
-    "sentence": "El pájaro chilló con un agudo \"cuz\" antes de emprender el vuelo.",
+    "sentence": "Un cuz agudo, apenas perceptible, atravesó el silencio y delató la tensión de la cuerda.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The word \"CUZ\" is not a standard Spanish word and is not appropriate for a general-audience learning app."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/c2.json|CUGAT": {
     "sentence": "El estilo cugat de este artista refleja perfectamente la esencia catalana.",
@@ -170610,13 +170583,13 @@
     "gate": 2
   },
   "es/c2.json|CAPAD": {
-    "sentence": "El balón lo capad en la cabeza durante el partido.",
+    "sentence": "Tras una broma inofensiva, el muñeco quedó capad en la cabeza.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-26",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The word \"capad\" is not standard Spanish and does not fit CEFR C2 criteria for learners."
+    "reason": "“capad” is not standard Spanish with the glossed meaning, and “quedó capad en la cabeza” is unnatural while also implying a doll was hit."
   },
   "es/c2.json|AHUMAR": {
     "sentence": "En la cocina tradicional, es común ahumar el pescado para realzar su sabor.",
@@ -171171,13 +171144,13 @@
     "gate": 2
   },
   "es/c2.json|LAPIDAR": {
-    "sentence": "En la antigüedad, algunas culturas recurrían a lapidar a quienes violaban normas sagradas.",
+    "sentence": "No se debe lapidar a nadie por disentir; la discrepancia exige argumentos, no crueldad.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-26",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence includes themes of violence (lapidar = stoning to death) which are unsuitable for a general-audience learning app."
+    "reason": "“Lapidar” is used metaphorically to mean condemn or attack, not in the glossed literal meaning “to kill someone by stoning.”"
   },
   "es/c2.json|DESOCUPADA": {
     "sentence": "Esa casa está desocupada.",
@@ -217547,13 +217520,12 @@
     "reason": "The word \"POUFFIASSE\" is too vulgar and inappropriate for a general-audience learning app."
   },
   "fr/c1.json|CLÉBARD": {
-    "sentence": "Ce vieux clébard traîne toujours dans le parc, espérant un bout de saucisson.",
-    "source": "mistral",
-    "verdict": "reject",
+    "sentence": "Sale clébard !",
+    "source": "tatoeba",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "\"CLÉBARD\" is too colloquial/slang for CEFR C1 learners, and the sentence's informal tone may not suit a general-audience app."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c1.json|MIO": {
     "sentence": "Mon petit chat, viens ici, c’est tout à moi, mon mio préféré !",
@@ -218061,13 +218033,12 @@
     "gate": 2
   },
   "fr/c1.json|CAMISOLE": {
-    "sentence": "Ne me mettez pas dans une camisole de force, parce que je ne suis pas fou.",
+    "sentence": "Il a enlevé la camisole.",
     "source": "tatoeba",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The word \"camisole\" in the sentence refers to \"camisole de force\" (straightjacket), not the given meaning \"vêtement de nuit à manches longues\"."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c1.json|TORCHER": {
     "sentence": "J’ai juste le temps de torcher la cuisine avant que les invités n’arrivent.",
@@ -218528,13 +218499,13 @@
     "gate": 2
   },
   "fr/c1.json|ÉJACULER": {
-    "sentence": "Je vais éjaculer dans tes entrailles.",
-    "source": "tatoeba",
+    "sentence": "Éjaculer signifie expulser le sperme lors de l’orgasme, un processus physiologique naturel.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-26",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence contains explicit sexual content, which violates the general-audience suitability requirement."
+    "reason": "The sentence is suitable for C1 and uses “éjaculer” correctly, but its explicit reference to ejaculation and orgasm violates the general-audience restriction on sexual content."
   },
   "fr/c1.json|MOBY": {
     "sentence": "Le restaurant s’appelle MOBY et propose une cuisine innovante et créative.",
@@ -218609,13 +218580,12 @@
     "gate": 2
   },
   "fr/c1.json|PARAISSE": {
-    "sentence": "Les points d'exclamation et d'interrogations inversés furent inventés par l'Académie royale espagnole pour que l'ASCII paraisse raciste.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Le paraisse s’étend jusqu’aux collines et englobe plusieurs villages autour de son église ancienne.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The sentence does not use \"PARAISSE\" in the meaning \"territoire d'une église locale\" and contains inappropriate content for a general-audience app."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c1.json|STAFF": {
     "sentence": "L’hôtel a accueilli le nouveau staff avec une formation sur le service client.",
@@ -218706,13 +218676,12 @@
     "gate": 2
   },
   "fr/c1.json|PUBIEN": {
-    "sentence": "J'ai trouvé un poil pubien sur la lunette des toilettes.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "L’os pubien contribue, avec les autres structures pelviennes, à la stabilité du bassin.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The sentence includes a vulgar term (\"poil pubien\") that is not suitable for a general-audience learning app."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c1.json|AÏEUL": {
     "sentence": "C'est mon aïeul qui l'a raconté.",
@@ -219763,13 +219732,12 @@
     "gate": 2
   },
   "fr/c1.json|SÉQUELLE": {
-    "sentence": "Sur chairs, qui vient imprime sa séquelle.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Après le choc de l’annonce, il garde une séquelle dans son sommeil.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The sentence is grammatically incorrect and nonsensical, making it unsuitable for any CEFR level or general-audience app."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c1.json|FELLATION": {
     "sentence": "La fellation est un acte sexuel qui peut se pratiquer en toute intimité.",
@@ -220588,13 +220556,12 @@
     "gate": 2
   },
   "fr/c1.json|PALME": {
-    "sentence": "Cet investissement devrait produire environ 340 000 tonnes d'huile de palme brute par an.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Pour optimiser sa propulsion et préserver son énergie, le plongeur ajuste soigneusement sa palme.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The word \"PALME\" is used in a different sense (oil palm) than the given gloss (swimming fin)."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c1.json|RÉCEPTIF": {
     "sentence": "Dommage qu'il ne soit pas réceptif à l'ironie !",
@@ -221149,13 +221116,13 @@
     "gate": 2
   },
   "fr/c2.json|WEED": {
-    "sentence": "Le paysan arrache méticuleusement les weed qui envahissent son champ de blé.",
+    "sentence": "Malgré une rotation rigoureuse, un weed résiste aux travaux du sol et compromet l’homogénéité du semis.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-23",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The word \"weed\" is not a French word and should not be used in a French sentence for learners."
+    "reason": "« weed » est un anglicisme non idiomatique en français ; il faudrait employer « une mauvaise herbe » pour correspondre au sens donné."
   },
   "fr/c2.json|PRÉPOSER": {
     "sentence": "Pour obtenir l'effet souhaité, il faut préposer une lentille convergente devant la source lumineuse.",
@@ -221254,13 +221221,12 @@
     "gate": 2
   },
   "fr/c2.json|GULL": {
-    "sentence": "Un gull planait au-dessus des vagues, scrutant la mer à la recherche de poissons.",
+    "sentence": "Un gull, oiseau marin de la famille des laridés, plane au-dessus des vagues en exploitant les courants ascendants.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-23",
-    "gate": 2,
-    "reason": "The word \"gull\" is not a French word; the French term \"mouette\" or \"goéland\" should be used."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c2.json|PARRAINAGE": {
     "sentence": "Ce projet a bénéficié du parrainage d'une grande entreprise locale.",
@@ -223337,13 +223303,13 @@
     "gate": 2
   },
   "fr/c2.json|HASCHICH": {
-    "sentence": "L'usage traditionnel du haschich en Inde remonte à des siècles, souvent associé à des pratiques spirituelles.",
+    "sentence": "Le HASCHICH, substance psychotrope dérivée du cannabis, illustre les défis complexes de la régulation et de la prévention.",
     "source": "mistral",
     "verdict": "reject",
     "level": "c2",
-    "at": "2026-11-29",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence includes a drug reference (\"haschich\"), which violates the general-audience suitability criteria."
+    "reason": "La phrase porte sur le haschich, une drogue, ce qui est exclu pour une application destinée à un public général."
   },
   "fr/c2.json|ALIM": {
     "sentence": "Ce nouvel alim bio contient des ingrédients 100% naturels.",
@@ -224813,13 +224779,12 @@
     "gate": 2
   },
   "fr/c2.json|DHABI": {
-    "sentence": "Abu Dhabi est la capitale des Émirats arabes unis et un centre économique majeur au Moyen-Orient.",
+    "sentence": "Les autorités de DHABI misent sur des infrastructures durables pour préserver les équilibres urbains.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The sentence does not use the word \"DHABI\" as specified in the gloss."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c2.json|FOULURE": {
     "sentence": "Je suis tombé et j'ai eu une foulure au pied.",
@@ -225494,13 +225459,12 @@
     "gate": 2
   },
   "fr/c2.json|HASCHISCH": {
-    "sentence": "L’odeur âcre du haschisch flottait dans l’air, rappelant les soirées estivales en bord de Méditerranée.",
-    "source": "mistral",
-    "verdict": "reject",
+    "sentence": "Le haschisch est interdit.",
+    "source": "tatoeba",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The sentence includes a reference to drugs (\"haschisch\"), which violates the general-audience suitability criteria."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c2.json|PAPAUTÉ": {
     "sentence": "L’exercice de la papauté exige une sagesse et une humilité exceptionnelles.",
@@ -270487,13 +270451,13 @@
     "gate": 2
   },
   "es/a2.json|INDUSTRIO": {
-    "sentence": "La industria del país crece gracias a la producción en el sector del INDUSTRIO.",
+    "sentence": "En el área industrio de la fábrica se fabrican muchos productos.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-25",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "\"INDUSTRIO\" is not a valid Spanish word; the correct term is \"industria.\""
+    "reason": "“industrio” is not a standard Spanish adjective, so the sentence is ungrammatical and does not correctly use the glossed term."
   },
   "es/b1.json|SESO": {
     "sentence": "El médico revisó el seso del paciente con cuidado.",
@@ -274611,13 +274575,12 @@
     "gate": 2
   },
   "fr/c1.json|CÉSARIEN": {
-    "sentence": "Elle a accouché par césarien après une grossesse difficile.",
+    "sentence": "Le césarien programmé a permis au bébé de naître en toute sécurité, sans complication.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-27",
-    "gate": 2,
-    "reason": "\"Césarien\" is not the correct form; \"césarienne\" (feminine) should be used."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c1.json|KAISER": {
     "sentence": "Le dernier kaiser régna sur un vaste empire avant que la monarchie ne soit abolie.",
@@ -276087,13 +276050,12 @@
     "gate": 2
   },
   "fr/c2.json|CONCORDER": {
-    "sentence": "Les données recueillies concorder avec les résultats de l'étude précédente.",
+    "sentence": "Ces deux sources devraient, en principe, concorder, malgré leurs formulations divergentes.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "c2",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The verb \"concorder\" is incorrectly conjugated; it should be \"concordent\" in the present tense."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/c2.json|ÉGRATIGNER": {
     "sentence": "En escaladant, il n’a fait que s’égratigner légèrement contre la paroi rocheuse.",
@@ -287236,6 +287198,590 @@
     "verdict": "pass",
     "level": "c2",
     "at": "2027-01-01",
+    "gate": 2
+  },
+  "es/a2.json|FICHA": {
+    "sentence": "La profesora preparó una ficha con información sobre las plantas.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a2.json|MICRÓFONO": {
+    "sentence": "Dame el micrófono.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a2.json|COSTO": {
+    "sentence": "No tiene costo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a2.json|DIGNIDAD": {
+    "sentence": "Perdí mi dignidad.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a2.json|BENDITO": {
+    "sentence": "Para ella, aquel hombre es un bendito.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a2.json|CONGELAR": {
+    "sentence": "Se va a congelar.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a2.json|CUIDADOSO": {
+    "sentence": "Sé cuidadoso.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a2.json|SUBTÍTULO": {
+    "sentence": "El subtítulo ayuda a entender mejor el video sin sonido.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a2.json|TEJIDO": {
+    "sentence": "El agua atraviesa el tejido.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a2.json|GAFA": {
+    "sentence": "La gafa tiene dos cristales y ayuda a ver mejor.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c1.json|VASALLO": {
+    "sentence": "¡Dios, qué buen vasallo, si tuviera buen señor!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c1.json|ANTOJARSE": {
+    "sentence": "El matiz de antojarse radica en un deseo repentino e intenso por algo.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c1.json|JACER": {
+    "sentence": "El valle parecía invitar al viajero a JACER bajo el cielo sereno de la mañana.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c1.json|DÉMELA": {
+    "sentence": "Cuando termines la revisión, démela para que pueda archivarla antes del cierre.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c1.json|IRRADIAR": {
+    "sentence": "La lámpara puede irradiar energía en forma de rayos con gran precisión.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c1.json|TRAMA": {
+    "sentence": "La artesana alineó cuidadosamente la trama antes de tejer, pues su tensión determinaba la uniformidad del tejido.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c1.json|PAVONEAR": {
+    "sentence": "Le gustaba pavonear con sus logros, ignorando por completo el esfuerzo de sus compañeros.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c1.json|MOCASÍN": {
+    "sentence": "Para el largo trayecto, optó por un mocasín de cuero, cómodo y sin cordones.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c1.json|ABARROTAR": {
+    "sentence": "Los organizadores procuran abarrotar el salón con sillas, mesas y otros materiales.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c1.json|HABA": {
+    "sentence": "Cada haba madura es una semilla comestible que, tras secarse, puede conservarse durante meses sin perder calidad.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c1.json|SINFÓNICO": {
+    "sentence": "El director buscaba un sonido sinfónico en el que cada instrumento contribuyera con precisión a la riqueza del conjunto.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c1.json|SUGESTIÓN": {
+    "sentence": "La sugestión de cambiar el plan despertó entusiasmo en todo el equipo.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c1.json|AFRENTO": {
+    "sentence": "El comentario despectivo se interpretó como un afrento y provocó una dura discusión.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|DEBUTAR": {
+    "sentence": "La banda decidió debutar sin adelantar nada, para sorprender al público.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|PURITANO": {
+    "sentence": "Su puritano rigor moral le impedía disfrutar de las pequeñas libertades de la vida cotidiana.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|DIGNARSE": {
+    "sentence": "Preferiría renunciar antes que dignarse a realizar un trabajo inferior a su condición.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|DISPENSAR": {
+    "sentence": "El reglamento permite dispensar a los voluntarios de ciertas obligaciones cuando su participación resulte excepcionalmente compleja.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|CENIT": {
+    "sentence": "El sol está en el cenit.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|OFICIAR": {
+    "sentence": "El párroco debía oficiar la ceremonia religiosa con precisión y mucha solemnidad.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|SEGREGAR": {
+    "sentence": "El páncreas puede segregar enzimas digestivas para facilitar la descomposición de los alimentos.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|INSEMINADO": {
+    "sentence": "El laboratorio verificó la viabilidad del óvulo inseminado antes de su transferencia.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|MASCULLAR": {
+    "sentence": "El portavoz se limitó a mascullar unas palabras, sin ofrecer ninguna explicación.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|IMAGINERÍA": {
+    "sentence": "La imaginería andaluza destaca por el realismo y la expresividad de sus figuras religiosas talladas en madera.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|ESCARCEO": {
+    "sentence": "Cuando la respuesta es incómoda, escarceo con sutileza para no comprometerme.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|ROBÁRSELA": {
+    "sentence": "Aunque se te antoje robársela, lo correcto es pedirla prestada y devolverla intacta.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|GANÁRMELA": {
+    "sentence": "Con tanta mentira, temía acabar ganármela.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|RAPERA": {
+    "sentence": "El ensayo analiza la figura de la rapera desde una perspectiva ética y social.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|ZARZAMORA": {
+    "sentence": "La zarzamora, pequeña, dulce y ligeramente ácida, madura entre espinas al final del verano.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|MONÁSTICO": {
+    "sentence": "La crónica evocaba al monástico, cuya soledad no era ausencia de compañía, sino entrega serena a la religión.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/c2.json|MEGAVATIO": {
+    "sentence": "La especialista precisó que el megavatio constituye una unidad de medida para describir una gran cantidad de energía.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c1.json|RÊNE": {
+    "sentence": "Le cavalier tira doucement sur le rêne afin de modifier la direction du cheval sans brusquerie.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c1.json|EMPOCHER": {
+    "sentence": "Pour financer son projet, elle a préféré empocher discrètement la somme qui lui revenait, sans tromper personne.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c1.json|CARTONNER": {
+    "sentence": "Elle espère cartonner lors de l’audition grâce à une interprétation nuancée et émouvante.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c1.json|OLYMPE": {
+    "sentence": "Dans cette sculpture, l’OLYMPE symbolise un lieu élevé où les divinités veillent sur l’humanité.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c1.json|TRUCK": {
+    "sentence": "Le truck, lourdement chargé de colis, traversait le centre-ville avec une prudence remarquable.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c1.json|AGISSEMENT": {
+    "sentence": "Son agissement discret et difficile à expliquer a éveillé la méfiance de ses interlocuteurs.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c1.json|MEURTRIR": {
+    "sentence": "Lors de sa chute de skateboard, il a craint de meurtrir sa peau, mais seul un bleu est apparu sur son genou.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c1.json|PHÉROMONE": {
+    "sentence": "Chez certains insectes, une phéromone agit comme une substance chimique qui influence le comportement d’un individu.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c1.json|QUARTZ": {
+    "sentence": "J'ai une pochette pleine de cristaux de quartz clair.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c1.json|RESPECTIF": {
+    "sentence": "Les deux projets ont été évalués séparément, chaque équipe ayant défini ses objectifs dans son contexte respectif.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c1.json|GUÉRILLERO": {
+    "sentence": "Dans ce récit historique, le guérillero incarne les tensions d’une résistance rurale et ses compromis moraux.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c1.json|PRÉNATAL": {
+    "sentence": "L’environnement prénatal joue un rôle essentiel dans le développement du fœtus.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c1.json|MILLILITRE": {
+    "sentence": "Pour obtenir un mélange parfaitement homogène, chaque ingrédient doit être mesuré au millilitre près.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|NÉBULEUSE": {
+    "sentence": "Une nébuleuse est un nuage interstellaire de poussière, d'hydrogène, d'hélium et d'autres gaz ionisés.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|PARCHEMIN": {
+    "sentence": "J'ai l'honneur de ne pas te demander ta main : / Ne gravons pas nos noms au bas d'un parchemin !",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|MOSAÏQUE": {
+    "sentence": "J’ai découvert un documentaire sur les grandes œuvres d’art en mosaïque, c’était fascinant.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|RIVIERA": {
+    "sentence": "La RIVIERA, côte méditerranéenne prisée, séduit par ses élégantes stations balnéaires.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|NOISE": {
+    "sentence": "Le noise s’apaise dès que chaque intervenant rétablit le dialogue avec lucidité.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|PATER": {
+    "sentence": "Le pater invite les fidèles à méditer sur l’essentiel dans un recueillement paisible.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|CREDO": {
+    "sentence": "Son credo, « la justice commence par l’écoute », résume une conviction qui inspire ses engagements.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|UBER": {
+    "sentence": "UBER organise les mises en relation entre passagers et conducteurs pour fluidifier les trajets urbains.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|PANIC": {
+    "sentence": "L’alarme retentit, et un panic soudain envahit la foule, bien que personne ne semble en danger.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|DELIRIUM": {
+    "sentence": "Les spécialistes décrivent le delirium comme un état de confusion mentale s’accompagnant d’hallucinations.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|JONCHER": {
+    "sentence": "Pour le festival, il souhaite joncher le sol du jardin de pétales afin d’en faire un écrin féerique.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|DÉJECTION": {
+    "sentence": "Dans une ferme durable, la déjection animale est collectée puis transformée en compost.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|DÉCLAMER": {
+    "sentence": "Lors des récitals, elle prend soin de déclamer chaque vers avec emphase et solennité.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|TORRENTIEL": {
+    "sentence": "L’orage a transformé le ruisseau en un écoulement torrentiel, charriant graviers et feuilles mortes.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|CLAM": {
+    "sentence": "Au marché du port, il dégusta un clam frais, assaisonné simplement de citron et de persil.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|SANTIAG": {
+    "sentence": "Le SANTIAG, déclinant la botte de cow-boy en style vestimentaire, séduit les amateurs de mode rétro.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|CÂPRE": {
+    "sentence": "Le câpre, cueilli avant l’éclosion, parfume cette sauce avec ses notes acidulées.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|VERGER": {
+    "sentence": "Ma maison a un verger.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|TAPIE": {
+    "sentence": "Choisie pour son confort acoustique, cette tapie souple atténue durablement les bruits de pas.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/c2.json|AZIMUT": {
+    "sentence": "En recalant finement son azimut, le navigateur compense les variations du vent et maintient un cap précis.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c2",
+    "at": "2027-01-02",
     "gate": 2
   }
 }
