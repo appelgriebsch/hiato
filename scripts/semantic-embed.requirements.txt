@@ -1,0 +1,6 @@
+# Build-time only for scripts/semantic-embed.py. Not a package.json dependency. #415
+numpy==2.5.5
+onnxruntime==1.32.0
+transformers==5.24.1
+huggingface_hub==2.5.0
+model2vec==0.11.0
