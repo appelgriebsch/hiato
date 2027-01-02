@@ -529,6 +529,10 @@ async function main() {
   const log = loadExampleGateLog()
   const pin = JSON.parse(readFileSync(PIN_FILE, 'utf8')) as Record<string, unknown>
   // Persist verdicts incrementally: a crashed or re-run job then resumes here.
+  // During lemma processing the pin entry for the current pack is stale (it is
+  // updated only when the pack is written); this is safe because the gate log
+  // is always persisted before the pack file (see the write order at the pack
+  // write site), so an interruption never orphans a shipped example.
   const persist = (): void => {
     writeFileSync(GATE_LOG, JSON.stringify(log, null, 2) + '\n')
     writeFileSync(PIN_FILE, JSON.stringify(pin, null, 2) + '\n')
@@ -631,16 +635,22 @@ async function main() {
       let out = JSON.stringify(pack) + '\n'
       if (out === original) {
         console.log(`${rel}: pack already up to date, no changes (${skipped} skipped)`)
+        persist()
       } else {
         pack.version = nextPackVersion(rel, pack.version)
         out = JSON.stringify(pack) + '\n'
-        writeFileSync(file, out)
+        // Crash-safe write order (#482): persist gate log + pin BEFORE the
+        // pack file. An interruption now leaves the gate log / pin ahead of
+        // the pack (re-coverable by re-running), never behind it. The previous
+        // order (pack first, persist after) orphaned shipped examples on
+        // interruption, requiring manual gate-log surgery.
         pin[rel] = packPinEntry(pack)
+        persist()
+        writeFileSync(file, out)
         console.log(
           `${rel}: ${tatoebaCount} tatoeba + ${generatedCount} generated, ${skipped} skipped; version ${pack.version}; ${original.length} -> ${out.length} bytes (+${out.length - original.length})`,
         )
       }
-      persist()
     }
   }
 }
