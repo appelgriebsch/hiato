@@ -574,6 +574,14 @@ async function main() {
     }
 
     if (!dryRun) {
+      // Write order matters for crash recovery: pack files are written inside
+      // the CEFR loop, then the gate log and pin are persisted after. An
+      // interruption (Ctrl+C, OOM during JSON.stringify of the large gate
+      // log) between these points leaves packs updated but gate log / pin
+      // stale — packs:check then fails with "differs from the gated value"
+      // and "pack does not match pin". Recovery: re-run the same --lang /
+      // --levels scope; the run is idempotent and re-syncs all three files.
+      // Always run `bun run packs:check` after each writer run.
       for (const cefr of levelFilter) {
         const rel = `${lang}/${cefr}.json`
         const file = path.join(PACKS, rel)
