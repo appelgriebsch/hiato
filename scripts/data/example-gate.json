@@ -1224,13 +1224,12 @@
     "gate": 2
   },
   "de/a1.json|SCHICKSAL": {
-    "sentence": "Es war mein Schicksal, dass ich zu spät kam.",
-    "source": "mistral",
-    "verdict": "reject",
+    "sentence": "Das ist euer Schicksal.",
+    "source": "tatoeba",
+    "verdict": "pass",
     "level": "a1",
-    "at": "2027-01-01",
-    "gate": 2,
-    "reason": "„Schicksal“ means „fate/destiny“, not the supplied gloss „es kommt so“, and the „dass“-subordinate clause exceeds A1."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "de/a1.json|FLASCHE": {
     "sentence": "Öffne die Flasche.",
@@ -2797,9 +2796,9 @@
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2027-01-01",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence only comments that the word is harsh; it does not use „umbringen“ in the glossed meaning of taking someone’s life."
+    "reason": "It only comments on the word itself instead of using “umbringen” in the glossed meaning “jemandem das Leben nehmen.”"
   },
   "de/a1.json|KURZ": {
     "sentence": "Warte kurz!",
@@ -25999,13 +25998,13 @@
     "gate": 2
   },
   "es/a1.json|CUANTO": {
-    "sentence": "Comí cuanto quise.",
+    "sentence": "Cuanto antes mejor.",
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-30",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence does not use \"cuánto\" in the interrogative sense (\"how much\") as given in the gloss; it uses \"cuanto\" as a relative pronoun (\"whatever\")."
+    "reason": "“Cuanto antes mejor” uses “cuanto” as an adverb in an idiomatic expression, not in the interrogative meaning “¿Cuánto dinero tienes?”, and the structure exceeds A1."
   },
   "es/a1.json|RESTO": {
     "sentence": "¿Quieres el resto?",
@@ -26348,9 +26347,9 @@
     "source": "tatoeba",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-30",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence does not use \"SEA\" in the given meaning."
+    "reason": "“sea” aquí es el verbo *ser* en subjuntivo, no el sustantivo “mar” del glosario, y la estructura supera A1."
   },
   "es/a1.json|LEY": {
     "sentence": "Es la ley.",
@@ -26937,13 +26936,12 @@
     "gate": 2
   },
   "es/a1.json|DEJAR": {
-    "sentence": "Te voy a dejar mañana.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Voy a dejar los dulces porque ya no me gustan.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "a1",
-    "at": "2026-11-30",
-    "gate": 2,
-    "reason": "The sentence uses \"dejar\" in the sense of \"abandonar\" (to leave someone/something), not \"no tener ya algo\" (to no longer have something)."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/a1.json|PASAR": {
     "sentence": "¿Puedo pasar?",
@@ -27330,13 +27328,13 @@
     "gate": 2
   },
   "es/a1.json|VALER": {
-    "sentence": "Un buen susto puede valer más que un buen consejo.",
-    "source": "tatoeba",
+    "sentence": "Quiero saber cuánto puede valer este mueble.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-30",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence uses complex structures (\"puede valer más que\") and abstract concepts beyond A1, and \"valer\" is not used in the context of \"used in the house.\""
+    "reason": "The indirect question and vocabulary “cuánto puede valer” and “mueble” exceed A1, though the sentence is otherwise suitable."
   },
   "es/a1.json|DESPUÉS": {
     "sentence": "¿Y después?",
@@ -27395,13 +27393,13 @@
     "gate": 2
   },
   "es/a1.json|IMPORTAR": {
-    "sentence": "¿Puede importar dos manzanas y un pan, por favor?",
+    "sentence": "Quiero importar pan de la tienda.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-30",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The verb \"importar\" does not mean \"to buy something in a store\"; it means \"to matter\" or \"to import.\""
+    "reason": "“Importar” means bringing goods from abroad, not buying something in a store, so it does not match the supplied gloss."
   },
   "es/a1.json|VISTO": {
     "sentence": "Le he visto.",
@@ -28044,13 +28042,12 @@
     "gate": 2
   },
   "es/a1.json|DESEAR": {
-    "sentence": "Vuestro inglés deja mucho que desear.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Desear un viaje a la playa es una buena idea.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "a1",
-    "at": "2026-11-30",
-    "gate": 2,
-    "reason": "The sentence uses \"dejar mucho que desear\" (to leave much to be desired), which is an idiomatic expression beyond A1 level and does not use \"DESEAR\" in the given meaning."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/a1.json|SUFICIENTE": {
     "sentence": "Suficiente.",
@@ -59885,13 +59882,12 @@
     "gate": 2
   },
   "fr/b2.json|HAYE": {
-    "sentence": "Le Congrès de La Haye de 1948 rassembla des hommes désireux d'éviter tout retour de la guerre en Europe.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Une HAYE de buis sépare le potager du verger.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "b2",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The word \"HAYE\" in this sentence refers to \"The Hague\" (a city), not the meaning \"rangée d’arbustes plantés serrés\" (hedge)."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/b2.json|COQ": {
     "sentence": "Le coq chante.",
@@ -60326,13 +60322,13 @@
     "gate": 2
   },
   "fr/b2.json|DAWN": {
-    "sentence": "À l'aube, le ciel s'illumine doucement au moment du dawn.",
+    "sentence": "Au dawn, les premiers rayons du soleil éclairent les collines encore endormies.",
     "source": "mistral",
     "verdict": "reject",
     "level": "b2",
-    "at": "2026-11-23",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The word \"dawn\" is not a French word and should not be used in a French sentence for learners."
+    "reason": "« dawn » est anglais pour « aube » ; « au dawn » n’est pas une formulation française B2 correcte, il faudrait écrire « à l’aube »."
   },
   "fr/b2.json|GÊNÉ": {
     "sentence": "Je suis gêné.",
@@ -60663,13 +60659,12 @@
     "gate": 2
   },
   "fr/b2.json|CALVIN": {
-    "sentence": "J’ai choisi une robe en calvin blanc pour l’été.",
+    "sentence": "Pour la chemise d’été, il a choisi du CALVIN, un tissu léger et fin.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "b2",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "\"Calvin\" is not the correct term for lightweight cotton fabric in French (should be \"calicot\" or \"mousseline de coton\")."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/b2.json|ALEC": {
     "sentence": "Ce soir, nous dégustons un délicieux alec avec des pommes de terre rôties.",
@@ -62264,13 +62259,13 @@
     "gate": 2
   },
   "fr/b2.json|TRIP": {
-    "sentence": "Il a fait un trip incroyable sous les étoiles après avoir regardé le ciel nocturne.",
+    "sentence": "Ce trip en montagne nous a offert des paysages spectaculaires et des moments inoubliables.",
     "source": "mistral",
     "verdict": "reject",
     "level": "b2",
-    "at": "2026-11-26",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence includes the word \"trip\" in the context of a psychoactive experience, which violates the \"no drugs\" guideline for a general-audience learning app."
+    "reason": "« trip » signifie ici « voyage/excursion », pas une expérience sous substance psychoactive comme indiqué."
   },
   "fr/b2.json|CONFRONTER": {
     "sentence": "Ils doivent confronter leurs opinions pour trouver un compromis.",
@@ -88537,13 +88532,13 @@
     "gate": 2
   },
   "fr/b2.json|SUMMER": {
-    "sentence": "En été, les jours sont plus longs et le soleil brille plus fort qu’en summer.",
+    "sentence": "Pendant le summer, nous aimons flâner sur la plage et profiter des longues journées ensoleillées.",
     "source": "mistral",
     "verdict": "reject",
     "level": "b2",
-    "at": "2026-11-23",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence uses \"summer\" (English) instead of the French equivalent \"été\" for the given meaning."
+    "reason": "« summer » est anglais et le gloss français attend « été » ; il faudrait écrire « Pendant l’été »."
   },
   "fr/b2.json|RETRAIRE": {
     "sentence": "Il faut retraire quelques pièces du puzzle pour que l’image apparaisse clairement.",
@@ -97210,13 +97205,12 @@
     "gate": 2
   },
   "pt/c1.json|ATE": {
-    "sentence": "Ela usou uma fita colorida para ate a saia antes do desfile.",
-    "source": "mistral",
-    "verdict": "reject",
+    "sentence": "Não ate o cavalo à jaula do urso.",
+    "source": "tatoeba",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The word \"ate\" is not the correct spelling for the given meaning; the correct spelling is \"ate\" (past tense of \"atar\")."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "pt/c1.json|AGUENTEM": {
     "sentence": "Calma, aguentem firme.",
@@ -145764,13 +145758,13 @@
     "gate": 2
   },
   "es/a1.json|AFUERO": {
-    "sentence": "Hoy estudio afuero de la escuela, en la biblioteca.",
+    "sentence": "El gato duerme afuero de la casa.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-30",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The word \"afuero\" is not a standard Spanish word and is not appropriate for A1 learners."
+    "reason": "“Afuero” is not standard Spanish, and “afuero de la casa” is unidiomatic; the sentence should use “afuera” or “fuera de la casa.”"
   },
   "es/a1.json|LOGRAR": {
     "sentence": "Lo pueden lograr.",
@@ -146813,13 +146807,13 @@
     "gate": 2
   },
   "es/a1.json|LARGAR": {
-    "sentence": "Me quiero largar de este lugar.",
-    "source": "tatoeba",
+    "sentence": "Puedo largar el perro un momento.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-30",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "\"Largar\" in this context is too colloquial and idiomatic for A1 learners; it implies \"to leave\" rather than \"to let go.\""
+    "reason": "«Largar» is informal and beyond CEFR A1, so the sentence is unsuitable for A1 learners."
   },
   "es/a1.json|ATREVER": {
     "sentence": "¿Os vais a atrever a saltar desde aquí?",
@@ -146878,13 +146872,13 @@
     "gate": 2
   },
   "es/a1.json|MATADO": {
-    "sentence": "El conejo fue matado por el frío del invierno.",
+    "sentence": "«Matado» significa que ha sido asesinado.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-30",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence includes \"matado\" (past participle of \"matar,\" meaning \"to kill\"), which implies violence and does not suit a general-audience learning app."
+    "reason": "“ha sido asesinado” exceeds A1, and the sentence introduces killing, which is unsuitable for a general-audience app."
   },
   "es/a1.json|OBSERVAR": {
     "sentence": "Déjala observar.",
@@ -147247,13 +147241,13 @@
     "gate": 2
   },
   "es/a1.json|ASESINADO": {
-    "sentence": "El animal fue asesinado por un cazador.",
+    "sentence": "El diccionario explica el significado de «asesinado».",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-30",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence includes \"asesinado\" (murdered) and \"cazador\" (hunter), which involve violence and killing, making it unsuitable for a general-audience learning app."
+    "reason": "It merely mentions «asesinado» as a dictionary entry, rather than using it to describe someone who has been intentionally killed."
   },
   "es/a1.json|DISTINTO": {
     "sentence": "Yo pienso distinto.",
@@ -147784,13 +147778,13 @@
     "gate": 2
   },
   "es/a1.json|PRETENDER": {
-    "sentence": "Voy a pretender ganar la carrera con práctica.",
+    "sentence": "Voy a estudiar para pretender aprobar el examen.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-30",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "\"pretender\" in the given meaning is B1, not A1."
+    "reason": "“Pretender” is abstract vocabulary beyond typical CEFR A1, so the sentence does not meet the required level."
   },
   "es/a1.json|INÚTIL": {
     "sentence": "Es inútil.",
@@ -153595,13 +153589,12 @@
     "gate": 2
   },
   "es/b1.json|MIENTA": {
-    "sentence": "¿Qué sentido tiene que yo mienta?",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "La mienta es una planta aromática con hojas verdes y un sabor fresco.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "b1",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The sentence does not use \"MIENTA\" in the meaning \"planta aromática de hojas verdes y sabor fresco\"; it uses the verb \"mentir\" (to lie)."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/b1.json|FICCIÓN": {
     "sentence": "¿Es verdad o ficción?",
@@ -155764,13 +155757,12 @@
     "gate": 2
   },
   "es/b1.json|ALCANZADO": {
-    "sentence": "¿El jurado ha alcanzado un veredicto?",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Dejé el libro cerca y quedó alcanzado, así que pude tomarlo.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "b1",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The sentence does not use \"alcanzado\" in the given meaning; it means \"reached\" (a verdict), not \"within reach.\""
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/b1.json|RUDO": {
     "sentence": "Soy muy rudo.",
@@ -156341,13 +156333,12 @@
     "gate": 2
   },
   "es/b1.json|HOPARSE": {
-    "sentence": "¡Cuando ganó la lotería, no pudo evitar hoparse de alegría!",
+    "sentence": "A los niños les encanta hoparse de alegría al recibir una sorpresa.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "b1",
-    "at": "2026-11-22",
-    "gate": 2,
-    "reason": "The word \"hoparse\" is not a standard Spanish word and is not within CEFR B1 for learners."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/b1.json|REVIVIR": {
     "sentence": "Hay un nuevo interés en revivir el idioma.",
@@ -158910,13 +158901,13 @@
     "gate": 2
   },
   "es/b2.json|PORRO": {
-    "sentence": "En el parque, alguien pasó un porro sin que los guardias se dieran cuenta.",
+    "sentence": "Las clases de salud pública abordaron los riesgos de fumar un porro.",
     "source": "mistral",
     "verdict": "reject",
     "level": "b2",
-    "at": "2026-11-29",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence includes a reference to drugs (\"porro\"), which violates the general-audience suitability criteria."
+    "reason": "Although the B2 Spanish and meaning of “porro” are appropriate, the sentence references smoking cannabis, which is drug-related content unsuitable for the general-audience app."
   },
   "es/b2.json|EFICAZ": {
     "sentence": "Debemos buscar un método eficaz.",
@@ -161735,13 +161726,13 @@
     "gate": 2
   },
   "es/b2.json|GILIPOLLEZ": {
-    "sentence": "¡No digas esa gilipollez delante de los niños!",
+    "sentence": "Decir eso fue una gilipollez, pero al menos todos se rieron.",
     "source": "mistral",
     "verdict": "reject",
     "level": "b2",
-    "at": "2026-11-29",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The word \"gilipollez\" is highly colloquial and vulgar, far beyond B2 level, and inappropriate for a general-audience learning app."
+    "reason": "“Gilipollez” is vulgar, offensive slang, so the sentence is unsuitable for a general-audience learning app despite its clear meaning."
   },
   "es/b2.json|PEPINILLO": {
     "sentence": "Comprá un pepinillo.",
@@ -177901,13 +177892,13 @@
     "gate": 2
   },
   "pt/a2.json|BIG": {
-    "sentence": "O prédio novo é muito big.",
+    "sentence": "O jardim é big e tem muitas flores.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-29",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The word \"big\" is English and does not fit the Portuguese sentence structure at CEFR A2 level."
+    "reason": "“big” não é uma palavra portuguesa de nível A2, portanto a frase não é adequada a aprendizes de português."
   },
   "pt/a2.json|SEGUROS": {
     "sentence": "Estão seguros agora.",
@@ -180238,13 +180229,12 @@
     "gate": 2
   },
   "pt/a2.json|RASTO": {
-    "sentence": "Não me digas que perdeste o rasto à tua grande paixão.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "As crianças viram o rasto dos pés na areia.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "a2",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The sentence uses \"perdeste o rasto\" (lost track), which does not match the given meaning of \"rastro\" as a physical mark left on the ground."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "pt/a2.json|INICIAR": {
     "sentence": "Vamos iniciar esta noite.",
@@ -180335,13 +180325,12 @@
     "gate": 2
   },
   "pt/a2.json|PÉNIS": {
-    "sentence": "A glande (cabeça do pénis) é coberta por uma pele solta chamada o prepúcio.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "O PÉNIS faz parte da anatomia masculina.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "a2",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The word \"pênis\" and the concept of male anatomy are too advanced for CEFR A2 learners."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "pt/a2.json|DOZE": {
     "sentence": "Ele tem doze filhos.",
@@ -180416,13 +180405,12 @@
     "gate": 2
   },
   "pt/a2.json|MALDITOS": {
-    "sentence": "Os malditos sempre têm que fazer tanto drama.",
+    "sentence": "Esses malditos têm má fama, mas sempre ajudam a vizinhança.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "a2",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The word \"malditos\" typically means \"cursed\" or \"damned\" (negative connotation), not \"pessoas que receberam uma má fama\" (people with a bad reputation), which would require \"malvistos\" or similar."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "pt/a2.json|ESCOLHIDO": {
     "sentence": "És o escolhido.",
@@ -180809,13 +180797,13 @@
     "gate": 2
   },
   "pt/a2.json|FORMOS": {
-    "sentence": "Se formos livres por dentro, nada nos aprisionará por fora.",
-    "source": "tatoeba",
+    "sentence": "Esses jardins são muito formos.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "a2",
-    "at": "2026-11-29",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The word \"formos\" is not A2 level; it's archaic/poetic, and the sentence structure is too complex for A2."
+    "reason": "“Formos” is not standard A2 Portuguese vocabulary; the usual adjective is “formosos,” making this sentence unsuitable for A2 learners."
   },
   "pt/a2.json|AÉREA": {
     "sentence": "Me alistei na força aérea.",
@@ -190750,13 +190738,13 @@
     "gate": 2
   },
   "pt/c1.json|RUINS": {
-    "sentence": "As paredes da casa estão em ruins há anos.",
-    "source": "mistral",
+    "sentence": "Todas as guerras são ruins.",
+    "source": "tatoeba",
     "verdict": "reject",
     "level": "c1",
-    "at": "2026-11-29",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence uses \"em ruins\" (a fixed expression meaning \"in ruins\"), not the adjective \"ruins\" as given in the gloss."
+    "reason": "Here “ruins” means “bad/awful,” not “in a bad or deteriorated state” as given in the gloss."
   },
   "pt/c1.json|TORNARIA": {
     "sentence": "A vida se tornaria insossa sem você.",
@@ -212612,13 +212600,13 @@
     "gate": 2
   },
   "fr/b2.json|MARIJUANA": {
-    "sentence": "La marijuana est souvent cultivée pour ses propriétés médicinales ou récréatives.",
+    "sentence": "Le documentaire explique que la marijuana est une plante utilisée comme drogue.",
     "source": "mistral",
     "verdict": "reject",
     "level": "b2",
-    "at": "2026-11-26",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence includes the word \"marijuana,\" which is associated with drugs, making it unsuitable for a general-audience learning app."
+    "reason": "The sentence fits B2 and the given meaning, but its reference to marijuana and drugs violates the general-audience content rule."
   },
   "fr/b2.json|CONTREDIRE": {
     "sentence": "Tu aimes le contredire.",
@@ -212925,13 +212913,12 @@
     "gate": 2
   },
   "fr/b2.json|WALL": {
-    "sentence": "Il déverse des torrents de saletés calomniatrices sur les Noirs, les Chinois, les Indiens et sur d'autres peuples qui n'ont pas l'heur de plaire à Wall Street.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Le wall qui entoure le jardin résiste bien aux intempéries.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "b2",
-    "at": "2026-11-26",
-    "gate": 2,
-    "reason": "The sentence contains complex political and social commentary that goes beyond typical B2-level language learning content and includes themes unsuitable for a general-audience app."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/b2.json|VIRAGE": {
     "sentence": "Le virage est serré.",
@@ -213233,13 +213220,13 @@
     "gate": 2
   },
   "fr/b2.json|HIGH": {
-    "sentence": "Le Japon est le leader de l'industrie high-tech mondiale.",
-    "source": "tatoeba",
+    "sentence": "L’ambiance était high après le concert : tout le monde chantait et dansait.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "b2",
-    "at": "2026-11-26",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The word \"high-tech\" is not a direct translation of \"high\" in the given meaning (\"niveau élevé ou état d'excitation\"), and \"high-tech\" is more advanced than B2 level vocabulary."
+    "reason": "« high » est un anglicisme familier hors du français standard attendu au niveau B2, même si le sens et le contenu sont appropriés."
   },
   "fr/b2.json|PERTURBÉ": {
     "sentence": "Il l'a perturbé.",
@@ -248762,13 +248749,13 @@
     "gate": 2
   },
   "de/a1.json|NEW": {
-    "sentence": "Mein Handy ist new und noch nicht benutzt.",
-    "source": "mistral",
+    "sentence": "Die New Yorker Börse ist einer der größten Wertpapiermärkte der Welt.",
+    "source": "tatoeba",
     "verdict": "reject",
     "level": "a1",
-    "at": "2027-01-01",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "“new” is English; the German A1 sentence should use “neu”: “Mein Handy ist neu und noch nicht benutzt.”"
+    "reason": "“New” is part of the proper name “New Yorker,” not the glossed meaning, and “einer der größten Wertpapiermärkte” exceeds A1."
   },
   "de/a1.json|FEHLEN": {
     "sentence": "Drei fehlen.",
@@ -250004,13 +249991,13 @@
     "gate": 2
   },
   "de/a1.json|AFFÄRE": {
-    "sentence": "Diese Affäre mit den falschen Daten war für alle peinlich.",
+    "sentence": "Das ist eine Affäre, bitte so etwas nicht noch einmal machen.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2027-01-01",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "“Affäre” and “peinlich” exceed CEFR A1 vocabulary, so the sentence is unsuitable for A1 learners."
+    "reason": "„Affäre“ ist für A1 zu anspruchsvoll, obwohl die angegebene Bedeutung verwendet wird und der Inhalt unproblematisch ist."
   },
   "de/a1.json|STIL": {
     "sentence": "Er hat Stil.",
@@ -272070,13 +272057,12 @@
     "gate": 2
   },
   "fr/b2.json|PERSPECTIF": {
-    "sentence": "À long terme, adopter ce projet semble intéressant d'un point de vue perspectif.",
+    "sentence": "Perspectif désigne une vision tournée vers l’avenir et les décisions de long terme.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "b2",
-    "at": "2026-11-25",
-    "gate": 2,
-    "reason": "\"Perspectif\" is not a standard French word; the correct term is \"perspectif(ve)\" (adjective) or \"perspective\" (noun)."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "fr/b2.json|DÉMENT": {
     "sentence": "C'est dément !",
@@ -275969,13 +275955,12 @@
     "gate": 2
   },
   "pt/c1.json|TORNARES": {
-    "sentence": "Com o tempo, a paciência pode tornares-te numa grande virtude.",
-    "source": "mistral",
-    "verdict": "reject",
+    "sentence": "Que o Deus todo-poderoso te abençoe, te faça fecundo e multiplique os teus descendentes, para te tornares uma comunidade de povos.",
+    "source": "tatoeba",
+    "verdict": "pass",
     "level": "c1",
-    "at": "2026-11-29",
-    "gate": 2,
-    "reason": "The sentence incorrectly uses \"tornares-te\" (2nd person singular) instead of \"tornar-te\" (infinitive form) for the verb \"tornar-se,\" which is not appropriate for CEFR C1 learners."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "pt/c1.json|CANDIDATA": {
     "sentence": "A irmã dela é candidata?",
@@ -280551,13 +280536,12 @@
     "gate": 2
   },
   "es/a1.json|EMITIR": {
-    "sentence": "Para emitir un juicio razonable, hay que estar capacitado.",
-    "source": "tatoeba",
-    "verdict": "reject",
+    "sentence": "Esta lámpara puede emitir luz por la noche.",
+    "source": "mistral",
+    "verdict": "pass",
     "level": "a1",
-    "at": "2026-11-30",
-    "gate": 2,
-    "reason": "The word \"emitir\" in the given sentence means \"to express\" or \"to issue,\" not \"to emit light,\" and \"juicio razonable\" is too advanced for A1."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "es/a1.json|COLONIA": {
     "sentence": "¿Quién ha cogido mi colonia?",
@@ -280808,13 +280792,13 @@
     "gate": 2
   },
   "es/a1.json|DESAFIAR": {
-    "sentence": "El condenado chiquillo adoraba desafiar a su suerte, hasta que un día, la suerte le desafió a él.",
-    "source": "tatoeba",
+    "sentence": "Voy a desafiar a mi amigo a una partida de ajedrez.",
+    "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-30",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "The sentence includes \"condenado\" (condemned) and \"suerte\" (luck) in a context that implies a life-or-death situation, which may be too mature or dark for a general-audience A1 learning app."
+    "reason": "“partida de ajedrez” and the “desafiar a… a una partida” construction exceed A1, and a chess match is not fighting as glossed."
   },
   "es/a1.json|TESTAMENTO": {
     "sentence": "Ha elaborado un testamento.",
@@ -280889,13 +280873,13 @@
     "gate": 2
   },
   "es/a1.json|PERVERTIDO": {
-    "sentence": "Ese niño pervertido siempre inventa planes absurdos para molestar a los demás.",
+    "sentence": "Ese pervertido solo piensa en cosas malas.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2026-11-30",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "\"Pervertido\" is too advanced for A1 and implies inappropriate connotations beyond the given gloss."
+    "reason": "“pervertido” is beyond A1 vocabulary and has sexual/offensive connotations unsuitable for a general-audience app."
   },
   "es/a1.json|SEPTIEMBRE": {
     "sentence": "Ya es septiembre.",
@@ -282201,13 +282185,13 @@
     "gate": 2
   },
   "de/a1.json|SCHÖNEN": {
-    "sentence": "Ich kann mein Zimmer schönen.",
+    "sentence": "Ich möchte mein Zimmer schönen.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2027-01-01",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "“schönen” is not standard A1 German for “besser machen”; the natural phrasing would be “Ich kann mein Zimmer schön machen.”"
+    "reason": "„schönen“ is not an idiomatic verb meaning „besser machen“ here; a natural A1 sentence would be „Ich möchte mein Zimmer schöner machen.“"
   },
   "de/a1.json|ENDEN": {
     "sentence": "Das wird nie enden.",
@@ -282626,13 +282610,13 @@
     "gate": 2
   },
   "de/a1.json|DINGEN": {
-    "sentence": "Ich möchte mir Zeit dingen.",
+    "sentence": "Ich nehme mir Zeit, ohne etwas zu dingen.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2027-01-01",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "“dingen” is not A1-level vocabulary, and “mir Zeit dingen” is unidiomatic and does not convey the given meaning."
+    "reason": "„dingen“ bedeutet hier nicht „für Zeit nehmen“, so the sentence is unidiomatic and does not correctly illustrate the target word at A1."
   },
   "de/a1.json|SPERREN": {
     "sentence": "Sie mussten die Straße sperren.",
@@ -283035,13 +283019,13 @@
     "gate": 2
   },
   "de/a1.json|GNADEN": {
-    "sentence": "Eine gute Tat ist ein Akt der Gnaden.",
+    "sentence": "Sie half aus Gnaden.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2027-01-01",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "“Gnaden” does not mean “eine gute Tat” here, and the abstract wording is above CEFR A1."
+    "reason": "„aus Gnaden“ bedeutet „aus Gnade/Mitgefühl“, nicht „eine gute Tat“, und der Idiom sowie das Präteritum „half“ liegen über A1."
   },
   "de/a1.json|STÄRKE": {
     "sentence": "Wissen ist Stärke.",
@@ -283220,13 +283204,13 @@
     "gate": 2
   },
   "de/a1.json|ANKLAGE": {
-    "sentence": "Sie spricht schlecht über ihn, das ist eine Anklage.",
+    "sentence": "Die Anklage über ihn ist nicht wahr.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2027-01-01",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "“Anklage” means a formal or legal accusation, not simply speaking badly about someone, so the sentence does not use the given meaning naturally."
+    "reason": "“Anklage” is beyond A1 and implies a formal accusation/crime context rather than the simple gloss of saying bad things about someone."
   },
   "de/a1.json|AUSSETZEN": {
     "sentence": "Man darf seine Haut nicht zu lange der Sonne aussetzen.",
@@ -283789,13 +283773,13 @@
     "gate": 2
   },
   "de/a1.json|SCHEIßEGAL": {
-    "sentence": "Ob es regnet oder nicht, ist scheißegal.",
+    "sentence": "Die Farbe ist mir scheißegal.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2027-01-01",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "“ob … oder nicht” exceeds A1 syntax, and the vulgar “scheißegal” is unsuitable for a general-audience app."
+    "reason": "“scheißegal” is vulgar and beyond A1, making the sentence unsuitable for a general-audience A1 app."
   },
   "de/a1.json|AUßEN": {
     "sentence": "Ich sah mich von außen.",
@@ -283830,13 +283814,13 @@
     "gate": 2
   },
   "de/a1.json|KEINERLEI": {
-    "sentence": "Heute ist er keinerlei da.",
-    "source": "mistral",
+    "sentence": "Ich sehe keinerlei Problem.",
+    "source": "tatoeba",
     "verdict": "reject",
     "level": "a1",
-    "at": "2027-01-01",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "“keinerlei da” is unidiomatic and does not correctly use the word to mean “nicht da sein”; the construction is also beyond A1."
+    "reason": "„keinerlei“ and the construction exceed A1, and the sentence means “I see no problem at all,” not the glossed meaning “nicht da sein.”"
   },
   "de/a1.json|VERHÖREN": {
     "sentence": "Die Lehrerin will den Schüler verhören.",
@@ -284063,13 +284047,13 @@
     "gate": 2
   },
   "de/a1.json|WALTEN": {
-    "sentence": "Sie walten gern.",
-    "source": "mistral",
+    "sentence": "Wo rohe Kräfte sinnlos walten, da kann sich kein Gebild gestalten.",
+    "source": "tatoeba",
     "verdict": "reject",
     "level": "a1",
-    "at": "2027-01-01",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "„walten“ is beyond A1, and „Sie walten gern“ is unidiomatic/incomplete and does not clearly convey “die Macht haben.”"
+    "reason": "“rohe Kräfte”, “sinnlos”, “Gebild” and the complex clause structure exceed CEFR A1, despite the absence of sensitive content."
   },
   "de/a1.json|IDENTITÄT": {
     "sentence": "Ich habe meine Identität verloren.",
@@ -286144,9 +286128,9 @@
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2027-01-01",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "„Trauer“ bedeutet „Grief/Sorrow“ (auch „Mourning“), nicht „ein Problem, das weh tut“, daher entspricht die Verwendung nicht dem angegebenen Sinn."
+    "reason": "„Trauer“ means grief or mourning, not “a problem that hurts,” and the sentence is not appropriate A1 general-audience material."
   },
   "de/a1.json|BOSS": {
     "sentence": "Du bist mein Boss.",
@@ -286165,13 +286149,13 @@
     "gate": 2
   },
   "de/a1.json|COLONEL": {
-    "sentence": "Der Colonel gibt den Soldaten klare Anweisungen.",
+    "sentence": "Der Colonel gibt den Soldaten einen klaren Befehl.",
     "source": "mistral",
     "verdict": "reject",
     "level": "a1",
-    "at": "2027-01-01",
+    "at": "2027-01-02",
     "gate": 2,
-    "reason": "„Soldaten“, „klare Anweisungen“ und der Aufbau sind für A1 zu schwierig, obwohl „Colonel“ korrekt verwendet wird."
+    "reason": "“Colonel” and “Befehl” exceed typical A1 vocabulary, so the sentence is not fully A1-appropriate."
   },
   "de/a1.json|LADEN": {
     "sentence": "Geh zum Laden!",
@@ -286238,13 +286222,12 @@
     "gate": 2
   },
   "de/a1.json|GESAMT": {
-    "sentence": "Ich habe heute gesamt zu viel gegessen.",
+    "sentence": "Das Wort GESAMT bedeutet: alles zusammen.",
     "source": "mistral",
-    "verdict": "reject",
+    "verdict": "pass",
     "level": "a1",
-    "at": "2027-01-01",
-    "gate": 2,
-    "reason": "„gesamt“ is used unidiomatically; „insgesamt“ would fit the intended sense, so the sentence is not natural A1 German."
+    "at": "2027-01-02",
+    "gate": 2
   },
   "de/a2.json|SACHE": {
     "sentence": "Komm zur Sache!",
@@ -287781,6 +287764,373 @@
     "source": "mistral",
     "verdict": "pass",
     "level": "c2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a1.json|CRÁNEO": {
+    "sentence": "El cráneo contiene el cerebro.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a1.json|ACTIVAR": {
+    "sentence": "Tienes que activar el sonido de tu micrófono.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a1.json|RECORRER": {
+    "sentence": "Me gusta recorrer el centro de la ciudad.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a1.json|AGREGAR": {
+    "sentence": "¿Vas a agregar algo?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a1.json|POBLACIÓN": {
+    "sentence": "La población está aumentando.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a1.json|SOLER": {
+    "sentence": "Soler desayunar en familia es normal.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2027-01-02",
+    "gate": 2,
+    "reason": "“Soler desayunar…” is unidiomatic and beyond A1; use a conjugated form such as “Suelo/Solemos desayunar en familia.”"
+  },
+  "es/a1.json|FIJO": {
+    "sentence": "Mi horario es fijo y no cambia nunca.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/a1.json|EVIDENCIAR": {
+    "sentence": "Las fotos claras ayudan a evidenciar la belleza de la ciudad.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2027-01-02",
+    "gate": 2,
+    "reason": "“evidenciar” and the structure “ayudar a + infinitive” exceed A1-level Spanish."
+  },
+  "es/a1.json|IMPLICAR": {
+    "sentence": "Este juego puede implicar trabajo en equipo.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2027-01-02",
+    "gate": 2,
+    "reason": "“IMPLICAR” is above CEFR A1 vocabulary, though the sentence’s meaning and general-audience content are suitable."
+  },
+  "es/a1.json|LESBIANO": {
+    "sentence": "Lesbiano es la palabra para una mujer a la que le gustan otras mujeres.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "a1",
+    "at": "2027-01-02",
+    "gate": 2,
+    "reason": "The relative clause “a la que…” exceeds A1, and “lesbiano” should normally be “lesbiana” when referring to a woman."
+  },
+  "es/b1.json|ADN": {
+    "sentence": "La sangre contiene ADN.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/b1.json|IRÓNICO": {
+    "sentence": "Su comentario irónico se burla del plan, pero todos entienden la broma.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/b1.json|RELEVANTE": {
+    "sentence": "¿Es relevante?",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/b1.json|COSQUILLA": {
+    "sentence": "Sentí una cosquilla en el brazo y me puse a reír.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/b1.json|GARANTIR": {
+    "sentence": "Este contrato puede garantir que el pago se hará a tiempo.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "b1",
+    "at": "2027-01-02",
+    "gate": 2,
+    "reason": "“Garantir” is not standard Spanish; the sentence should use “garantizar,” so it is not valid B1 Spanish."
+  },
+  "es/b1.json|SRTA": {
+    "sentence": "En algunos textos antiguos aparece SRTA como abreviatura de señorita.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/b1.json|CONCERNIR": {
+    "sentence": "Estas decisiones pueden concernir a muchos vecinos.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/b1.json|EMOCIONAR": {
+    "sentence": "Esta canción puede emocionar a mucha gente.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/b2.json|QUICIO": {
+    "sentence": "El carpintero ajustó el quicio para que la puerta girara con facilidad.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/b2.json|REBOTAR": {
+    "sentence": "La pelota empezó a rebotar por toda la cancha después del golpe.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/b2.json|ARREBATAR": {
+    "sentence": "La ráfaga de viento puede arrebatar mi gorra si no la sujeto bien.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/b2.json|LADERA": {
+    "sentence": "Muchos campistas aparcaron por toda la ladera.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/b2.json|ANSIAR": {
+    "sentence": "Después de tanto trabajo, es natural ansiar unas vacaciones tranquilas.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/b2.json|CONFORT": {
+    "sentence": "La vida comienza donde termina tu zona de confort.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "es/b2.json|INCUMBIR": {
+    "sentence": "A los vecinos les incumbir cuidar los espacios comunes del barrio.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2,
+    "reason": "“Les incumbir” is ungrammatical; it should be “A los vecinos les incumbe cuidar…,” so the sentence does not correctly use INCUMBIR."
+  },
+  "es/b2.json|TRONO": {
+    "sentence": "Él heredará el trono.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "pt/a2.json|SENSÍVEL": {
+    "sentence": "Tu és sensível.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "pt/a2.json|AMÁVEL": {
+    "sentence": "Que amável!",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "pt/a2.json|AGARRAR": {
+    "sentence": "Posso agarrar esse livro da mesa?",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "pt/a2.json|PORTAL": {
+    "sentence": "O portal da escola tem informações e aulas online.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "pt/a2.json|POTENCIAL": {
+    "sentence": "Tu tens potencial.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "pt/a2.json|EXCEPTO": {
+    "sentence": "A loja abre todos os dias, excepto domingo.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "pt/a2.json|ÓTIMA": {
+    "sentence": "Ótima ideia.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "pt/a2.json|PILA": {
+    "sentence": "Minha lanterna não funciona porque a pila está vazia.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "a2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "pt/c1.json|REFAZER": {
+    "sentence": "Não adianta refazer.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "pt/c1.json|EVOLUIU": {
+    "sentence": "A qualidade da TV evoluiu ao longo do tempo.",
+    "source": "tatoeba",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "pt/c1.json|SÉC": {
+    "sentence": "O séc XXI já revelou como a tecnologia transforma a vida cotidiana.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "c1",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/b2.json|PHOENIX": {
+    "sentence": "Le phoenix, oiseau légendaire, renaît de ses cendres et symbolise un nouveau départ.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/b2.json|CLIFF": {
+    "sentence": "Le sentier longe un cliff vertical qui offre une vue magnifique sur la vallée.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/b2.json|RICO": {
+    "sentence": "La loi RICO permet de lutter contre les groupes organisés.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/b2.json|RÉPUGNER": {
+    "sentence": "Ce spectacle peut répugner à de nombreux spectateurs.",
+    "source": "mistral",
+    "verdict": "reject",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2,
+    "reason": "« répugner » et la construction « répugner à quelqu’un » sont trop formels/littéraires pour le niveau B2, bien que l’usage soit correct et le contenu sans problème."
+  },
+  "fr/b2.json|DONUT": {
+    "sentence": "Pour le goûter, elle a choisi un donut en forme d’anneau, simplement parce qu’il était encore tiède.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/b2.json|CAMER": {
+    "sentence": "Ils vont camer le spectacle afin de le revoir plus tard.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/b2.json|DÉFENSIF": {
+    "sentence": "Ce style défensif vise surtout à protéger son avantage plutôt qu’à prendre des risques.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
+    "at": "2027-01-02",
+    "gate": 2
+  },
+  "fr/b2.json|SURNOMMER": {
+    "sentence": "Les élèves aiment surnommer leur professeur d’après son accent.",
+    "source": "mistral",
+    "verdict": "pass",
+    "level": "b2",
     "at": "2027-01-02",
     "gate": 2
   }
