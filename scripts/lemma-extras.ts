@@ -574,14 +574,14 @@ async function main() {
     }
 
     if (!dryRun) {
-      // Write order matters for crash recovery: pack files are written inside
-      // the CEFR loop, then the gate log and pin are persisted after. An
-      // interruption (Ctrl+C, OOM during JSON.stringify of the large gate
-      // log) between these points leaves packs updated but gate log / pin
-      // stale — packs:check then fails with "differs from the gated value"
-      // and "pack does not match pin". Recovery: re-run the same --lang /
-      // --levels scope; the run is idempotent and re-syncs all three files.
-      // Always run `bun run packs:check` after each writer run.
+      // Crash-safe write order (#482): modify packs in memory first, then
+      // persist the gate log and pin BEFORE writing any pack file. An
+      // interruption now leaves the gate log / pin ahead of the packs (or
+      // equal), never behind — packs:check catches the gap and re-running
+      // the same --lang / --levels scope self-heals. The previous order
+      // (packs first, gate log after) orphaned shipped values on
+      // interruption, requiring manual gate-log surgery.
+      const modifiedPacks: { file: string; pack: WordPack }[] = []
       for (const cefr of levelFilter) {
         const rel = `${lang}/${cefr}.json`
         const file = path.join(PACKS, rel)
@@ -608,12 +608,16 @@ async function main() {
         }
         if (changed) {
           pack.version = nextPackVersion(rel, pack.version)
-          writeFileSync(file, JSON.stringify(pack) + '\n')
           pin[rel] = packPinEntry(pack)
+          modifiedPacks.push({ file, pack })
         }
       }
+      // Persist gate log + pin before any pack file is written.
       writeFileSync(GATE_LOG, JSON.stringify(log, null, 2) + '\n')
       writeFileSync(PIN_FILE, JSON.stringify(pin, null, 2) + '\n')
+      for (const { file, pack } of modifiedPacks) {
+        writeFileSync(file, JSON.stringify(pack) + '\n')
+      }
     }
 
     summary[lang] = { ipa: ipaCount, family: familyCount, total: lemmas.length, mistral: mistralCount }
